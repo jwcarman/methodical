@@ -42,7 +42,7 @@ public class GsonParameterResolver implements ParameterResolver<JsonElement> {
   public Optional<Binding<JsonElement>> bind(ParameterInfo info) {
     final String name = info.name();
     final int index = info.index();
-    final Type type = info.resolvedType();
+    final Type type = info.genericType();
     return Optional.of(params -> resolve(params, name, index, type));
   }
 

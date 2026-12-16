@@ -17,11 +17,16 @@ package org.jwcarman.methodical.jackson3;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.InstanceOfAssertFactories.LIST;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
+import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -32,6 +37,7 @@ import org.jwcarman.specular.TypeRef;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class Jackson3ParameterResolverTest {
 
   private ObjectMapper mapper;
@@ -122,4 +128,43 @@ class Jackson3ParameterResolverTest {
       // no-op
     }
   }
+
+  @Nested
+  class When_parameter_type_is_generic {
+
+    @Test
+    void binds_list_elements_to_the_declared_element_type() throws Exception {
+      Parameter param = GenericTarget.class.getMethod("items", List.class).getParameters()[0];
+      ParameterInfo info = ParameterInfo.of(param, 0, TypeRef.parameterType(param));
+      JsonNode params = mapper.readTree("{\"items\": [{\"name\": \"a\"}]}");
+      Object result = resolver.bind(info).orElseThrow().resolve(params);
+      assertThat(result).asInstanceOf(LIST).containsExactly(new Item("a"));
+    }
+
+    @Test
+    void binds_type_variables_resolved_against_the_target_class() throws Exception {
+      Parameter param = ItemConsumer.class.getMethod("accept", List.class).getParameters()[0];
+      ParameterInfo info =
+          ParameterInfo.of(param, 0, TypeRef.parameterType(param, ItemConsumer.class));
+      JsonNode params = mapper.readTree("{\"items\": [{\"name\": \"a\"}]}");
+      Object result = resolver.bind(info).orElseThrow().resolve(params);
+      assertThat(result).asInstanceOf(LIST).containsExactly(new Item("a"));
+    }
+  }
+
+  public record Item(String name) {}
+
+  public static class GenericTarget {
+    public void items(List<Item> items) {
+      // no-op
+    }
+  }
+
+  public abstract static class Consumer<T> {
+    public void accept(List<T> items) {
+      // no-op
+    }
+  }
+
+  public static class ItemConsumer extends Consumer<Item> {}
 }

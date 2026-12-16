@@ -41,7 +41,7 @@ public class Jackson3ParameterResolver implements ParameterResolver<JsonNode> {
   public Optional<Binding<JsonNode>> bind(ParameterInfo info) {
     final String name = info.name();
     final int index = info.index();
-    final ObjectReader reader = mapper.readerFor(info.resolvedType());
+    final ObjectReader reader = mapper.readerFor(mapper.constructType(info.genericType()));
     return Optional.of(params -> resolve(params, name, index, reader));
   }
 

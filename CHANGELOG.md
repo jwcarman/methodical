@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **JSON parameter resolvers now deserialize into the full generic parameter type.** `Jackson3ParameterResolver`, `Jackson2ParameterResolver` and `GsonParameterResolver` used the erased raw class (`ParameterInfo.resolvedType()`), so a parameter declared `List<Item>` was bound as a list of maps (`LinkedHashMap` / `LinkedTreeMap`) and callers hit a `ClassCastException` on element access. They now use `ParameterInfo.genericType()`, including type variables resolved against the target class.
+
 ## [0.10.0] - 2026-07-30
 
 ### Changed
