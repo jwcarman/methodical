@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-16
+
 ### Fixed
 
 - **JSON parameter resolvers now deserialize into the full generic parameter type.** `Jackson3ParameterResolver`, `Jackson2ParameterResolver` and `GsonParameterResolver` used the erased raw class (`ParameterInfo.resolvedType()`), so a parameter declared `List<Item>` was bound as a list of maps (`LinkedHashMap` / `LinkedTreeMap`) and callers hit a `ClassCastException` on element access. They now use `ParameterInfo.genericType()`, including type variables resolved against the target class.
@@ -297,7 +299,8 @@ public class HeaderResolver implements ParameterResolver<HttpRequest> {
 - Runtime exceptions from invoked methods unwrapped and rethrown.
 - Checked exceptions and reflection failures wrapped in `MethodInvocationException`.
 
-[Unreleased]: https://github.com/jwcarman/methodical/compare/0.9.2...HEAD
+[Unreleased]: https://github.com/jwcarman/methodical/compare/0.10.1...HEAD
+[0.10.1]: https://github.com/jwcarman/methodical/releases/tag/0.10.1
 [0.10.0]: https://github.com/jwcarman/methodical/releases/tag/0.10.0
 [0.9.2]: https://github.com/jwcarman/methodical/releases/tag/0.9.2
 [0.9.1]: https://github.com/jwcarman/methodical/releases/tag/0.9.1
