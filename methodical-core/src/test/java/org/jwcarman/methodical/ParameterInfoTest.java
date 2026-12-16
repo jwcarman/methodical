@@ -19,6 +19,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
+import java.lang.reflect.WildcardType;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -56,6 +59,22 @@ class ParameterInfoTest {
     public void paramNested(List<Map<String, String>> l) {
       // no-op for test fixture
     }
+
+    public <T> void methodVariable(T t) {
+      // no-op for test fixture
+    }
+
+    public <N extends Number> void boundedMethodVariable(N n) {
+      // no-op for test fixture
+    }
+
+    public <T> void methodVariableArray(T[] t) {
+      // no-op for test fixture
+    }
+
+    public void genericArray(List<String>[] l) {
+      // no-op for test fixture
+    }
   }
 
   private static ParameterInfo infoFor(String methodName) {
@@ -66,6 +85,14 @@ class ParameterInfoTest {
       }
     }
     throw new AssertionError("method not found: " + methodName);
+  }
+
+  private static ParameterInfo infoWithType(String methodName, Type type) {
+    return ParameterInfo.of(infoFor(methodName).parameter(), 0, TypeRef.of(type));
+  }
+
+  private static Type typeArgument(String methodName, int index) {
+    return ((ParameterizedType) infoFor(methodName).genericType()).getActualTypeArguments()[index];
   }
 
   @Nested
@@ -79,6 +106,61 @@ class ParameterInfoTest {
     @Test
     void resolved_type_for_non_parameterized_returns_the_class() {
       assertThat(infoFor("raw").resolvedType()).isEqualTo(String.class);
+    }
+
+    @Test
+    void resolved_type_of_an_unbounded_method_type_variable_is_object() {
+      assertThat(infoFor("methodVariable").resolvedType()).isEqualTo(Object.class);
+    }
+
+    @Test
+    void resolved_type_of_a_bounded_method_type_variable_is_its_bound() {
+      assertThat(infoFor("boundedMethodVariable").resolvedType()).isEqualTo(Number.class);
+    }
+
+    @Test
+    void resolved_type_of_a_type_variable_array_is_an_array_of_its_erasure() {
+      assertThat(infoFor("methodVariableArray").resolvedType()).isEqualTo(Object[].class);
+    }
+
+    @Test
+    void resolved_type_of_a_generic_array_is_an_array_of_the_raw_component() {
+      assertThat(infoFor("genericArray").resolvedType()).isEqualTo(List[].class);
+    }
+
+    @Test
+    void resolved_type_of_an_unbounded_wildcard_is_object() {
+      assertThat(infoWithType("paramWildcard", typeArgument("paramWildcard", 0)).resolvedType())
+          .isEqualTo(Object.class);
+    }
+
+    @Test
+    void resolved_type_of_an_upper_bounded_wildcard_is_its_bound() {
+      assertThat(infoWithType("paramUpperBound", typeArgument("paramUpperBound", 1)).resolvedType())
+          .isEqualTo(CharSequence.class);
+    }
+
+    @Test
+    void resolved_type_of_a_wildcard_without_upper_bounds_is_object() {
+      WildcardType noBounds =
+          new WildcardType() {
+            @Override
+            public Type[] getUpperBounds() {
+              return new Type[0];
+            }
+
+            @Override
+            public Type[] getLowerBounds() {
+              return new Type[0];
+            }
+          };
+      assertThat(infoWithType("raw", noBounds).resolvedType()).isEqualTo(Object.class);
+    }
+
+    @Test
+    void resolved_type_of_an_unknown_type_implementation_is_object() {
+      Type unknown = new Type() {};
+      assertThat(infoWithType("raw", unknown).resolvedType()).isEqualTo(Object.class);
     }
 
     @Test
@@ -187,7 +269,7 @@ class ParameterInfoTest {
 
     @Test
     void accepts_type_overload_delegates() {
-      java.lang.reflect.Type raw = new TypeRef<Map<String, String>>() {}.getType();
+      Type raw = new TypeRef<Map<String, String>>() {}.type();
       assertThat(infoFor("paramMap").accepts(raw)).isTrue();
     }
   }

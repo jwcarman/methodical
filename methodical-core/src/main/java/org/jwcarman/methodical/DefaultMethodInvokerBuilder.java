@@ -88,7 +88,7 @@ final class DefaultMethodInvokerBuilder<A> implements MethodInvoker.Builder<A> {
             info.name(),
             info.genericType().getTypeName(),
             method.getDeclaringClass().getSimpleName() + "." + method.getName(),
-            argumentType.getType().getTypeName(),
+            argumentType.type().getTypeName(),
             effective.stream()
                 .map(r -> r.getClass().getSimpleName())
                 .collect(Collectors.joining(", "))));
