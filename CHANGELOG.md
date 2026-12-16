@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-16
+
 ### Breaking changes
 
 - **Specular upgraded from 0.3.0 to 0.4.0.** Specular's `TypeRef` is part of methodical's public API (`ParameterInfo.type()`, `ParameterInfo.accepts(TypeRef)`, `MethodInvoker.builder(Method, Object, TypeRef)`), so its breaking changes reach callers that use `TypeRef` directly: `getType()` is now `type()`, and `getRawType()` is replaced by `rawClass()`, which throws for a type with no single erased class. See the [Specular 0.4.0 changelog](https://github.com/jwcarman/specular/releases/tag/0.4.0) for the full list.
@@ -309,7 +311,8 @@ public class HeaderResolver implements ParameterResolver<HttpRequest> {
 - Runtime exceptions from invoked methods unwrapped and rethrown.
 - Checked exceptions and reflection failures wrapped in `MethodInvocationException`.
 
-[Unreleased]: https://github.com/jwcarman/methodical/compare/0.10.1...HEAD
+[Unreleased]: https://github.com/jwcarman/methodical/compare/0.11.0...HEAD
+[0.11.0]: https://github.com/jwcarman/methodical/releases/tag/0.11.0
 [0.10.1]: https://github.com/jwcarman/methodical/releases/tag/0.10.1
 [0.10.0]: https://github.com/jwcarman/methodical/releases/tag/0.10.0
 [0.9.2]: https://github.com/jwcarman/methodical/releases/tag/0.9.2
