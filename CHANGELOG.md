@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking changes
+
+- **Specular upgraded from 0.3.0 to 0.4.0.** Specular's `TypeRef` is part of methodical's public API (`ParameterInfo.type()`, `ParameterInfo.accepts(TypeRef)`, `MethodInvoker.builder(Method, Object, TypeRef)`), so its breaking changes reach callers that use `TypeRef` directly: `getType()` is now `type()`, and `getRawType()` is replaced by `rawClass()`, which throws for a type with no single erased class. See the [Specular 0.4.0 changelog](https://github.com/jwcarman/specular/releases/tag/0.4.0) for the full list.
+- **`MethodInvoker.Builder.build()` rejects a method that the target does not declare or inherit.** Specular 0.4.0 throws `IllegalArgumentException` when the target's class is not a subtype of the method's declaring class. Before, this went undetected until invocation.
+
+### Fixed
+
+- **`ParameterInfo.resolvedType()` no longer returns `null`.** For a parameter typed by a type variable that cannot be resolved against the target class, such as a method-level `<T> void m(T t)`, it returned `null`. It now returns the JLS erasure: the variable's first bound, so `<T>` gives `Object` and `<N extends Number>` gives `Number`. Generic arrays erase to an array of the component's erasure (`List<String>[]` gives `List[]`).
+- **Generic array parameters resolve against the target class.** Specular 0.4.0 substitutes type variables inside arrays, so a `List<T>[]` parameter declared on a generic base class now resolves `T` through the subclass.
+
 ## [0.10.1] - 2026-12-16
 
 ### Fixed

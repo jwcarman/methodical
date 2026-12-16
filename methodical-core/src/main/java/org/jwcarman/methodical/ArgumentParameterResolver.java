@@ -41,7 +41,7 @@ final class ArgumentParameterResolver<A> implements ParameterResolver<A> {
       throw new ParameterResolutionException(
           String.format(
               "@Argument parameter \"%s\" (type %s) is not assignable from argument type %s",
-              info.name(), info.genericType().getTypeName(), argumentType.getType().getTypeName()));
+              info.name(), info.genericType().getTypeName(), argumentType.type().getTypeName()));
     }
     return Optional.of(argument -> argument);
   }
