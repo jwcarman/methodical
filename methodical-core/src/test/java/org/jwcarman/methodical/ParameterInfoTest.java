@@ -19,7 +19,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
+import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
+import java.lang.reflect.WildcardType;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -85,6 +87,14 @@ class ParameterInfoTest {
     throw new AssertionError("method not found: " + methodName);
   }
 
+  private static ParameterInfo infoWithType(String methodName, Type type) {
+    return ParameterInfo.of(infoFor(methodName).parameter(), 0, TypeRef.of(type));
+  }
+
+  private static Type typeArgument(String methodName, int index) {
+    return ((ParameterizedType) infoFor(methodName).genericType()).getActualTypeArguments()[index];
+  }
+
   @Nested
   class type_accessors {
 
@@ -116,6 +126,41 @@ class ParameterInfoTest {
     @Test
     void resolved_type_of_a_generic_array_is_an_array_of_the_raw_component() {
       assertThat(infoFor("genericArray").resolvedType()).isEqualTo(List[].class);
+    }
+
+    @Test
+    void resolved_type_of_an_unbounded_wildcard_is_object() {
+      assertThat(infoWithType("paramWildcard", typeArgument("paramWildcard", 0)).resolvedType())
+          .isEqualTo(Object.class);
+    }
+
+    @Test
+    void resolved_type_of_an_upper_bounded_wildcard_is_its_bound() {
+      assertThat(infoWithType("paramUpperBound", typeArgument("paramUpperBound", 1)).resolvedType())
+          .isEqualTo(CharSequence.class);
+    }
+
+    @Test
+    void resolved_type_of_a_wildcard_without_upper_bounds_is_object() {
+      WildcardType noBounds =
+          new WildcardType() {
+            @Override
+            public Type[] getUpperBounds() {
+              return new Type[0];
+            }
+
+            @Override
+            public Type[] getLowerBounds() {
+              return new Type[0];
+            }
+          };
+      assertThat(infoWithType("raw", noBounds).resolvedType()).isEqualTo(Object.class);
+    }
+
+    @Test
+    void resolved_type_of_an_unknown_type_implementation_is_object() {
+      Type unknown = new Type() {};
+      assertThat(infoWithType("raw", unknown).resolvedType()).isEqualTo(Object.class);
     }
 
     @Test
