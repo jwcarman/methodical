@@ -72,6 +72,7 @@ class GsonParameterResolverTest {
         Arguments.of("missing key", JsonParser.parseString("{\"other\": \"value\"}"), "name", 0),
         Arguments.of("null node value", JsonParser.parseString("{\"name\": null}"), "name", 0),
         Arguments.of("array out of bounds", JsonParser.parseString("[\"Alice\"]"), "name", 5),
+        Arguments.of("array index equal to size", JsonParser.parseString("[\"Alice\"]"), "name", 1),
         Arguments.of("JsonNull params", JsonNull.INSTANCE, "name", 0));
   }
 

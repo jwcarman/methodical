@@ -17,6 +17,8 @@ package org.jwcarman.methodical.jakarta;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
+import java.lang.reflect.Parameter;
+import org.jwcarman.specular.TypeRef;
 
 final class Annotations {
 
@@ -30,13 +32,13 @@ final class Annotations {
     }
     Class<?> declaring = target.getDeclaringClass();
     for (Class<?> superclass : ClassHierarchy.superclasses(declaring)) {
-      A found = lookup(superclass, target.getName(), target.getParameterCount(), annotationType);
+      A found = lookup(superclass, target, annotationType);
       if (found != null) {
         return found;
       }
     }
     for (Class<?> iface : ClassHierarchy.interfaces(declaring)) {
-      A found = lookup(iface, target.getName(), target.getParameterCount(), annotationType);
+      A found = lookup(iface, target, annotationType);
       if (found != null) {
         return found;
       }
@@ -65,11 +67,9 @@ final class Annotations {
   }
 
   private static <A extends Annotation> A lookup(
-      Class<?> type, String name, int parameterCount, Class<A> annotationType) {
+      Class<?> type, Method target, Class<A> annotationType) {
     for (Method candidate : type.getDeclaredMethods()) {
-      if (!candidate.isBridge()
-          && candidate.getName().equals(name)
-          && candidate.getParameterCount() == parameterCount) {
+      if (overrides(target, candidate)) {
         A annotation = candidate.getAnnotation(annotationType);
         if (annotation != null) {
           return annotation;
@@ -77,6 +77,29 @@ final class Annotations {
       }
     }
     return null;
+  }
+
+  /**
+   * Whether {@code target} overrides {@code candidate}, a method of one of its supertypes: same
+   * name, and the same parameter types once the candidate's type variables are resolved against the
+   * target's class. A same-arity overload with different parameter types does not count.
+   */
+  private static boolean overrides(Method target, Method candidate) {
+    if (candidate.isBridge()
+        || !candidate.getName().equals(target.getName())
+        || candidate.getParameterCount() != target.getParameterCount()) {
+      return false;
+    }
+    Class<?> context = target.getDeclaringClass();
+    Class<?>[] targetTypes = target.getParameterTypes();
+    Parameter[] candidateParameters = candidate.getParameters();
+    for (int i = 0; i < candidateParameters.length; i++) {
+      Class<?> resolved = TypeRef.parameterType(candidateParameters[i], context).erasure();
+      if (!resolved.equals(targetTypes[i])) {
+        return false;
+      }
+    }
+    return true;
   }
 
   private static Method resolveBridged(Method bridge) {

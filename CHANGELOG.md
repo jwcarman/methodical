@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **`@Argument` binding follows javac for type variables nested in a type argument.** Specular 0.6.0 makes assignability exact, so an `@Argument` parameter typed with a method's own unresolved type variable inside a type argument now rejects a concrete argument type: `<T> void m(@Argument List<T> items)` no longer binds a `List<String>` argument, and `<N extends Number> ... List<N>` no longer binds `List<Integer>`. `MethodInvoker.Builder.build()` throws `ParameterResolutionException` for such a method. Declare the parameter with the concrete type (`List<String>`), or resolve the variable at class level (`class StringHandler extends Handler<String>`). A bare method-level `T` was already rejected under every earlier Specular version, and class-level variables resolved through the target class still bind.
 
+### Fixed
+
+- **`@ValidationGroups` no longer leaks between same-arity overloads.** When `JakartaValidationInterceptor` found no `@ValidationGroups` on a method and looked at its supertypes, it matched supertype methods by name and parameter count only. So with `op(Integer)` annotated and `op(String)` not, `op(String)` was validated with `op(Integer)`'s groups. A supertype method now counts only if the method actually overrides it: same name, and the same parameter types once the supertype's type variables are resolved against the implementing class. Generic overrides such as `Handler<T>.handle(T)` → `StringHandler.handle(String)` still match.
+
 ### Changed
 
 - **Specular upgraded from 0.5.0 to 0.6.0.** Specular no longer depends on Commons Lang and has no runtime dependencies. See the [Specular 0.6.0 release notes](https://github.com/jwcarman/specular/releases/tag/0.6.0).
