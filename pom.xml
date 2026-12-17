@@ -62,7 +62,7 @@
 
     <properties>
         <java.version>25</java.version>
-        <specular.version>0.5.0</specular.version>
+        <specular.version>0.6.0</specular.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <spotless.version>3.4.0</spotless.version>
         <jacocoArgLine></jacocoArgLine>
