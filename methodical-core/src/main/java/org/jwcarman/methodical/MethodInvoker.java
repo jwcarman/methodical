@@ -76,7 +76,8 @@ public interface MethodInvoker<A> {
 
     /**
      * Register a {@link ParameterResolver}. Later-registered resolvers are tried after earlier
-     * ones.
+     * ones. Parameters annotated with {@link Argument} receive the raw argument and are never
+     * offered to registered resolvers.
      */
     Builder<A> resolver(ParameterResolver<? super A> resolver);
 

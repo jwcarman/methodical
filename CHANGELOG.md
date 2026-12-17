@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`@Argument` parameters receive the raw argument even when a JSON resolver is registered.** The built-in `@Argument` resolver used to run after the resolvers registered on the builder. `Jackson3ParameterResolver`, `Jackson2ParameterResolver` and `GsonParameterResolver` bind every parameter, so with one of them registered an `@Argument` parameter was looked up by name in the JSON and usually received `null`. `MethodInvoker.Builder.build()` now consults the `@Argument` resolver first, so an annotated parameter always gets the argument passed to `invoke`. A custom resolver can no longer supply an `@Argument` parameter. The "Tried" list in the no-resolver error now starts with `ArgumentParameterResolver`.
+
 ## [0.13.0] - 2026-12-17
 
 ### Breaking changes
