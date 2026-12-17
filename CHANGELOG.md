@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **`methodical-jakarta-validation` no longer uses Commons Lang.** It called `ClassUtils.getAllSuperclasses`/`getAllInterfaces` but never declared `commons-lang3`, relying on Specular to bring it in. A small JDK-only `ClassHierarchy` helper replaces both and returns the same classes in the same order, so annotation lookup order is unchanged. Commons Lang is now a test-only dependency, used to check the helper against `ClassUtils`.
+
 ## [0.12.0] - 2026-12-17
 
 ### Changed

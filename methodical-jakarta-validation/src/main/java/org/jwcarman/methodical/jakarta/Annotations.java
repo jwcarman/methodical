@@ -17,7 +17,6 @@ package org.jwcarman.methodical.jakarta;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
-import org.apache.commons.lang3.ClassUtils;
 
 final class Annotations {
 
@@ -30,13 +29,13 @@ final class Annotations {
       return direct;
     }
     Class<?> declaring = target.getDeclaringClass();
-    for (Class<?> superclass : ClassUtils.getAllSuperclasses(declaring)) {
+    for (Class<?> superclass : ClassHierarchy.superclasses(declaring)) {
       A found = lookup(superclass, target.getName(), target.getParameterCount(), annotationType);
       if (found != null) {
         return found;
       }
     }
-    for (Class<?> iface : ClassUtils.getAllInterfaces(declaring)) {
+    for (Class<?> iface : ClassHierarchy.interfaces(declaring)) {
       A found = lookup(iface, target.getName(), target.getParameterCount(), annotationType);
       if (found != null) {
         return found;
@@ -50,13 +49,13 @@ final class Annotations {
     if (direct != null) {
       return direct;
     }
-    for (Class<?> superclass : ClassUtils.getAllSuperclasses(type)) {
+    for (Class<?> superclass : ClassHierarchy.superclasses(type)) {
       A found = superclass.getAnnotation(annotationType);
       if (found != null) {
         return found;
       }
     }
-    for (Class<?> iface : ClassUtils.getAllInterfaces(type)) {
+    for (Class<?> iface : ClassHierarchy.interfaces(type)) {
       A direct2 = iface.getAnnotation(annotationType);
       if (direct2 != null) {
         return direct2;
