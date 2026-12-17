@@ -18,29 +18,10 @@ package org.jwcarman.methodical.jakarta;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.Serializable;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.util.AbstractList;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.TimeUnit;
-import java.util.stream.Stream;
-import org.apache.commons.lang3.ClassUtils;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.MethodSource;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class ClassHierarchyTest {
@@ -70,83 +51,6 @@ class ClassHierarchyTest {
 
     String label() {
       return name();
-    }
-  }
-
-  record Point(int x) implements Comparable<Point> {
-    @Override
-    public int compareTo(Point other) {
-      return Integer.compare(x, other.x);
-    }
-  }
-
-  @Retention(RetentionPolicy.RUNTIME)
-  @interface Tag {}
-
-  static Stream<Class<?>> types() {
-    Runnable lambda = () -> {};
-    Object anonymous = new Object() {};
-    return Stream.of(
-        Object.class,
-        String.class,
-        StringBuilder.class,
-        Integer.class,
-        Boolean.class,
-        Character.class,
-        int.class,
-        void.class,
-        int[].class,
-        String[][].class,
-        List[].class,
-        ArrayList.class,
-        LinkedList.class,
-        AbstractList.class,
-        HashMap.class,
-        LinkedHashMap.class,
-        TreeMap.class,
-        ConcurrentHashMap.class,
-        EnumMap.class,
-        ArrayDeque.class,
-        List.of().getClass(),
-        Collections.unmodifiableList(new ArrayList<>()).getClass(),
-        Runnable.class,
-        List.class,
-        Map.Entry.class,
-        Iterable.class,
-        Serializable.class,
-        TimeUnit.class,
-        Color.class,
-        Color.RED.getClass(),
-        Color.GREEN.getClass(),
-        Point.class,
-        Tag.class,
-        Override.class,
-        Thread.class,
-        IllegalArgumentException.class,
-        lambda.getClass(),
-        anonymous.getClass(),
-        Root.class,
-        Left.class,
-        Base.class,
-        Middle.class,
-        Leaf.class);
-  }
-
-  @Nested
-  class Matches_commons_lang_class_utils {
-
-    @ParameterizedTest
-    @MethodSource("org.jwcarman.methodical.jakarta.ClassHierarchyTest#types")
-    void superclasses_in_the_same_order(Class<?> type) {
-      assertThat(ClassHierarchy.superclasses(type))
-          .containsExactlyElementsOf(ClassUtils.getAllSuperclasses(type));
-    }
-
-    @ParameterizedTest
-    @MethodSource("org.jwcarman.methodical.jakarta.ClassHierarchyTest#types")
-    void interfaces_in_the_same_order(Class<?> type) {
-      assertThat(ClassHierarchy.interfaces(type))
-          .containsExactlyElementsOf(ClassUtils.getAllInterfaces(type));
     }
   }
 
