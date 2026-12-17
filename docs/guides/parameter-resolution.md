@@ -1,0 +1,150 @@
+# Parameter Resolution
+
+A `MethodInvoker<A>` turns one argument of type `A` into the full list of values its method
+needs. Parameter resolvers do that work, one parameter at a time.
+
+## How it works
+
+Three types carry the whole design:
+
+1. **`ParameterResolver<A>`** looks at one parameter and either declines it or returns a
+   `ParameterResolver.Binding<A>` for it. A binding is a function from the call-time argument
+   to that parameter's value.
+2. **`MethodInvoker.Builder<A>`** collects resolvers and interceptors. Its `build()` method
+   walks the method's parameters, asks the resolvers for a binding for each one, and stores
+   the bindings. You get a builder from `MethodInvoker.builder(method, target, argumentType)`.
+3. **`MethodInvoker<A>`** is the result. Each `invoke(argument)` call runs the stored
+   bindings to produce the parameter values, then runs the interceptor chain and the
+   reflective call.
+
+Resolvers do their expensive work (type lookups, annotation reads, building a JSON reader) in
+`bind`, which runs once per parameter at build time. Only the binding runs on every call.
+
+### Which resolver supplies a parameter
+
+For each parameter, `build()` asks the resolvers in the order you registered them. The first
+one whose `bind` returns a binding wins, and the rest are not asked. After your resolvers
+comes one built-in resolver, for [`@Argument`](#argument-pass-through) parameters.
+
+If nothing binds a parameter, `build()` throws a `ParameterResolutionException`. Its message
+names the parameter, its type, the method, the argument type and every resolver it tried, and
+suggests `@Argument` or a matching resolver. An invoker that builds can always supply every
+parameter.
+
+!!! note "JSON resolvers bind every parameter"
+    `Jackson3ParameterResolver`, `Jackson2ParameterResolver` and `GsonParameterResolver`
+    never decline: each one binds every parameter it is asked about, by name or position.
+    Resolvers registered after one of them are never consulted, and neither is the
+    built-in `@Argument` resolver. Register narrower resolvers before the JSON resolver.
+
+### Parameter types
+
+Before asking the resolvers, the builder resolves each parameter's declared type against the
+target object's class, using [Specular](https://jwcarman.org/specular/). A type variable that
+the target's class hierarchy binds is replaced by its binding:
+
+```java
+abstract class Handler<T> {
+  public abstract void handle(T input);
+}
+
+class StringHandler extends Handler<String> {
+  @Override
+  public void handle(String input) { ... }
+}
+```
+
+Invoking `Handler.handle` on a `StringHandler` target, the parameter's type is `String`, not
+`T`, so a JSON resolver deserializes the value as a `String`. A type variable the target's
+class does not bind (a method's own `<T>`, for example) stays a variable; its erasure is its
+first bound.
+
+## Generic argument types
+
+When the argument type itself is parameterized, pass a `TypeRef` instead of a `Class`, so the
+builder knows the full type:
+
+```java
+MethodInvoker<Map<String, Object>> invoker =
+    MethodInvoker.builder(method, target, new TypeRef<Map<String, Object>>() {})
+        .build();
+```
+
+This matters wherever a parameter's type is compared with the argument type, such as
+`@Argument` below. Methodical compares generic types with Java's own assignment rules:
+`Map<String, String>` is **not** assignable to `Map<String, Object>` (generics are
+invariant), but `HashMap<String, String>` **is** assignable to `Map<String, String>`.
+
+## `@Argument` pass-through
+
+Annotate a parameter with `@Argument` to receive the call-time argument itself, unchanged:
+
+```java
+public String process(@Argument Map<String, Object> raw) { ... }
+```
+
+The built-in resolver checks at build time that the parameter's type can accept the argument
+type, and throws `ParameterResolutionException` if it cannot. The check is generic-aware, so
+`@Argument Map<String, String> raw` is rejected when the argument type is
+`Map<String, Object>`.
+
+A parameter typed with a method's own type variable inside a type argument is rejected too,
+just as `javac` would reject the assignment: `<T> void m(@Argument List<T> items)` does not
+bind a `List<String>` argument. Declare the parameter with the concrete type
+(`List<String>`), or bind the variable at class level (`class StringHandler extends
+Handler<String>`).
+
+Because the `@Argument` resolver runs after yours, a resolver that binds every parameter
+takes `@Argument` parameters first. See the note under
+[Which resolver supplies a parameter](#which-resolver-supplies-a-parameter).
+
+## Parameter name override
+
+A parameter's name is its Java name, which needs the `-parameters` compiler flag (see
+[Getting Started](getting-started.md#compile-with-parameters)). Use `@Named` to look a
+parameter up under a different name:
+
+```java
+public String greet(@Named("user_name") String name) {
+  return "Hello, " + name + "!";
+}
+```
+
+`ParameterInfo.name()` returns `"user_name"`, so the JSON resolvers read the `user_name`
+property instead of `name`.
+
+## Per-invoker configuration
+
+Each invoker gets its own resolvers and interceptors, added on its builder:
+
+```java
+MethodInvoker<Request> invoker =
+    MethodInvoker.builder(method, target, Request.class)
+        .resolver(new SessionResolver())
+        .resolver(new AuthResolver())
+        .interceptor(new AuditInterceptor())
+        .build();
+```
+
+Resolvers are tried in registration order and the first match wins. Interceptors run in
+registration order, the first added outermost (see [Interceptors](interceptors.md)).
+
+`resolver(...)` takes a `ParameterResolver<? super A>` and `interceptor(...)` a
+`MethodInterceptor<? super A>`, so a resolver or interceptor written for a wider argument
+type, such as `Object`, works with any invoker.
+
+To share a standard set of resolvers or interceptors, write a method that takes the builder:
+
+```java
+static <A> void registerCommonInterceptors(MethodInvoker.Builder<A> builder) {
+  builder.interceptor(new TracingInterceptor()).interceptor(new MdcInterceptor());
+}
+
+MethodInvoker.Builder<Request> builder =
+    MethodInvoker.builder(method, target, Request.class).resolver(new SessionResolver());
+registerCommonInterceptors(builder);
+MethodInvoker<Request> invoker = builder.build();
+```
+
+Methodical has no DI-framework integration. In a Spring application, declare your resolvers
+and interceptors as beans and pass them to the builders wherever you create invokers.

@@ -1,0 +1,9 @@
+/*
+ * Methodical's own styles. The shared jwcarman theme lives next to this file in jwcarman.css and
+ * carries nothing project-specific.
+ */
+
+.md-typeset .jw-hero__logo {
+  margin: 0 0 0.25rem;
+  line-height: 0;
+}

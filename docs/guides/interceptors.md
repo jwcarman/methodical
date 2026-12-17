@@ -1,0 +1,110 @@
+# Interceptors
+
+A `MethodInterceptor<A>` wraps the reflective call. It receives a `MethodInvocation` and
+decides whether and when to call `proceed()`. That makes it the place for cross-cutting
+behavior: timing, tracing, authorization, scoped values, validation, retries.
+
+```java
+MethodInterceptor<Object> timing = invocation -> {
+  long start = System.nanoTime();
+  try {
+    return invocation.proceed();
+  } finally {
+    metrics.record(invocation.method(), System.nanoTime() - start);
+  }
+};
+
+MethodInvoker<Request> invoker =
+    MethodInvoker.builder(method, target, Request.class)
+        .interceptor(timing)
+        .build();
+```
+
+Methodical registers no interceptors of its own: every one is opt-in.
+
+## What an interceptor sees
+
+`MethodInvocation<A>` gives an interceptor:
+
+| Method | Returns |
+|--------|---------|
+| `method()` | the `Method` being invoked |
+| `target()` | the object it is invoked on |
+| `argument()` | the argument passed to `MethodInvoker.invoke` |
+| `resolvedParameters()` | the parameter values the resolvers produced, in declaration order |
+| `proceed()` | the result of the rest of the chain and the method call |
+
+Parameters are resolved before the first interceptor runs, so `resolvedParameters()` already
+holds the final values. It returns a fresh copy on every call: changing the array does not
+change what the method receives.
+
+## Order
+
+Interceptors run in registration order. The first one added is the outermost: it runs first
+and sees the final result last. The last one added runs closest to the reflective call.
+
+```java
+MethodInvoker.builder(method, target, Request.class)
+    .interceptor(tracing)    // outermost
+    .interceptor(security)
+    .interceptor(validation) // innermost, right around the method
+    .build();
+```
+
+## Calling `proceed()`
+
+An interceptor may call `proceed()`:
+
+- **once**, the usual case, to continue the chain;
+- **not at all**, to short-circuit: whatever it returns becomes the result of `invoke`;
+- **more than once**, to retry: each call runs the remaining interceptors and the method
+  again, with the same resolved parameters.
+
+```java
+MethodInterceptor<Object> retryOnce = invocation -> {
+  try {
+    return invocation.proceed();
+  } catch (TransientFailureException e) {
+    return invocation.proceed();
+  }
+};
+```
+
+Call `proceed()` on the thread that called your interceptor. Handing the invocation to
+another thread and calling `proceed()` there is not supported.
+
+## Built-in helpers
+
+`MethodInterceptors` builds the common shapes for you:
+
+- **`before(action)`** runs `action` with the invocation, then proceeds. If `action` throws,
+  the method is not called and the exception propagates.
+- **`onSuccess(action)`** proceeds, then runs `action` with the invocation and the result. If
+  the chain throws, `action` is skipped.
+- **`scopedValue(scopedValue, supplier)`** binds a `ScopedValue` around the rest of the chain.
+  `supplier` computes the value from the invocation; when it returns `Optional.empty()` the
+  chain runs without a binding.
+
+```java
+static final ScopedValue<String> TENANT = ScopedValue.newInstance();
+
+MethodInvoker<Request> invoker =
+    MethodInvoker.builder(method, target, Request.class)
+        .interceptor(MethodInterceptors.before(inv -> audit.log(inv.method())))
+        .interceptor(MethodInterceptors.scopedValue(
+            TENANT, inv -> Optional.ofNullable(inv.argument().tenantId())))
+        .build();
+```
+
+## Describing an invoker
+
+`MethodInvoker.describe()` returns a `Descriptor` with the declaring class name, the method
+name and the `toString()` of each interceptor, outermost first. It is meant for logs,
+diagnostics and admin endpoints. Give your interceptors a readable `toString()` and they show
+up there by name.
+
+## Testing an interceptor
+
+`MethodInvocation.of(method, target, argument, resolvedParameters, continuation)` builds an
+invocation without an invoker. `continuation` is called each time the interceptor calls
+`proceed()`, so a test can count calls or make the method fail.
