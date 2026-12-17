@@ -70,11 +70,10 @@ class DefaultMethodInvokerMethodShapesTest {
         new java.util.concurrent.atomic.AtomicReference<>();
     var invoker =
         MethodInvoker.builder(bridge, new StringHandler(), String.class)
-            .interceptor(
-                invocation -> {
-                  seen.set(invocation.method());
-                  return invocation.proceed();
-                })
+            .interceptor(invocation -> {
+              seen.set(invocation.method());
+              return invocation.proceed();
+            })
             .build();
     assertThat(invoker.invoke("hi")).isEqualTo("handled: hi");
     assertThat(seen.get()).isEqualTo(bridge);

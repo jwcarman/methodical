@@ -70,10 +70,9 @@ class MethodInterceptorsTest {
               return null;
             });
     MethodInterceptor<String> interceptor =
-        MethodInterceptors.before(
-            i -> {
-              throw new IllegalStateException("stop");
-            });
+        MethodInterceptors.before(i -> {
+          throw new IllegalStateException("stop");
+        });
     assertThatThrownBy(() -> interceptor.intercept(inv))
         .isInstanceOf(IllegalStateException.class)
         .hasMessage("stop");
