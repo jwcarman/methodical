@@ -82,6 +82,9 @@ Resolvers are tried in the order they were registered, and the first binding win
 specific resolvers, like the two above, before general ones. The bundled JSON resolvers bind
 every parameter, so they belong last.
 
+Parameters annotated with `@Argument` never reach your resolvers: the built-in `@Argument`
+resolver is asked first and always binds them.
+
 ## Reporting bad input
 
 If the binding cannot produce a value from the argument it was given, throw
