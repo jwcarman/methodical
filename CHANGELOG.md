@@ -7,9 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking changes
+
+- **`@Argument` binding follows javac for type variables nested in a type argument.** Specular 0.6.0 makes assignability exact, so an `@Argument` parameter typed with a method's own unresolved type variable inside a type argument now rejects a concrete argument type: `<T> void m(@Argument List<T> items)` no longer binds a `List<String>` argument, and `<N extends Number> ... List<N>` no longer binds `List<Integer>`. `MethodInvoker.Builder.build()` throws `ParameterResolutionException` for such a method. Declare the parameter with the concrete type (`List<String>`), or resolve the variable at class level (`class StringHandler extends Handler<String>`). A bare method-level `T` was already rejected under every earlier Specular version, and class-level variables resolved through the target class still bind.
+
 ### Changed
 
-- **Specular upgraded from 0.5.0 to 0.6.0.** Specular no longer depends on Commons Lang and has no runtime dependencies. Its `isAssignableFrom`/`isAssignableTo` now follow javac exactly. For methodical this changes nothing: an `@Argument` parameter typed by a method's own unresolved type variable (`<T> void m(@Argument T t)`) was already rejected under every earlier Specular version, and tests now pin that. A class-level variable resolved through the target class (`StringHandler extends Handler<String>`) still binds. See the [Specular 0.6.0 release notes](https://github.com/jwcarman/specular/releases/tag/0.6.0).
+- **Specular upgraded from 0.5.0 to 0.6.0.** Specular no longer depends on Commons Lang and has no runtime dependencies. See the [Specular 0.6.0 release notes](https://github.com/jwcarman/specular/releases/tag/0.6.0).
 - **`methodical-jakarta-validation` no longer uses Commons Lang.** It called `ClassUtils.getAllSuperclasses`/`getAllInterfaces` but never declared `commons-lang3`, relying on Specular to bring it in. A small JDK-only `ClassHierarchy` helper replaces both and returns the same classes in the same order, so annotation lookup order is unchanged. Methodical no longer depends on Commons Lang at all.
 
 ## [0.12.0] - 2026-12-17

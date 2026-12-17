@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.junit.jupiter.api.DisplayNameGeneration;
@@ -49,6 +50,10 @@ class ArgumentParameterResolverTest {
     }
 
     public <N extends Number> void takesBoundedMethodVariableWithAnnotation(@Argument N value) {
+      // no-op for test fixture
+    }
+
+    public <T> void takesListOfMethodVariableWithAnnotation(@Argument List<T> value) {
       // no-op for test fixture
     }
   }
@@ -126,6 +131,15 @@ class ArgumentParameterResolverTest {
   void bind_rejects_an_unresolved_bounded_method_type_variable_even_for_its_bound() {
     var resolver = new ArgumentParameterResolver<Integer>(TypeRef.of(Integer.class));
     ParameterInfo info = infoFor("takesBoundedMethodVariableWithAnnotation");
+    assertThatThrownBy(() -> resolver.bind(info)).isInstanceOf(ParameterResolutionException.class);
+  }
+
+  @Test
+  void bind_rejects_a_parameterized_type_over_an_unresolved_method_type_variable() {
+    // List<String> is not assignable to List<T> for an unknown T (javac agrees). Specular 0.5.0 and
+    // earlier accepted this; 0.6.0 does not.
+    var resolver = new ArgumentParameterResolver<List<String>>(new TypeRef<List<String>>() {});
+    ParameterInfo info = infoFor("takesListOfMethodVariableWithAnnotation");
     assertThatThrownBy(() -> resolver.bind(info)).isInstanceOf(ParameterResolutionException.class);
   }
 
