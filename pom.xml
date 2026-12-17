@@ -330,6 +330,12 @@
                                 <artifactId>pitest-history-plugin</artifactId>
                                 <version>0.0.1</version>
                             </dependency>
+                            <!-- Publishes the score for the README badge; CI adds the stryker-dashboard format -->
+                            <dependency>
+                                <groupId>it.mulders.stryker</groupId>
+                                <artifactId>pit-dashboard-reporter</artifactId>
+                                <version>0.3.23</version>
+                            </dependency>
                         </dependencies>
                         <configuration>
                             <targetClasses>
@@ -342,6 +348,10 @@
                                 <mutator>STRONGER</mutator>
                             </mutators>
                             <threads>4</threads>
+                            <!-- Keeps each module's report separate on the Stryker Dashboard -->
+                            <pluginConfiguration>
+                                <stryker.moduleName>${project.artifactId}</stryker.moduleName>
+                            </pluginConfiguration>
                             <timestampedReports>false</timestampedReports>
                             <withHistory>true</withHistory>
                             <outputFormats>
