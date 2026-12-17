@@ -16,6 +16,10 @@
 package org.jwcarman.methodical;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import java.lang.reflect.Method;
 import java.util.List;
@@ -44,5 +48,25 @@ class DefaultMethodInvokerAccessibilityTest {
         new DefaultMethodInvoker<>(method, target, List.of(passThrough), List.of());
 
     assertThat(invoker.invoke("hello")).isEqualTo("got: hello");
+  }
+
+  @Test
+  void illegal_access_is_wrapped_in_method_invocation_exception() throws Exception {
+    // Defensive path: the constructor calls setAccessible(true), so a real Method never throws
+    // IllegalAccessException here. A mocked Method stands in to exercise the catch block.
+    Method method = mock(Method.class);
+    Class<?> declaring = PrivateService.class;
+    when(method.getDeclaringClass()).thenAnswer(invocation -> declaring);
+    when(method.getName()).thenReturn("secret");
+    IllegalAccessException denied = new IllegalAccessException("denied");
+    when(method.invoke(any(), any(Object[].class))).thenThrow(denied);
+
+    MethodInvoker<String> invoker =
+        new DefaultMethodInvoker<>(method, new PrivateService(), List.of(), List.of());
+
+    assertThatThrownBy(() -> invoker.invoke("hello"))
+        .isInstanceOf(MethodInvocationException.class)
+        .hasMessage("Method invocation failed: denied")
+        .hasCause(denied);
   }
 }
