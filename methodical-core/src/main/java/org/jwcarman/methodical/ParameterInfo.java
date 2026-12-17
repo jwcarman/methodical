@@ -16,12 +16,8 @@
 package org.jwcarman.methodical;
 
 import java.lang.annotation.Annotation;
-import java.lang.reflect.GenericArrayType;
 import java.lang.reflect.Parameter;
-import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
-import java.lang.reflect.TypeVariable;
-import java.lang.reflect.WildcardType;
 import java.util.Optional;
 import org.jwcarman.specular.TypeRef;
 
@@ -52,22 +48,7 @@ public record ParameterInfo(Parameter parameter, int index, String name, TypeRef
    * @return the erased class
    */
   public Class<?> resolvedType() {
-    return erasure(type.type());
-  }
-
-  private static Class<?> erasure(Type type) {
-    return switch (type) {
-      case Class<?> c -> c;
-      case ParameterizedType p -> erasure(p.getRawType());
-      case GenericArrayType g -> erasure(g.getGenericComponentType()).arrayType();
-      case TypeVariable<?> v -> firstBoundErasure(v.getBounds());
-      case WildcardType w -> firstBoundErasure(w.getUpperBounds());
-      default -> Object.class;
-    };
-  }
-
-  private static Class<?> firstBoundErasure(Type[] bounds) {
-    return bounds.length == 0 ? Object.class : erasure(bounds[0]);
+    return type.erasure();
   }
 
   /**

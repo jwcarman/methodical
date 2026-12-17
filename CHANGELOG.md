@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Specular upgraded from 0.4.0 to 0.5.0.** `ParameterInfo.resolvedType()` now delegates to Specular's new `TypeRef.erasure()` instead of methodical's own private copy of the JLS erasure. Behavior is unchanged: it never returns `null` and never throws. Specular 0.5.0 also rejects out-of-bounds type arguments in `parameterized()`/`where()` and tightens `supertype()`; methodical calls neither, but code that uses `TypeRef` directly may be affected. See the [Specular 0.5.0 release notes](https://github.com/jwcarman/specular/releases/tag/0.5.0).
+
 ## [0.11.0] - 2026-12-16
 
 ### Breaking changes
