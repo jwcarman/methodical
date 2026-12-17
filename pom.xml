@@ -24,7 +24,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.5</version>
+        <version>4.2.0</version>
         <relativePath/>
     </parent>
 
@@ -64,17 +64,17 @@
         <java.version>25</java.version>
         <specular.version>0.6.0</specular.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <spotless.version>3.4.0</spotless.version>
+        <spotless.version>3.12.0</spotless.version>
         <jacocoArgLine></jacocoArgLine>
 
         <!-- Publishing plugin versions -->
         <gpg.plugin.version>3.2.8</gpg.plugin.version>
         <javadoc.plugin.version>3.12.0</javadoc.plugin.version>
         <source.plugin.version>3.4.0</source.plugin.version>
-        <sonatype.plugin.version>0.10.0</sonatype.plugin.version>
+        <sonatype.plugin.version>0.12.0</sonatype.plugin.version>
         <license.plugin.version>5.0.0</license.plugin.version>
-        <jacoco.plugin.version>0.8.14</jacoco.plugin.version>
-        <sonar.plugin.version>5.5.0.6356</sonar.plugin.version>
+        <jacoco.plugin.version>0.8.16</jacoco.plugin.version>
+        <sonar.plugin.version>5.9.0.7382</sonar.plugin.version>
 
         <!-- License Header Configuration -->
         <license.owner>James Carman</license.owner>
