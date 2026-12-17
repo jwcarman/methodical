@@ -192,23 +192,20 @@ class DefaultMethodInvokerInterceptorTest {
     AtomicReference<Object> seenByThird = new AtomicReference<>();
 
     MethodInvoker<String> invoker =
-        build(
-            cfg ->
-                cfg.interceptor(
-                        invocation -> {
-                          seenByFirst.set(invocation);
-                          return invocation.proceed();
-                        })
-                    .interceptor(
-                        invocation -> {
-                          seenBySecond.set(invocation);
-                          return invocation.proceed();
-                        })
-                    .interceptor(
-                        invocation -> {
-                          seenByThird.set(invocation);
-                          return invocation.proceed();
-                        }));
+        build(cfg ->
+            cfg.interceptor(
+                    invocation -> {
+                      seenByFirst.set(invocation);
+                      return invocation.proceed();
+                    })
+                .interceptor(invocation -> {
+                  seenBySecond.set(invocation);
+                  return invocation.proceed();
+                })
+                .interceptor(invocation -> {
+                  seenByThird.set(invocation);
+                  return invocation.proceed();
+                }));
     invoker.invoke("x");
 
     // Every interceptor must see the exact same MethodInvocation instance. This is the observable
@@ -258,13 +255,11 @@ class DefaultMethodInvokerInterceptorTest {
   void cursor_toString_renders_only_method_identity_and_does_not_leak_state() throws Exception {
     AtomicReference<String> rendered = new AtomicReference<>();
     MethodInvoker<String> invoker =
-        build(
-            cfg ->
-                cfg.interceptor(
-                    invocation -> {
-                      rendered.set(invocation.toString());
-                      return invocation.proceed();
-                    }));
+        build(cfg ->
+            cfg.interceptor(invocation -> {
+              rendered.set(invocation.toString());
+              return invocation.proceed();
+            }));
     invoker.invoke("super-secret-password");
     assertThat(rendered.get())
         .contains("Greeter")

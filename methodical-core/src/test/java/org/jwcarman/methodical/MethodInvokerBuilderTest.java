@@ -139,11 +139,9 @@ class MethodInvokerBuilderTest {
   void shouldPropagateParameterResolutionException() throws Exception {
     ParameterResolver<String> failing =
         info ->
-            java.util.Optional.of(
-                argument -> {
-                  throw new ParameterResolutionException(
-                      "bad param", new RuntimeException("cause"));
-                });
+            java.util.Optional.of(argument -> {
+              throw new ParameterResolutionException("bad param", new RuntimeException("cause"));
+            });
     Method method = Target.class.getMethod("greet", String.class);
     MethodInvoker<String> invoker =
         MethodInvoker.builder(method, new Target(), String.class).resolver(failing).build();
