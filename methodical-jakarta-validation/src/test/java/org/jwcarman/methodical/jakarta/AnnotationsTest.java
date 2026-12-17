@@ -185,6 +185,92 @@ class AnnotationsTest {
     }
   }
 
+  interface Overloads {
+    @Marker("integer-overload")
+    void op(Integer i);
+
+    void op(String s);
+  }
+
+  static class OverloadsImpl implements Overloads {
+    @Override
+    public void op(Integer i) {
+      // fixture: overrides the annotated overload
+    }
+
+    @Override
+    public void op(String s) {
+      // fixture: same name and arity, different parameter type
+    }
+  }
+
+  abstract static class OverloadedBase {
+    @Marker("base-integer-overload")
+    public abstract void op(Integer i);
+
+    public abstract void op(String s);
+  }
+
+  static class OverloadedChild extends OverloadedBase {
+    @Override
+    public void op(Integer i) {
+      // fixture: overrides the annotated overload
+    }
+
+    @Override
+    public void op(String s) {
+      // fixture: same name and arity, different parameter type
+    }
+  }
+
+  abstract static class AnnotatedGenericBase<T> {
+    @Marker("generic-base")
+    public abstract void handle(T t);
+  }
+
+  static class NumberMiddle<X extends Number> extends AnnotatedGenericBase<X> {
+    @Override
+    public void handle(X x) {
+      // fixture: overrides through a still-generic subclass; erases to handle(Number)
+    }
+  }
+
+  @Test
+  void interface_annotation_does_not_leak_to_a_same_arity_overload() throws Exception {
+    Method m = OverloadsImpl.class.getMethod("op", String.class);
+    assertThat(Annotations.findOnMethod(m, Marker.class)).isNull();
+  }
+
+  @Test
+  void interface_annotation_still_applies_to_the_overload_it_is_on() throws Exception {
+    Method m = OverloadsImpl.class.getMethod("op", Integer.class);
+    Marker found = Annotations.findOnMethod(m, Marker.class);
+    assertThat(found).isNotNull();
+    assertThat(found.value()).isEqualTo("integer-overload");
+  }
+
+  @Test
+  void superclass_annotation_does_not_leak_to_a_same_arity_overload() throws Exception {
+    Method m = OverloadedChild.class.getMethod("op", String.class);
+    assertThat(Annotations.findOnMethod(m, Marker.class)).isNull();
+  }
+
+  @Test
+  void superclass_annotation_still_applies_to_the_overload_it_is_on() throws Exception {
+    Method m = OverloadedChild.class.getMethod("op", Integer.class);
+    Marker found = Annotations.findOnMethod(m, Marker.class);
+    assertThat(found).isNotNull();
+    assertThat(found.value()).isEqualTo("base-integer-overload");
+  }
+
+  @Test
+  void annotation_found_through_a_generic_subclass_with_a_bounded_type_variable() throws Exception {
+    Method m = NumberMiddle.class.getMethod("handle", Number.class);
+    Marker found = Annotations.findOnMethod(m, Marker.class);
+    assertThat(found).isNotNull();
+    assertThat(found.value()).isEqualTo("generic-base");
+  }
+
   @Test
   void method_annotation_found_via_overridden_chain() throws Exception {
     Method m = Child.class.getMethod("hello");
