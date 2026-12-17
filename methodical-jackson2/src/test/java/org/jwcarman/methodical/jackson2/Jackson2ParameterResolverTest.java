@@ -127,8 +127,7 @@ class Jackson2ParameterResolverTest {
 
   private ParameterInfo paramInfo(String paramName, int index, Class<?> type) throws Exception {
     Method method = TestTarget.class.getMethod("method", String.class, int.class);
-    Parameter param =
-        paramName.equals("name") ? method.getParameters()[0] : method.getParameters()[1];
+    Parameter param = method.getParameters()[paramName.equals("name") ? 0 : 1];
     return ParameterInfo.of(param, index, TypeRef.of(type));
   }
 
