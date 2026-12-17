@@ -7,9 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-17
+
 ### Fixed
 
 - **`@Argument` parameters receive the raw argument even when a JSON resolver is registered.** The built-in `@Argument` resolver used to run after the resolvers registered on the builder. `Jackson3ParameterResolver`, `Jackson2ParameterResolver` and `GsonParameterResolver` bind every parameter, so with one of them registered an `@Argument` parameter was looked up by name in the JSON and usually received `null`. `MethodInvoker.Builder.build()` now consults the `@Argument` resolver first, so an annotated parameter always gets the argument passed to `invoke`. A custom resolver can no longer supply an `@Argument` parameter. The "Tried" list in the no-resolver error now starts with `ArgumentParameterResolver`.
+
+### Documentation
+
+- **Methodical has a documentation site** at [jwcarman.org/methodical](https://jwcarman.org/methodical/), with guides to getting started, parameter resolution, interceptors, Jakarta Bean Validation, custom resolvers, exception handling and native images. The README is now a short overview that links to it.
 
 ## [0.13.0] - 2026-12-17
 
@@ -337,7 +343,8 @@ public class HeaderResolver implements ParameterResolver<HttpRequest> {
 - Runtime exceptions from invoked methods unwrapped and rethrown.
 - Checked exceptions and reflection failures wrapped in `MethodInvocationException`.
 
-[Unreleased]: https://github.com/jwcarman/methodical/compare/0.13.0...HEAD
+[Unreleased]: https://github.com/jwcarman/methodical/compare/0.14.0...HEAD
+[0.14.0]: https://github.com/jwcarman/methodical/releases/tag/0.14.0
 [0.13.0]: https://github.com/jwcarman/methodical/releases/tag/0.13.0
 [0.12.0]: https://github.com/jwcarman/methodical/releases/tag/0.12.0
 [0.11.0]: https://github.com/jwcarman/methodical/releases/tag/0.11.0
