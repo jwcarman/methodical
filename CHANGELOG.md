@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-17
+
 ### Breaking changes
 
 - **`@Argument` binding follows javac for type variables nested in a type argument.** Specular 0.6.0 makes assignability exact, so an `@Argument` parameter typed with a method's own unresolved type variable inside a type argument now rejects a concrete argument type: `<T> void m(@Argument List<T> items)` no longer binds a `List<String>` argument, and `<N extends Number> ... List<N>` no longer binds `List<Integer>`. `MethodInvoker.Builder.build()` throws `ParameterResolutionException` for such a method. Declare the parameter with the concrete type (`List<String>`), or resolve the variable at class level (`class StringHandler extends Handler<String>`). A bare method-level `T` was already rejected under every earlier Specular version, and class-level variables resolved through the target class still bind.
@@ -19,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Specular upgraded from 0.5.0 to 0.6.0.** Specular no longer depends on Commons Lang and has no runtime dependencies. See the [Specular 0.6.0 release notes](https://github.com/jwcarman/specular/releases/tag/0.6.0).
 - **`methodical-jakarta-validation` no longer uses Commons Lang.** It called `ClassUtils.getAllSuperclasses`/`getAllInterfaces` but never declared `commons-lang3`, relying on Specular to bring it in. A small JDK-only `ClassHierarchy` helper replaces both and returns the same classes in the same order, so annotation lookup order is unchanged. Methodical no longer depends on Commons Lang at all.
+- **Built and tested against Spring Boot 4.2.0's dependency set** (Jackson 2.21.8 / 3.1.8, Gson 2.14.0, Hibernate Validator 9.1.6). Jackson and Gson stay `provided`, so applications keep the versions they choose.
 
 ## [0.12.0] - 2026-12-17
 
@@ -330,7 +333,8 @@ public class HeaderResolver implements ParameterResolver<HttpRequest> {
 - Runtime exceptions from invoked methods unwrapped and rethrown.
 - Checked exceptions and reflection failures wrapped in `MethodInvocationException`.
 
-[Unreleased]: https://github.com/jwcarman/methodical/compare/0.12.0...HEAD
+[Unreleased]: https://github.com/jwcarman/methodical/compare/0.13.0...HEAD
+[0.13.0]: https://github.com/jwcarman/methodical/releases/tag/0.13.0
 [0.12.0]: https://github.com/jwcarman/methodical/releases/tag/0.12.0
 [0.11.0]: https://github.com/jwcarman/methodical/releases/tag/0.11.0
 [0.10.1]: https://github.com/jwcarman/methodical/releases/tag/0.10.1
