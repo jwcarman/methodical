@@ -146,8 +146,9 @@ class MethodInterceptorsTest {
             });
     MethodInterceptor<String> interceptor =
         MethodInterceptors.scopedValue(sv, i -> Optional.of("bound-value"));
-    interceptor.intercept(inv);
+    Object result = interceptor.intercept(inv);
     assertThat(observed.get()).isEqualTo("bound-value");
+    assertThat(result).isEqualTo("ok");
   }
 
   @Test
@@ -167,8 +168,9 @@ class MethodInterceptorsTest {
             });
     MethodInterceptor<String> interceptor =
         MethodInterceptors.scopedValue(sv, i -> Optional.empty());
-    interceptor.intercept(inv);
+    Object result = interceptor.intercept(inv);
     assertThat(wasBound.get()).isFalse();
+    assertThat(result).isEqualTo("ok");
   }
 
   @Test

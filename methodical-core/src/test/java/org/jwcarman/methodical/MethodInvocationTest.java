@@ -119,6 +119,18 @@ class MethodInvocationTest {
   }
 
   @Test
+  void hashCode_changes_when_the_argument_changes() throws Exception {
+    // Only the argument differs. Objects.hash scales each field's hash by an odd multiplier, so a
+    // one-field change can never cancel out: the two hashes always differ.
+    Object target = new Target();
+    MethodInvocation<String> x =
+        MethodInvocation.of(method(), target, "x", new Object[] {"x", 1}, () -> "A");
+    MethodInvocation<String> y =
+        MethodInvocation.of(method(), target, "y", new Object[] {"x", 1}, () -> "A");
+    assertThat(x.hashCode()).isNotEqualTo(y.hashCode());
+  }
+
+  @Test
   void equals_is_false_when_argument_differs() throws Exception {
     Object target = new Target();
     MethodInvocation<String> a =

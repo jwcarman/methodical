@@ -111,6 +111,7 @@ class MethodInvokerBuilderTest {
         .hasMessageContaining("No resolver found")
         .hasMessageContaining("name")
         .hasMessageContaining("Target.greet")
+        .hasMessageContaining("Tried: [ArgumentParameterResolver]")
         .hasMessageContaining("@Argument");
   }
 

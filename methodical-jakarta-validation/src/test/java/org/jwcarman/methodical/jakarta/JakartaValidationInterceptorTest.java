@@ -67,6 +67,18 @@ class JakartaValidationInterceptorTest {
     }
   }
 
+  @ValidationGroups({GroupA.class})
+  public static class GroupAService {
+    public String echo(@NotBlank(groups = GroupA.class) String s) {
+      return s;
+    }
+
+    @ValidationGroups({GroupB.class})
+    public String methodOverride(@NotBlank(groups = GroupA.class) String s) {
+      return s;
+    }
+  }
+
   private final Validator validator = Validation.buildDefaultValidatorFactory().getValidator();
   private final JakartaValidationInterceptor interceptor =
       new JakartaValidationInterceptor(validator);
@@ -173,6 +185,25 @@ class JakartaValidationInterceptorTest {
     // GroupB active; constraint is on GroupA → passes
     Object result =
         interceptor.intercept(invocationOf(m, new Service(), "arg", new Object[] {""}, "ok"));
+    assertThat(result).isEqualTo("ok");
+  }
+
+  @Test
+  void class_level_validation_groups_apply_when_the_method_has_none() throws Exception {
+    Method m = GroupAService.class.getMethod("echo", String.class);
+    // GroupA comes from the class → blank fails
+    MethodInvocation<String> inv =
+        invocationOf(m, new GroupAService(), "arg", new Object[] {""}, "unreached");
+    assertThatThrownBy(() -> interceptor.intercept(inv))
+        .isInstanceOf(ConstraintViolationException.class);
+  }
+
+  @Test
+  void method_level_validation_groups_override_class_level() throws Exception {
+    Method m = GroupAService.class.getMethod("methodOverride", String.class);
+    // The method's GroupB wins over the class's GroupA; constraint is on GroupA → passes
+    Object result =
+        interceptor.intercept(invocationOf(m, new GroupAService(), "arg", new Object[] {""}, "ok"));
     assertThat(result).isEqualTo("ok");
   }
 
