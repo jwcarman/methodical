@@ -22,9 +22,10 @@ Resolvers do their expensive work (type lookups, annotation reads, building a JS
 
 ### Which resolver supplies a parameter
 
-For each parameter, `build()` asks the resolvers in the order you registered them. The first
-one whose `bind` returns a binding wins, and the rest are not asked. After your resolvers
-comes one built-in resolver, for [`@Argument`](#argument-pass-through) parameters.
+For each parameter, `build()` first asks one built-in resolver, for
+[`@Argument`](#argument-pass-through) parameters. If the parameter is not annotated with
+`@Argument`, it then asks your resolvers in the order you registered them. The first one
+whose `bind` returns a binding wins, and the rest are not asked.
 
 If nothing binds a parameter, `build()` throws a `ParameterResolutionException`. Its message
 names the parameter, its type, the method, the argument type and every resolver it tried, and
@@ -34,8 +35,9 @@ parameter.
 !!! note "JSON resolvers bind every parameter"
     `Jackson3ParameterResolver`, `Jackson2ParameterResolver` and `GsonParameterResolver`
     never decline: each one binds every parameter it is asked about, by name or position.
-    Resolvers registered after one of them are never consulted, and neither is the
-    built-in `@Argument` resolver. Register narrower resolvers before the JSON resolver.
+    Resolvers registered after one of them are never consulted, so register narrower
+    resolvers before the JSON resolver. `@Argument` parameters are not affected: they are
+    settled before any of your resolvers is asked.
 
 ### Parameter types
 
@@ -94,9 +96,14 @@ bind a `List<String>` argument. Declare the parameter with the concrete type
 (`List<String>`), or bind the variable at class level (`class StringHandler extends
 Handler<String>`).
 
-Because the `@Argument` resolver runs after yours, a resolver that binds every parameter
-takes `@Argument` parameters first. See the note under
-[Which resolver supplies a parameter](#which-resolver-supplies-a-parameter).
+The `@Argument` resolver runs before yours, so an annotated parameter always receives the
+argument, even when a JSON resolver or another resolver that binds every parameter is
+registered. Your resolvers are never asked about `@Argument` parameters.
+
+!!! warning "Before 0.14.0"
+    Up to 0.13.0 the `@Argument` resolver ran after the registered ones. With a JSON
+    resolver registered, an `@Argument` parameter was looked up by name in the JSON and
+    usually received `null`.
 
 ## Parameter name override
 
