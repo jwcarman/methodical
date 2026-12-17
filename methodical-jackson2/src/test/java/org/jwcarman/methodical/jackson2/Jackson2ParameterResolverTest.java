@@ -93,6 +93,15 @@ class Jackson2ParameterResolverTest {
   }
 
   @Test
+  void shouldReturnNullForExplicitJsonNullEvenForPrimitiveParameter() throws Exception {
+    // Without the isNull() check, Jackson would coerce null to 0 for an int parameter.
+    ParameterInfo info = paramInfo("value", 0, int.class);
+    JsonNode params = mapper.readTree("{\"value\": null}");
+    Object result = resolver.bind(info).orElseThrow().resolve(params);
+    assertThat(result).isNull();
+  }
+
+  @Test
   void shouldAlwaysBindSuccessfully() throws Exception {
     ParameterInfo info = paramInfo("name", 0, String.class);
     assertThat(resolver.bind(info)).isPresent();

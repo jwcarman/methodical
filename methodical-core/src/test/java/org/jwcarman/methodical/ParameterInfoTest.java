@@ -272,5 +272,11 @@ class ParameterInfoTest {
       Type raw = new TypeRef<Map<String, String>>() {}.type();
       assertThat(infoFor("paramMap").accepts(raw)).isTrue();
     }
+
+    @Test
+    void accepts_type_overload_rejects_an_incompatible_type() {
+      Type raw = new TypeRef<Map<String, Integer>>() {}.type();
+      assertThat(infoFor("paramMap").accepts(raw)).isFalse();
+    }
   }
 }
