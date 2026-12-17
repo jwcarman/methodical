@@ -1,0 +1,66 @@
+name: Mutation testing
+
+# Runs PIT on main and publishes the combined score of all modules to the Stryker Dashboard, which
+# serves the README badge. The pit-dashboard-reporter plugin used by single-module projects has no
+# notion of modules (each module's upload would overwrite the last), so this workflow adds up every
+# module's PIT results itself and uploads only the overall score.
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pitest:
+    runs-on: ubuntu-latest
+    env:
+      STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v6
+
+    - name: Set up JDK 25
+      uses: actions/setup-java@v5
+      with:
+        java-version: '25'
+        distribution: 'liberica'
+        cache: maven
+
+    - name: Run PIT
+      run: mvn -B -Ppitest test-compile org.pitest:pitest-maven:mutationCoverage
+
+    # Stryker's score: detected (killed, timed out, memory error) over valid mutants (everything
+    # except non-viable and run errors). Survivors and uncovered mutants count as undetected.
+    - name: Compute the combined mutation score
+      id: score
+      run: |
+        python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+        import glob
+        import xml.etree.ElementTree as ET
+        detected = valid = 0
+        for path in glob.glob('*/target/pit-reports/mutations.xml'):
+            for mutation in ET.parse(path).getroot().iter('mutation'):
+                status = mutation.get('status')
+                if status in ('NON_VIABLE', 'RUN_ERROR'):
+                    continue
+                valid += 1
+                if status in ('KILLED', 'TIMED_OUT', 'MEMORY_ERROR'):
+                    detected += 1
+        score = round(100 * detected / valid, 1) if valid else 0
+        print(f'score={score}')
+        EOF
+
+    - name: Publish the score to the Stryker Dashboard
+      if: env.STRYKER_DASHBOARD_API_KEY != ''
+      run: |
+        curl --fail-with-body -sS -X PUT \
+          "https://dashboard.stryker-mutator.io/api/reports/github.com/${GITHUB_REPOSITORY}/${GITHUB_REF_NAME}" \
+          -H "Content-Type: application/json" \
+          -H "X-Api-Key: ${STRYKER_DASHBOARD_API_KEY}" \
+          -d '{"mutationScore": ${{ steps.score.outputs.score }}}'
+
+    - name: Explain the skip
+      if: env.STRYKER_DASHBOARD_API_KEY == ''
+      run: echo "::notice::No STRYKER_DASHBOARD_API_KEY secret; the mutation score (${{ steps.score.outputs.score }}%) was not published."
