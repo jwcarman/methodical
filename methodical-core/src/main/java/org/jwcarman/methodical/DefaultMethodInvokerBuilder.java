@@ -57,8 +57,11 @@ final class DefaultMethodInvokerBuilder<A> implements MethodInvoker.Builder<A> {
 
   @Override
   public MethodInvoker<A> build() {
-    List<ParameterResolver<? super A>> effective = new ArrayList<>(resolvers);
+    // @Argument is consulted first, so a resolver that binds every parameter (as the JSON
+    // resolvers do) cannot claim a parameter that asked for the raw argument.
+    List<ParameterResolver<? super A>> effective = new ArrayList<>(resolvers.size() + 1);
     effective.add(new ArgumentParameterResolver<>(argumentType));
+    effective.addAll(resolvers);
 
     Parameter[] parameters = method.getParameters();
     List<ParameterResolver.Binding<? super A>> bindings = new ArrayList<>(parameters.length);

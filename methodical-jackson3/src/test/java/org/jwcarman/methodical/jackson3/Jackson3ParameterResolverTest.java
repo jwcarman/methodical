@@ -31,6 +31,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.jwcarman.methodical.Argument;
+import org.jwcarman.methodical.MethodInvoker;
 import org.jwcarman.methodical.ParameterInfo;
 import org.jwcarman.methodical.ParameterResolutionException;
 import org.jwcarman.specular.TypeRef;
@@ -175,4 +177,19 @@ class Jackson3ParameterResolverTest {
   }
 
   public static class ItemConsumer extends Consumer<Item> {}
+
+  public static class RawTarget {
+    public String process(@Argument JsonNode raw, String name) {
+      return name + ": " + raw;
+    }
+  }
+
+  @Test
+  void argumentAnnotatedParameterReceivesRawNodeWhenRegisteredOnInvoker() throws Exception {
+    Method method = RawTarget.class.getMethod("process", JsonNode.class, String.class);
+    MethodInvoker<JsonNode> invoker =
+        MethodInvoker.builder(method, new RawTarget(), JsonNode.class).resolver(resolver).build();
+    JsonNode params = mapper.readTree("{\"name\": \"Alice\"}");
+    assertThat(invoker.invoke(params)).isEqualTo("Alice: " + params);
+  }
 }

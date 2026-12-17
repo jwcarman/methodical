@@ -169,6 +169,16 @@ class MethodInvokerBuilderTest {
   }
 
   @Test
+  void argumentAnnotationWinsOverResolverThatBindsEveryParameter() throws Exception {
+    Method method = ArgumentTarget.class.getMethod("process", String.class);
+    MethodInvoker<String> invoker =
+        MethodInvoker.builder(method, new ArgumentTarget(), String.class)
+            .resolver(info -> java.util.Optional.of(argument -> "from-resolver"))
+            .build();
+    assertThat(invoker.invoke("raw-value")).isEqualTo("got: raw-value");
+  }
+
+  @Test
   void argumentAnnotationThrowsWhenTypeIncompatible() throws Exception {
     Method method = IncompatibleArgumentTarget.class.getMethod("process", Integer.class);
     var builder = MethodInvoker.builder(method, new IncompatibleArgumentTarget(), String.class);

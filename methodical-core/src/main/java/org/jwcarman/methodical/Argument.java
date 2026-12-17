@@ -25,6 +25,10 @@ import java.lang.annotation.Target;
  * Marks a parameter to receive the raw argument object directly, bypassing parameter resolution.
  * When a parameter is annotated with {@code @Argument}, the entire argument passed to {@link
  * MethodInvoker#invoke(Object)} is injected as-is.
+ *
+ * <p>{@code @Argument} takes precedence over every resolver registered on the {@link
+ * MethodInvoker.Builder}: an annotated parameter always receives the raw argument, even when a
+ * registered resolver would bind every parameter.
  */
 @Target(ElementType.PARAMETER)
 @Retention(RetentionPolicy.RUNTIME)
