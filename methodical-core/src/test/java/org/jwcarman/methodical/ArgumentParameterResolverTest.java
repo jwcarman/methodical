@@ -43,7 +43,23 @@ class ArgumentParameterResolverTest {
     public void takesMapWithAnnotation(@Argument Map<String, String> value) {
       // no-op for test fixture
     }
+
+    public <T> void takesMethodVariableWithAnnotation(@Argument T value) {
+      // no-op for test fixture
+    }
+
+    public <N extends Number> void takesBoundedMethodVariableWithAnnotation(@Argument N value) {
+      // no-op for test fixture
+    }
   }
+
+  static class GenericHandler<T> {
+    public void handle(@Argument T value) {
+      // no-op for test fixture
+    }
+  }
+
+  static class StringHandler extends GenericHandler<String> {}
 
   private static ParameterInfo infoFor(String methodName) {
     for (Method m : Fixtures.class.getMethods()) {
@@ -96,6 +112,29 @@ class ArgumentParameterResolverTest {
     var resolver =
         new ArgumentParameterResolver<Map<String, String>>(new TypeRef<Map<String, String>>() {});
     assertThat(resolver.bind(infoFor("takesMapWithAnnotation"))).isPresent();
+  }
+
+  @Test
+  void bind_rejects_an_unresolved_method_type_variable_even_for_object() {
+    // A method's own <T> is one fixed but unknown type: nothing but T itself is assignable to it.
+    var resolver = new ArgumentParameterResolver<Object>(TypeRef.of(Object.class));
+    ParameterInfo info = infoFor("takesMethodVariableWithAnnotation");
+    assertThatThrownBy(() -> resolver.bind(info)).isInstanceOf(ParameterResolutionException.class);
+  }
+
+  @Test
+  void bind_rejects_an_unresolved_bounded_method_type_variable_even_for_its_bound() {
+    var resolver = new ArgumentParameterResolver<Integer>(TypeRef.of(Integer.class));
+    ParameterInfo info = infoFor("takesBoundedMethodVariableWithAnnotation");
+    assertThatThrownBy(() -> resolver.bind(info)).isInstanceOf(ParameterResolutionException.class);
+  }
+
+  @Test
+  void bind_accepts_a_class_type_variable_resolved_against_the_target_class() throws Exception {
+    var resolver = new ArgumentParameterResolver<String>(TypeRef.of(String.class));
+    Parameter p = StringHandler.class.getMethod("handle", Object.class).getParameters()[0];
+    ParameterInfo info = ParameterInfo.of(p, 0, TypeRef.parameterType(p, StringHandler.class));
+    assertThat(resolver.bind(info)).isPresent();
   }
 
   @Test

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Specular upgraded from 0.5.0 to 0.6.0.** Specular no longer depends on Commons Lang and has no runtime dependencies. Its `isAssignableFrom`/`isAssignableTo` now follow javac exactly. For methodical this changes nothing: an `@Argument` parameter typed by a method's own unresolved type variable (`<T> void m(@Argument T t)`) was already rejected under every earlier Specular version, and tests now pin that. A class-level variable resolved through the target class (`StringHandler extends Handler<String>`) still binds. See the [Specular 0.6.0 release notes](https://github.com/jwcarman/specular/releases/tag/0.6.0).
 - **`methodical-jakarta-validation` no longer uses Commons Lang.** It called `ClassUtils.getAllSuperclasses`/`getAllInterfaces` but never declared `commons-lang3`, relying on Specular to bring it in. A small JDK-only `ClassHierarchy` helper replaces both and returns the same classes in the same order, so annotation lookup order is unchanged. Methodical no longer depends on Commons Lang at all.
 
 ## [0.12.0] - 2026-12-17
