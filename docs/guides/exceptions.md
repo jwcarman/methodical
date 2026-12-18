@@ -30,7 +30,8 @@ answer with a "bad request" style error.
   [`JakartaValidationInterceptor`](jakarta-validation.md), is not a `MethodicalException`,
   so you can handle it the way you handle Jakarta Validation failures elsewhere.
 - **`IllegalArgumentException` from the reflective call**, if a resolver produces a value
-  the parameter cannot take, such as `null` for a primitive parameter.
+  of the wrong type for the parameter. A `null` for a primitive parameter is caught before
+  the call and reported as a `ParameterResolutionException` instead.
 
 ## Putting it together
 

@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking changes
+
+- **A missing value for a primitive parameter now fails with `ParameterResolutionException`.** When a resolver produces `null` for a primitive parameter (for example a JSON resolver given `{}` for `int qty`), the call fails before reaching the method, with a message naming the parameter: `No value for primitive parameter "qty" (type int)`. Previously `Method.invoke` threw an `IllegalArgumentException` wrapping a `NullPointerException` that named neither the parameter nor the cause. Code that caught `IllegalArgumentException` for this case should catch `ParameterResolutionException`.
+
+### Added
+
+- **`ParameterNameResolver`**, registered with `MethodInvoker.Builder.nameResolver(...)`, supplies the name each parameter is resolved by (`ParameterInfo.name()`). Use it to honor your own naming annotation without writing your own JSON resolver. Name resolvers are tried in registration order; when none returns a name, `@Named` is used, then the Java parameter name.
+- **`ParameterInfo.defaultName(Parameter)`** returns that default name: the `@Named` value, or else the Java parameter name.
+
+### Fixed
+
+- **`Optional` parameters receive an empty value, not `null`, when their value is missing.** This applies to `Optional`, `OptionalInt`, `OptionalLong` and `OptionalDouble`, and to every resolver, including your own.
+
 ## [0.14.0] - 2026-12-17
 
 ### Fixed

@@ -102,8 +102,14 @@ The JSON resolvers accept both shapes that JSON-RPC uses for parameters:
 - an **array**, matched by position: `["World"]`.
 
 A parameter whose value is missing, or is JSON `null`, receives `null`. So does every
-parameter when the whole argument is `null`. A primitive parameter cannot take `null`, so
-give such parameters a value or declare them with the wrapper type.
+parameter when the whole argument is `null`. Two kinds of parameter are handled differently
+(see [Missing values](parameter-resolution.md#missing-values)):
+
+- an `Optional`, `OptionalInt`, `OptionalLong` or `OptionalDouble` parameter receives the
+  empty value;
+- a primitive parameter cannot hold `null`, so the call fails with a
+  `ParameterResolutionException` that names it. Declare it with the wrapper type, such as
+  `Integer`, if the value is optional.
 
 `invoke` returns whatever the method returns, or `null` for a `void` method.
 

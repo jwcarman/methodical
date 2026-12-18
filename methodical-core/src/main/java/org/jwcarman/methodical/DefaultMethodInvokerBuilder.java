@@ -36,6 +36,7 @@ final class DefaultMethodInvokerBuilder<A> implements MethodInvoker.Builder<A> {
   private final TypeRef<A> argumentType;
   private final List<ParameterResolver<? super A>> resolvers = new ArrayList<>();
   private final List<MethodInterceptor<? super A>> interceptors = new ArrayList<>();
+  private final List<ParameterNameResolver> nameResolvers = new ArrayList<>();
 
   DefaultMethodInvokerBuilder(Method method, Object target, TypeRef<A> argumentType) {
     this.method = Objects.requireNonNull(method, "method");
@@ -46,6 +47,12 @@ final class DefaultMethodInvokerBuilder<A> implements MethodInvoker.Builder<A> {
   @Override
   public MethodInvoker.Builder<A> resolver(ParameterResolver<? super A> resolver) {
     resolvers.add(Objects.requireNonNull(resolver, "resolver"));
+    return this;
+  }
+
+  @Override
+  public MethodInvoker.Builder<A> nameResolver(ParameterNameResolver nameResolver) {
+    nameResolvers.add(Objects.requireNonNull(nameResolver, "nameResolver"));
     return this;
   }
 
@@ -68,11 +75,21 @@ final class DefaultMethodInvokerBuilder<A> implements MethodInvoker.Builder<A> {
 
     for (int i = 0; i < parameters.length; i++) {
       TypeRef<?> type = TypeRef.parameterType(parameters[i], target.getClass());
-      ParameterInfo info = ParameterInfo.of(parameters[i], i, type);
-      bindings.add(bindParameter(effective, info));
+      ParameterInfo info = new ParameterInfo(parameters[i], i, nameOf(parameters[i]), type);
+      bindings.add(AbsentValues.guard(bindParameter(effective, info), info));
     }
 
     return new DefaultMethodInvoker<>(method, target, bindings, List.copyOf(interceptors));
+  }
+
+  private String nameOf(Parameter parameter) {
+    for (ParameterNameResolver nameResolver : nameResolvers) {
+      Optional<String> name = nameResolver.resolveName(parameter);
+      if (name.isPresent()) {
+        return name.get();
+      }
+    }
+    return ParameterInfo.defaultName(parameter);
   }
 
   private ParameterResolver.Binding<? super A> bindParameter(

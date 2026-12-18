@@ -32,11 +32,17 @@ import org.jwcarman.specular.TypeRef;
 public record ParameterInfo(Parameter parameter, int index, String name, TypeRef<?> type) {
 
   public static ParameterInfo of(Parameter parameter, int index, TypeRef<?> type) {
-    String name =
-        Optional.ofNullable(parameter.getAnnotation(Named.class))
-            .map(Named::value)
-            .orElse(parameter.getName());
-    return new ParameterInfo(parameter, index, name, type);
+    return new ParameterInfo(parameter, index, defaultName(parameter), type);
+  }
+
+  /**
+   * The name a parameter has when no {@link ParameterNameResolver} supplies one: its {@link
+   * Named @Named} value, or else its Java parameter name.
+   */
+  public static String defaultName(Parameter parameter) {
+    return Optional.ofNullable(parameter.getAnnotation(Named.class))
+        .map(Named::value)
+        .orElse(parameter.getName());
   }
 
   /**
