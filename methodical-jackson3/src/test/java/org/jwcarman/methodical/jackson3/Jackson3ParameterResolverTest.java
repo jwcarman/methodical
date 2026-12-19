@@ -22,6 +22,7 @@ import static org.assertj.core.api.InstanceOfAssertFactories.LIST;
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayNameGeneration;
@@ -33,6 +34,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.jwcarman.methodical.Argument;
 import org.jwcarman.methodical.MethodInvoker;
+import org.jwcarman.methodical.Named;
 import org.jwcarman.methodical.ParameterInfo;
 import org.jwcarman.methodical.ParameterResolutionException;
 import org.jwcarman.specular.TypeRef;
@@ -159,6 +161,62 @@ class Jackson3ParameterResolverTest {
       JsonNode params = mapper.readTree("{\"items\": [{\"name\": \"a\"}]}");
       Object result = resolver.bind(info).orElseThrow().resolve(params);
       assertThat(result).asInstanceOf(LIST).containsExactly(new Item("a"));
+    }
+  }
+
+  @Nested
+  class When_invoked_through_a_method_invoker {
+
+    private MethodInvoker<JsonNode> invoker(String name, Class<?> type) throws Exception {
+      Method method = Tool.class.getMethod(name, type);
+      return MethodInvoker.builder(method, new Tool(), JsonNode.class)
+          .nameResolver(
+              p -> Optional.ofNullable(p.getAnnotation(Named.class)).map(n -> "tool." + n.value()))
+          .resolver(resolver)
+          .build();
+    }
+
+    @Test
+    void missing_primitive_fails_with_parameter_resolution_exception() throws Exception {
+      var invoker = invoker("quantity", int.class);
+      JsonNode empty = mapper.readTree("{}");
+      assertThatThrownBy(() -> invoker.invoke(empty))
+          .isInstanceOf(ParameterResolutionException.class)
+          .hasMessage("No value for primitive parameter \"qty\" (type int)");
+    }
+
+    @Test
+    void json_null_primitive_fails_with_parameter_resolution_exception() throws Exception {
+      var invoker = invoker("quantity", int.class);
+      JsonNode nullQty = mapper.readTree("{\"qty\": null}");
+      assertThatThrownBy(() -> invoker.invoke(nullQty))
+          .isInstanceOf(ParameterResolutionException.class);
+    }
+
+    @Test
+    void missing_optional_receives_optional_empty() throws Exception {
+      assertThat(invoker("units", Optional.class).invoke(mapper.readTree("{}")))
+          .isEqualTo("units=none");
+    }
+
+    @Test
+    void name_resolver_supplies_the_lookup_key() throws Exception {
+      JsonNode params = mapper.readTree("{\"tool.label\": \"hi\", \"label\": \"wrong\"}");
+      assertThat(invoker("label", String.class).invoke(params)).isEqualTo("label=hi");
+    }
+  }
+
+  public static class Tool {
+    public String quantity(int qty) {
+      return "qty=" + qty;
+    }
+
+    public String units(Optional<String> units) {
+      return "units=" + units.orElse("none");
+    }
+
+    public String label(@Named("label") String label) {
+      return "label=" + label;
     }
   }
 

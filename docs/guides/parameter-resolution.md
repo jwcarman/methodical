@@ -120,6 +120,44 @@ public String greet(@Named("user_name") String name) {
 `ParameterInfo.name()` returns `"user_name"`, so the JSON resolvers read the `user_name`
 property instead of `name`.
 
+### Your own naming annotation
+
+If your framework has its own parameter annotation, register a `ParameterNameResolver` on
+the builder so that annotation supplies the name:
+
+```java
+MethodInvoker<JsonNode> invoker =
+    MethodInvoker.builder(method, target, JsonNode.class)
+        .nameResolver(p -> Optional.ofNullable(p.getAnnotation(ToolParam.class))
+            .map(ToolParam::value))
+        .resolver(new Jackson3ParameterResolver(mapper))
+        .build();
+```
+
+Name resolvers are tried in the order you register them, and the first name found wins.
+When none returns a name, `@Named` is used, then the Java parameter name. Every resolver
+sees the result as `ParameterInfo.name()`, so the JSON resolvers need no changes.
+
+## Missing values
+
+When a resolver produces `null` for a parameter, methodical checks the parameter's type
+before calling the method:
+
+| Parameter type | Receives |
+|---|---|
+| `Optional<T>` | `Optional.empty()` |
+| `OptionalInt`, `OptionalLong`, `OptionalDouble` | the matching empty value |
+| a primitive, such as `int` or `boolean` | nothing: the call fails with `ParameterResolutionException`, for example `No value for primitive parameter "qty" (type int)` |
+| anything else | `null` |
+
+This applies to every resolver, including your own, so a resolver can return `null` for
+"no value" without knowing the parameter's type.
+
+!!! warning "Before 0.15.0"
+    Up to 0.14.0 a resolver's `null` reached the method unchanged. An `Optional` parameter
+    received `null`, and a primitive parameter failed inside `Method.invoke` with an
+    `IllegalArgumentException` that did not name the parameter.
+
 ## Per-invoker configuration
 
 Each invoker gets its own resolvers and interceptors, added on its builder:

@@ -82,6 +82,14 @@ public interface MethodInvoker<A> {
     Builder<A> resolver(ParameterResolver<? super A> resolver);
 
     /**
+     * Register a {@link ParameterNameResolver}, which supplies the name each parameter is resolved
+     * by ({@link ParameterInfo#name()}). Name resolvers are tried in registration order, and the
+     * first name found wins. When none returns a name, {@link Named @Named} is used, then the Java
+     * parameter name.
+     */
+    Builder<A> nameResolver(ParameterNameResolver nameResolver);
+
+    /**
      * Register a {@link MethodInterceptor}. The first interceptor added is the outermost (runs
      * first); the last is innermost (runs closest to the reflective call).
      */
