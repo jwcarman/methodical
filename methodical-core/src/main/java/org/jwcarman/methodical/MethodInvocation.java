@@ -27,6 +27,8 @@ import java.util.function.Supplier;
  *
  * <p>{@link #resolvedParameters()} returns a defensive copy on each call; mutating the returned
  * array is permitted and has no effect on subsequent invocations or on the reflective call itself.
+ * To change the values the rest of the chain sees, pass a replacement array to {@link
+ * #proceed(Object[])}.
  */
 public interface MethodInvocation<A> {
 
@@ -58,6 +60,32 @@ public interface MethodInvocation<A> {
    * supported.
    */
   Object proceed();
+
+  /**
+   * Continues the interceptor chain with replacement parameter values.
+   *
+   * <p>The remaining interceptors see {@code resolvedParameters} from {@link
+   * #resolvedParameters()}, and the reflective call receives them. The array is copied, so changing
+   * it after the call has no effect. The replacement lasts only for this call: once it returns,
+   * {@link #resolvedParameters()} and {@link #proceed()} see the previous values again, so an
+   * interceptor that retries keeps its own choice of parameters.
+   *
+   * <p>The replacement must have one value per method parameter. The values are not type-checked
+   * here; a value of the wrong type fails at the reflective call.
+   *
+   * <p>The default implementation throws {@link UnsupportedOperationException}. Invocations created
+   * by a {@link MethodInvoker} support it; those created by {@link #of} do not.
+   *
+   * @param resolvedParameters the parameter values for the rest of the chain, in declaration order
+   * @return the result of the rest of the chain
+   * @throws IllegalArgumentException if the array's length differs from the method's parameter
+   *     count
+   * @throws UnsupportedOperationException if this invocation cannot replace its parameters
+   */
+  default Object proceed(Object[] resolvedParameters) {
+    throw new UnsupportedOperationException(
+        "This MethodInvocation does not support replacing its parameters");
+  }
 
   /**
    * Constructs a {@code MethodInvocation} for testing or for custom uses.

@@ -94,6 +94,14 @@ interceptors; none is on by default.
 
     [Validation →](guides/jakarta-validation.md)
 
+-   **AOP Alliance interceptors**
+
+    ---
+
+    Run Spring Security, transaction and cache interceptors without a Spring proxy.
+
+    [AOP Alliance →](guides/aopalliance.md)
+
 </div>
 
 ## Modules
@@ -105,6 +113,9 @@ interceptors; none is on by default.
 | `methodical-jackson2` | `Jackson2ParameterResolver`, binding parameters from a Jackson 2 (`com.fasterxml.jackson`) `JsonNode` |
 | `methodical-gson` | `GsonParameterResolver`, binding parameters from a Gson `JsonElement` |
 | `methodical-jakarta-validation` | `JakartaValidationInterceptor` and `@ValidationGroups` |
+| `methodical-aopalliance` | `AopAllianceInterceptors.adapt(...)`, running AOP Alliance interceptors such as Spring Security's |
 | `methodical-bom` | Bill of materials that keeps the module versions aligned |
 
 Every module is a plain Java library with no Spring or other DI-framework dependency.
+`methodical-aopalliance` compiles against the AOP Alliance interfaces and leaves the jar
+that holds them to your application.

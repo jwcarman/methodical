@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    Copyright © 2026 James Carman
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.jwcarman.methodical</groupId>
+        <artifactId>methodical-parent</artifactId>
+        <version>0.15.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>methodical-aopalliance</artifactId>
+
+    <name>Methodical AOP Alliance</name>
+    <description>Runs AOP Alliance method interceptors (Spring Security, transactions, caching) as Methodical interceptors</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.jwcarman.methodical</groupId>
+            <artifactId>methodical-core</artifactId>
+        </dependency>
+        <!--
+          Only the org.aopalliance.intercept interfaces are used. Spring ships them inside spring-aop,
+          and every interceptor this module is for (Spring Security, TransactionInterceptor,
+          CacheInterceptor) comes from an application that already has spring-aop. The standalone
+          aopalliance:aopalliance 1.0 jar (2004, unmaintained) holds the same classes, so depending on
+          it would put a second copy of org.aopalliance on every Spring application's classpath.
+          Provided scope compiles against the interfaces and leaves the choice of jar to the
+          application: no Spring classes reach it through this module.
+        -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-aop</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

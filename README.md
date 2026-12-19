@@ -32,9 +32,10 @@ Reflective method invocation for Java 25+, with pluggable parameter resolvers an
 | `methodical-jackson2` | Jackson 2 (`com.fasterxml.jackson`) parameter resolver |
 | `methodical-gson` | Gson parameter resolver |
 | `methodical-jakarta-validation` | Jakarta Bean Validation interceptor (`@NotNull`, `@NotBlank`, etc. on invoked-method parameters and return values) |
+| `methodical-aopalliance` | Runs AOP Alliance interceptors (Spring Security's `@PreAuthorize`/`@PreFilter`, `TransactionInterceptor`, `CacheInterceptor`) as Methodical interceptors, without a Spring proxy |
 | `methodical-bom` | Bill of materials for dependency management |
 
-All modules are plain Java libraries with no Spring or other DI-framework dependency.
+All modules are plain Java libraries with no Spring or other DI-framework dependency. `methodical-aopalliance` compiles against the AOP Alliance interfaces and leaves the jar that holds them to your application.
 
 ## Quick Start
 

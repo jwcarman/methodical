@@ -85,6 +85,7 @@ nav:
       - Parameter Resolution: guides/parameter-resolution.md
       - Interceptors: guides/interceptors.md
       - Jakarta Bean Validation: guides/jakarta-validation.md
+      - AOP Alliance Interceptors: guides/aopalliance.md
       - Writing a Custom Resolver: guides/custom-resolvers.md
       - Exception Handling: guides/exceptions.md
       - Native Image: guides/native-image.md

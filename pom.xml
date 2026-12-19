@@ -127,6 +127,11 @@
                 <artifactId>methodical-jakarta-validation</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>org.jwcarman.methodical</groupId>
+                <artifactId>methodical-aopalliance</artifactId>
+                <version>${project.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -137,6 +142,7 @@
         <module>methodical-jackson3</module>
         <module>methodical-gson</module>
         <module>methodical-jakarta-validation</module>
+        <module>methodical-aopalliance</module>
     </modules>
 
     <dependencies>

@@ -33,10 +33,30 @@ Methodical registers no interceptors of its own: every one is opt-in.
 | `argument()` | the argument passed to `MethodInvoker.invoke` |
 | `resolvedParameters()` | the parameter values the resolvers produced, in declaration order |
 | `proceed()` | the result of the rest of the chain and the method call |
+| `proceed(Object[])` | the same, with replacement parameter values |
 
 Parameters are resolved before the first interceptor runs, so `resolvedParameters()` already
 holds the final values. It returns a fresh copy on every call: changing the array does not
 change what the method receives.
+
+To change what the method receives, pass replacement values to `proceed(Object[])`, one per
+parameter. The interceptors after yours and the method see them. The replacement lasts only
+for that call: afterwards `resolvedParameters()` and `proceed()` see the original values again.
+
+```java
+MethodInterceptor<Object> trimming = invocation -> {
+  Object[] parameters = invocation.resolvedParameters();
+  for (int i = 0; i < parameters.length; i++) {
+    if (parameters[i] instanceof String s) {
+      parameters[i] = s.strip();
+    }
+  }
+  return invocation.proceed(parameters);
+};
+```
+
+Invocations built with `MethodInvocation.of(...)` do not support it and throw
+`UnsupportedOperationException`.
 
 ## Order
 

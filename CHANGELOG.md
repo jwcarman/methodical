@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **`ParameterNameResolver`**, registered with `MethodInvoker.Builder.nameResolver(...)`, supplies the name each parameter is resolved by (`ParameterInfo.name()`). Use it to honor your own naming annotation without writing your own JSON resolver. Name resolvers are tried in registration order; when none returns a name, `@Named` is used, then the Java parameter name.
 - **`ParameterInfo.defaultName(Parameter)`** returns that default name: the `@Named` value, or else the Java parameter name.
+- **`methodical-aopalliance` runs AOP Alliance interceptors as Methodical interceptors.** `AopAllianceInterceptors.adapt(...)` wraps any `org.aopalliance.intercept.MethodInterceptor`, so Spring Security's `@PreAuthorize`, `@PostAuthorize`, `@PreFilter` and `@PostFilter` interceptors, `TransactionInterceptor` and `CacheInterceptor` wrap a Methodical invocation without a Spring proxy. The interceptor's `getArguments()` is one array whose changes reach the method. A `RuntimeException` or `Error` it throws propagates unchanged, and a checked exception is wrapped in `MethodInvocationException`. The module compiles against the AOP Alliance interfaces (`spring-aop`, `provided` scope) and adds no runtime dependency.
+- **`MethodInvocation.proceed(Object[])` continues the chain with replacement parameter values.** The interceptors after the caller and the method receive the new values; once the call returns, the invocation sees the original values again. Invocations a `MethodInvoker` creates support it; the default method, which `MethodInvocation.of(...)` invocations use, throws `UnsupportedOperationException`.
 
 ### Fixed
 

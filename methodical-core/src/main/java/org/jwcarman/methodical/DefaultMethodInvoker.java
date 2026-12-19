@@ -18,6 +18,7 @@ package org.jwcarman.methodical;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Default {@link MethodInvoker} implementation. Consults per-parameter {@link
@@ -102,7 +103,7 @@ class DefaultMethodInvoker<A> implements MethodInvoker<A> {
   private final class Cursor implements MethodInvocation<A> {
 
     private final A argument;
-    private final Object[] parameters;
+    private Object[] parameters;
     private int index = -1;
 
     Cursor(A argument, Object[] parameters) {
@@ -147,6 +148,29 @@ class DefaultMethodInvoker<A> implements MethodInvoker<A> {
         return interceptors.get(next).intercept(this);
       } finally {
         index = resumePoint;
+      }
+    }
+
+    @Override
+    public Object proceed(Object[] resolvedParameters) {
+      Objects.requireNonNull(resolvedParameters, "resolvedParameters");
+      if (resolvedParameters.length != parameters.length) {
+        throw new IllegalArgumentException(
+            "Expected "
+                + parameters.length
+                + " parameter value(s) for "
+                + this
+                + " but got "
+                + resolvedParameters.length);
+      }
+      // Swap the parameters in for the rest of the chain, then restore, the same way proceed()
+      // restores the index, so a retrying caller sees its own values again.
+      final Object[] previous = parameters;
+      parameters = resolvedParameters.clone();
+      try {
+        return proceed();
+      } finally {
+        parameters = previous;
       }
     }
 
