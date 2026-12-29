@@ -1,3 +1,7 @@
+---
+description: "Describe a method's parameters and return type as JSON Schema, shaped by Jakarta Validation and OpenAPI annotations, and validate arguments against it before they bind."
+---
+
 # JSON Schema
 
 `methodical-schema` describes a built `MethodInvoker` as JSON Schema (draft 2020-12): an

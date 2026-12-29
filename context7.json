@@ -1,0 +1,22 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/jwcarman/methodical",
+  "projectTitle": "Methodical (reflective method invocation for Java)",
+  "description": "Methodical (org.jwcarman.methodical) is a reflective method invocation library for Java 25: build a MethodInvoker for a method once, then call it with one argument, such as a JSON node, that pluggable parameter resolvers (Jackson 2, Jackson 3, Gson or your own) bind to the method's parameters, through a chain of interceptors. It also describes methods as JSON Schema and validates arguments with Jakarta Bean Validation or against the schema.",
+  "folders": [
+    "docs"
+  ],
+  "excludeFolders": [
+    "docs/stylesheets",
+    "docs/assets",
+    "docs/overrides",
+    "docs/plans"
+  ],
+  "rules": [
+    "Methodical is pre-1.0: the API may change between minor versions; check https://github.com/jwcarman/methodical/blob/main/CHANGELOG.md for what a version contains.",
+    "Import org.jwcarman.methodical:methodical-bom for versions. The JSON modules (methodical-jackson3, methodical-jackson2, methodical-gson) declare their JSON library as provided, so add jackson-databind or gson yourself.",
+    "Build a MethodInvoker once with MethodInvoker.builder(method, target, JsonNode.class).resolver(...).build() and reuse it: it is thread-safe, and build() fails fast if a parameter has no resolver.",
+    "JSON resolvers bind by parameter name: compile the invoked code with -parameters or name parameters with @Named.",
+    "Register per-method work with .interceptorFactory(...): validation is new JakartaValidation(validator) or new SchemaValidation(schemas, resolver); JakartaValidationInterceptor no longer exists."
+  ]
+}

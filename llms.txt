@@ -1,0 +1,55 @@
+# Methodical
+
+> Methodical is reflective method invocation for Java 25: build a `MethodInvoker<A>` for one method on one target once, then call `invoke(A)` with a single argument (a JSON node, a map, a request) that pluggable `ParameterResolver`s turn into the method's parameters, through a chain of `MethodInterceptor`s.
+
+Maven coordinates: `org.jwcarman.methodical` (import `methodical-bom`, then add
+`methodical-jackson3`, `methodical-jackson2` or `methodical-gson` for JSON arguments, or
+`methodical-core` alone for your own resolvers; add `methodical-jakarta-validation`,
+`methodical-schema` and `methodical-schema-validation` as needed). Pre-1.0: the API may still
+change between minor versions. The rules an agent needs:
+
+- Build once, invoke many: `MethodInvoker.builder(method, target, JsonNode.class)
+  .resolver(new Jackson3ParameterResolver(mapper)).build()`. `build()` does the reflection and
+  fails fast with `ParameterResolutionException` if a parameter has no resolver. An invoker is
+  thread-safe; keep it.
+- The JSON modules declare their JSON library `provided`: the application adds
+  `jackson-databind` (or Gson) itself.
+- JSON resolvers match an object by parameter name and an array by position. Compile the
+  invoked code with `-parameters`, or name parameters with `@Named`; otherwise every name is
+  `arg0`, `arg1`.
+- A missing or `null` value binds `null`; `Optional` parameters get the empty value; a
+  missing primitive fails with `ParameterResolutionException`. Use the wrapper type for an
+  optional number.
+- `.interceptor(i)` adds one interceptor for every invoker; `.interceptorFactory(f)` takes a
+  `MethodInterceptorFactory<A>`, called once per invoker at `build()` with the `BoundMethod`,
+  for work done per method (compiling a schema, reading annotations). The first interceptor
+  added is the outermost.
+- Validation is a factory: `.interceptorFactory(new JakartaValidation(validator))` (throws
+  `jakarta.validation.ConstraintViolationException`) and, with `methodical-schema-validation`,
+  `.interceptorFactory(new SchemaValidation(schemas, resolver))`, which checks the JSON argument
+  against the method's JSON Schema before binding (throws `SchemaViolationException`).
+  `JakartaValidationInterceptor` no longer exists.
+- `MethodSchemas.create(mapper)` or `MethodSchemas.builder(mapper)` describes an invoker:
+  `parameters(invoker, resolver)` returns the object schema of the parameters that resolver
+  binds; `returns(invoker)` the return type's schema, empty for `void`.
+- Errors: Methodical's own are unchecked and extend `MethodicalException`:
+  `ParameterResolutionException` (a parameter could not be supplied),
+  `MethodInvocationException` (the method threw a checked exception or an `Error`, which is
+  the cause, or the call was refused) and `SchemaViolationException`. Runtime exceptions from
+  the method or from interceptors pass through unwrapped.
+
+## Guides
+
+- [Getting Started](https://jwcarman.org/methodical/guides/getting-started/index.md): the BOM, the JSON module, `-parameters`, a first invoker, object and array arguments, missing values
+- [Parameter Resolution](https://jwcarman.org/methodical/guides/parameter-resolution/index.md): how resolvers are chosen, generic types, `@Argument`, `@Named`, `ParameterNameResolver`, missing values
+- [Interceptors](https://jwcarman.org/methodical/guides/interceptors/index.md): `MethodInterceptor`, `MethodInvocation`, lazy binding, interceptor factories
+- [Jakarta Bean Validation](https://jwcarman.org/methodical/guides/jakarta-validation/index.md): `JakartaValidation`, validation groups, return values
+- [JSON Schema](https://jwcarman.org/methodical/guides/json-schema/index.md): `MethodSchemas`, Jakarta Validation and OpenAPI annotations, return types, validating arguments with `SchemaValidation`
+- [Writing a Custom Resolver](https://jwcarman.org/methodical/guides/custom-resolvers/index.md): implementing `ParameterResolver`
+- [Exception Handling](https://jwcarman.org/methodical/guides/exceptions/index.md): every exception, and what passes through unchanged
+- [Native Image](https://jwcarman.org/methodical/guides/native-image/index.md): GraalVM reflection configuration
+
+## Optional
+
+- [Changelog](https://github.com/jwcarman/methodical/blob/main/CHANGELOG.md): what each version changed, with migration steps
+- [API (Javadoc)](https://jwcarman.org/methodical/api/latest/)

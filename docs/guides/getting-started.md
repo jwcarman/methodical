@@ -1,3 +1,7 @@
+---
+description: "Add Methodical, build your first MethodInvoker and call a method with JSON arguments."
+---
+
 # Getting Started
 
 Methodical needs Java 25 or later.
