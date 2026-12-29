@@ -37,6 +37,9 @@ jobs:
       id-token: write
     with:
       java-versions: '["25"]'
+      # A change to docs/, Markdown, mkdocs.yml, llms.txt or context7.json alone skips the build and
+      # still reports build / build. Nothing in Methodical's build reads its docs.
+      skip-docs-only: true
 
   # Publishes the -SNAPSHOT version to Central's snapshot repository, from main only, once build
   # has passed. Skipped on pull requests, so it is never a required check.
