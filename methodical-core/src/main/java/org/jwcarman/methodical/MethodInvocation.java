@@ -16,6 +16,7 @@
 package org.jwcarman.methodical;
 
 import java.lang.reflect.Method;
+import java.util.List;
 import java.util.function.Supplier;
 
 /**
@@ -27,6 +28,12 @@ import java.util.function.Supplier;
  *
  * <p>{@link #resolvedParameters()} returns a defensive copy on each call; mutating the returned
  * array is permitted and has no effect on subsequent invocations or on the reflective call itself.
+ *
+ * <p>Parameters are bound lazily: the resolvers run the first time an interceptor calls {@link
+ * #resolvedParameters()}, or when the chain reaches the method. An interceptor that only reads
+ * {@link #argument()} therefore runs ahead of the binding, and a binding failure (a {@link
+ * ParameterResolutionException}, say) is thrown from {@code resolvedParameters()} or {@code
+ * proceed()}, inside the chain, where the interceptors around it see it.
  */
 public interface MethodInvocation<A> {
 
@@ -41,9 +48,27 @@ public interface MethodInvocation<A> {
 
   /**
    * Resolved parameter values, in declaration order. A fresh copy of the internal array is returned
-   * on every call — callers may freely mutate the result.
+   * on every call — callers may freely mutate the result. The first call binds the parameters, so
+   * it throws what a resolver throws.
    */
   Object[] resolvedParameters();
+
+  /**
+   * How each parameter of the method gets its value, in declaration order, as {@link
+   * MethodInvoker#parameters()} reports it. An interceptor reads this to know the method's
+   * parameters without binding them.
+   *
+   * <p>The default implementation throws {@link UnsupportedOperationException}. Invocations created
+   * by a {@link MethodInvoker} built with {@link MethodInvoker#builder} support it; those created
+   * by {@link #of} do not.
+   *
+   * @return one entry per method parameter, in declaration order
+   * @throws UnsupportedOperationException if this invocation cannot report its parameters
+   */
+  default List<BoundParameter> parameters() {
+    throw new UnsupportedOperationException(
+        "Only an invocation from an invoker built by MethodInvoker.builder(...) reports this");
+  }
 
   /**
    * Continues the interceptor chain.

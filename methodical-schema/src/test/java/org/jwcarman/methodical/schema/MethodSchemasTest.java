@@ -30,6 +30,7 @@ import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.jwcarman.methodical.BoundParameter;
 import org.jwcarman.methodical.MethodInvoker;
 import org.jwcarman.methodical.Named;
 import org.jwcarman.methodical.ParameterResolutionException;
@@ -335,12 +336,23 @@ class MethodSchemasTest {
     @Test
     void requires_an_invoker_and_a_resolver() {
       MethodInvoker<JsonNode> invoker = invoker(new Service(), "none");
-      assertThatThrownBy(() -> schemas.parameters(null, json))
+      assertThatThrownBy(() -> schemas.parameters((MethodInvoker<?>) null, json))
           .isInstanceOf(NullPointerException.class)
           .hasMessage("invoker");
       assertThatThrownBy(() -> schemas.parameters(invoker, null))
           .isInstanceOf(NullPointerException.class)
           .hasMessage("boundBy");
+      assertThatThrownBy(() -> schemas.parameters((List<BoundParameter>) null, json))
+          .isInstanceOf(NullPointerException.class)
+          .hasMessage("parameters");
+    }
+
+    @Test
+    void describes_the_bound_parameters_an_invocation_reports() {
+      MethodInvoker<JsonNode> invoker = invoker(new Service(), "person");
+
+      assertThat(schemas.parameters(invoker.parameters(), json))
+          .isEqualTo(schemas.parameters(invoker, json));
     }
 
     @Test

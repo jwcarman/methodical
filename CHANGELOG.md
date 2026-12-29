@@ -19,6 +19,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`MethodInvoker.Builder.requireValues()`** makes a value required for every reference-type parameter not marked nullable: a missing one fails with `ParameterResolutionException` naming the parameter. A parameter opts out with `Optional` or a known `@Nullable` (JSpecify's, Jakarta's, JSR-305's, Spring's, JetBrains', the Checker Framework's, AndroidX's or SpotBugs').
 - **`MethodInvoker.parameters()`, `method()` and `targetType()`** report what a built invoker binds: each `BoundParameter` carries the parameter's `ParameterInfo`, the resolver that claimed it, and whether it is required or nullable. They are default methods that throw `UnsupportedOperationException`, so existing `MethodInvoker` implementations and lambdas still compile.
 
+- **`methodical-schema-validation`**, a new module: `SchemaValidationInterceptor` validates a JSON argument against the method's schema (from `methodical-schema`) before any parameter is bound, with the networknt json-schema-validator, and throws `SchemaViolationException` listing each violation as a JSON Pointer and a message. Register it as the first interceptor.
+- **`MethodInvocation.parameters()`** reports the method's bound parameters to an interceptor without binding them, and **`MethodSchemas.parameters(List<BoundParameter>, resolver)`** describes them.
+
+### Changed
+
+- **Parameters are bound lazily when an invoker has interceptors**: the resolvers run the first time an interceptor calls `resolvedParameters()`, or when the chain reaches the method, not before the first interceptor. An interceptor that only reads `argument()` now runs before binding, and a binding failure (`ParameterResolutionException`, say) is thrown inside the chain, where the interceptors around it see it, rather than from `invoke` before any of them runs. Invokers without interceptors are unchanged.
+
 ### Fixed
 
 - **`Optional` parameters receive an empty value, not `null`, when their value is missing.** This applies to `Optional`, `OptionalInt`, `OptionalLong` and `OptionalDouble`, and to every resolver, including your own.

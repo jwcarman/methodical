@@ -32,11 +32,20 @@ Methodical registers no interceptors of its own: every one is opt-in.
 | `target()` | the object it is invoked on |
 | `argument()` | the argument passed to `MethodInvoker.invoke` |
 | `resolvedParameters()` | the parameter values the resolvers produced, in declaration order |
+| `parameters()` | how each parameter gets its value (`BoundParameter`), without binding anything |
 | `proceed()` | the result of the rest of the chain and the method call |
 
-Parameters are resolved before the first interceptor runs, so `resolvedParameters()` already
-holds the final values. It returns a fresh copy on every call: changing the array does not
-change what the method receives.
+Parameters are bound lazily: the resolvers run the first time an interceptor calls
+`resolvedParameters()`, or when the chain reaches the method. An interceptor that only reads
+`argument()` therefore runs before anything is bound, which is how
+[schema validation](json-schema.md#validating-arguments) checks the raw JSON. A binding failure,
+such as a `ParameterResolutionException`, is thrown from `resolvedParameters()` or `proceed()`,
+inside the chain, so the interceptors around it see it. With no interceptors, the parameters are
+bound up front as before.
+
+`resolvedParameters()` binds once per call and returns a fresh copy every time: changing the
+array does not change what the method receives. If binding fails, the next call tries again, so
+an interceptor that retries `proceed()` binds again too.
 
 ## Order
 

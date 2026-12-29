@@ -82,11 +82,12 @@ class DefaultMethodInvoker<A> implements MethodInvoker<A> {
 
   @Override
   public Object invoke(A argument) {
-    Object[] parameters = resolveArguments(argument);
     if (interceptors.isEmpty()) {
-      return invokeMethod(parameters);
+      return invokeMethod(resolveArguments(argument));
     }
-    return new Cursor(argument, parameters).proceed();
+    // Parameters are bound lazily, so an interceptor ahead of the binding (such as one that
+    // validates the raw argument) runs before any resolver does.
+    return new Cursor(argument).proceed();
   }
 
   private Object invokeMethod(Object[] parameters) {
@@ -120,12 +121,26 @@ class DefaultMethodInvoker<A> implements MethodInvoker<A> {
   private final class Cursor implements MethodInvocation<A> {
 
     private final A argument;
-    private final Object[] parameters;
+
+    /** The bound parameter values, or {@code null} until something first needs them. */
+    private Object[] parameters;
+
     private int index = -1;
 
-    Cursor(A argument, Object[] parameters) {
+    Cursor(A argument) {
       this.argument = argument;
-      this.parameters = parameters;
+    }
+
+    /**
+     * The parameter values, bound on first use: when an interceptor asks for them, or when the
+     * chain reaches the method. A binding that fails is tried again on the next use, so an
+     * interceptor that retries sees the same failure, or a value bound on a later attempt.
+     */
+    private Object[] bound() {
+      if (parameters == null) {
+        parameters = resolveArguments(argument);
+      }
+      return parameters;
     }
 
     @Override
@@ -145,7 +160,12 @@ class DefaultMethodInvoker<A> implements MethodInvoker<A> {
 
     @Override
     public Object[] resolvedParameters() {
-      return parameters.clone();
+      return bound().clone();
+    }
+
+    @Override
+    public List<BoundParameter> parameters() {
+      return DefaultMethodInvoker.this.parameters;
     }
 
     @Override
@@ -153,7 +173,7 @@ class DefaultMethodInvoker<A> implements MethodInvoker<A> {
       final int next = index + 1;
       if (next == interceptors.size()) {
         // Terminal: no state to restore; the reflective call doesn't call back into proceed().
-        return invokeMethod(parameters);
+        return invokeMethod(bound());
       }
       // Advance the cursor for the duration of the nested interceptor's intercept() call, then
       // restore. The restore is what keeps retry semantics working: if the caller invokes

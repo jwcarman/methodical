@@ -65,6 +65,7 @@
         <specular.version>0.6.0</specular.version>
         <victools.version>5.0.0</victools.version>
         <swagger-annotations.version>2.2.41</swagger-annotations.version>
+        <json-schema-validator.version>3.0.9</json-schema-validator.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <spotless.version>3.12.0</spotless.version>
         <jacocoArgLine></jacocoArgLine>
@@ -135,6 +136,16 @@
                 <version>${project.version}</version>
             </dependency>
             <dependency>
+                <groupId>org.jwcarman.methodical</groupId>
+                <artifactId>methodical-schema-validation</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.networknt</groupId>
+                <artifactId>json-schema-validator</artifactId>
+                <version>${json-schema-validator.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>com.github.victools</groupId>
                 <artifactId>jsonschema-generator</artifactId>
                 <version>${victools.version}</version>
@@ -170,6 +181,7 @@
         <module>methodical-gson</module>
         <module>methodical-jakarta-validation</module>
         <module>methodical-schema</module>
+        <module>methodical-schema-validation</module>
     </modules>
 
     <dependencies>

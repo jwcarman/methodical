@@ -1,0 +1,299 @@
+/*
+ * Copyright © 2026 James Carman
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.jwcarman.methodical.schema.validation;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import java.lang.reflect.Method;
+import java.lang.reflect.Parameter;
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.jspecify.annotations.Nullable;
+import org.junit.jupiter.api.DisplayNameGeneration;
+import org.junit.jupiter.api.DisplayNameGenerator;
+import org.junit.jupiter.api.Test;
+import org.jwcarman.methodical.MethodInvocation;
+import org.jwcarman.methodical.MethodInvoker;
+import org.jwcarman.methodical.ParameterResolver;
+import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
+import org.jwcarman.methodical.schema.AnnotationLibrary;
+import org.jwcarman.methodical.schema.JakartaValidationAnnotations;
+import org.jwcarman.methodical.schema.MethodSchemas;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
+
+@DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
+class SchemaValidationInterceptorTest {
+
+  public record Guest(@NotBlank String name, @Email String email) {}
+
+  public static class Bookings {
+    final AtomicInteger calls = new AtomicInteger();
+
+    public String book(
+        Guest guest, @Min(1) @Max(14) int nights, @Nullable String note, String requestId) {
+      calls.incrementAndGet();
+      return guest.name() + " for " + nights + " (" + note + ", " + requestId + ")";
+    }
+
+    public int tag(List<String> tags) {
+      return tags.size();
+    }
+
+    public String code(String code) {
+      return code;
+    }
+  }
+
+  private final JsonMapper mapper = JsonMapper.builder().build();
+  private final Jackson3ParameterResolver json = new Jackson3ParameterResolver(mapper);
+  private final ParameterResolver<JsonNode> requestIds =
+      info -> "requestId".equals(info.name()) ? Optional.of(argument -> "req-1") : Optional.empty();
+  private final MethodSchemas schemas =
+      MethodSchemas.builder(mapper).annotations(new JakartaValidationAnnotations()).build();
+  private final Bookings bookings = new Bookings();
+
+  private MethodInvoker<JsonNode> invoker(
+      String name, Class<?>[] types, SchemaValidationInterceptor interceptor) throws Exception {
+    Method method = Bookings.class.getMethod(name, types);
+    return MethodInvoker.builder(method, bookings, JsonNode.class)
+        .resolver(requestIds)
+        .resolver(json)
+        .requireValues()
+        .interceptor(interceptor)
+        .build();
+  }
+
+  private MethodInvoker<JsonNode> book() throws Exception {
+    return book(new SchemaValidationInterceptor(schemas, json));
+  }
+
+  private MethodInvoker<JsonNode> book(SchemaValidationInterceptor interceptor) throws Exception {
+    return invoker(
+        "book", new Class<?>[] {Guest.class, int.class, String.class, String.class}, interceptor);
+  }
+
+  private JsonNode tree(String text) {
+    return mapper.readTree(text);
+  }
+
+  private List<String> pointers(MethodInvoker<JsonNode> invoker, JsonNode argument) {
+    assertThatThrownBy(() -> invoker.invoke(argument))
+        .isInstanceOf(SchemaViolationException.class)
+        .hasMessageStartingWith("Argument of Bookings.");
+    try {
+      invoker.invoke(argument);
+    } catch (SchemaViolationException e) {
+      return e.violations().stream().map(SchemaViolation::pointer).toList();
+    }
+    throw new AssertionError("unreachable");
+  }
+
+  @Test
+  void a_valid_argument_reaches_the_method() throws Exception {
+    Object result =
+        book()
+            .invoke(
+                tree(
+                    "{\"guest\": {\"name\": \"Ann\", \"email\": \"ann@example.com\"},"
+                        + " \"nights\": 3}"));
+
+    assertThat(result).isEqualTo("Ann for 3 (null, req-1)");
+  }
+
+  @Test
+  void a_wrong_type_is_refused_before_binding() throws Exception {
+    MethodInvoker<JsonNode> invoker = book();
+
+    assertThat(pointers(invoker, tree("{\"guest\": {\"name\": \"Ann\"}, \"nights\": \"three\"}")))
+        .containsExactly("/nights");
+    assertThat(bookings.calls).hasValue(0);
+  }
+
+  @Test
+  void bounds_and_field_constraints_are_enforced() throws Exception {
+    assertThat(
+            pointers(
+                book(), tree("{\"guest\": {\"name\": \"\", \"email\": \"nope\"}, \"nights\": 20}")))
+        .containsExactlyInAnyOrder("/guest/name", "/guest/email", "/nights");
+  }
+
+  @Test
+  void required_parameters_are_named() throws Exception {
+    assertThat(pointers(book(), tree("{\"note\": \"hi\"}")))
+        .containsExactlyInAnyOrder("/guest", "/nights");
+  }
+
+  @Test
+  void a_null_argument_has_no_values() throws Exception {
+    MethodInvoker<JsonNode> invoker = book();
+
+    assertThat(pointers(invoker, null)).containsExactlyInAnyOrder("/guest", "/nights");
+    assertThat(pointers(invoker, tree("null"))).containsExactlyInAnyOrder("/guest", "/nights");
+    assertThat(pointers(invoker, mapper.missingNode()))
+        .containsExactlyInAnyOrder("/guest", "/nights");
+  }
+
+  @Test
+  void a_nullable_parameter_admits_null() throws Exception {
+    Object result =
+        book().invoke(tree("{\"guest\": {\"name\": \"Ann\"}, \"nights\": 1, \"note\": null}"));
+
+    assertThat(result).isEqualTo("Ann for 1 (null, req-1)");
+  }
+
+  @Test
+  void a_parameter_another_resolver_supplies_is_not_checked() throws Exception {
+    Object result =
+        book().invoke(tree("{\"guest\": {\"name\": \"Ann\"}, \"nights\": 2, \"requestId\": 7}"));
+
+    assertThat(result).isEqualTo("Ann for 2 (null, req-1)");
+  }
+
+  @Test
+  void a_scalar_argument_is_refused_at_the_root() throws Exception {
+    assertThat(pointers(book(), tree("\"hello\""))).containsExactly("");
+  }
+
+  @Test
+  void a_positional_argument_points_at_positions() throws Exception {
+    MethodInvoker<JsonNode> invoker = book();
+
+    assertThat(invoker.invoke(tree("[{\"name\": \"Ann\"}, 3, \"hi\"]")))
+        .isEqualTo("Ann for 3 (hi, req-1)");
+    assertThat(pointers(invoker, tree("[{\"name\": \"\"}, 20]")))
+        .containsExactlyInAnyOrder("/0/name", "/1");
+    assertThat(pointers(invoker, tree("[]"))).containsExactlyInAnyOrder("/0", "/1");
+    assertThatThrownBy(() -> invoker.invoke(tree("[{\"name\": \"Ann\"}]")))
+        .isInstanceOfSatisfying(
+            SchemaViolationException.class,
+            e ->
+                assertThat(e.violations())
+                    .containsExactly(
+                        new SchemaViolation("/1", "required property 'nights' not found")));
+  }
+
+  @Test
+  void a_positional_root_violation_keeps_its_pointer() throws Exception {
+    MethodInvoker<JsonNode> invoker =
+        invoker("tag", new Class<?>[] {List.class}, new SchemaValidationInterceptor(schemas, json));
+    ArrayNode tags = mapper.createArrayNode();
+    for (int i = 0; i <= CompiledSchema.MAX_ERRORS; i++) {
+      tags.add(i);
+    }
+    ArrayNode argument = mapper.createArrayNode();
+    argument.add(tags);
+
+    assertThat(pointers(invoker, argument)).startsWith("", "/0/0");
+  }
+
+  @Test
+  void a_parameter_name_is_escaped_in_positional_pointers() throws Exception {
+    Method code = Bookings.class.getMethod("code", String.class);
+    MethodInvoker<JsonNode> invoker =
+        MethodInvoker.builder(code, bookings, JsonNode.class)
+            .nameResolver(parameter -> Optional.of("a/b~c"))
+            .resolver(json)
+            .requireValues()
+            .interceptor(new SchemaValidationInterceptor(schemas, json))
+            .build();
+
+    assertThat(pointers(invoker, tree("[]"))).containsExactly("/0");
+    assertThat(pointers(invoker, tree("{}"))).containsExactly("/a~1b~0c");
+  }
+
+  @Test
+  void the_schema_is_generated_once_per_method() throws Exception {
+    AtomicInteger applied = new AtomicInteger();
+    MethodSchemas counting =
+        MethodSchemas.builder(mapper).annotations(counting(applied, null)).build();
+    SchemaValidationInterceptor interceptor = new SchemaValidationInterceptor(counting, json);
+    MethodInvoker<JsonNode> booking = book(interceptor);
+    MethodInvoker<JsonNode> code = invoker("code", new Class<?>[] {String.class}, interceptor);
+    JsonNode argument = tree("{\"guest\": {\"name\": \"Ann\"}, \"nights\": 3, \"code\": \"x\"}");
+
+    booking.invoke(argument);
+    booking.invoke(argument);
+    code.invoke(argument);
+    code.invoke(argument);
+
+    assertThat(applied).hasValue(4);
+  }
+
+  @Test
+  void a_schema_the_validator_rejects_names_the_method() throws Exception {
+    MethodSchemas broken =
+        MethodSchemas.builder(mapper).annotations(counting(new AtomicInteger(), "[a-")).build();
+    MethodInvoker<JsonNode> invoker =
+        invoker(
+            "code", new Class<?>[] {String.class}, new SchemaValidationInterceptor(broken, json));
+    JsonNode argument = tree("{\"code\": \"x\"}");
+
+    assertThatThrownBy(() -> invoker.invoke(argument))
+        .isInstanceOf(IllegalStateException.class)
+        .hasMessageStartingWith("Cannot validate arguments of Bookings.code: ")
+        .hasMessageContaining("[a-");
+  }
+
+  @Test
+  void a_hand_made_invocation_is_refused() throws Exception {
+    Method code = Bookings.class.getMethod("code", String.class);
+    MethodInvocation<JsonNode> invocation =
+        MethodInvocation.of(code, bookings, tree("{}"), new Object[] {"x"}, () -> "done");
+    SchemaValidationInterceptor interceptor = new SchemaValidationInterceptor(schemas, json);
+
+    assertThatThrownBy(() -> interceptor.intercept(invocation))
+        .isInstanceOf(UnsupportedOperationException.class);
+  }
+
+  @Test
+  void requires_schemas_and_a_resolver() {
+    assertThatThrownBy(() -> new SchemaValidationInterceptor(null, json))
+        .isInstanceOf(NullPointerException.class)
+        .hasMessage("schemas");
+    assertThatThrownBy(() -> new SchemaValidationInterceptor(schemas, null))
+        .isInstanceOf(NullPointerException.class)
+        .hasMessage("boundBy");
+  }
+
+  /** Counts the parameters it is applied to; writes {@code pattern} on each when given. */
+  private static AnnotationLibrary counting(AtomicInteger applied, String pattern) {
+    return new AnnotationLibrary() {
+      @Override
+      public void register(SchemaGeneratorConfigBuilder config) {
+        // Nothing for fields.
+      }
+
+      @Override
+      public void apply(Parameter parameter, ObjectNode schema, ObjectMapper mapper) {
+        applied.incrementAndGet();
+        if (pattern != null) {
+          schema.put("pattern", pattern);
+        }
+      }
+    };
+  }
+}

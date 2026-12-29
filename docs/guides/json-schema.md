@@ -188,3 +188,56 @@ MethodSchemas schemas =
 ```
 
 Shared types are described once under `$defs` and referenced with `$ref`.
+
+## Validating arguments
+
+`methodical-schema-validation` adds `SchemaValidationInterceptor`, which validates the raw JSON
+argument against the method's schema before any parameter is bound, with the networknt
+[json-schema-validator](https://github.com/networknt/json-schema-validator):
+
+```xml
+<dependency>
+  <groupId>org.jwcarman.methodical</groupId>
+  <artifactId>methodical-schema-validation</artifactId>
+</dependency>
+```
+
+Register it first, so no interceptor binds the parameters ahead of it:
+
+```java
+Jackson3ParameterResolver json = new Jackson3ParameterResolver(mapper);
+
+MethodInvoker<JsonNode> invoker =
+    MethodInvoker.builder(method, target, JsonNode.class)
+        .resolver(requestIds)
+        .resolver(json)
+        .requireValues()
+        .interceptor(new SchemaValidationInterceptor(schemas, json)) // first
+        .interceptor(new JakartaValidationInterceptor(validator))
+        .build();
+```
+
+An argument that breaks the schema fails with `SchemaViolationException`, before the JSON resolver
+runs. `violations()` lists every violation, each a JSON Pointer to the offending value and a
+message, and the exception's message lists them, one per line:
+
+```text
+Argument of WeatherService.forecast breaks its schema:
+/days: must have a maximum value of 14
+/location/country: does not match the regex pattern [A-Z]{2}
+```
+
+So a caller hears what is wrong with its JSON, rather than how Jackson failed to bind it, and the
+schema you publish is the one you enforce, `@Schema` keywords and the constraints on fields
+included.
+
+- **The argument is read as the JSON resolvers read it.** An object is read by parameter name. An
+  array is read by position, and its violations point at positions (`/1`). A `null` argument has
+  no values, so it fails only on required parameters.
+- **Each method's schema is generated and compiled on its first call**, then kept. One
+  interceptor can serve any number of invokers.
+- **The work is bounded.** The validator never fetches a remote `$ref`, asserts `format`, refuses
+  numbers too large for a double, and stops a hostile argument after 10,000 violations.
+- **It does not replace Bean Validation.** A JSON Schema `pattern` matches anywhere in the value,
+  where Jakarta's `@Pattern` must match all of it, and a schema cannot express cross-field or custom
+  constraints. Keep the [Jakarta Validation interceptor](jakarta-validation.md) for those.
