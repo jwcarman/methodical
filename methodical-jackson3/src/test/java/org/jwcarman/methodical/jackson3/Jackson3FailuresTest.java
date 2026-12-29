@@ -85,10 +85,12 @@ class Jackson3FailuresTest {
   void a_value_of_the_wrong_json_type_says_what_was_expected() throws Exception {
     ParameterResolutionException e = failure("count", int.class, "{\"n\":\"three\"}");
 
-    assertThat(e.reason()).isEqualTo(Reason.INVALID);
-    assertThat(e.expected()).contains("integer");
-    assertThat(e).hasMessage("Invalid value for argument 'n': expected integer");
-    assertThat(e).hasCauseInstanceOf(JacksonException.class);
+    assertThat(e)
+        .hasMessage("Invalid value for argument 'n': expected integer")
+        .hasCauseInstanceOf(JacksonException.class)
+        .satisfies(
+            f -> assertThat(f.reason()).isEqualTo(Reason.INVALID),
+            f -> assertThat(f.expected()).contains("integer"));
   }
 
   @Test

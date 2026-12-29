@@ -60,9 +60,9 @@ public class ParameterResolutionException extends MethodicalException {
   /** What the resolver expected, or {@code null}. */
   private final String expected;
 
-  private transient Method method;
-  private transient ParameterInfo parameter;
-  private transient ParameterResolver<?> resolver;
+  private final transient Method method;
+  private final transient ParameterInfo parameter;
+  private final transient ParameterResolver<?> resolver;
 
   /**
    * Creates the exception.
@@ -95,9 +95,22 @@ public class ParameterResolutionException extends MethodicalException {
    * @throws NullPointerException if {@code reason} is {@code null}
    */
   public ParameterResolutionException(Reason reason, String expected, Throwable cause) {
+    this(reason, expected, cause, null, null, null);
+  }
+
+  private ParameterResolutionException(
+      Reason reason,
+      String expected,
+      Throwable cause,
+      Method method,
+      ParameterInfo parameter,
+      ParameterResolver<?> resolver) {
     super(null, cause);
     this.reason = Objects.requireNonNull(reason, "reason");
     this.expected = expected;
+    this.method = method;
+    this.parameter = parameter;
+    this.resolver = resolver;
   }
 
   /**
@@ -167,17 +180,22 @@ public class ParameterResolutionException extends MethodicalException {
   }
 
   /**
-   * Records where the failure happened, unless an inner invoker already did.
+   * This failure, recording where it happened: a copy with the same cause, stack trace and
+   * suppressed exceptions, or this exception itself when an inner invoker already recorded it.
    *
-   * @return this exception
+   * @return the located failure
    */
   ParameterResolutionException at(
       Method method, ParameterInfo parameter, ParameterResolver<?> resolver) {
-    if (this.method == null) {
-      this.method = method;
-      this.parameter = parameter;
-      this.resolver = resolver;
+    if (this.method != null) {
+      return this;
     }
-    return this;
+    ParameterResolutionException located =
+        new ParameterResolutionException(reason, expected, getCause(), method, parameter, resolver);
+    located.setStackTrace(getStackTrace());
+    for (Throwable suppressed : getSuppressed()) {
+      located.addSuppressed(suppressed);
+    }
+    return located;
   }
 }

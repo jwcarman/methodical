@@ -260,7 +260,7 @@ class StructuredFailuresTest {
       if (toThrow != null) {
         throw toThrow;
       }
-      return (String) callee.invoke(Map.of());
+      return text + ":" + callee.invoke(Map.of());
     }
   }
 
@@ -363,7 +363,7 @@ class StructuredFailuresTest {
     }
 
     @Test
-    void keeps_the_first_context_it_is_given() throws Exception {
+    void keeps_the_first_context_it_is_given() {
       Method text = method("text");
       Method count = method("count");
       ParameterInfo first = ParameterInfo.of(text.getParameters()[0], 0, TypeRef.of(String.class));
@@ -385,6 +385,31 @@ class StructuredFailuresTest {
       assertThatThrownBy(() -> new ParameterResolutionException(null))
           .isInstanceOf(NullPointerException.class)
           .hasMessage("reason");
+    }
+  }
+
+  @Nested
+  class Locating_a_failure {
+
+    @Test
+    void keeps_its_cause_stack_trace_and_suppressed_exceptions() {
+      RuntimeException cause = new RuntimeException("detail");
+      RuntimeException suppressed = new RuntimeException("also");
+      ParameterResolutionException failure =
+          new ParameterResolutionException(Reason.INVALID, "integer", cause);
+      failure.addSuppressed(suppressed);
+      Method text = method("text");
+      ParameterInfo info = ParameterInfo.of(text.getParameters()[0], 0, TypeRef.of(String.class));
+
+      ParameterResolutionException located = failure.at(text, info, resolver);
+
+      assertThat(located)
+          .hasCause(cause)
+          .hasMessage("Invalid value for argument 'text': expected integer");
+      assertThat(located.getStackTrace()).isEqualTo(failure.getStackTrace());
+      assertThat(located.getSuppressed()).containsExactly(suppressed);
+      assertThat(located.expected()).contains("integer");
+      assertThat(located.reason()).isEqualTo(Reason.INVALID);
     }
   }
 

@@ -34,6 +34,13 @@ import com.fasterxml.jackson.databind.jsonFormatVisitors.JsonStringFormatVisitor
  */
 final class JsonTypes {
 
+  private static final String JSON_STRING = "string";
+  private static final String JSON_NUMBER = "number";
+  private static final String JSON_INTEGER = "integer";
+  private static final String JSON_BOOLEAN = "boolean";
+  private static final String JSON_ARRAY = "array";
+  private static final String JSON_OBJECT = "object";
+
   private JsonTypes() {}
 
   /**
@@ -45,7 +52,7 @@ final class JsonTypes {
     Shape shape = new Shape();
     try {
       mapper.acceptJsonFormatVisitor(type, shape);
-    } catch (JsonMappingException e) {
+    } catch (JsonMappingException _) {
       return null;
     }
     return shape.type;
@@ -61,18 +68,18 @@ final class JsonTypes {
     }
     String actual = of(sent);
     boolean matches =
-        expected.equals(actual) || ("number".equals(expected) && "integer".equals(actual));
+        expected.equals(actual) || (JSON_NUMBER.equals(expected) && JSON_INTEGER.equals(actual));
     return matches ? null : expected;
   }
 
   /** The JSON type of {@code node}, as JSON Schema names it. */
   static String of(JsonNode node) {
     return switch (node.getNodeType()) {
-      case STRING -> "string";
-      case BOOLEAN -> "boolean";
-      case ARRAY -> "array";
-      case OBJECT -> "object";
-      case NUMBER -> node.isIntegralNumber() ? "integer" : "number";
+      case STRING -> JSON_STRING;
+      case BOOLEAN -> JSON_BOOLEAN;
+      case ARRAY -> JSON_ARRAY;
+      case OBJECT -> JSON_OBJECT;
+      case NUMBER -> node.isIntegralNumber() ? JSON_INTEGER : JSON_NUMBER;
       default -> null;
     };
   }
@@ -84,43 +91,43 @@ final class JsonTypes {
 
     @Override
     public JsonObjectFormatVisitor expectObjectFormat(JavaType visited) {
-      type = "object";
+      type = JSON_OBJECT;
       return null;
     }
 
     @Override
     public JsonMapFormatVisitor expectMapFormat(JavaType visited) {
-      type = "object";
+      expectObjectFormat(visited);
       return null;
     }
 
     @Override
     public JsonArrayFormatVisitor expectArrayFormat(JavaType visited) {
-      type = "array";
+      type = JSON_ARRAY;
       return null;
     }
 
     @Override
     public JsonStringFormatVisitor expectStringFormat(JavaType visited) {
-      type = "string";
+      type = JSON_STRING;
       return null;
     }
 
     @Override
     public JsonNumberFormatVisitor expectNumberFormat(JavaType visited) {
-      type = "number";
+      type = JSON_NUMBER;
       return null;
     }
 
     @Override
     public JsonIntegerFormatVisitor expectIntegerFormat(JavaType visited) {
-      type = "integer";
+      type = JSON_INTEGER;
       return null;
     }
 
     @Override
     public JsonBooleanFormatVisitor expectBooleanFormat(JavaType visited) {
-      type = "boolean";
+      type = JSON_BOOLEAN;
       return null;
     }
   }
