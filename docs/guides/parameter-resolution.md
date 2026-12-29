@@ -105,6 +105,33 @@ registered. Your resolvers are never asked about `@Argument` parameters.
     resolver registered, an `@Argument` parameter was looked up by name in the JSON and
     usually received `null`.
 
+## An argument that carries the JSON
+
+A framework often calls its methods with one argument holding the JSON and more besides: a tool
+call and its arguments, a request and its body. The invoker's argument type is then the
+framework's own, and each resolver takes from it what it needs. A JSON resolver needs the JSON,
+so adapt it with `from(...)`, which says how to read the JSON out of the argument:
+
+```java
+record ToolCall(String requestId, JsonNode arguments) {}
+
+ParameterResolver<ToolCall> json = new Jackson3ParameterResolver(mapper).from(ToolCall::arguments);
+ParameterResolver<ToolCall> requestIds =
+    info -> "requestId".equals(info.name()) ? Optional.of(ToolCall::requestId) : Optional.empty();
+
+MethodInvoker<ToolCall> invoker =
+    MethodInvoker.builder(method, target, ToolCall.class)
+        .resolver(requestIds)
+        .resolver(json)
+        .build();
+
+invoker.invoke(new ToolCall("req-1", arguments));
+```
+
+`from(...)` works on any resolver, not only the JSON ones. A `null` argument reaches the adapted
+resolver as `null`, without calling the function. Methodical itself never reads the argument:
+only resolvers do, so each says how it gets what it binds.
+
 ## Parameter name override
 
 A parameter's name is its Java name, which needs the `-parameters` compiler flag (see

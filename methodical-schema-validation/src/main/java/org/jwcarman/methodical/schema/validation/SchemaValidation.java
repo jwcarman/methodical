@@ -49,10 +49,12 @@ import tools.jackson.databind.node.ObjectNode;
  * as no values. The validator never fetches a remote {@code $ref}, asserts {@code format}, and
  * bounds the work a hostile argument can cause.
  *
- * <p>An invoker whose argument is the JSON itself uses {@link #of(MethodSchemas,
- * ParameterResolver)}. One whose argument carries the JSON among other things (a request and its
- * JSON body, say) uses {@link #of(MethodSchemas, ParameterResolver, Function)}, which reads the
- * JSON out of each argument.
+ * <p>Give it the JSON resolver registered on the invoker. When the invoker's argument is the JSON,
+ * that is the JSON resolver itself. When the argument carries the JSON among other things (a
+ * request and its JSON body, say), register the JSON resolver adapted with {@link
+ * ParameterResolver#from(Function)} and give it that: it reads the JSON out of each argument the
+ * same way. {@link #of(MethodSchemas, ParameterResolver, Function)} is for a resolver of your own
+ * that wraps a JSON resolver.
  *
  * <p>An instance holds no state of any invoker, so it may be shared by any number of builders.
  *
@@ -81,13 +83,32 @@ public final class SchemaValidation<A> implements MethodInterceptorFactory<A> {
    * @param boundBy the JSON resolver whose parameters the argument supplies
    * @return the factory
    */
-  public static SchemaValidation<JsonNode> of(MethodSchemas schemas, ParameterResolver<?> boundBy) {
+  public static SchemaValidation<JsonNode> of(
+      MethodSchemas schemas, ParameterResolver<? super JsonNode> boundBy) {
     return new SchemaValidation<>(schemas, boundBy, Function.identity());
   }
 
   /**
    * Creates a factory for invokers whose argument carries the JSON, validating the parameters
-   * {@code boundBy} claims against the JSON {@code json} reads from each argument.
+   * {@code boundBy} claims against the JSON it reads from each argument.
+   *
+   * @param schemas generates the schemas, with the annotation libraries to read
+   * @param boundBy the JSON resolver registered on the invoker, adapted with {@link
+   *     ParameterResolver#from(Function)}
+   * @param <A> the invokers' argument type
+   * @return the factory
+   */
+  public static <A> SchemaValidation<A> of(
+      MethodSchemas schemas, ParameterResolver.Adapted<A, ? extends JsonNode> boundBy) {
+    Objects.requireNonNull(boundBy, "boundBy");
+    return new SchemaValidation<>(schemas, boundBy, boundBy.argument());
+  }
+
+  /**
+   * Creates a factory for invokers whose argument carries the JSON and whose resolver is your own,
+   * validating the parameters {@code boundBy} claims against the JSON {@code json} reads from each
+   * argument. With a JSON resolver adapted by {@link ParameterResolver#from(Function)}, use {@link
+   * #of(MethodSchemas, ParameterResolver.Adapted)} instead.
    *
    * @param schemas generates the schemas, with the annotation libraries to read
    * @param boundBy the resolver registered on the invoker that binds parameters from the JSON (the

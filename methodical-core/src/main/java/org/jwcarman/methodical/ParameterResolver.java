@@ -15,7 +15,9 @@
  */
 package org.jwcarman.methodical;
 
+import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * Produces a per-parameter {@link Binding} at invoker-build time.
@@ -38,6 +40,28 @@ public interface ParameterResolver<A> {
   Optional<Binding<A>> bind(ParameterInfo info);
 
   /**
+   * Returns this resolver for invokers whose argument carries this resolver's argument: each
+   * binding reads its value from what {@code argument} returns. Use it when the invoker's argument
+   * holds the JSON among other things, such as a request and its body:
+   *
+   * <pre>{@code
+   * record ToolCall(String requestId, JsonNode arguments) {}
+   *
+   * ParameterResolver<ToolCall> json = new Jackson3ParameterResolver(mapper).from(ToolCall::arguments);
+   * }</pre>
+   *
+   * <p>{@code argument} is not called for a {@code null} argument: this resolver's bindings then
+   * receive {@code null}.
+   *
+   * @param argument reads this resolver's argument out of the invoker's
+   * @param <B> the invoker's argument type
+   * @return the adapted resolver, which keeps this resolver and {@code argument}
+   */
+  default <B> Adapted<B, A> from(Function<? super B, ? extends A> argument) {
+    return new Adapted<>(this, argument);
+  }
+
+  /**
    * A pre-bound resolver for a specific parameter. Holds all per-parameter state needed to produce
    * the value at invocation time — {@link #resolve(Object)} is the hot path and should avoid
    * per-call work beyond consulting the supplied argument.
@@ -45,5 +69,39 @@ public interface ParameterResolver<A> {
   @FunctionalInterface
   interface Binding<A> {
     Object resolve(A argument);
+  }
+
+  /**
+   * A resolver for arguments of type {@code B}, made by {@link #from(Function)}: it binds what
+   * {@code resolver} binds, reading {@code resolver}'s argument out of each {@code B} with {@code
+   * argument}.
+   *
+   * @param resolver the resolver adapted
+   * @param argument reads {@code resolver}'s argument out of the invoker's
+   * @param <B> the invoker's argument type
+   * @param <A> {@code resolver}'s argument type
+   */
+  record Adapted<B, A>(ParameterResolver<A> resolver, Function<? super B, ? extends A> argument)
+      implements ParameterResolver<B> {
+
+    /**
+     * Creates the adapted resolver.
+     *
+     * @throws NullPointerException if either is {@code null}
+     */
+    public Adapted {
+      Objects.requireNonNull(resolver, "resolver");
+      Objects.requireNonNull(argument, "argument");
+    }
+
+    @Override
+    public Optional<Binding<B>> bind(ParameterInfo info) {
+      return resolver.bind(info).map(this::adapt);
+    }
+
+    /** {@code binding}, reading its argument out of the invoker's. */
+    private Binding<B> adapt(Binding<A> binding) {
+      return outer -> binding.resolve(outer == null ? null : argument.apply(outer));
+    }
   }
 }
