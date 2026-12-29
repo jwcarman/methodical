@@ -200,7 +200,7 @@ class SchemaValidationTest {
     MethodInvoker<JsonNode> invoker =
         invoker("tag", new Class<?>[] {List.class}, SchemaValidation.of(schemas, json));
     ArrayNode tags = mapper.createArrayNode();
-    for (int i = 0; i <= CompiledSchema.MAX_ERRORS; i++) {
+    for (int i = 0; i <= SchemaValidator.MAX_ERRORS; i++) {
       tags.add(i);
     }
     ArrayNode argument = mapper.createArrayNode();

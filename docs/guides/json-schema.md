@@ -316,3 +316,24 @@ included.
 - **It does not replace Bean Validation.** A JSON Schema `pattern` matches anywhere in the value,
   where Jakarta's `@Pattern` must match all of it, and a schema cannot express cross-field or custom
   constraints. Keep the [Jakarta Validation interceptor](jakarta-validation.md) for those.
+
+### Validating other JSON
+
+`SchemaValidation` checks a method's arguments. To check any other JSON the same way, such as a
+method's result against the schema `returns(...)` gives, or a reply your framework receives,
+compile a `SchemaValidator`:
+
+```java
+SchemaValidator validator = SchemaValidator.compile(schema); // once
+List<SchemaViolation> violations = validator.validate(json); // each time
+if (!violations.isEmpty()) {
+  log.warn("Invalid reply:\n{}", SchemaValidator.describe(violations));
+}
+```
+
+It is the validator `SchemaValidation` uses, so it reads draft 2020-12, asserts `format`, never
+loads a `$ref` from the network or the file system, and stops after a bounded amount of work.
+`compile` throws `IllegalArgumentException` for a schema it cannot use. A validator is immutable
+and thread-safe: compile it once and share it. `describe` gives the lines of a
+`SchemaViolationException`'s message: one per violation, made safe to log, and at most
+`SchemaValidator.MAX_LINES` of them.

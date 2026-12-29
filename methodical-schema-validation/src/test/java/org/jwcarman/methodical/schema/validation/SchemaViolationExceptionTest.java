@@ -81,30 +81,29 @@ class SchemaViolationExceptionTest {
   @Test
   void at_most_the_limit_is_listed_then_a_count() {
     List<SchemaViolation> many =
-        IntStream.range(0, SchemaViolationException.MAX_LINES + 3)
+        IntStream.range(0, SchemaValidator.MAX_LINES + 3)
             .mapToObj(i -> new SchemaViolation("/" + i, "bad"))
             .toList();
 
-    List<String> lines = SchemaViolationException.describe(many).lines().toList();
+    List<String> lines = SchemaValidator.describe(many).lines().toList();
 
-    assertThat(lines).hasSize(SchemaViolationException.MAX_LINES + 1).endsWith("…and 3 more");
+    assertThat(lines).hasSize(SchemaValidator.MAX_LINES + 1).endsWith("…and 3 more");
   }
 
   @Test
   void exactly_the_limit_has_no_count() {
     List<SchemaViolation> many =
-        IntStream.range(0, SchemaViolationException.MAX_LINES)
+        IntStream.range(0, SchemaValidator.MAX_LINES)
             .mapToObj(i -> new SchemaViolation("/" + i, "bad"))
             .toList();
 
-    assertThat(SchemaViolationException.describe(many).lines())
-        .hasSize(SchemaViolationException.MAX_LINES);
+    assertThat(SchemaValidator.describe(many).lines()).hasSize(SchemaValidator.MAX_LINES);
   }
 
   @Test
   void a_line_is_made_log_safe_and_cut() {
     String text =
-        SchemaViolationException.describe(
+        SchemaValidator.describe(
             List.of(new SchemaViolation("/x\r\n\u2028\u2029y", "z".repeat(500))));
 
     assertThat(text)
@@ -113,14 +112,14 @@ class SchemaViolationExceptionTest {
         .doesNotContain("\u2028")
         .doesNotContain("\u2029")
         .startsWith("/xy: zzz")
-        .hasSize(SchemaViolationException.MAX_LINE_LENGTH + 3);
+        .hasSize(SchemaValidator.MAX_LINE_LENGTH + 3);
   }
 
   @Test
   void a_line_exactly_the_length_is_not_cut() {
-    String message = "z".repeat(SchemaViolationException.MAX_LINE_LENGTH - "/x: ".length());
+    String message = "z".repeat(SchemaValidator.MAX_LINE_LENGTH - "/x: ".length());
 
-    assertThat(SchemaViolationException.describe(List.of(new SchemaViolation("/x", message))))
+    assertThat(SchemaValidator.describe(List.of(new SchemaViolation("/x", message))))
         .isEqualTo("/x: " + message);
   }
 }

@@ -49,7 +49,7 @@ class RoundTripTest {
   private <T> void roundTrips(TypeRef<T> type, T value) {
     JsonNode schema = schemas.schemaOf(type);
     JsonNode written = mapper.valueToTree(value);
-    assertThat(CompiledSchema.compile(schema).validate(written))
+    assertThat(SchemaValidator.compile(schema).validate(written))
         .as("%s against %s", written, schema)
         .isEmpty();
     Object read = mapper.readValue(written.toString(), mapper.constructType(type.type()));

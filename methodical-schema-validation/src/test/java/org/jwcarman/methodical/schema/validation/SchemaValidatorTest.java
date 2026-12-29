@@ -35,7 +35,7 @@ import tools.jackson.databind.node.JsonNodeFactory;
 import tools.jackson.databind.node.ObjectNode;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
-class CompiledSchemaTest {
+class SchemaValidatorTest {
 
   private final JsonMapper json = JsonMapper.builder().build();
 
@@ -43,8 +43,8 @@ class CompiledSchemaTest {
     return json.readTree(text);
   }
 
-  private CompiledSchema compile(String schema) {
-    return CompiledSchema.compile(tree(schema));
+  private SchemaValidator compile(String schema) {
+    return SchemaValidator.compile(tree(schema));
   }
 
   @Nested
@@ -72,7 +72,7 @@ class CompiledSchemaTest {
 
     @Test
     void an_unknown_keyword_is_an_annotation() {
-      CompiledSchema validator =
+      SchemaValidator validator =
           compile("{\"type\": \"string\", \"x-vendor\": \"Region\", \"x-other\": 1}");
 
       assertThat(validator.validate(tree("\"east\""))).isEmpty();
@@ -80,7 +80,7 @@ class CompiledSchemaTest {
 
     @Test
     void local_definitions_resolve() {
-      CompiledSchema validator =
+      SchemaValidator validator =
           compile(
               "{\"$defs\": {\"n\": {\"type\": \"integer\"}},"
                   + " \"properties\": {\"a\": {\"$ref\": \"#/$defs/n\"}}}");
@@ -130,7 +130,7 @@ class CompiledSchemaTest {
 
     @Test
     void formats_are_asserted() {
-      CompiledSchema validator = compile("{\"type\": \"string\", \"format\": \"email\"}");
+      SchemaValidator validator = compile("{\"type\": \"string\", \"format\": \"email\"}");
 
       assertThat(validator.validate(tree("\"a@example.com\""))).isEmpty();
       assertThat(validator.validate(tree("\"not an email\""))).hasSize(1);
@@ -151,7 +151,7 @@ class CompiledSchemaTest {
 
     @Test
     void the_const_alternatives_of_a_failed_one_of_are_left_out() {
-      CompiledSchema validator =
+      SchemaValidator validator =
           compile(
               "{\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\", \"oneOf\": ["
                   + "{\"const\": \"cle\", \"title\": \"Cleveland\"},"
@@ -169,7 +169,7 @@ class CompiledSchemaTest {
 
     @Test
     void a_const_mismatch_outside_the_failed_alternatives_is_kept() {
-      CompiledSchema validator =
+      SchemaValidator validator =
           compile(
               "{\"type\": \"object\", \"properties\": {"
                   + "\"city\": {\"oneOf\": [{\"const\": \"cle\"}, {\"const\": \"cin\"}]},"
@@ -185,7 +185,7 @@ class CompiledSchemaTest {
 
     @Test
     void other_errors_under_an_alternative_are_kept() {
-      CompiledSchema validator =
+      SchemaValidator validator =
           compile("{\"anyOf\": [{\"type\": \"integer\"}, {\"type\": \"boolean\"}]}");
 
       assertThat(validator.validate(tree("\"x\""))).hasSizeGreaterThan(1);
@@ -207,14 +207,14 @@ class CompiledSchemaTest {
               "{\"if\": {\"type\": \"number\"}, \"then\": true, \"else\": false}")) {
         assertThat(compile(schema).validate(huge))
             .as(schema)
-            .contains(new SchemaViolation("", CompiledSchema.OUT_OF_RANGE));
+            .contains(new SchemaViolation("", SchemaValidator.OUT_OF_RANGE));
       }
       assertThat(compile("{}").validate(tree("{\"a\": [1, -1e400], \"b~/\": 1e999}")))
           .containsExactlyInAnyOrder(
-              new SchemaViolation("/a/1", CompiledSchema.OUT_OF_RANGE),
-              new SchemaViolation("/b~0~1", CompiledSchema.OUT_OF_RANGE));
+              new SchemaViolation("/a/1", SchemaValidator.OUT_OF_RANGE),
+              new SchemaViolation("/b~0~1", SchemaValidator.OUT_OF_RANGE));
       assertThat(compile("{\"type\": \"string\"}").validate(huge))
-          .containsExactly(new SchemaViolation("", CompiledSchema.OUT_OF_RANGE));
+          .containsExactly(new SchemaViolation("", SchemaValidator.OUT_OF_RANGE));
       assertThat(compile("{\"type\": \"number\"}").validate(tree("1e300"))).isEmpty();
     }
 
@@ -223,7 +223,7 @@ class CompiledSchemaTest {
       assertThat(
               compile("{\"type\": \"integer\", \"maximum\": 9223372036854775807}")
                   .validate(tree("1e19")))
-          .containsExactly(new SchemaViolation("", CompiledSchema.OUT_OF_RANGE));
+          .containsExactly(new SchemaViolation("", SchemaValidator.OUT_OF_RANGE));
     }
 
     @Test
@@ -231,14 +231,14 @@ class CompiledSchemaTest {
       JsonNode decimal = JsonNodeFactory.instance.numberNode(new BigDecimal("1e400"));
 
       assertThat(compile("{}").validate(decimal))
-          .containsExactly(new SchemaViolation("", CompiledSchema.OUT_OF_RANGE));
+          .containsExactly(new SchemaViolation("", SchemaValidator.OUT_OF_RANGE));
     }
 
     @Test
     void other_violations_of_a_non_finite_number_are_kept() {
       assertThat(compile("{\"const\": 1}").validate(tree("1e400")))
           .extracting(SchemaViolation::message)
-          .containsExactly("must be the constant value '1'", CompiledSchema.OUT_OF_RANGE);
+          .containsExactly("must be the constant value '1'", SchemaValidator.OUT_OF_RANGE);
     }
 
     @Test
@@ -264,7 +264,7 @@ class CompiledSchemaTest {
 
     @Test
     void a_pattern_is_found_anywhere_in_the_value() {
-      CompiledSchema validator = compile("{\"type\": \"string\", \"pattern\": \"b+\"}");
+      SchemaValidator validator = compile("{\"type\": \"string\", \"pattern\": \"b+\"}");
 
       assertThat(validator.validate(tree("\"abbc\""))).isEmpty();
       assertThat(validator.validate(tree("\"ac\"")))
@@ -274,7 +274,7 @@ class CompiledSchemaTest {
 
     @Test
     void an_invalid_client_regex_is_a_violation() {
-      CompiledSchema validator = compile("{\"type\": \"string\", \"format\": \"regex\"}");
+      SchemaValidator validator = compile("{\"type\": \"string\", \"format\": \"regex\"}");
 
       assertThat(validator.validate(tree("\"(\"")))
           .singleElement()
@@ -290,7 +290,7 @@ class CompiledSchemaTest {
 
     @Test
     void a_huge_failing_array_stops_early_and_says_so() {
-      CompiledSchema validator =
+      SchemaValidator validator =
           compile(
               "{\"type\": \"object\", \"properties\": {\"x\": {\"type\": \"array\","
                   + " \"items\": {\"type\": \"string\"}}}}");
@@ -305,21 +305,19 @@ class CompiledSchemaTest {
 
       assertThat(took).isLessThan(Duration.ofSeconds(10));
       assertThat(violations)
-          .hasSize(CompiledSchema.MAX_ERRORS + 1)
+          .hasSize(SchemaValidator.MAX_ERRORS + 1)
           .startsWith(
-              new SchemaViolation("", CompiledSchema.TOO_MANY),
+              new SchemaViolation("", SchemaValidator.TOO_MANY),
               new SchemaViolation("/x/0", "integer found, string expected"));
-      assertThat(SchemaViolationException.describe(violations))
-          .startsWith("(root): " + CompiledSchema.TOO_MANY)
+      assertThat(SchemaValidator.describe(violations))
+          .startsWith("(root): " + SchemaValidator.TOO_MANY)
           .endsWith(
-              "…and "
-                  + (CompiledSchema.MAX_ERRORS + 1 - SchemaViolationException.MAX_LINES)
-                  + " more");
+              "…and " + (SchemaValidator.MAX_ERRORS + 1 - SchemaValidator.MAX_LINES) + " more");
     }
 
     @Test
     void a_branch_that_fails_past_the_bound_stops_the_call() {
-      CompiledSchema validator =
+      SchemaValidator validator =
           compile(
               "{\"anyOf\": [{\"type\": \"array\", \"items\": {\"type\": \"string\"}},"
                   + " {\"type\": \"null\"}]}");
@@ -329,7 +327,7 @@ class CompiledSchemaTest {
       }
 
       assertThat(validator.validate(huge))
-          .containsExactly(new SchemaViolation("", CompiledSchema.TOO_MANY));
+          .containsExactly(new SchemaViolation("", SchemaValidator.TOO_MANY));
     }
 
     @ParameterizedTest
@@ -343,7 +341,7 @@ class CompiledSchemaTest {
         })
     void a_large_valid_value_whose_branches_fail_is_still_valid(String schema) {
       ArrayNode many = json.createArrayNode();
-      for (int i = 0; i < 3 * CompiledSchema.MAX_ERRORS; i++) {
+      for (int i = 0; i < 3 * SchemaValidator.MAX_ERRORS; i++) {
         many.add(i);
       }
 
@@ -358,7 +356,7 @@ class CompiledSchemaTest {
       for (int i = 0; i < 39; i++) {
         alternatives.append("{\"const\": ").append(-1 - i).append("}, ");
       }
-      CompiledSchema validator =
+      SchemaValidator validator =
           compile(
               "{\"type\": \"array\", \"items\": {\"anyOf\": ["
                   + alternatives
@@ -373,14 +371,14 @@ class CompiledSchemaTest {
       Duration took = Duration.ofNanos(System.nanoTime() - start);
 
       assertThat(took).isLessThan(Duration.ofSeconds(10));
-      assertThat(violations).containsExactly(new SchemaViolation("", CompiledSchema.TOO_MANY));
+      assertThat(violations).containsExactly(new SchemaViolation("", SchemaValidator.TOO_MANY));
     }
 
     @Test
     void failed_alternatives_appended_to_the_call_list_are_bounded() {
       // Each item fails both branches of a oneOf, which appends their errors to the call's list
       // without addError; the list is still held to the bound.
-      CompiledSchema validator =
+      SchemaValidator validator =
           compile(
               "{\"type\": \"array\", \"items\": {\"oneOf\": [{\"type\": \"string\"},"
                   + " {\"type\": \"boolean\"}]}}");
@@ -395,8 +393,8 @@ class CompiledSchemaTest {
 
       assertThat(took).isLessThan(Duration.ofSeconds(10));
       assertThat(violations)
-          .hasSizeLessThanOrEqualTo(CompiledSchema.MAX_ERRORS + 1)
-          .startsWith(new SchemaViolation("", CompiledSchema.TOO_MANY));
+          .hasSizeLessThanOrEqualTo(SchemaValidator.MAX_ERRORS + 1)
+          .startsWith(new SchemaViolation("", SchemaValidator.TOO_MANY));
     }
 
     @Test
@@ -416,7 +414,7 @@ class CompiledSchemaTest {
                 "\": {\"oneOf\": [{\"const\": \"a\"}, {\"const\": \"b\"}, {\"const\": \"c\"}]}");
         value.put("p" + i, "z");
       }
-      CompiledSchema validator = compile("{\"properties\": {" + properties + "}}");
+      SchemaValidator validator = compile("{\"properties\": {" + properties + "}}");
 
       long start = System.nanoTime();
       List<SchemaViolation> violations = validator.validate(value);
@@ -431,23 +429,23 @@ class CompiledSchemaTest {
 
     @Test
     void just_under_the_bound_everything_is_listed() {
-      CompiledSchema validator =
+      SchemaValidator validator =
           compile("{\"type\": \"array\", \"items\": {\"type\": \"string\"}}");
       ArrayNode many = json.createArrayNode();
-      for (int i = 0; i < CompiledSchema.MAX_ERRORS; i++) {
+      for (int i = 0; i < SchemaValidator.MAX_ERRORS; i++) {
         many.add(1);
       }
 
       assertThat(validator.validate(many))
-          .hasSize(CompiledSchema.MAX_ERRORS)
-          .doesNotContain(new SchemaViolation("", CompiledSchema.TOO_MANY));
+          .hasSize(SchemaValidator.MAX_ERRORS)
+          .doesNotContain(new SchemaViolation("", SchemaValidator.TOO_MANY));
     }
 
     @Test
     void out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound() {
       ArrayNode huge = json.createArrayNode();
       JsonNode infinite = tree("1e400");
-      for (int i = 0; i < CompiledSchema.MAX_ERRORS + 5; i++) {
+      for (int i = 0; i < SchemaValidator.MAX_ERRORS + 5; i++) {
         huge.add(infinite);
       }
       ObjectNode value = json.createObjectNode();
@@ -455,11 +453,11 @@ class CompiledSchemaTest {
       value.set("b", infinite);
 
       assertThat(compile("{}").validate(value))
-          .hasSize(CompiledSchema.MAX_ERRORS + 1)
+          .hasSize(SchemaValidator.MAX_ERRORS + 1)
           .startsWith(
-              new SchemaViolation("", CompiledSchema.TOO_MANY),
-              new SchemaViolation("/a/0", CompiledSchema.OUT_OF_RANGE))
-          .doesNotContain(new SchemaViolation("/b", CompiledSchema.OUT_OF_RANGE));
+              new SchemaViolation("", SchemaValidator.TOO_MANY),
+              new SchemaViolation("/a/0", SchemaValidator.OUT_OF_RANGE))
+          .doesNotContain(new SchemaViolation("/b", SchemaValidator.OUT_OF_RANGE));
     }
 
     @Test
@@ -479,22 +477,22 @@ class CompiledSchemaTest {
       assertThat(violations)
           .hasSizeLessThan(12)
           .first()
-          .isEqualTo(new SchemaViolation("", CompiledSchema.TOO_MANY));
+          .isEqualTo(new SchemaViolation("", SchemaValidator.TOO_MANY));
       assertThat(violations.stream().mapToInt(v -> v.pointer().length()).sum())
-          .isLessThanOrEqualTo(CompiledSchema.MAX_TEXT);
+          .isLessThanOrEqualTo(SchemaValidator.MAX_TEXT);
     }
 
     @Test
     void exactly_the_text_bound_is_listed() {
-      int fits = CompiledSchema.MAX_TEXT - CompiledSchema.OUT_OF_RANGE.length() - 1;
+      int fits = SchemaValidator.MAX_TEXT - SchemaValidator.OUT_OF_RANGE.length() - 1;
       JsonNode infinite = tree("1e400");
 
       assertThat(compile("{}").validate(json.createObjectNode().set("k".repeat(fits), infinite)))
           .containsExactly(
-              new SchemaViolation("/" + "k".repeat(fits), CompiledSchema.OUT_OF_RANGE));
+              new SchemaViolation("/" + "k".repeat(fits), SchemaValidator.OUT_OF_RANGE));
       assertThat(
               compile("{}").validate(json.createObjectNode().set("k".repeat(fits + 1), infinite)))
-          .containsExactly(new SchemaViolation("", CompiledSchema.TOO_MANY));
+          .containsExactly(new SchemaViolation("", SchemaValidator.TOO_MANY));
     }
 
     @Test
@@ -511,22 +509,22 @@ class CompiledSchemaTest {
       assertThat(violations)
           .hasSizeLessThan(12)
           .first()
-          .isEqualTo(new SchemaViolation("", CompiledSchema.TOO_MANY));
+          .isEqualTo(new SchemaViolation("", SchemaValidator.TOO_MANY));
     }
 
     @Test
     void out_of_range_numbers_are_listed_up_to_the_bound() {
       ArrayNode huge = json.createArrayNode();
       JsonNode infinite = tree("1e400");
-      for (int i = 0; i < CompiledSchema.MAX_ERRORS + 5; i++) {
+      for (int i = 0; i < SchemaValidator.MAX_ERRORS + 5; i++) {
         huge.add(infinite);
       }
 
       assertThat(compile("{}").validate(huge))
-          .hasSize(CompiledSchema.MAX_ERRORS + 1)
+          .hasSize(SchemaValidator.MAX_ERRORS + 1)
           .startsWith(
-              new SchemaViolation("", CompiledSchema.TOO_MANY),
-              new SchemaViolation("/0", CompiledSchema.OUT_OF_RANGE));
+              new SchemaViolation("", SchemaValidator.TOO_MANY),
+              new SchemaViolation("/0", SchemaValidator.OUT_OF_RANGE));
     }
   }
 }
