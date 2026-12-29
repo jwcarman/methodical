@@ -1,0 +1,134 @@
+classPath:
+- {name: org.jwcarman.methodical.AbsentValues, hash: 1428933386, hierarchicalHash: 552bcb0a}
+- {name: org.jwcarman.methodical.Argument, hash: 2111209332, hierarchicalHash: 7dd67f74}
+- {name: org.jwcarman.methodical.ArgumentParameterResolver, hash: 738733920, hierarchicalHash: 2c082f60}
+- {name: org.jwcarman.methodical.BoundMethod, hash: 1325228563, hierarchicalHash: 4efd6213}
+- {name: org.jwcarman.methodical.BoundParameter, hash: 2974189332, hierarchicalHash: b1468714}
+- {name: org.jwcarman.methodical.DefaultMethodInvocation, hash: 1701025153, hierarchicalHash: '65639581'}
+- {name: org.jwcarman.methodical.DefaultMethodInvoker, hash: 3828749853, hierarchicalHash: e436161d}
+- {name: org.jwcarman.methodical.DefaultMethodInvoker$Cursor, hash: 4253822791, hierarchicalHash: 1e1c24564}
+- {name: org.jwcarman.methodical.DefaultMethodInvokerBuilder, hash: 839321000, hierarchicalHash: 320705a8}
+- {name: org.jwcarman.methodical.DefaultMethodInvokerBuilder$Claim, hash: 1879892641,
+  hierarchicalHash: a213e849}
+- {name: org.jwcarman.methodical.MethodInterceptor, hash: 3195702890, hierarchicalHash: be7a8e6a}
+- {name: org.jwcarman.methodical.MethodInterceptorFactory, hash: 3840254310, hierarchicalHash: e4e5a166}
+- {name: org.jwcarman.methodical.MethodInterceptors, hash: 1220225654, hierarchicalHash: 48bb2a76}
+- {name: org.jwcarman.methodical.MethodInvocation, hash: 878478218, hierarchicalHash: 345c838a}
+- {name: org.jwcarman.methodical.MethodInvocationException, hash: 393648388, hierarchicalHash: 6e1c2ed4}
+- {name: org.jwcarman.methodical.MethodInvoker, hash: 2189767453, hierarchicalHash: 8285331d}
+- {name: org.jwcarman.methodical.MethodInvoker$Builder, hash: 4242861810, hierarchicalHash: 17f6a220f}
+- {name: org.jwcarman.methodical.MethodInvoker$Descriptor, hash: 161678159, hierarchicalHash: 8c28366c}
+- {name: org.jwcarman.methodical.MethodicalException, hash: 1453692368, hierarchicalHash: 56a595d0}
+- {name: org.jwcarman.methodical.Named, hash: 769164244, hierarchicalHash: 2dd883d4}
+- {name: org.jwcarman.methodical.ParameterInfo, hash: 2445073641, hierarchicalHash: 91bcdce9}
+- {name: org.jwcarman.methodical.ParameterNameResolver, hash: 3877732450, hierarchicalHash: e7218062}
+- {name: org.jwcarman.methodical.ParameterResolutionException, hash: 2590222393, hierarchicalHash: f1093e09}
+- {name: org.jwcarman.methodical.ParameterResolver, hash: 4150377766, hierarchicalHash: f761bd26}
+- {name: org.jwcarman.methodical.ParameterResolver$Binding, hash: 412651660, hierarchicalHash: 10ffa4db2}
+- {name: org.jwcarman.methodical.jackson3.Jackson3ParameterResolver, hash: 2017402121,
+  hierarchicalHash: 783f1d09}
+- {name: org.jwcarman.methodical.jackson3.Jackson3ParameterResolver$1, hash: 1140774501,
+  hierarchicalHash: bc3df36e}
+- {name: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest, hash: 2956192487,
+  hierarchicalHash: b033eae7}
+- {name: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest$Consumer, hash: 56488450,
+  hierarchicalHash: b391dce9}
+- {name: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest$GenericTarget,
+  hash: 1630607354, hierarchicalHash: '1116502e1'}
+- {name: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest$Item, hash: 957262943,
+  hierarchicalHash: e9429746}
+- {name: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest$ItemConsumer,
+  hash: 2845508636, hierarchicalHash: 15d2ce105}
+- {name: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest$RawTarget, hash: 2370014649,
+  hierarchicalHash: 13d7778a0}
+- {name: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest$TestTarget,
+  hash: 3691359872, hierarchicalHash: 18c399967}
+- {name: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest$Tool, hash: 500746834,
+  hierarchicalHash: ce0cb539}
+- {name: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest$When_invoked_through_a_method_invoker,
+  hash: 489962160, hierarchicalHash: cd682597}
+- {name: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest$When_parameter_type_is_generic,
+  hash: 2369365799, hierarchicalHash: 13d6d920e}
+files:
+- name: Jackson3ParameterResolver.java
+  classes:
+  - name: org.jwcarman.methodical.jackson3.Jackson3ParameterResolver
+    mutants:
+    - line: 45
+      method: bind
+      methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]/[test-template:shouldReturnNullWhenExpected(java.lang.String,
+        tools.jackson.databind.JsonNode, java.lang.String, int)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]
+    - line: 49
+      method: resolve
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/String;ILtools/jackson/databind/ObjectReader;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]/[method:shouldResolveFromObjectParamsByName()]
+      killingTestClass: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]
+    - line: 49
+      method: resolve
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/String;ILtools/jackson/databind/ObjectReader;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [7]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]
+    - line: 53
+      method: resolve
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/String;ILtools/jackson/databind/ObjectReader;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]/[method:shouldResolveFromObjectParamsByName()]
+      killingTestClass: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]
+    - line: 53
+      method: resolve
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/String;ILtools/jackson/databind/ObjectReader;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]/[method:shouldReturnNullForExplicitJsonNullEvenForPrimitiveParameter()]
+      killingTestClass: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]
+    - line: 57
+      method: resolve
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/String;ILtools/jackson/databind/ObjectReader;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [43]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]/[method:shouldResolveFromObjectParamsByName()]
+      killingTestClass: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]
+    - line: 65
+      method: extractNode
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/String;I)Ltools/jackson/databind/JsonNode;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]/[method:shouldResolveFromObjectParamsByName()]
+      killingTestClass: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]
+    - line: 67
+      method: extractNode
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/String;I)Ltools/jackson/databind/JsonNode;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [22]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]
+    - line: 67
+      method: extractNode
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/String;I)Ltools/jackson/databind/JsonNode;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]/[method:shouldResolveFromArrayParamsByPosition()]
+      killingTestClass: org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.jackson3.Jackson3ParameterResolverTest]

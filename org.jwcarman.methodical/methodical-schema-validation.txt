@@ -1,0 +1,1311 @@
+classPath:
+- {name: org.jwcarman.methodical.schema.validation.CompiledSchema, hash: 2944651564,
+  hierarchicalHash: af83d12c}
+- {name: org.jwcarman.methodical.schema.validation.CompiledSchema$Bounded, hash: 3960433750,
+  hierarchicalHash: 1c7a11d90}
+- {name: org.jwcarman.methodical.schema.validation.CompiledSchema$Collector, hash: 3847175510,
+  hierarchicalHash: 194d30e82}
+- {name: org.jwcarman.methodical.schema.validation.CompiledSchema$TooManyErrors, hash: 3894194836,
+  hierarchicalHash: 197a083c0}
+- {name: org.jwcarman.methodical.schema.validation.CompiledSchemaTest, hash: 2615951405,
+  hierarchicalHash: 9bec402d}
+- {name: org.jwcarman.methodical.schema.validation.CompiledSchemaTest$Bounds, hash: 2485635542,
+  hierarchicalHash: 130140a03}
+- {name: org.jwcarman.methodical.schema.validation.CompiledSchemaTest$Compiling, hash: 2029449672,
+  hierarchicalHash: 114e331f5}
+- {name: org.jwcarman.methodical.schema.validation.CompiledSchemaTest$Patterns, hash: 3440062600,
+  hierarchicalHash: 168f770b5}
+- {name: org.jwcarman.methodical.schema.validation.CompiledSchemaTest$Violations, hash: 1951028060,
+  hierarchicalHash: '110369389'}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidation, hash: 382748130,
+  hierarchicalHash: 16d045e2}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidation$Validating, hash: 3364353029,
+  hierarchicalHash: df5839e7}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest, hash: 348600845,
+  hierarchicalHash: 14c73a0d}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$1, hash: 689572258,
+  hierarchicalHash: 3de143af}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Bookings, hash: 3573254441,
+  hierarchicalHash: e9c2c336}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Guest, hash: 1573782777,
+  hierarchicalHash: 72953f06}
+- {name: org.jwcarman.methodical.schema.validation.SchemaViolation, hash: 2865072647,
+  hierarchicalHash: aac58a07}
+- {name: org.jwcarman.methodical.schema.validation.SchemaViolationException, hash: 43943790,
+  hierarchicalHash: 59441d3e}
+- {name: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest, hash: 1824851658,
+  hierarchicalHash: 6cc506ca}
+- {name: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest$Bookings,
+  hash: 2699211279, hierarchicalHash: 10da7b8d9}
+files:
+- name: CompiledSchema.java
+  classes:
+  - name: org.jwcarman.methodical.schema.validation.CompiledSchema
+    mutants:
+    - line: 141
+      method: compile
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Lorg/jwcarman/methodical/schema/validation/CompiledSchema;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Compiling]/[method:a_file_reference_is_rejected()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 145
+      method: compile
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Lorg/jwcarman/methodical/schema/validation/CompiledSchema;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [43]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_number_the_library_cannot_compare_is_out_of_range()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 172
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [52]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_number_the_library_cannot_compare_is_out_of_range()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 177
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [84]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 177
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [84]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_const_mismatch_outside_the_failed_alternatives_is_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 178
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [89]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 178
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [89]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:non_finite_numbers_are_rejected()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 179
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [98]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:long_messages_stop_the_call_at_the_text_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 179
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [98]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_root_violation_has_the_empty_pointer()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 184
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [119]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 184
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [119]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 187
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [128]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 187
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [128]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 188
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [138]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 190
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [145]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 220
+      method: alternativePaths
+      methodDesc: (Ljava/util/List;)Ljava/util/Set;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_const_mismatch_outside_the_failed_alternatives_is_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 220
+      method: alternativePaths
+      methodDesc: (Ljava/util/List;)Ljava/util/Set;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [27]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 224
+      method: alternativePaths
+      methodDesc: (Ljava/util/List;)Ljava/util/Set;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [45]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_const_mismatch_outside_the_failed_alternatives_is_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 236
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 236
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 240
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [50]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:non_finite_numbers_are_rejected()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 241
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [54]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 241
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [54]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:an_unexpected_property_is_named_in_the_pointer()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 242
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [58]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 245
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [71]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 245
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [71]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 246
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [81]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:non_finite_numbers_are_rejected()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 246
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [81]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 249
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [103]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 250
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [107]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 250
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [107]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 251
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [111]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 254
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [125]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 254
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [125]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 255
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [133]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 255
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [133]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 257
+      method: addNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [138]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 262
+      method: isNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 262
+      method: isNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 263
+      method: isNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 266
+      method: isNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:other_violations_of_a_non_finite_number_are_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 266
+      method: isNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:non_finite_numbers_are_rejected()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 269
+      method: isNonFinite
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 275
+      method: nonFiniteType
+      methodDesc: (Lcom/networknt/schema/Error;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:non_finite_numbers_are_rejected()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 275
+      method: nonFiniteType
+      methodDesc: (Lcom/networknt/schema/Error;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:other_violations_of_a_non_finite_number_are_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 275
+      method: nonFiniteType
+      methodDesc: (Lcom/networknt/schema/Error;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:non_finite_numbers_are_rejected()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 275
+      method: nonFiniteType
+      methodDesc: (Lcom/networknt/schema/Error;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 275
+      method: nonFiniteType
+      methodDesc: (Lcom/networknt/schema/Error;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 284
+      method: underAlternative
+      methodDesc: (Lcom/networknt/schema/Error;Ljava/util/Set;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:the_other_errors_of_a_failed_one_of_are_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 284
+      method: underAlternative
+      methodDesc: (Lcom/networknt/schema/Error;Ljava/util/Set;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_const_mismatch_outside_the_failed_alternatives_is_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 285
+      method: underAlternative
+      methodDesc: (Lcom/networknt/schema/Error;Ljava/util/Set;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 288
+      method: underAlternative
+      methodDesc: (Lcom/networknt/schema/Error;Ljava/util/Set;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [28]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_const_mismatch_outside_the_failed_alternatives_is_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 288
+      method: underAlternative
+      methodDesc: (Lcom/networknt/schema/Error;Ljava/util/Set;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [28]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 288
+      method: underAlternative
+      methodDesc: (Lcom/networknt/schema/Error;Ljava/util/Set;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [51]
+      status: TIMED_OUT
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 289
+      method: underAlternative
+      methodDesc: (Lcom/networknt/schema/Error;Ljava/util/Set;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_const_outside_any_alternative_is_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 289
+      method: underAlternative
+      methodDesc: (Lcom/networknt/schema/Error;Ljava/util/Set;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [39]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_const_mismatch_outside_the_failed_alternatives_is_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 289
+      method: underAlternative
+      methodDesc: (Lcom/networknt/schema/Error;Ljava/util/Set;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [39]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_const_outside_any_alternative_is_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 290
+      method: underAlternative
+      methodDesc: (Lcom/networknt/schema/Error;Ljava/util/Set;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [43]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_const_mismatch_outside_the_failed_alternatives_is_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 293
+      method: underAlternative
+      methodDesc: (Lcom/networknt/schema/Error;Ljava/util/Set;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [59]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_const_outside_any_alternative_is_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 303
+      method: pointer
+      methodDesc: (Lcom/networknt/schema/Error;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 303
+      method: pointer
+      methodDesc: (Lcom/networknt/schema/Error;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_missing_property_is_named_in_the_pointer_escaped()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 303
+      method: pointer
+      methodDesc: (Lcom/networknt/schema/Error;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_missing_property_is_named_in_the_pointer_escaped()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 308
+      method: escape
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_missing_property_is_named_in_the_pointer_escaped()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+  - name: org.jwcarman.methodical.schema.validation.CompiledSchema$Bounded
+    mutants:
+    - line: 330
+      method: addError
+      methodDesc: (Lcom/networknt/schema/Error;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:branches_that_fail_over_and_over_stop_the_call_in_bounded_time()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 330
+      method: addError
+      methodDesc: (Lcom/networknt/schema/Error;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [11]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 330
+      method: addError
+      methodDesc: (Lcom/networknt/schema/Error;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:branches_that_fail_over_and_over_stop_the_call_in_bounded_time()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 330
+      method: addError
+      methodDesc: (Lcom/networknt/schema/Error;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [16]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 330
+      method: addError
+      methodDesc: (Lcom/networknt/schema/Error;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 333
+      method: addError
+      methodDesc: (Lcom/networknt/schema/Error;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [29]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 338
+      method: setErrors
+      methodDesc: (Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 339
+      method: setErrors
+      methodDesc: (Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [11]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 339
+      method: setErrors
+      methodDesc: (Ljava/util/List;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [11]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+  - name: org.jwcarman.methodical.schema.validation.CompiledSchema$Collector
+    mutants:
+    - line: 205
+      method: add
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:long_pointers_stop_the_call_at_the_text_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 205
+      method: add
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:long_pointers_stop_the_call_at_the_text_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 206
+      method: add
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 206
+      method: add
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 206
+      method: add
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:exactly_the_text_bound_is_listed()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 206
+      method: add
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:long_pointers_stop_the_call_at_the_text_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 207
+      method: add
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [31]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest]
+    - line: 210
+      method: add
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [47]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+- name: SchemaValidation.java
+  classes:
+  - name: org.jwcarman.methodical.schema.validation.SchemaValidation
+    mutants:
+    - line: 92
+      method: create
+      methodDesc: (Lorg/jwcarman/methodical/BoundMethod;)Lorg/jwcarman/methodical/MethodInterceptor;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [94]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:the_factory_and_each_bound_interceptor_say_what_they_do()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 97
+      method: toString
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:the_factory_and_each_bound_interceptor_say_what_they_do()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+  - name: org.jwcarman.methodical.schema.validation.SchemaValidation$Validating
+    mutants:
+    - line: 118
+      method: intercept
+      methodDesc: (Lorg/jwcarman/methodical/MethodInvocation;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_parameter_name_is_escaped_in_positional_pointers()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 118
+      method: intercept
+      methodDesc: (Lorg/jwcarman/methodical/MethodInvocation;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_nullable_parameter_admits_null()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 121
+      method: intercept
+      methodDesc: (Lorg/jwcarman/methodical/MethodInvocation;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [28]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_nullable_parameter_admits_null()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 125
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_nullable_parameter_admits_null()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 125
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_null_argument_has_no_values()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 125
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_nullable_parameter_admits_null()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 125
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_null_argument_has_no_values()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 125
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_null_argument_has_no_values()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 125
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_nullable_parameter_admits_null()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 126
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_null_argument_has_no_values()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 128
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [25]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_nullable_parameter_admits_null()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 128
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [25]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_parameter_name_is_escaped_in_positional_pointers()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 129
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_parameter_name_is_escaped_in_positional_pointers()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 133
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [53]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_parameter_name_is_escaped_in_positional_pointers()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 134
+      method: lambda$validate$0
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ltools/jackson/databind/node/ObjectNode;Ljava/util/Map;Ljava/lang/String;Ljava/lang/Integer;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_positional_argument_points_at_positions()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 134
+      method: lambda$validate$0
+      methodDesc: (Ltools/jackson/databind/JsonNode;Ltools/jackson/databind/node/ObjectNode;Ljava/util/Map;Ljava/lang/String;Ljava/lang/Integer;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_positional_argument_points_at_positions()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 139
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [71]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_parameter_name_is_escaped_in_positional_pointers()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 150
+      method: positional
+      methodDesc: (Lorg/jwcarman/methodical/schema/validation/SchemaViolation;Ljava/util/Map;)Lorg/jwcarman/methodical/schema/validation/SchemaViolation;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_positional_argument_points_at_positions()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 150
+      method: positional
+      methodDesc: (Lorg/jwcarman/methodical/schema/validation/SchemaViolation;Ljava/util/Map;)Lorg/jwcarman/methodical/schema/validation/SchemaViolation;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [37]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_positional_argument_points_at_positions()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 151
+      method: positional
+      methodDesc: (Lorg/jwcarman/methodical/schema/validation/SchemaViolation;Ljava/util/Map;)Lorg/jwcarman/methodical/schema/validation/SchemaViolation;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [58]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_parameter_name_is_escaped_in_positional_pointers()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 155
+      method: positional
+      methodDesc: (Lorg/jwcarman/methodical/schema/validation/SchemaViolation;Ljava/util/Map;)Lorg/jwcarman/methodical/schema/validation/SchemaViolation;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [67]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_positional_root_violation_keeps_its_pointer()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 160
+      method: escape
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:a_parameter_name_is_escaped_in_positional_pointers()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+    - line: 165
+      method: toString
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidationTest]/[method:the_factory_and_each_bound_interceptor_say_what_they_do()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidationTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+- name: SchemaViolationException.java
+  classes:
+  - name: org.jwcarman.methodical.schema.validation.SchemaViolationException
+    mutants:
+    - line: 59
+      method: violations
+      methodDesc: ()Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:the_violations_are_a_copy()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 65
+      method: message
+      methodDesc: (Ljava/lang/reflect/Method;Ljava/util/List;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:requires_a_method_and_some_violations()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 65
+      method: message
+      methodDesc: (Ljava/lang/reflect/Method;Ljava/util/List;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:the_violations_are_a_copy()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 68
+      method: message
+      methodDesc: (Ljava/lang/reflect/Method;Ljava/util/List;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [44]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:the_message_names_the_method_and_lists_the_violations()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 84
+      method: describe
+      methodDesc: (Ljava/util/List;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:exactly_the_limit_has_no_count()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 84
+      method: describe
+      methodDesc: (Ljava/util/List;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:exactly_the_limit_has_no_count()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 86
+      method: describe
+      methodDesc: (Ljava/util/List;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:exactly_the_limit_has_no_count()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 86
+      method: describe
+      methodDesc: (Ljava/util/List;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:exactly_the_limit_has_no_count()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 89
+      method: describe
+      methodDesc: (Ljava/util/List;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [46]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:the_message_names_the_method_and_lists_the_violations()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 89
+      method: describe
+      methodDesc: (Ljava/util/List;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [46]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:a_line_is_made_log_safe_and_cut()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 92
+      method: describe
+      methodDesc: (Ljava/util/List;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [76]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:exactly_the_limit_has_no_count()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 92
+      method: describe
+      methodDesc: (Ljava/util/List;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [76]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:at_most_the_limit_is_listed_then_a_count()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 93
+      method: describe
+      methodDesc: (Ljava/util/List;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [85]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:at_most_the_limit_is_listed_then_a_count()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 95
+      method: describe
+      methodDesc: (Ljava/util/List;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [95]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:exactly_the_limit_has_no_count()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 101
+      method: logSafe
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:exactly_the_limit_has_no_count()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 101
+      method: logSafe
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:exactly_the_limit_has_no_count()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 103
+      method: logSafe
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [31]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:exactly_the_limit_has_no_count()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 103
+      method: logSafe
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [31]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:a_line_is_made_log_safe_and_cut()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 103
+      method: logSafe
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:exactly_the_limit_has_no_count()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 103
+      method: logSafe
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:a_line_is_made_log_safe_and_cut()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 103
+      method: logSafe
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [37]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:a_line_is_made_log_safe_and_cut()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 103
+      method: logSafe
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [37]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:exactly_the_limit_has_no_count()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 106
+      method: logSafe
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [47]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:a_line_is_made_log_safe_and_cut()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 106
+      method: logSafe
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [47]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:a_line_is_made_log_safe_and_cut()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 107
+      method: logSafe
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [54]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:a_line_is_made_log_safe_and_cut()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
+    - line: 111
+      method: logSafe
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [72]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]/[method:exactly_the_limit_has_no_count()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaViolationExceptionTest]
