@@ -1,4 +1,5 @@
 ---
+description: "Build a MethodInvoker once, then call it with a JSON node, a map or a request: pluggable resolvers bind the parameters and interceptors wrap the call."
 hide:
   - navigation
   - toc

@@ -26,6 +26,7 @@ docs_dir: docs
 # Internal design notes; kept in the repo, not published.
 exclude_docs: |
   plans/
+  overrides/
 
 validation:
   anchors: warn
@@ -34,6 +35,7 @@ validation:
 
 theme:
   name: material
+  custom_dir: docs/overrides
   # The header is ink in both schemes, so it takes the light-on-dark mark.
   logo: assets/logo/invoke-small-dark.svg
   favicon: assets/logo/favicon.svg

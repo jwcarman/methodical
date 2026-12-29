@@ -1,3 +1,7 @@
+---
+description: "Wrap every method call with validation, tracing or your own logic, and build per-method interceptors once with interceptor factories."
+---
+
 # Interceptors
 
 A `MethodInterceptor<A>` wraps the reflective call. It receives a `MethodInvocation` and
