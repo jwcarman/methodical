@@ -134,6 +134,18 @@ also fits the schema:
 | `Duration`, `Period` | `string`, without `format: duration`, which refuses negative values |
 | `URI` | `string` with `format: uri-reference`, since a `URI` may be relative |
 | `JsonNode` | any value |
+| an enum | `enum` of the values the mapper writes for its constants (`const` for one), so `toString()`, `@JsonValue`, `@JsonProperty` and `@EnumNaming` count; `type` is `string` or `integer` when they all share it |
+| `Optional<T>`, `OptionalInt`, `OptionalLong`, `OptionalDouble` inside a list or map | the value inside, or `null` |
+
+The fields of an object are described as the mapper reads them, too:
+
+- **Names** are the ones the mapper reads, so its naming strategy, `@JsonNaming`, `@JsonProperty`
+  and mixins all count. A field whose setter and getter carry different names is described by
+  the setter's.
+- **A field the mapper drops on read** is left out: one outside `@JsonIncludeProperties`, one in
+  `@JsonIgnoreProperties`, or one ignored by a mixin or a config override.
+- **A field marked with a known `@Nullable`** admits `null`. Others don't, though the mapper
+  reads `null` for any object field: the annotation is the contract, as it is for parameters.
 
 Other types keep victools' description, including its `format` (`date` for `LocalDate`,
 `date-time` for `Instant`, `uuid` for `UUID`). A definition provider you register with

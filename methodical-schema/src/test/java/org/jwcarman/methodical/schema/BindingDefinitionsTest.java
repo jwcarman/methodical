@@ -38,7 +38,10 @@ import java.time.YearMonth;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Currency;
+import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.TimeZone;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -55,7 +58,7 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
-class ScalarDefinitionsTest {
+class BindingDefinitionsTest {
 
   private final ObjectMapper mapper = JsonMapper.builder().build();
   private final MethodSchemas schemas =
@@ -228,5 +231,76 @@ class ScalarDefinitionsTest {
 
     assertSchema(
         custom.schemaOf(TypeRef.of(Currency.class)), "{\"type\":\"string\",\"minLength\":3}");
+  }
+
+  public enum Nothing {}
+
+  public enum Single {
+    ONLY
+  }
+
+  public enum Level {
+    LOW(1),
+    HIGH(2);
+
+    private final int code;
+
+    Level(int code) {
+      this.code = code;
+    }
+
+    @JsonValue
+    public int code() {
+      return code;
+    }
+  }
+
+  public enum Mixed {
+    NUMBER,
+    TEXT;
+
+    @JsonValue
+    public Object value() {
+      return this == NUMBER ? 1 : "text";
+    }
+  }
+
+  @Test
+  void a_single_constant_enum_is_a_const() {
+    assertSchema(schemaOf(Single.class), "{\"type\":\"string\",\"const\":\"ONLY\"}");
+  }
+
+  @Test
+  void an_enum_written_as_numbers_is_an_integer() {
+    assertSchema(schemaOf(Level.class), "{\"type\":\"integer\",\"enum\":[1,2]}");
+  }
+
+  @Test
+  void an_enum_written_as_mixed_values_lists_them_without_a_type() {
+    assertSchema(schemaOf(Mixed.class), "{\"enum\":[1,\"text\"]}");
+  }
+
+  @Test
+  void an_enum_without_constants_is_left_to_the_generator() {
+    assertThat(schemaOf(Nothing.class).has("enum")).isFalse();
+  }
+
+  @Test
+  void an_optional_item_is_its_value_or_null() {
+    assertSchema(
+        schemas.schemaOf(new TypeRef<List<Optional<String>>>() {}),
+        "{\"type\":\"array\",\"items\":{\"type\":[\"string\",\"null\"]}}");
+  }
+
+  @Test
+  void an_optional_int_item_is_an_integer_or_null() {
+    assertSchema(
+        schemas.schemaOf(new TypeRef<List<OptionalInt>>() {}),
+        "{\"type\":\"array\",\"items\":{\"type\":[\"integer\",\"null\"]}}");
+  }
+
+  @Test
+  void a_raw_optional_is_any_value() {
+    assertThat(schemas.schemaOf(TypeRef.of(Optional.class)).has("type")).isFalse();
   }
 }

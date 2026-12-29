@@ -26,6 +26,10 @@ import java.time.LocalTime;
 import java.time.OffsetTime;
 import java.time.Period;
 import java.util.Map;
+import java.util.Optional;
+import java.util.OptionalDouble;
+import java.util.OptionalInt;
+import java.util.OptionalLong;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -34,6 +38,7 @@ import tools.jackson.databind.jsonFormatVisitors.JsonFormatVisitorWrapper;
 import tools.jackson.databind.jsonFormatVisitors.JsonIntegerFormatVisitor;
 import tools.jackson.databind.jsonFormatVisitors.JsonNumberFormatVisitor;
 import tools.jackson.databind.jsonFormatVisitors.JsonStringFormatVisitor;
+import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.JsonNodeFactory;
 import tools.jackson.databind.node.ObjectNode;
 
@@ -50,13 +55,19 @@ import tools.jackson.databind.node.ObjectNode;
  *       a {@code Duration} or {@code Period} that may be negative, and a {@code URI} that may be
  *       relative. A {@code byte}, bounded to the range it holds; {@code byte[]} (base64) and {@code
  *       char[]}, which the mapper writes as one string, and {@code JsonNode}, which is any value.
+ *   <li>An enum is described by the values the mapper writes for its constants, so a {@code
+ *       toString()} override, {@code @JsonValue}, {@code @JsonProperty}, {@code @EnumNaming} and
+ *       the mapper's enum features all count.
+ *   <li>An {@code Optional} of any kind inside a container (a list item, a map value) is its value
+ *       or {@code null}, as the mapper reads an empty one. A member or parameter of that type is
+ *       unwrapped before it gets here.
  * </ul>
  *
  * <p>Registered after any definitions of your own, so those win; ahead of the generator's built-in
  * ones, which is why a type the generator already describes as a scalar is left to it, keeping its
  * {@code format} ({@code date}, {@code date-time}, {@code uuid}).
  */
-final class ScalarDefinitions implements CustomDefinitionProviderV2 {
+final class BindingDefinitions implements CustomDefinitionProviderV2 {
 
   private static final String TYPE = "type";
 
@@ -84,9 +95,16 @@ final class ScalarDefinitions implements CustomDefinitionProviderV2 {
           URI.class, string().put("format", "uri-reference"),
           JsonNode.class, definition());
 
+  /** The value inside each {@code Optional} that has no type argument. */
+  private static final Map<Class<?>, Class<?>> OPTIONAL_PRIMITIVES =
+      Map.of(
+          OptionalInt.class, Integer.class,
+          OptionalLong.class, Long.class,
+          OptionalDouble.class, Double.class);
+
   private final ObjectMapper mapper;
 
-  ScalarDefinitions(ObjectMapper mapper) {
+  BindingDefinitions(ObjectMapper mapper) {
     this.mapper = mapper;
   }
 
@@ -98,6 +116,13 @@ final class ScalarDefinitions implements CustomDefinitionProviderV2 {
     if (fixed != null) {
       return inline(fixed.deepCopy());
     }
+    ResolvedType value = optionalValue(type, context);
+    if (value != null) {
+      return inline(context.makeNullable(context.createDefinitionReference(value)));
+    }
+    if (erased.isEnum()) {
+      return enumDefinition(erased, context);
+    }
     SchemaKeyword scalar = scalarOf(erased);
     if (scalar == null || !describedAsStructure(type, context)) {
       return null;
@@ -105,6 +130,45 @@ final class ScalarDefinitions implements CustomDefinitionProviderV2 {
     ObjectNode definition = context.getGeneratorConfig().createObjectNode();
     definition.put(context.getKeyword(SchemaKeyword.TAG_TYPE), context.getKeyword(scalar));
     return inline(definition);
+  }
+
+  /** The value an {@code Optional} of any kind holds, or null when {@code type} is not one. */
+  private static ResolvedType optionalValue(ResolvedType type, SchemaGenerationContext context) {
+    Class<?> erased = type.getErasedType();
+    if (erased == Optional.class) {
+      // A raw Optional's argument resolves as Object.
+      return type.typeParametersFor(Optional.class).getFirst();
+    }
+    Class<?> primitive = OPTIONAL_PRIMITIVES.get(erased);
+    return primitive == null ? null : context.getTypeContext().resolve(primitive);
+  }
+
+  /**
+   * An enum's values as the mapper writes them, with their {@code type} when they share one: one
+   * constant as {@code const}, more as {@code enum}. An enum without constants is left to the
+   * generator.
+   */
+  private CustomDefinition enumDefinition(Class<?> type, SchemaGenerationContext context) {
+    Object[] constants = type.getEnumConstants();
+    if (constants.length == 0) {
+      return null;
+    }
+    ArrayNode values = JsonNodeFactory.instance.arrayNode();
+    for (Object constant : constants) {
+      values.add(mapper.valueToTree(constant));
+    }
+    ObjectNode definition = context.getGeneratorConfig().createObjectNode();
+    if (values.valueStream().allMatch(JsonNode::isString)) {
+      definition.put(TYPE, context.getKeyword(SchemaKeyword.TAG_TYPE_STRING));
+    } else if (values.valueStream().allMatch(JsonNode::isIntegralNumber)) {
+      definition.put(TYPE, context.getKeyword(SchemaKeyword.TAG_TYPE_INTEGER));
+    }
+    if (values.size() == 1) {
+      definition.set(context.getKeyword(SchemaKeyword.TAG_CONST), values.get(0));
+    } else {
+      definition.set(context.getKeyword(SchemaKeyword.TAG_ENUM), values);
+    }
+    return new CustomDefinition(definition);
   }
 
   /** The scalar type the mapper writes {@code type} as, or null when it writes something else. */

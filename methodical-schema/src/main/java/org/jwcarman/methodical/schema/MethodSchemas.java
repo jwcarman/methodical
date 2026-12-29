@@ -21,7 +21,6 @@ import com.github.victools.jsonschema.generator.SchemaBuilder;
 import com.github.victools.jsonschema.generator.SchemaGenerator;
 import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import com.github.victools.jsonschema.generator.SchemaVersion;
-import com.github.victools.jsonschema.module.jackson.JacksonOption;
 import com.github.victools.jsonschema.module.jackson.JacksonSchemaModule;
 import java.lang.reflect.Parameter;
 import java.util.ArrayList;
@@ -34,6 +33,7 @@ import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import org.jwcarman.methodical.BoundParameter;
 import org.jwcarman.methodical.MethodInvoker;
+import org.jwcarman.methodical.Nullables;
 import org.jwcarman.methodical.ParameterResolver;
 import org.jwcarman.specular.TypeRef;
 import tools.jackson.databind.ObjectMapper;
@@ -138,16 +138,22 @@ public final class MethodSchemas {
     PropertyNames names = new PropertyNames(mapper);
     // Registered before the Jackson module so it wins: victools takes the first name it is given.
     config.forFields().withPropertyNameOverrideResolver(names::nameOf);
+    config.forFields().withIgnoreCheck(names::droppedOnRead);
+    // A field marked @Nullable admits null, as the mapper reads it. victools leaves its items
+    // alone.
+    config
+        .forFields()
+        .withNullableCheck(
+            field -> Nullables.isMarkedNullable(field.getRawMember()) ? Boolean.TRUE : null);
     config.with(Option.FLATTENED_OPTIONALS);
     config.with(Option.MAP_VALUES_AS_ADDITIONAL_PROPERTIES);
     annotations.forEach(library -> library.register(config));
-    config.with(
-        new JacksonSchemaModule(
-            JacksonOption.FLATTENED_ENUMS_FROM_JSONVALUE,
-            JacksonOption.FLATTENED_ENUMS_FROM_JSONPROPERTY));
+    // No enum options: BindingDefinitions asks the mapper for every enum's values, where the
+    // module's own enum definitions always say "string", even for an int @JsonValue.
+    config.with(new JacksonSchemaModule());
     builder.customizer.accept(config);
     // After your own definitions, so they win; still ahead of the generator's built-in ones.
-    config.forTypesInGeneral().withCustomDefinitionProvider(new ScalarDefinitions(mapper));
+    config.forTypesInGeneral().withCustomDefinitionProvider(new BindingDefinitions(mapper));
     return config;
   }
 
@@ -253,7 +259,7 @@ public final class MethodSchemas {
   /**
    * The type of the value an {@code Optional} holds, or {@code type} itself. {@code OptionalInt},
    * {@code OptionalLong} and {@code OptionalDouble} need no unwrapping: the mapper writes them as
-   * the number they hold, so {@link ScalarDefinitions} describes them as that.
+   * the number they hold, so {@link BindingDefinitions} describes them as that.
    */
   static TypeRef<?> valueType(TypeRef<?> type) {
     if (type.erasure() == Optional.class) {

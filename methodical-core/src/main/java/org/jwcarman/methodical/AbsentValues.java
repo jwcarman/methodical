@@ -16,13 +16,10 @@
 package org.jwcarman.methodical;
 
 import java.lang.reflect.Parameter;
-import java.util.Arrays;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
 import java.util.OptionalLong;
-import java.util.Set;
-import java.util.stream.Stream;
 
 /**
  * Decides what a parameter receives when its resolver produces {@code null}: the matching empty
@@ -67,22 +64,6 @@ final class AbsentValues {
   }
 
   /**
-   * The {@code @Nullable} annotations that mark a parameter as accepting a missing value, by fully
-   * qualified name, so none of them needs to be on the class path: JSpecify's, Jakarta's,
-   * JSR-305's, Spring's, JetBrains', the Checker Framework's, AndroidX's and SpotBugs'.
-   */
-  static final Set<String> NULLABLE_ANNOTATIONS =
-      Set.of(
-          "org.jspecify.annotations.Nullable",
-          "jakarta.annotation.Nullable",
-          "javax.annotation.Nullable",
-          "org.springframework.lang.Nullable",
-          "org.jetbrains.annotations.Nullable",
-          "org.checkerframework.checker.nullness.qual.Nullable",
-          "androidx.annotation.Nullable",
-          "edu.umd.cs.findbugs.annotations.Nullable");
-
-  /**
    * Whether a parameter must have a value: always for primitives, and for any other type only when
    * {@code requireValues} is set and the parameter is not {@link #nullable nullable}.
    */
@@ -95,8 +76,8 @@ final class AbsentValues {
 
   /**
    * Whether a parameter is declared to accept a missing value: it is an {@code Optional} of any
-   * kind, or it is not a primitive and carries one of the {@link #NULLABLE_ANNOTATIONS}, as a
-   * declaration or a type-use annotation.
+   * kind, or it is not a primitive and is {@linkplain Nullables#isMarkedNullable(Parameter) marked
+   * nullable}.
    */
   static boolean nullable(ParameterInfo info) {
     Class<?> type = info.resolvedType();
@@ -106,11 +87,7 @@ final class AbsentValues {
     if (type.isPrimitive()) {
       return false;
     }
-    Parameter parameter = info.parameter();
-    return Stream.concat(
-            Arrays.stream(parameter.getAnnotations()),
-            Arrays.stream(parameter.getAnnotatedType().getAnnotations()))
-        .anyMatch(a -> NULLABLE_ANNOTATIONS.contains(a.annotationType().getName()));
+    return Nullables.isMarkedNullable(info.parameter());
   }
 
   private static Object emptyValue(Class<?> type) {
