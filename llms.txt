@@ -20,6 +20,9 @@ change between minor versions. The rules an agent needs:
 - A missing or `null` value binds `null`; `Optional` parameters get the empty value; a
   missing primitive fails with `ParameterResolutionException`. Use the wrapper type for an
   optional number.
+- When the invoker's argument carries the JSON among other things (a request and its body), adapt
+  the JSON resolver with `from(...)`: `new Jackson3ParameterResolver(mapper).from(ToolCall::arguments)`.
+  Give `SchemaValidation` that same adapted resolver.
 - `.interceptor(i)` adds one interceptor for every invoker; `.interceptorFactory(f)` takes a
   `MethodInterceptorFactory<A>`, called once per invoker at `build()` with the `BoundMethod`,
   for work done per method (compiling a schema, reading annotations). The first interceptor

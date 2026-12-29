@@ -225,26 +225,25 @@ MethodInvoker<JsonNode> invoker =
 
 ### An argument that carries the JSON
 
-A framework often passes its methods one argument holding the JSON and more besides: a request
-and its body, a tool call and its arguments. Its invoker's argument type is then its own, and
-its resolver wraps a JSON resolver. Give `SchemaValidation` a function that reads the JSON out
-of the argument, and the wrapping resolver as `boundBy`, since the schema describes the
-parameters that resolver claims:
+When the invoker's argument carries the JSON among other things, register the JSON resolver
+adapted with [`from(...)`](parameter-resolution.md#an-argument-that-carries-the-json), and give
+`SchemaValidation` that same resolver: it reads the JSON out of each argument the same way, and
+the schema describes the parameters that resolver claims.
 
 ```java
 record ToolCall(String requestId, JsonNode arguments) {}
 
-ParameterResolver<ToolCall> fromArguments =
-    info -> json.bind(info).map(binding -> call -> binding.resolve(call.arguments()));
+var json = new Jackson3ParameterResolver(mapper).from(ToolCall::arguments);
 
 MethodInvoker<ToolCall> invoker =
     MethodInvoker.builder(method, target, ToolCall.class)
-        .resolver(fromArguments)
-        .interceptorFactory(SchemaValidation.of(schemas, fromArguments, ToolCall::arguments))
+        .resolver(json)
+        .interceptorFactory(SchemaValidation.of(schemas, json))
         .build();
 ```
 
-The function is not called for a `null` argument, and a `null` it returns means no values.
+If your resolver is your own, wrapping a JSON resolver, give `SchemaValidation` that resolver and
+a function that reads the JSON: `SchemaValidation.of(schemas, yourResolver, ToolCall::arguments)`.
 
 ### Violations
 

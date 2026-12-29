@@ -270,14 +270,18 @@ class SchemaValidationTest {
   /** An argument that carries the JSON among other things, as a framework's request does. */
   public record Call(String requestId, JsonNode arguments) {}
 
-  /** Binds from the JSON a call carries, as a framework wraps a JSON resolver. */
-  private final ParameterResolver<Call> arguments =
+  /** The JSON resolver, reading the JSON a call carries. */
+  private final ParameterResolver.Adapted<Call, JsonNode> arguments = json.from(Call::arguments);
+
+  /** A framework's own resolver wrapping the JSON resolver, as Varve's does. */
+  private final ParameterResolver<Call> wrapper =
       info -> json.bind(info).map(binding -> call -> binding.resolve(call.arguments()));
 
-  private MethodInvoker<Call> carried(SchemaValidation<Call> validation) throws Exception {
+  private MethodInvoker<Call> carried(
+      ParameterResolver<Call> resolver, SchemaValidation<Call> validation) throws Exception {
     Method code = Bookings.class.getMethod("code", String.class);
     return MethodInvoker.builder(code, bookings, Call.class)
-        .resolver(arguments)
+        .resolver(resolver)
         .requireValues()
         .interceptorFactory(validation)
         .build();
@@ -285,7 +289,7 @@ class SchemaValidationTest {
 
   @Test
   void validates_the_json_an_argument_carries() throws Exception {
-    MethodInvoker<Call> invoker = carried(SchemaValidation.of(schemas, arguments, Call::arguments));
+    MethodInvoker<Call> invoker = carried(arguments, SchemaValidation.of(schemas, arguments));
 
     assertThat(invoker.invoke(new Call("req-1", tree("{\"code\": \"x\"}")))).isEqualTo("x");
     assertThatThrownBy(() -> invoker.invoke(new Call("req-1", tree("{\"code\": 7}"))))
@@ -306,7 +310,7 @@ class SchemaValidationTest {
 
   @Test
   void a_null_argument_or_json_has_no_values() throws Exception {
-    MethodInvoker<Call> invoker = carried(SchemaValidation.of(schemas, arguments, Call::arguments));
+    MethodInvoker<Call> invoker = carried(arguments, SchemaValidation.of(schemas, arguments));
 
     assertThatThrownBy(() -> invoker.invoke(null))
         .isInstanceOfSatisfying(
@@ -325,6 +329,16 @@ class SchemaValidationTest {
   }
 
   @Test
+  void validates_through_a_resolver_of_your_own_given_how_to_read_the_json() throws Exception {
+    MethodInvoker<Call> invoker =
+        carried(wrapper, SchemaValidation.of(schemas, wrapper, Call::arguments));
+
+    assertThat(invoker.invoke(new Call("req-1", tree("{\"code\": \"x\"}")))).isEqualTo("x");
+    assertThatThrownBy(() -> invoker.invoke(new Call("req-1", tree("{}"))))
+        .isInstanceOf(SchemaViolationException.class);
+  }
+
+  @Test
   void the_exception_names_the_method_that_threw() throws Exception {
     MethodInvoker<JsonNode> invoker =
         invoker("code", new Class<?>[] {String.class}, SchemaValidation.of(schemas, json));
@@ -340,10 +354,14 @@ class SchemaValidationTest {
     assertThatThrownBy(() -> SchemaValidation.of(null, json))
         .isInstanceOf(NullPointerException.class)
         .hasMessage("schemas");
-    assertThatThrownBy(() -> SchemaValidation.of(schemas, null))
+    assertThatThrownBy(() -> SchemaValidation.of(schemas, (ParameterResolver<JsonNode>) null))
         .isInstanceOf(NullPointerException.class)
         .hasMessage("boundBy");
-    assertThatThrownBy(() -> SchemaValidation.<Call>of(schemas, json, null))
+    assertThatThrownBy(
+            () -> SchemaValidation.of(schemas, (ParameterResolver.Adapted<Call, JsonNode>) null))
+        .isInstanceOf(NullPointerException.class)
+        .hasMessage("boundBy");
+    assertThatThrownBy(() -> SchemaValidation.<Call>of(schemas, wrapper, null))
         .isInstanceOf(NullPointerException.class)
         .hasMessage("json");
   }
