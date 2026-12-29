@@ -6,17 +6,17 @@
 </h1>
 
 [![CI](https://github.com/jwcarman/methodical/actions/workflows/maven.yml/badge.svg)](https://github.com/jwcarman/methodical/actions/workflows/maven.yml)
-[![CodeQL](https://github.com/jwcarman/methodical/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/jwcarman/methodical/actions/workflows/github-code-scanning/codeql)
+[![Maven Central](https://img.shields.io/maven-central/v/org.jwcarman.methodical/methodical-core)](https://central.sonatype.com/namespace/org.jwcarman.methodical)
+[![Javadoc](https://img.shields.io/badge/javadoc-API-blue)](https://jwcarman.org/methodical/api/latest/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Java](https://img.shields.io/badge/dynamic/xml?url=https://raw.githubusercontent.com/jwcarman/methodical/main/pom.xml&query=//*[local-name()='java.version']/text()&label=Java&color=orange)](https://openjdk.org/)
-[![Maven Central](https://img.shields.io/maven-central/v/org.jwcarman.methodical/methodical-core)](https://central.sonatype.com/artifact/org.jwcarman.methodical/methodical-core)
+[![Java](https://img.shields.io/badge/dynamic/xml?url=https://raw.githubusercontent.com/jwcarman/methodical/main/pom.xml&query=//*[local-name()='java.release']/text()&label=Java&color=orange)](https://github.com/jwcarman/methodical/blob/main/pom.xml)
+[![CodeQL](https://github.com/jwcarman/methodical/actions/workflows/codeql.yml/badge.svg)](https://github.com/jwcarman/methodical/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/jwcarman/methodical/badge)](https://scorecard.dev/viewer/?uri=github.com/jwcarman/methodical)
 
 [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_methodical&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=jwcarman_methodical)
 [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_methodical&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=jwcarman_methodical)
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_methodical&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=jwcarman_methodical)
-[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_methodical&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=jwcarman_methodical)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_methodical&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jwcarman_methodical)
-[![Mutation testing](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fjwcarman%2Fmethodical%2Fmain)](https://dashboard.stryker-mutator.io/reports/github.com/jwcarman/methodical/main)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_methodical&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jwcarman_methodical)
 
 Reflective method invocation for Java 25+, with pluggable parameter resolvers and interceptors. Build a `MethodInvoker` for a method once, and methodical works out each parameter's type and picks the resolver that will supply it up front, failing fast if none can. Each call then turns one argument (a JSON node, a map, a request) into the method's parameters and runs the call through the interceptor chain you configured: validation, tracing, scoped values or your own.
@@ -63,3 +63,13 @@ See [Getting Started](https://jwcarman.org/methodical/guides/getting-started/) f
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md).
+
+## Acknowledgements
+
+Mutation testing runs on [PIT](https://pitest.org) with [Arcmutate](https://www.arcmutate.com),
+which reports surviving mutants on every pull request. Arcmutate provides Methodical's licence free
+of charge. Thank you.
+
+## License
+
+Methodical is licensed under the [Apache License, Version 2.0](LICENSE).
