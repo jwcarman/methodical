@@ -65,6 +65,11 @@
                 <artifactId>methodical-schema</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>org.jwcarman.methodical</groupId>
+                <artifactId>methodical-schema-validation</artifactId>
+                <version>${project.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 </project>

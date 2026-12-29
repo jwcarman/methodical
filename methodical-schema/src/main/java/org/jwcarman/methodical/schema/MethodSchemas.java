@@ -155,10 +155,24 @@ public final class MethodSchemas {
    */
   public ObjectNode parameters(MethodInvoker<?> invoker, ParameterResolver<?> boundBy) {
     Objects.requireNonNull(invoker, "invoker");
+    return parameters(invoker.parameters(), boundBy);
+  }
+
+  /**
+   * The object schema of the parameters {@code boundBy} claimed, from bound parameters such as
+   * {@link MethodInvoker#parameters()} or {@link org.jwcarman.methodical.BoundMethod#parameters()}
+   * report. Otherwise as {@link #parameters(MethodInvoker, ParameterResolver)}.
+   *
+   * @param parameters the bound parameters, in declaration order
+   * @param boundBy the resolver whose parameters to describe
+   * @return the schema
+   */
+  public ObjectNode parameters(List<BoundParameter> parameters, ParameterResolver<?> boundBy) {
+    Objects.requireNonNull(parameters, "parameters");
     Objects.requireNonNull(boundBy, "boundBy");
     SchemaBuilder builder = generator.buildMultipleSchemaDefinitions();
     Map<BoundParameter, ObjectNode> references = new LinkedHashMap<>();
-    for (BoundParameter parameter : invoker.parameters()) {
+    for (BoundParameter parameter : parameters) {
       if (parameter.boundBy(boundBy)) {
         references.put(
             parameter, builder.createSchemaReference(valueType(parameter.info().type()).type()));

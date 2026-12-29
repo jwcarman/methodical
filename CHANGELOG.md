@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Breaking changes
 
+- **`JakartaValidationInterceptor` is now `JakartaValidation`, a `MethodInterceptorFactory`.** It works out each invoker's validation groups once, when the invoker is built, rather than looking them up on every call. Replace `.interceptor(new JakartaValidationInterceptor(validator))` with `.interceptorFactory(new JakartaValidation(validator))`, and a `JakartaValidationInterceptor` bean with a `JakartaValidation` bean.
 - **A missing value for a primitive parameter now fails with `ParameterResolutionException`.** When a resolver produces `null` for a primitive parameter (for example a JSON resolver given `{}` for `int qty`), the call fails before reaching the method, with a message naming the parameter: `No value for primitive parameter "qty" (type int)`. Previously `Method.invoke` threw an `IllegalArgumentException` wrapping a `NullPointerException` that named neither the parameter nor the cause. Code that caught `IllegalArgumentException` for this case should catch `ParameterResolutionException`.
 
 ### Added
@@ -18,6 +19,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`methodical-schema`**, a new module: `MethodSchemas` generates JSON Schemas (draft 2020-12, with victools) of a built invoker's parameters and return type. `parameters(invoker, resolver)` describes the parameters that resolver binds, by the names the invoker resolves them by, with their types resolved against the target and `required` matching what the invoker enforces. `returns(invoker)` describes the return type, through an optional `UnaryOperator<TypeRef<?>>` mapper that unwraps your own result wrappers. Register `JakartaValidationAnnotations` or `OpenApiAnnotations` (or your own `AnnotationLibrary`) on the builder, and their annotations add keywords on parameters as well as on the fields of the types described.
 - **`MethodInvoker.Builder.requireValues()`** makes a value required for every reference-type parameter not marked nullable: a missing one fails with `ParameterResolutionException` naming the parameter. A parameter opts out with `Optional` or a known `@Nullable` (JSpecify's, Jakarta's, JSR-305's, Spring's, JetBrains', the Checker Framework's, AndroidX's or SpotBugs').
 - **`MethodInvoker.parameters()`, `method()` and `targetType()`** report what a built invoker binds: each `BoundParameter` carries the parameter's `ParameterInfo`, the resolver that claimed it, and whether it is required or nullable. They are default methods that throw `UnsupportedOperationException`, so existing `MethodInvoker` implementations and lambdas still compile.
+
+- **`MethodInterceptorFactory`**, registered with `MethodInvoker.Builder.interceptorFactory(...)`, makes the interceptor for one invoker when it is built: `create(BoundMethod)` receives the method, the target type and the bound parameters, so an interceptor can prepare what it needs once rather than on every call. Factories and interceptors share one order; `interceptor(...)` is unchanged.
+- **`methodical-schema-validation`**, a new module: `SchemaValidation`, an interceptor factory, validates a JSON argument against the method's schema (from `methodical-schema`) before any parameter is bound, with the networknt json-schema-validator, and throws `SchemaViolationException` listing each violation as a JSON Pointer and a message. The schema is compiled when the invoker is built. Register it first.
+- **`MethodSchemas.parameters(List<BoundParameter>, resolver)`** describes bound parameters, as a `BoundMethod` reports them.
+
+### Changed
+
+- **Parameters are bound lazily when an invoker has interceptors**: the resolvers run the first time an interceptor calls `resolvedParameters()`, or when the chain reaches the method, not before the first interceptor. An interceptor that only reads `argument()` now runs before binding, and a binding failure (`ParameterResolutionException`, say) is thrown inside the chain, where the interceptors around it see it, rather than from `invoke` before any of them runs. Invokers without interceptors are unchanged.
 
 ### Fixed
 
@@ -37,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Breaking changes
 
+- **`JakartaValidationInterceptor` is now `JakartaValidation`, a `MethodInterceptorFactory`.** It works out each invoker's validation groups once, when the invoker is built, rather than looking them up on every call. Replace `.interceptor(new JakartaValidationInterceptor(validator))` with `.interceptorFactory(new JakartaValidation(validator))`, and a `JakartaValidationInterceptor` bean with a `JakartaValidation` bean.
 - **`@Argument` binding follows javac for type variables nested in a type argument.** Specular 0.6.0 makes assignability exact, so an `@Argument` parameter typed with a method's own unresolved type variable inside a type argument now rejects a concrete argument type: `<T> void m(@Argument List<T> items)` no longer binds a `List<String>` argument, and `<N extends Number> ... List<N>` no longer binds `List<Integer>`. `MethodInvoker.Builder.build()` throws `ParameterResolutionException` for such a method. Declare the parameter with the concrete type (`List<String>`), or resolve the variable at class level (`class StringHandler extends Handler<String>`). A bare method-level `T` was already rejected under every earlier Specular version, and class-level variables resolved through the target class still bind.
 
 ### Fixed
@@ -59,6 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Breaking changes
 
+- **`JakartaValidationInterceptor` is now `JakartaValidation`, a `MethodInterceptorFactory`.** It works out each invoker's validation groups once, when the invoker is built, rather than looking them up on every call. Replace `.interceptor(new JakartaValidationInterceptor(validator))` with `.interceptorFactory(new JakartaValidation(validator))`, and a `JakartaValidationInterceptor` bean with a `JakartaValidation` bean.
 - **Specular upgraded from 0.3.0 to 0.4.0.** Specular's `TypeRef` is part of methodical's public API (`ParameterInfo.type()`, `ParameterInfo.accepts(TypeRef)`, `MethodInvoker.builder(Method, Object, TypeRef)`), so its breaking changes reach callers that use `TypeRef` directly: `getType()` is now `type()`, and `getRawType()` is replaced by `rawClass()`, which throws for a type with no single erased class. See the [Specular 0.4.0 changelog](https://github.com/jwcarman/specular/releases/tag/0.4.0) for the full list.
 - **`MethodInvoker.Builder.build()` rejects a method that the target does not declare or inherit.** Specular 0.4.0 throws `IllegalArgumentException` when the target's class is not a subtype of the method's declaring class. Before, this went undetected until invocation.
 
@@ -95,6 +106,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Breaking changes
 
+- **`JakartaValidationInterceptor` is now `JakartaValidation`, a `MethodInterceptorFactory`.** It works out each invoker's validation groups once, when the invoker is built, rather than looking them up on every call. Replace `.interceptor(new JakartaValidationInterceptor(validator))` with `.interceptorFactory(new JakartaValidation(validator))`, and a `JakartaValidationInterceptor` bean with a `JakartaValidation` bean.
 - **`MethodInvoker` is no longer a `@FunctionalInterface`.** A new abstract method `describe()` returning a `MethodInvoker.Descriptor` has been added, so lambda expressions no longer satisfy the interface. Obtain invokers via `MethodInvoker.builder(...)` — which has always been the documented entry point — and the descriptor is populated automatically.
 
 ### Added
@@ -109,6 +121,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Breaking changes
 
+- **`JakartaValidationInterceptor` is now `JakartaValidation`, a `MethodInterceptorFactory`.** It works out each invoker's validation groups once, when the invoker is built, rather than looking them up on every call. Replace `.interceptor(new JakartaValidationInterceptor(validator))` with `.interceptorFactory(new JakartaValidation(validator))`, and a `JakartaValidationInterceptor` bean with a `JakartaValidation` bean.
 - **`MethodInvokerFactory` interface and `DefaultMethodInvokerFactory` class removed.** Replaced by a nested public interface `MethodInvoker.Builder<A>` with `.resolver(...)` / `.interceptor(...)` / `.build()`. The concrete implementation (`DefaultMethodInvokerBuilder`) is package-private; users obtain builders via `MethodInvoker.builder(method, target, argumentType)`. The old factory interface + implementation provided no value over a direct builder for a stateless, single-implementation construction operation.
 - **`MethodInvokerConfig<A>` interface removed.** The separate "config surface without `build()`" interface is absorbed into `MethodInvoker.Builder<A>`. Helpers that want to accept configuration contributions take `Consumer<MethodInvoker.Builder<A>>` or the builder itself; convention ("don't call `build()` from inside the contributor") replaces the type-system signal.
 - **Package flattened.** The `org.jwcarman.methodical.def`, `org.jwcarman.methodical.intercept`, and `org.jwcarman.methodical.param` subpackages are gone. All public and package-private types now live in a single `org.jwcarman.methodical` package. Imports like `org.jwcarman.methodical.intercept.MethodInterceptor` become `org.jwcarman.methodical.MethodInterceptor`; likewise for `ParameterInfo`, `ParameterResolver`, `MethodInvocation`, `MethodInterceptors`.
@@ -186,6 +199,7 @@ class MethodicalConfig {
 
 ### Breaking changes
 
+- **`JakartaValidationInterceptor` is now `JakartaValidation`, a `MethodInterceptorFactory`.** It works out each invoker's validation groups once, when the invoker is built, rather than looking them up on every call. Replace `.interceptor(new JakartaValidationInterceptor(validator))` with `.interceptorFactory(new JakartaValidation(validator))`, and a `JakartaValidationInterceptor` bean with a `JakartaValidation` bean.
 - **`ParameterResolver<A>` SPI reshaped around per-parameter binding.** The old two-method interface (`boolean supports(ParameterInfo)` + `Object resolve(ParameterInfo, A)`) is replaced by a single method `Optional<Binding<A>> bind(ParameterInfo info)` that returns a pre-bound `ParameterResolver.Binding<A>` (nested type with signature `Object resolve(A argument)`). The resolver decides once, at invoker-build time, whether it applies to a given parameter and — if so — captures all per-parameter state (name, index, resolved type, annotations, reader/parser) into the returned `Binding`. Per-invocation dispatch calls `binding.resolve(argument)` directly, with no `ParameterInfo` traversal.
 - **Jackson 2 / Jackson 3 / Gson resolvers updated to the new SPI.** `Jackson2ParameterResolver`, `Jackson3ParameterResolver`, and `GsonParameterResolver` now pre-construct their reader/type at `bind` time. Public constructors unchanged — users constructing these resolvers directly see no difference; users who implemented the interface themselves must rewrite against `bind(...) -> Optional<Binding<A>>`.
 - **`ArgumentParameterResolver` now checks the `@Argument` annotation inside `bind(...)`.** The built-in `@Argument` resolver is no longer wired as a wildcard type-check — it only produces a `Binding` when the parameter carries `@Argument`. Behavior visible to callers is identical; internal dispatch order simplified.
@@ -233,6 +247,7 @@ public class HeaderResolver implements ParameterResolver<HttpRequest> {
 
 ### Breaking changes
 
+- **`JakartaValidationInterceptor` is now `JakartaValidation`, a `MethodInterceptorFactory`.** It works out each invoker's validation groups once, when the invoker is built, rather than looking them up on every call. Replace `.interceptor(new JakartaValidationInterceptor(validator))` with `.interceptorFactory(new JakartaValidation(validator))`, and a `JakartaValidationInterceptor` bean with a `JakartaValidation` bean.
 - **`MethodValidator` / `MethodValidatorFactory` SPI removed from `methodical-core`.** Validation is no longer a first-class concern in the core module; it is now one of many `MethodInterceptor`s. Users who depended on `MethodValidator` directly must migrate to the interceptor SPI.
 - **`MethodInvokerFactory.create(...)` overloads replaced.** The `List<ParameterResolver<? super A>> extraResolvers` parameter is gone; every `create(...)` now takes a `Consumer<MethodInvokerConfig<A>>` customizer that registers resolvers and interceptors. Migrate `List.of(r1, r2)` call sites to `cfg -> cfg.resolver(r1).resolver(r2)`.
 - **`DefaultMethodInvokerFactory` is stateless.** Its two constructors (`DefaultMethodInvokerFactory(List<ParameterResolver<?>>)` and `DefaultMethodInvokerFactory(List<ParameterResolver<?>>, MethodValidatorFactory)`) have been removed in favor of a single no-arg constructor. Any resolver previously registered at factory construction must now be registered per-invoker via the customizer. The factory no longer holds any ambient state beyond the built-in `@Argument` fallback.
@@ -284,6 +299,7 @@ public class HeaderResolver implements ParameterResolver<HttpRequest> {
 
 ### Breaking changes
 
+- **`JakartaValidationInterceptor` is now `JakartaValidation`, a `MethodInterceptorFactory`.** It works out each invoker's validation groups once, when the invoker is built, rather than looking them up on every call. Replace `.interceptor(new JakartaValidationInterceptor(validator))` with `.interceptorFactory(new JakartaValidation(validator))`, and a `JakartaValidationInterceptor` bean with a `JakartaValidation` bean.
 - **`ParameterInfo` record signature changed** from `(Parameter, int, String name, Class<?> resolvedType, Type genericType)` to `(Parameter, int, String name, TypeRef<?> type)`. The `resolvedType()` and `genericType()` accessors are preserved as derived methods, but destructuring patterns or direct component-order calls will break.
 - **`@Argument` type mismatch now throws `ParameterResolutionException`** instead of `IllegalArgumentException`. Code catching `IllegalArgumentException` specifically must update.
 - **Factory fails fast at `create(...)` time** with `ParameterResolutionException` when no resolver matches a parameter. Previously the parameter was silently passed as `null` at invoke time.

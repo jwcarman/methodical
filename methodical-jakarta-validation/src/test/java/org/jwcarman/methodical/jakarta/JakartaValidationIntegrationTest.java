@@ -40,9 +40,11 @@ class JakartaValidationIntegrationTest {
 
   private MethodInvoker<String> buildInvoker() throws Exception {
     Validator validator = Validation.buildDefaultValidatorFactory().getValidator();
-    JakartaValidationInterceptor interceptor = new JakartaValidationInterceptor(validator);
+    JakartaValidation validation = new JakartaValidation(validator);
     Method m = Greeter.class.getDeclaredMethod("greet", String.class);
-    return MethodInvoker.builder(m, new Greeter(), String.class).interceptor(interceptor).build();
+    return MethodInvoker.builder(m, new Greeter(), String.class)
+        .interceptorFactory(validation)
+        .build();
   }
 
   @Test

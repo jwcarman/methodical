@@ -34,9 +34,17 @@ Methodical registers no interceptors of its own: every one is opt-in.
 | `resolvedParameters()` | the parameter values the resolvers produced, in declaration order |
 | `proceed()` | the result of the rest of the chain and the method call |
 
-Parameters are resolved before the first interceptor runs, so `resolvedParameters()` already
-holds the final values. It returns a fresh copy on every call: changing the array does not
-change what the method receives.
+Parameters are bound lazily: the resolvers run the first time an interceptor calls
+`resolvedParameters()`, or when the chain reaches the method. An interceptor that only reads
+`argument()` therefore runs before anything is bound, which is how
+[schema validation](json-schema.md#validating-arguments) checks the raw JSON. A binding failure,
+such as a `ParameterResolutionException`, is thrown from `resolvedParameters()` or `proceed()`,
+inside the chain, so the interceptors around it see it. With no interceptors, the parameters are
+bound up front as before.
+
+`resolvedParameters()` binds once per call and returns a fresh copy every time: changing the
+array does not change what the method receives. If binding fails, the next call tries again, so
+an interceptor that retries `proceed()` binds again too.
 
 ## Order
 
@@ -50,6 +58,38 @@ MethodInvoker.builder(method, target, Request.class)
     .interceptor(validation) // innermost, right around the method
     .build();
 ```
+
+## Interceptor factories
+
+An interceptor that prepares something for the method it wraps, such as a compiled schema or the
+validation groups it reads from annotations, should not work it out on every call, nor keep a map
+of methods. Register a `MethodInterceptorFactory` instead: `build()` calls it once, after binding
+the parameters, with a `BoundMethod` (the method, the target type and the bound parameters), and
+uses the interceptor it returns for that invoker.
+
+```java
+MethodInterceptorFactory<Object> timing = bound -> {
+  String name = bound.method().getName();          // worked out once, at build time
+  return invocation -> {
+    long start = System.nanoTime();
+    try {
+      return invocation.proceed();
+    } finally {
+      metrics.record(name, System.nanoTime() - start);
+    }
+  };
+};
+
+MethodInvoker.builder(method, target, JsonNode.class)
+    .resolver(json)
+    .interceptorFactory(timing)
+    .build();
+```
+
+A factory holds no state of any one invoker, so one instance can serve any number of builders,
+and the interceptor it returns can keep what it prepared in final fields. Factories and plain
+interceptors share one order: the first registered is the outermost. A plain interceptor is
+simply a factory that always returns the same instance.
 
 ## Calling `proceed()`
 
