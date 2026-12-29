@@ -76,7 +76,7 @@ class SchemaValidationTest {
   private final Bookings bookings = new Bookings();
 
   private MethodInvoker<JsonNode> invoker(
-      String name, Class<?>[] types, SchemaValidation interceptor) throws Exception {
+      String name, Class<?>[] types, SchemaValidation<JsonNode> interceptor) throws Exception {
     Method method = Bookings.class.getMethod(name, types);
     return MethodInvoker.builder(method, bookings, JsonNode.class)
         .resolver(requestIds)
@@ -87,10 +87,10 @@ class SchemaValidationTest {
   }
 
   private MethodInvoker<JsonNode> book() throws Exception {
-    return book(new SchemaValidation(schemas, json));
+    return book(SchemaValidation.of(schemas, json));
   }
 
-  private MethodInvoker<JsonNode> book(SchemaValidation interceptor) throws Exception {
+  private MethodInvoker<JsonNode> book(SchemaValidation<JsonNode> interceptor) throws Exception {
     return invoker(
         "book", new Class<?>[] {Guest.class, int.class, String.class, String.class}, interceptor);
   }
@@ -198,7 +198,7 @@ class SchemaValidationTest {
   @Test
   void a_positional_root_violation_keeps_its_pointer() throws Exception {
     MethodInvoker<JsonNode> invoker =
-        invoker("tag", new Class<?>[] {List.class}, new SchemaValidation(schemas, json));
+        invoker("tag", new Class<?>[] {List.class}, SchemaValidation.of(schemas, json));
     ArrayNode tags = mapper.createArrayNode();
     for (int i = 0; i <= CompiledSchema.MAX_ERRORS; i++) {
       tags.add(i);
@@ -217,7 +217,7 @@ class SchemaValidationTest {
             .nameResolver(parameter -> Optional.of("a/b~c"))
             .resolver(json)
             .requireValues()
-            .interceptorFactory(new SchemaValidation(schemas, json))
+            .interceptorFactory(SchemaValidation.of(schemas, json))
             .build();
 
     assertThat(pointers(invoker, tree("[]"))).containsExactly("/0");
@@ -229,7 +229,7 @@ class SchemaValidationTest {
     AtomicInteger applied = new AtomicInteger();
     MethodSchemas counting =
         MethodSchemas.builder(mapper).annotations(counting(applied, null)).build();
-    SchemaValidation interceptor = new SchemaValidation(counting, json);
+    SchemaValidation<JsonNode> interceptor = SchemaValidation.of(counting, json);
     MethodInvoker<JsonNode> booking = book(interceptor);
     MethodInvoker<JsonNode> code = invoker("code", new Class<?>[] {String.class}, interceptor);
     assertThat(applied).hasValue(4);
@@ -247,7 +247,7 @@ class SchemaValidationTest {
   void a_schema_the_validator_rejects_fails_the_build_naming_the_method() {
     MethodSchemas broken =
         MethodSchemas.builder(mapper).annotations(counting(new AtomicInteger(), "[a-")).build();
-    SchemaValidation validation = new SchemaValidation(broken, json);
+    SchemaValidation<JsonNode> validation = SchemaValidation.of(broken, json);
     Class<?>[] types = {String.class};
 
     assertThatThrownBy(() -> invoker("code", types, validation))
@@ -258,7 +258,7 @@ class SchemaValidationTest {
 
   @Test
   void the_factory_and_each_bound_interceptor_say_what_they_do() throws Exception {
-    SchemaValidation validation = new SchemaValidation(schemas, json);
+    SchemaValidation<JsonNode> validation = SchemaValidation.of(schemas, json);
     MethodInvoker<JsonNode> invoker = book(validation);
 
     assertThat(validation)
@@ -267,14 +267,85 @@ class SchemaValidationTest {
         .containsExactly("Validates the JSON argument of Bookings.book against its JSON Schema");
   }
 
+  /** An argument that carries the JSON among other things, as a framework's request does. */
+  public record Call(String requestId, JsonNode arguments) {}
+
+  /** Binds from the JSON a call carries, as a framework wraps a JSON resolver. */
+  private final ParameterResolver<Call> arguments =
+      info -> json.bind(info).map(binding -> call -> binding.resolve(call.arguments()));
+
+  private MethodInvoker<Call> carried(SchemaValidation<Call> validation) throws Exception {
+    Method code = Bookings.class.getMethod("code", String.class);
+    return MethodInvoker.builder(code, bookings, Call.class)
+        .resolver(arguments)
+        .requireValues()
+        .interceptorFactory(validation)
+        .build();
+  }
+
+  @Test
+  void validates_the_json_an_argument_carries() throws Exception {
+    MethodInvoker<Call> invoker = carried(SchemaValidation.of(schemas, arguments, Call::arguments));
+
+    assertThat(invoker.invoke(new Call("req-1", tree("{\"code\": \"x\"}")))).isEqualTo("x");
+    assertThatThrownBy(() -> invoker.invoke(new Call("req-1", tree("{\"code\": 7}"))))
+        .isInstanceOfSatisfying(
+            SchemaViolationException.class,
+            e ->
+                assertThat(e.violations())
+                    .extracting(SchemaViolation::pointer)
+                    .containsExactly("/code"));
+    assertThatThrownBy(() -> invoker.invoke(new Call("req-1", tree("[]"))))
+        .isInstanceOfSatisfying(
+            SchemaViolationException.class,
+            e ->
+                assertThat(e.violations())
+                    .extracting(SchemaViolation::pointer)
+                    .containsExactly("/0"));
+  }
+
+  @Test
+  void a_null_argument_or_json_has_no_values() throws Exception {
+    MethodInvoker<Call> invoker = carried(SchemaValidation.of(schemas, arguments, Call::arguments));
+
+    assertThatThrownBy(() -> invoker.invoke(null))
+        .isInstanceOfSatisfying(
+            SchemaViolationException.class,
+            e ->
+                assertThat(e.violations())
+                    .extracting(SchemaViolation::message)
+                    .containsExactly("required property 'code' not found"));
+    assertThatThrownBy(() -> invoker.invoke(new Call("req-1", null)))
+        .isInstanceOfSatisfying(
+            SchemaViolationException.class,
+            e ->
+                assertThat(e.violations())
+                    .extracting(SchemaViolation::message)
+                    .containsExactly("required property 'code' not found"));
+  }
+
+  @Test
+  void the_exception_names_the_method_that_threw() throws Exception {
+    MethodInvoker<JsonNode> invoker =
+        invoker("code", new Class<?>[] {String.class}, SchemaValidation.of(schemas, json));
+
+    assertThatThrownBy(() -> invoker.invoke(tree("{}")))
+        .isInstanceOfSatisfying(
+            SchemaViolationException.class,
+            e -> assertThat(e.method()).isEqualTo(invoker.method()));
+  }
+
   @Test
   void requires_schemas_and_a_resolver() {
-    assertThatThrownBy(() -> new SchemaValidation(null, json))
+    assertThatThrownBy(() -> SchemaValidation.of(null, json))
         .isInstanceOf(NullPointerException.class)
         .hasMessage("schemas");
-    assertThatThrownBy(() -> new SchemaValidation(schemas, null))
+    assertThatThrownBy(() -> SchemaValidation.of(schemas, null))
         .isInstanceOf(NullPointerException.class)
         .hasMessage("boundBy");
+    assertThatThrownBy(() -> SchemaValidation.<Call>of(schemas, json, null))
+        .isInstanceOf(NullPointerException.class)
+        .hasMessage("json");
   }
 
   /** Counts the parameters it is applied to; writes {@code pattern} on each when given. */

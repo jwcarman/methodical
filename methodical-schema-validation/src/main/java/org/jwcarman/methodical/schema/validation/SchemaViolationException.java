@@ -41,6 +41,7 @@ public class SchemaViolationException extends MethodicalException {
 
   private static final String CUT = "...";
 
+  private final transient Method method;
   private final transient List<SchemaViolation> violations;
 
   /**
@@ -51,7 +52,16 @@ public class SchemaViolationException extends MethodicalException {
    */
   public SchemaViolationException(Method method, List<SchemaViolation> violations) {
     super(message(method, violations));
+    this.method = method;
     this.violations = List.copyOf(violations);
+  }
+
+  /**
+   * The method whose argument broke its schema: which invoker threw, when one method calls another
+   * through a validating invoker.
+   */
+  public Method method() {
+    return method;
   }
 
   /** Every violation, in the order the validator found them. */

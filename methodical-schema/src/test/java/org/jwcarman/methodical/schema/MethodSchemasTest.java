@@ -486,6 +486,13 @@ class MethodSchemasTest {
   public record Pair(Point left, Point right) {}
 
   @Test
+  void keeps_the_mapper_it_was_built_with() {
+    JsonMapper own = JsonMapper.builder().build();
+
+    assertThat(MethodSchemas.create(own).mapper()).isSameAs(own);
+  }
+
+  @Test
   void the_builder_rejects_nulls() {
     assertThatThrownBy(() -> MethodSchemas.create(null))
         .isInstanceOf(NullPointerException.class)

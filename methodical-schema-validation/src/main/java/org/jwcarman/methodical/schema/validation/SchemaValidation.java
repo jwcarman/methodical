@@ -20,6 +20,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Function;
 import org.jwcarman.methodical.BoundMethod;
 import org.jwcarman.methodical.BoundParameter;
 import org.jwcarman.methodical.MethodInterceptor;
@@ -43,27 +44,65 @@ import tools.jackson.databind.node.ObjectNode;
  * MethodSchemas#parameters(List, ParameterResolver)}, the schema the method advertises) and
  * compiles it, so a schema the validator rejects fails the build. Each call then only validates.
  *
- * <p>The argument is read the way the JSON resolvers read it: an object by parameter name, an array
- * by parameter position (its violations then point at positions, such as {@code /1}), and a {@code
- * null} argument as one with no values. The validator never fetches a remote {@code $ref}, asserts
- * {@code format}, and bounds the work a hostile argument can cause.
+ * <p>The JSON is read the way the JSON resolvers read it: an object by parameter name, an array by
+ * parameter position (its violations then point at positions, such as {@code /1}), and {@code null}
+ * as no values. The validator never fetches a remote {@code $ref}, asserts {@code format}, and
+ * bounds the work a hostile argument can cause.
+ *
+ * <p>An invoker whose argument is the JSON itself uses {@link #of(MethodSchemas,
+ * ParameterResolver)}. One whose argument carries the JSON among other things (a request and its
+ * JSON body, say) uses {@link #of(MethodSchemas, ParameterResolver, Function)}, which reads the
+ * JSON out of each argument.
  *
  * <p>An instance holds no state of any invoker, so it may be shared by any number of builders.
+ *
+ * @param <A> the invokers' argument type
  */
-public final class SchemaValidation implements MethodInterceptorFactory<JsonNode> {
+public final class SchemaValidation<A> implements MethodInterceptorFactory<A> {
 
   private final MethodSchemas schemas;
   private final ParameterResolver<?> boundBy;
+  private final Function<? super A, ? extends JsonNode> json;
+
+  private SchemaValidation(
+      MethodSchemas schemas,
+      ParameterResolver<?> boundBy,
+      Function<? super A, ? extends JsonNode> json) {
+    this.schemas = Objects.requireNonNull(schemas, "schemas");
+    this.boundBy = Objects.requireNonNull(boundBy, "boundBy");
+    this.json = Objects.requireNonNull(json, "json");
+  }
 
   /**
-   * Creates a factory validating the parameters {@code boundBy} claims.
+   * Creates a factory for invokers whose argument is the JSON, validating the parameters {@code
+   * boundBy} claims.
    *
    * @param schemas generates the schemas, with the annotation libraries to read
    * @param boundBy the JSON resolver whose parameters the argument supplies
+   * @return the factory
    */
-  public SchemaValidation(MethodSchemas schemas, ParameterResolver<?> boundBy) {
-    this.schemas = Objects.requireNonNull(schemas, "schemas");
-    this.boundBy = Objects.requireNonNull(boundBy, "boundBy");
+  public static SchemaValidation<JsonNode> of(MethodSchemas schemas, ParameterResolver<?> boundBy) {
+    return new SchemaValidation<>(schemas, boundBy, Function.identity());
+  }
+
+  /**
+   * Creates a factory for invokers whose argument carries the JSON, validating the parameters
+   * {@code boundBy} claims against the JSON {@code json} reads from each argument.
+   *
+   * @param schemas generates the schemas, with the annotation libraries to read
+   * @param boundBy the resolver registered on the invoker that binds parameters from the JSON (the
+   *     wrapper, when the invoker's resolver wraps a JSON resolver); only the parameters it claims
+   *     are in the schema
+   * @param json reads the JSON out of an argument; it may return {@code null} for no values, and is
+   *     not called for a {@code null} argument
+   * @param <A> the invokers' argument type
+   * @return the factory
+   */
+  public static <A> SchemaValidation<A> of(
+      MethodSchemas schemas,
+      ParameterResolver<?> boundBy,
+      Function<? super A, ? extends JsonNode> json) {
+    return new SchemaValidation<>(schemas, boundBy, json);
   }
 
   /**
@@ -73,7 +112,7 @@ public final class SchemaValidation implements MethodInterceptorFactory<JsonNode
    *     {@code pattern} the JDK cannot compile, say)
    */
   @Override
-  public MethodInterceptor<JsonNode> create(BoundMethod method) {
+  public MethodInterceptor<A> create(BoundMethod method) {
     String name =
         method.method().getDeclaringClass().getSimpleName() + "." + method.method().getName();
     CompiledSchema compiled;
@@ -89,7 +128,7 @@ public final class SchemaValidation implements MethodInterceptorFactory<JsonNode
     for (BoundParameter parameter : method.parameters()) {
       positions.put(parameter.info().name(), parameter.info().index());
     }
-    return new Validating(method.method(), name, compiled, Map.copyOf(positions));
+    return new Validating<>(method.method(), name, compiled, Map.copyOf(positions), json);
   }
 
   @Override
@@ -98,23 +137,31 @@ public final class SchemaValidation implements MethodInterceptorFactory<JsonNode
   }
 
   /** The interceptor of one invoker: its compiled schema and parameter positions. */
-  private static final class Validating implements MethodInterceptor<JsonNode> {
+  private static final class Validating<A> implements MethodInterceptor<A> {
 
     private final Method method;
     private final String name;
     private final CompiledSchema schema;
     private final Map<String, Integer> positions;
+    private final Function<? super A, ? extends JsonNode> json;
 
-    Validating(Method method, String name, CompiledSchema schema, Map<String, Integer> positions) {
+    Validating(
+        Method method,
+        String name,
+        CompiledSchema schema,
+        Map<String, Integer> positions,
+        Function<? super A, ? extends JsonNode> json) {
       this.method = method;
       this.name = name;
       this.schema = schema;
       this.positions = positions;
+      this.json = json;
     }
 
     @Override
-    public Object intercept(MethodInvocation<? extends JsonNode> invocation) {
-      List<SchemaViolation> violations = validate(invocation.argument());
+    public Object intercept(MethodInvocation<? extends A> invocation) {
+      A argument = invocation.argument();
+      List<SchemaViolation> violations = validate(argument == null ? null : json.apply(argument));
       if (!violations.isEmpty()) {
         throw new SchemaViolationException(method, violations);
       }

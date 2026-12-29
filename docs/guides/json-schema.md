@@ -218,10 +218,35 @@ MethodInvoker<JsonNode> invoker =
         .resolver(requestIds)
         .resolver(json)
         .requireValues()
-        .interceptorFactory(new SchemaValidation(schemas, json)) // first
+        .interceptorFactory(SchemaValidation.of(schemas, json)) // first
         .interceptorFactory(new JakartaValidation(validator))
         .build();
 ```
+
+### An argument that carries the JSON
+
+A framework often passes its methods one argument holding the JSON and more besides: a request
+and its body, a tool call and its arguments. Its invoker's argument type is then its own, and
+its resolver wraps a JSON resolver. Give `SchemaValidation` a function that reads the JSON out
+of the argument, and the wrapping resolver as `boundBy`, since the schema describes the
+parameters that resolver claims:
+
+```java
+record ToolCall(String requestId, JsonNode arguments) {}
+
+ParameterResolver<ToolCall> fromArguments =
+    info -> json.bind(info).map(binding -> call -> binding.resolve(call.arguments()));
+
+MethodInvoker<ToolCall> invoker =
+    MethodInvoker.builder(method, target, ToolCall.class)
+        .resolver(fromArguments)
+        .interceptorFactory(SchemaValidation.of(schemas, fromArguments, ToolCall::arguments))
+        .build();
+```
+
+The function is not called for a `null` argument, and a `null` it returns means no values.
+
+### Violations
 
 An argument that breaks the schema fails with `SchemaViolationException`, before the JSON resolver
 runs. `violations()` lists every violation, each a JSON Pointer to the offending value and a
@@ -237,9 +262,12 @@ So a caller hears what is wrong with its JSON, rather than how Jackson failed to
 schema you publish is the one you enforce, `@Schema` keywords and the constraints on fields
 included.
 
-- **The argument is read as the JSON resolvers read it.** An object is read by parameter name. An
+- **The JSON is read as the JSON resolvers read it.** An object is read by parameter name. An
   array is read by position, and its violations point at positions (`/1`). A `null` argument has
   no values, so it fails only on required parameters.
+- **`violations()` names the offending values, `method()` the method** whose argument broke its
+  schema, so a method that calls another through a validating invoker can tell that invoker's
+  violations from its own.
 - **Each invoker's schema is generated and compiled when it is built**, so a schema the validator
   rejects (a `pattern` the JDK cannot compile, say) fails `build()`, and a call only validates.
   One `SchemaValidation` can serve any number of builders.
