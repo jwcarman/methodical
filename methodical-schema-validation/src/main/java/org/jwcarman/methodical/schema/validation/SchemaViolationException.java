@@ -15,6 +15,7 @@
  */
 package org.jwcarman.methodical.schema.validation;
 
+import java.io.Serial;
 import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Objects;
@@ -29,6 +30,8 @@ import org.jwcarman.methodical.MethodicalException;
  * {@value #MAX_LINES} lines are listed. {@link #violations()} has them all.
  */
 public class SchemaViolationException extends MethodicalException {
+
+  @Serial private static final long serialVersionUID = 1L;
 
   /** The most violations the message lists. */
   public static final int MAX_LINES = 20;

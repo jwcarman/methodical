@@ -15,8 +15,13 @@
  */
 package org.jwcarman.methodical;
 
+import java.io.Serial;
+
 /** Thrown when a parameter resolver fails to resolve or deserialize a parameter value. */
 public class ParameterResolutionException extends MethodicalException {
+
+  @Serial private static final long serialVersionUID = 1L;
+
   public ParameterResolutionException(String message) {
     super(message);
   }
