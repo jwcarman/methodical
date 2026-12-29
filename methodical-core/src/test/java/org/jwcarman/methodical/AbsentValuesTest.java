@@ -83,7 +83,7 @@ class AbsentValuesTest {
     var invoker = invoker("quantity", int.class);
     assertThatThrownBy(() -> invoker.invoke(Map.of()))
         .isInstanceOf(ParameterResolutionException.class)
-        .hasMessage("No value for primitive parameter \"qty\" (type int)");
+        .hasMessage("No value for argument 'qty'");
   }
 
   @Test
@@ -91,7 +91,7 @@ class AbsentValuesTest {
     var invoker = invoker("flag", boolean.class);
     assertThatThrownBy(() -> invoker.invoke(Map.of()))
         .isInstanceOf(ParameterResolutionException.class)
-        .hasMessageContaining("\"enabled\"");
+        .hasMessageContaining("'enabled'");
   }
 
   @Test

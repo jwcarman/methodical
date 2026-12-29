@@ -49,7 +49,7 @@ only those prepared bindings and the reflective call: no annotation lookups, no 
 resolution, no reader construction per call.
 
 **Misconfiguration fails at build time.** If no resolver can supply a parameter, `build()`
-throws a `ParameterResolutionException` that names the parameter, its type and every
+throws a `MethodConfigurationException` that names the parameter, its type and every
 resolver it tried. You find out when the invoker is built, not on the first request.
 
 **Generics are real.** Argument and parameter types are carried as

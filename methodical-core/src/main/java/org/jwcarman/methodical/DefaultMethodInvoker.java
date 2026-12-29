@@ -95,6 +95,12 @@ class DefaultMethodInvoker<A> implements MethodInvoker<A> {
       return method.invoke(target, parameters);
     } catch (InvocationTargetException e) {
       Throwable cause = e.getCause();
+      if (cause instanceof MethodicalException nested) {
+        // Only another invoker throws these from inside a method body. Passed through, the
+        // caller would take a nested binding failure for one of this invoker's own.
+        throw new MethodInvocationException(
+            "Method invocation failed: " + nested.getMessage(), nested);
+      }
       if (cause instanceof RuntimeException re) {
         throw re;
       }
@@ -107,7 +113,12 @@ class DefaultMethodInvoker<A> implements MethodInvoker<A> {
   private Object[] resolveArguments(A argument) {
     Object[] args = new Object[bindings.size()];
     for (int i = 0; i < bindings.size(); i++) {
-      args[i] = bindings.get(i).resolve(argument);
+      try {
+        args[i] = bindings.get(i).resolve(argument);
+      } catch (ParameterResolutionException e) {
+        BoundParameter parameter = parameters.get(i);
+        throw e.at(method, parameter.info(), parameter.resolver());
+      }
     }
     return args;
   }

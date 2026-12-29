@@ -10,7 +10,7 @@ change between minor versions. The rules an agent needs:
 
 - Build once, invoke many: `MethodInvoker.builder(method, target, JsonNode.class)
   .resolver(new Jackson3ParameterResolver(mapper)).build()`. `build()` does the reflection and
-  fails fast with `ParameterResolutionException` if a parameter has no resolver. An invoker is
+  fails fast with `MethodConfigurationException` if a parameter has no resolver. An invoker is
   thread-safe; keep it.
 - The JSON modules declare their JSON library `provided`: the application adds
   `jackson-databind` (or Gson) itself.
@@ -36,10 +36,17 @@ change between minor versions. The rules an agent needs:
   `parameters(invoker, resolver)` returns the object schema of the parameters that resolver
   binds; `returns(invoker)` the return type's schema, empty for `void`.
 - Errors: Methodical's own are unchecked and extend `MethodicalException`:
-  `ParameterResolutionException` (a parameter could not be supplied),
-  `MethodInvocationException` (the method threw a checked exception or an `Error`, which is
-  the cause, or the call was refused) and `SchemaViolationException`. Runtime exceptions from
-  the method or from interceptors pass through unwrapped.
+  `MethodConfigurationException` (thrown by `build()`: the code is wrong),
+  `ParameterResolutionException` (thrown by `invoke`: `reason()` is `MISSING`, `NULL` or
+  `INVALID`; `getMessage()` is safe to send to the caller; `resolver()` is the registered
+  instance, so `e.resolver().orElse(null) == json` means the caller sent bad input),
+  `MethodInvocationException` (the method threw a checked exception, an `Error` or a
+  `MethodicalException` such as another invoker's failure, which is the cause, or the call was
+  refused) and `SchemaViolationException`. Other runtime exceptions from the method, and
+  everything from interceptors, pass through unwrapped.
+- A custom resolver's binding returns `null` for "not sent", `ParameterResolver.Binding.NULL`
+  for "sent as null", and throws `new ParameterResolutionException(Reason.INVALID, expected,
+  cause)` for an unreadable value; no message, Methodical writes it.
 
 ## Guides
 

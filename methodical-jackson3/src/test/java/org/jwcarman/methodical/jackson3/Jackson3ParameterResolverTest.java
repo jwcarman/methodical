@@ -37,6 +37,7 @@ import org.jwcarman.methodical.MethodInvoker;
 import org.jwcarman.methodical.Named;
 import org.jwcarman.methodical.ParameterInfo;
 import org.jwcarman.methodical.ParameterResolutionException;
+import org.jwcarman.methodical.ParameterResolver;
 import org.jwcarman.specular.TypeRef;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -74,7 +75,6 @@ class Jackson3ParameterResolverTest {
     return Stream.of(
         Arguments.of("null params", null, "name", 0),
         Arguments.of("missing key", m.readTree("{\"other\": \"value\"}"), "name", 0),
-        Arguments.of("null node value", m.readTree("{\"name\": null}"), "name", 0),
         Arguments.of("array out of bounds", m.readTree("[\"Alice\"]"), "name", 5),
         Arguments.of("JsonNull params", m.readTree("null"), "name", 0));
   }
@@ -97,12 +97,12 @@ class Jackson3ParameterResolverTest {
   }
 
   @Test
-  void shouldReturnNullForExplicitJsonNullEvenForPrimitiveParameter() throws Exception {
+  void shouldReturnSentNullForExplicitJsonNullEvenForPrimitiveParameter() throws Exception {
     // Without the isNull() check, Jackson would coerce null to 0 for an int parameter.
     ParameterInfo info = paramInfo("value", 0, int.class);
     JsonNode params = mapper.readTree("{\"value\": null}");
     Object result = resolver.bind(info).orElseThrow().resolve(params);
-    assertThat(result).isNull();
+    assertThat(result).isSameAs(ParameterResolver.Binding.NULL);
   }
 
   @Test
@@ -120,13 +120,15 @@ class Jackson3ParameterResolverTest {
   }
 
   @Test
-  void shouldThrowMethodInvocationExceptionOnDeserializationError() throws Exception {
+  void shouldThrowInvalidOnDeserializationError() throws Exception {
     ParameterInfo info = paramInfo("value", 0, int.class);
     JsonNode params = mapper.readTree("{\"value\": \"not a number\"}");
     var binding = resolver.bind(info).orElseThrow();
     assertThatThrownBy(() -> binding.resolve(params))
         .isInstanceOf(ParameterResolutionException.class)
-        .hasMessageContaining("Unable to deserialize parameter");
+        .hasMessage("Invalid value for argument: expected integer")
+        .extracting(e -> ((ParameterResolutionException) e).reason())
+        .isEqualTo(ParameterResolutionException.Reason.INVALID);
   }
 
   private ParameterInfo paramInfo(String paramName, int index, Class<?> type) throws Exception {
@@ -182,7 +184,7 @@ class Jackson3ParameterResolverTest {
       JsonNode empty = mapper.readTree("{}");
       assertThatThrownBy(() -> invoker.invoke(empty))
           .isInstanceOf(ParameterResolutionException.class)
-          .hasMessage("No value for primitive parameter \"qty\" (type int)");
+          .hasMessage("No value for argument 'qty'");
     }
 
     @Test
@@ -190,7 +192,8 @@ class Jackson3ParameterResolverTest {
       var invoker = invoker("quantity", int.class);
       JsonNode nullQty = mapper.readTree("{\"qty\": null}");
       assertThatThrownBy(() -> invoker.invoke(nullQty))
-          .isInstanceOf(ParameterResolutionException.class);
+          .isInstanceOf(ParameterResolutionException.class)
+          .hasMessage("Argument 'qty' requires a value");
     }
 
     @Test

@@ -215,7 +215,7 @@ class MethodSchemasTest {
       JsonNode missingLocation = mapper.readTree("{\"days\":3}");
       assertThatThrownBy(() -> invoker.invoke(missingLocation))
           .isInstanceOf(ParameterResolutionException.class)
-          .hasMessageContaining("\"location\"");
+          .hasMessage("No value for argument 'location'");
     }
 
     @Test

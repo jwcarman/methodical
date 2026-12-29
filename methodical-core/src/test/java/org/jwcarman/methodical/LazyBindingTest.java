@@ -48,7 +48,7 @@ class LazyBindingTest {
         calls.incrementAndGet();
         if (failuresLeft > 0) {
           failuresLeft--;
-          throw new ParameterResolutionException("cannot bind " + argument);
+          throw new ParameterResolutionException(ParameterResolutionException.Reason.INVALID);
         }
         return argument;
       });
@@ -113,7 +113,7 @@ class LazyBindingTest {
           }
         });
 
-    assertThat(invoker.invoke("hi")).isEqualTo("caught: cannot bind hi");
+    assertThat(invoker.invoke("hi")).isEqualTo("caught: Invalid value for argument 'text'");
   }
 
   @Test
@@ -141,6 +141,6 @@ class LazyBindingTest {
 
     assertThatThrownBy(() -> invoker.invoke("hi"))
         .isInstanceOf(ParameterResolutionException.class)
-        .hasMessage("cannot bind hi");
+        .hasMessage("Invalid value for argument 'text'");
   }
 }

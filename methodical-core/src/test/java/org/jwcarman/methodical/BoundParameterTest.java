@@ -217,7 +217,7 @@ class BoundParameterTest {
       Map<String, Object> empty = Map.of();
       assertThatThrownBy(() -> invoker.invoke(empty))
           .isInstanceOf(ParameterResolutionException.class)
-          .hasMessage("No value for required parameter \"text\" (type java.lang.String)");
+          .hasMessage("No value for argument 'text'");
     }
 
     @Test

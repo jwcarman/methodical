@@ -20,6 +20,7 @@ import org.jwcarman.methodical.ParameterInfo;
 import org.jwcarman.methodical.ParameterResolutionException;
 import org.jwcarman.methodical.ParameterResolver;
 import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JavaType;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.ObjectReader;
@@ -41,23 +42,34 @@ public class Jackson3ParameterResolver implements ParameterResolver<JsonNode> {
   public Optional<Binding<JsonNode>> bind(ParameterInfo info) {
     final String name = info.name();
     final int index = info.index();
-    final ObjectReader reader = mapper.readerFor(mapper.constructType(info.genericType()));
-    return Optional.of(params -> resolve(params, name, index, reader));
+    final JavaType type = mapper.constructType(info.genericType());
+    final ObjectReader reader = mapper.readerFor(type);
+    final String expected = JsonTypes.of(mapper, type);
+    return Optional.of(params -> resolve(params, name, index, reader, expected));
   }
 
-  private Object resolve(JsonNode params, String name, int index, ObjectReader reader) {
+  /**
+   * The parameter's value: {@code null} when none was sent, {@link Binding#NULL} when the value
+   * sent is JSON {@code null} or reads as {@code null} (an empty string for a date, say).
+   */
+  private Object resolve(
+      JsonNode params, String name, int index, ObjectReader reader, String expected) {
     if (params == null || params.isNull()) {
       return null;
     }
     JsonNode node = extractNode(params, name, index);
-    if (node == null || node.isNull()) {
+    if (node == null) {
       return null;
     }
+    if (node.isNull()) {
+      return Binding.NULL;
+    }
     try {
-      return reader.readValue(mapper.treeAsTokens(node));
+      Object value = reader.readValue(mapper.treeAsTokens(node));
+      return value == null ? Binding.NULL : value;
     } catch (JacksonException e) {
       throw new ParameterResolutionException(
-          String.format("Unable to deserialize parameter \"%s\": %s", name, e.getMessage()), e);
+          ParameterResolutionException.Reason.INVALID, JsonTypes.expected(expected, node), e);
     }
   }
 

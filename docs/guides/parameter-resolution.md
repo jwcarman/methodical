@@ -27,7 +27,7 @@ For each parameter, `build()` first asks one built-in resolver, for
 `@Argument`, it then asks your resolvers in the order you registered them. The first one
 whose `bind` returns a binding wins, and the rest are not asked.
 
-If nothing binds a parameter, `build()` throws a `ParameterResolutionException`. Its message
+If nothing binds a parameter, `build()` throws a `MethodConfigurationException`. Its message
 names the parameter, its type, the method, the argument type and every resolver it tried, and
 suggests `@Argument` or a matching resolver. An invoker that builds can always supply every
 parameter.
@@ -86,7 +86,7 @@ public String process(@Argument Map<String, Object> raw) { ... }
 ```
 
 The built-in resolver checks at build time that the parameter's type can accept the argument
-type, and throws `ParameterResolutionException` if it cannot. The check is generic-aware, so
+type, and throws `MethodConfigurationException` if it cannot. The check is generic-aware, so
 `@Argument Map<String, String> raw` is rejected when the argument type is
 `Map<String, Object>`.
 
@@ -167,18 +167,23 @@ sees the result as `ParameterInfo.name()`, so the JSON resolvers need no changes
 
 ## Missing values
 
-When a resolver produces `null` for a parameter, methodical checks the parameter's type
-before calling the method:
+When a resolver produces `null` for a parameter, or `Binding.NULL` (a value was sent, and it
+binds to `null`), methodical checks the parameter's type before calling the method:
 
 | Parameter type | Receives |
 |---|---|
 | `Optional<T>` | `Optional.empty()` |
 | `OptionalInt`, `OptionalLong`, `OptionalDouble` | the matching empty value |
-| a primitive, such as `int` or `boolean` | nothing: the call fails with `ParameterResolutionException`, for example `No value for primitive parameter "qty" (type int)` |
+| a primitive, such as `int` or `boolean` | nothing: the call fails with `ParameterResolutionException`, for example `No value for argument 'qty'` |
 | anything else | `null`, or a `ParameterResolutionException` with [`requireValues()`](#required-values) |
 
 This applies to every resolver, including your own, so a resolver can return `null` for
 "no value" without knowing the parameter's type.
+
+A failure's reason tells the two apart: `MISSING` when the resolver produced `null`, and
+`NULL` when it produced `Binding.NULL`. The JSON resolvers return `Binding.NULL` for JSON
+`null`, and for a value that reads as `null`, such as `""` for a `LocalDateTime`. So a caller
+who sent `""` hears `Argument 'when' requires a value`, not that the argument is missing.
 
 !!! warning "Before 0.15.0"
     Up to 0.14.0 a resolver's `null` reached the method unchanged. An `Optional` parameter
@@ -199,8 +204,7 @@ MethodInvoker<JsonNode> invoker =
 ```
 
 A missing value then fails before the method is called, with a
-`ParameterResolutionException` naming the parameter:
-`No value for required parameter "city" (type java.lang.String)`.
+`ParameterResolutionException` naming the parameter: `No value for argument 'city'`.
 
 A parameter opts out by being an `Optional` (it receives the empty value), or by carrying a
 known `@Nullable` as a declaration or type-use annotation: JSpecify's, Jakarta's

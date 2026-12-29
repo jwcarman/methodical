@@ -33,6 +33,13 @@ public interface MethodInvoker<A> {
   /**
    * Resolves parameter values from {@code argument} and invokes the underlying method, returning
    * the method's return value (or {@code null} for {@code void} returns).
+   *
+   * @param argument the argument the parameters are resolved from
+   * @return the method's return value
+   * @throws ParameterResolutionException when one of this invoker's parameters cannot be resolved
+   * @throws MethodInvocationException when the method throws a checked exception, or a {@link
+   *     MethodicalException} (another invoker's failure, say), which it wraps; any other unchecked
+   *     exception the method throws passes through unchanged
    */
   Object invoke(A argument);
 
@@ -154,7 +161,9 @@ public interface MethodInvoker<A> {
     /**
      * Makes a value required for every parameter of reference type that is not marked as nullable.
      * When such a parameter's resolver produces {@code null}, the invocation fails with a {@link
-     * ParameterResolutionException} naming the parameter, before the method is called.
+     * ParameterResolutionException} naming the parameter, before the method is called: its reason
+     * is {@link ParameterResolutionException.Reason#MISSING MISSING}, or {@link
+     * ParameterResolutionException.Reason#NULL NULL} when the value sent binds to {@code null}.
      *
      * <p>A parameter is nullable when it carries a known {@code @Nullable} (JSpecify's, Jakarta's,
      * JSR-305's, Spring's, JetBrains', the Checker Framework's, AndroidX's or SpotBugs'), as a
@@ -167,7 +176,13 @@ public interface MethodInvoker<A> {
      */
     Builder<A> requireValues();
 
-    /** Builds the {@link MethodInvoker}. Each call produces an independent invoker. */
+    /**
+     * Builds the {@link MethodInvoker}. Each call produces an independent invoker.
+     *
+     * @return the invoker
+     * @throws MethodConfigurationException when a parameter cannot be bound or an interceptor
+     *     factory cannot set itself up for the method
+     */
     MethodInvoker<A> build();
   }
 }

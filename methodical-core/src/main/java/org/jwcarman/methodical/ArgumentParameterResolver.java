@@ -38,7 +38,8 @@ final class ArgumentParameterResolver<A> implements ParameterResolver<A> {
       return Optional.empty();
     }
     if (!info.accepts(argumentType)) {
-      throw new ParameterResolutionException(
+      throw new MethodConfigurationException(
+          info,
           String.format(
               "@Argument parameter \"%s\" (type %s) is not assignable from argument type %s",
               info.name(), info.genericType().getTypeName(), argumentType.type().getTypeName()));

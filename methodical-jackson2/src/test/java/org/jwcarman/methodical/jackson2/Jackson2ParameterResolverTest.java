@@ -35,6 +35,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.jwcarman.methodical.ParameterInfo;
 import org.jwcarman.methodical.ParameterResolutionException;
+import org.jwcarman.methodical.ParameterResolver;
 import org.jwcarman.specular.TypeRef;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
@@ -70,7 +71,6 @@ class Jackson2ParameterResolverTest {
     return Stream.of(
         Arguments.of("null params", null, "name", 0),
         Arguments.of("missing key", m.readTree("{\"other\": \"value\"}"), "name", 0),
-        Arguments.of("null node value", m.readTree("{\"name\": null}"), "name", 0),
         Arguments.of("array out of bounds", m.readTree("[\"Alice\"]"), "name", 5),
         Arguments.of("JsonNull params", m.readTree("null"), "name", 0));
   }
@@ -93,12 +93,12 @@ class Jackson2ParameterResolverTest {
   }
 
   @Test
-  void shouldReturnNullForExplicitJsonNullEvenForPrimitiveParameter() throws Exception {
+  void shouldReturnSentNullForExplicitJsonNullEvenForPrimitiveParameter() throws Exception {
     // Without the isNull() check, Jackson would coerce null to 0 for an int parameter.
     ParameterInfo info = paramInfo("value", 0, int.class);
     JsonNode params = mapper.readTree("{\"value\": null}");
     Object result = resolver.bind(info).orElseThrow().resolve(params);
-    assertThat(result).isNull();
+    assertThat(result).isSameAs(ParameterResolver.Binding.NULL);
   }
 
   @Test
@@ -116,13 +116,34 @@ class Jackson2ParameterResolverTest {
   }
 
   @Test
-  void shouldThrowMethodInvocationExceptionOnDeserializationError() throws Exception {
+  void shouldThrowInvalidOnDeserializationError() throws Exception {
     ParameterInfo info = paramInfo("value", 0, int.class);
     JsonNode params = mapper.readTree("{\"value\": \"not a number\"}");
     var binding = resolver.bind(info).orElseThrow();
     assertThatThrownBy(() -> binding.resolve(params))
         .isInstanceOf(ParameterResolutionException.class)
-        .hasMessageContaining("Unable to deserialize parameter");
+        .hasMessage("Invalid value for argument: expected integer")
+        .extracting(e -> ((ParameterResolutionException) e).reason())
+        .isEqualTo(ParameterResolutionException.Reason.INVALID);
+  }
+
+  @Test
+  void shouldNameNoExpectationWhenTheValueHasTheExpectedJsonType() throws Exception {
+    ParameterInfo info = paramInfo("value", 0, int.class);
+    JsonNode params = mapper.readTree("{\"value\": 99999999999}");
+    var binding = resolver.bind(info).orElseThrow();
+    assertThatThrownBy(() -> binding.resolve(params))
+        .isInstanceOf(ParameterResolutionException.class)
+        .hasMessage("Invalid value for argument")
+        .hasCauseInstanceOf(java.io.IOException.class);
+  }
+
+  @Test
+  void shouldReturnSentNullForAValueThatReadsAsNull() throws Exception {
+    ParameterInfo info = paramInfo("value", 0, Integer.class);
+    JsonNode params = mapper.readTree("{\"value\": \"\"}");
+    Object result = resolver.bind(info).orElseThrow().resolve(params);
+    assertThat(result).isSameAs(ParameterResolver.Binding.NULL);
   }
 
   private ParameterInfo paramInfo(String paramName, int index, Class<?> type) throws Exception {
