@@ -26,6 +26,7 @@ docs_dir: docs
 # Internal design notes; kept in the repo, not published.
 exclude_docs: |
   plans/
+  /requirements.*
   overrides/
 
 validation:
