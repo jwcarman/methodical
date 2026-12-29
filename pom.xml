@@ -24,7 +24,7 @@
     <parent>
         <groupId>org.jwcarman</groupId>
         <artifactId>oss-parent</artifactId>
-        <version>1.4.0-SNAPSHOT</version>
+        <version>1.4.0-20261229.173855-1</version>
         <relativePath/>
     </parent>
 
@@ -44,8 +44,10 @@
         <developerConnection>scm:git:git@github.com:jwcarman/methodical.git</developerConnection>
     </scm>
 
-    <!-- Central's snapshot repository: oss-parent is a snapshot until 1.4.0 is released. A release
-         of Methodical cannot depend on a snapshot, so this goes once the parent is released. -->
+    <!-- Central's snapshot repository: oss-parent is a snapshot until 1.4.0 is released. The parent
+         is pinned to one timestamped snapshot, so a newer one cannot change this build unseen. A
+         release of Methodical cannot depend on a snapshot, so this goes once the parent is released;
+         Central deletes snapshots after about 90 days. -->
     <repositories>
         <repository>
             <id>central-portal-snapshots</id>
