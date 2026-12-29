@@ -24,7 +24,7 @@
     <parent>
         <groupId>org.jwcarman</groupId>
         <artifactId>oss-parent</artifactId>
-        <version>1.2.0</version>
+        <version>1.4.0-SNAPSHOT</version>
         <relativePath/>
     </parent>
 
@@ -43,6 +43,21 @@
         <connection>scm:git:git@github.com:jwcarman/methodical.git</connection>
         <developerConnection>scm:git:git@github.com:jwcarman/methodical.git</developerConnection>
     </scm>
+
+    <!-- Central's snapshot repository: oss-parent is a snapshot until 1.4.0 is released. A release
+         of Methodical cannot depend on a snapshot, so this goes once the parent is released. -->
+    <repositories>
+        <repository>
+            <id>central-portal-snapshots</id>
+            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
 
     <properties>
         <java.release>25</java.release>
