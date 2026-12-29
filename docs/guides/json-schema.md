@@ -215,7 +215,7 @@ MethodInvoker<JsonNode> invoker =
         .resolver(json)
         .requireValues()
         .interceptorFactory(new SchemaValidation(schemas, json)) // first
-        .interceptor(new JakartaValidationInterceptor(validator))
+        .interceptorFactory(new JakartaValidation(validator))
         .build();
 ```
 

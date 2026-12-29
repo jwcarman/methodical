@@ -2,7 +2,8 @@
 
 `methodical-jakarta-validation` validates an invoked method's parameters and return value
 with standard Jakarta constraints: `@NotNull`, `@NotBlank`, `@Size`, `@Valid` cascades and
-the rest. Validation is an interceptor, `JakartaValidationInterceptor`.
+the rest. Validation is an [interceptor factory](interceptors.md#interceptor-factories),
+`JakartaValidation`.
 
 ## Add the dependency
 
@@ -16,7 +17,7 @@ the rest. Validation is an interceptor, `JakartaValidationInterceptor`.
 The module depends on the Jakarta Validation API only. You also need a provider at runtime,
 such as Hibernate Validator.
 
-## Attach the interceptor
+## Attach it
 
 ```java
 public User createUser(@NotBlank String name, @Valid @NotNull Address address) {
@@ -26,34 +27,34 @@ public User createUser(@NotBlank String name, @Valid @NotNull Address address) {
 
 ```java
 Validator validator = Validation.buildDefaultValidatorFactory().getValidator();
-JakartaValidationInterceptor validation = new JakartaValidationInterceptor(validator);
+JakartaValidation validation = new JakartaValidation(validator);
 
 MethodInvoker<JsonNode> invoker =
     MethodInvoker.builder(method, userService, JsonNode.class)
         .resolver(new Jackson3ParameterResolver(objectMapper))
-        .interceptor(validation)
+        .interceptorFactory(validation)
         .build();
 ```
 
-The interceptor validates the resolved parameters before it calls `proceed()`, and the return
+The interceptor it makes for each invoker validates the resolved parameters before it calls `proceed()`, and the return
 value after the chain returns normally. Either check throws
 `jakarta.validation.ConstraintViolationException` from `MethodInvoker.invoke(...)`, so an
 invalid call never reaches the method.
 
-It is a `MethodInterceptor<Object>`, so one instance works with invokers of any argument type
-and can be shared by all of them. Static methods are not validated: the interceptor lets the
-call through unchecked.
+It is a `MethodInterceptorFactory<Object>`, so one instance works with invokers of any argument
+type and can be shared by all of them. Static methods are not validated: their interceptor lets
+the call through unchecked.
 
 ### In a Spring Boot application
 
 Add `spring-boot-starter-validation`, which brings Hibernate Validator and a `Validator`
-bean. Methodical ships no auto-configuration, so declare the interceptor yourself and inject
+bean. Methodical ships no auto-configuration, so declare the factory yourself and inject
 it wherever you build invokers:
 
 ```java
 @Bean
-JakartaValidationInterceptor jakartaValidationInterceptor(Validator validator) {
-  return new JakartaValidationInterceptor(validator);
+JakartaValidation jakartaValidation(Validator validator) {
+  return new JakartaValidation(validator);
 }
 ```
 
@@ -88,5 +89,4 @@ implementing class. So `StringHandler.handle(String)` inherits groups from
 `Handler<T>.handle(T)`, but an overload with different parameter types does not inherit
 another overload's groups.
 
-The groups for each method and target class are worked out once and cached in the
-interceptor.
+The groups are worked out once per invoker, when it is built.

@@ -27,7 +27,7 @@ answer with a "bad request" style error.
 - **Runtime exceptions thrown by the method** are rethrown as they are, not wrapped.
 - **Exceptions thrown by interceptors** propagate as they are.
 - **`jakarta.validation.ConstraintViolationException`**, thrown by
-  [`JakartaValidationInterceptor`](jakarta-validation.md), is not a `MethodicalException`,
+  [`JakartaValidation`](jakarta-validation.md), is not a `MethodicalException`,
   so you can handle it the way you handle Jakarta Validation failures elsewhere.
 - **`IllegalArgumentException` from the reflective call**, if a resolver produces a value
   of the wrong type for the parameter. A `null` for a primitive parameter is caught before
