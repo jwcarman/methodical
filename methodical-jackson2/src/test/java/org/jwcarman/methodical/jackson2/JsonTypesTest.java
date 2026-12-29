@@ -50,7 +50,7 @@ class JsonTypesTest {
   }
 
   @Test
-  void types_are_described_as_the_mapper_writes_them() throws Exception {
+  void types_are_described_as_the_mapper_writes_them() {
     assertThat(of(int.class)).isEqualTo("integer");
     assertThat(of(long.class)).isEqualTo("integer");
     assertThat(of(double.class)).isEqualTo("number");
@@ -69,13 +69,13 @@ class JsonTypesTest {
   }
 
   @Test
-  void a_type_the_mapper_cannot_describe_has_no_json_type() throws Exception {
+  void a_type_the_mapper_cannot_describe_has_no_json_type() {
     assertThat(of(JsonNode.class)).isNull();
     assertThat(of(Conflicting.class)).isNull();
   }
 
   @Test
-  void object_is_described_as_an_object() throws Exception {
+  void object_is_described_as_an_object() {
     assertThat(of(Object.class)).isEqualTo("object");
   }
 
