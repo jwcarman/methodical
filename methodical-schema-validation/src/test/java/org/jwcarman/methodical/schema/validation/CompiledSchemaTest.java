@@ -463,6 +463,58 @@ class CompiledSchemaTest {
     }
 
     @Test
+    void long_pointers_stop_the_call_at_the_text_bound() {
+      // Out-of-range numbers under a 100,000-character property name: each pointer is huge, so
+      // the text bound stops the call long before the count bound.
+      ObjectNode inner = json.createObjectNode();
+      JsonNode infinite = tree("1e400");
+      for (int i = 0; i < 100; i++) {
+        inner.set("n" + i, infinite);
+      }
+      ObjectNode value = json.createObjectNode();
+      value.set("k".repeat(100_000), inner);
+
+      List<SchemaViolation> violations = compile("{}").validate(value);
+
+      assertThat(violations)
+          .hasSizeLessThan(12)
+          .first()
+          .isEqualTo(new SchemaViolation("", CompiledSchema.TOO_MANY));
+      assertThat(violations.stream().mapToInt(v -> v.pointer().length()).sum())
+          .isLessThanOrEqualTo(CompiledSchema.MAX_TEXT);
+    }
+
+    @Test
+    void exactly_the_text_bound_is_listed() {
+      int fits = CompiledSchema.MAX_TEXT - CompiledSchema.OUT_OF_RANGE.length() - 1;
+      JsonNode infinite = tree("1e400");
+
+      assertThat(compile("{}").validate(json.createObjectNode().set("k".repeat(fits), infinite)))
+          .containsExactly(
+              new SchemaViolation("/" + "k".repeat(fits), CompiledSchema.OUT_OF_RANGE));
+      assertThat(
+              compile("{}").validate(json.createObjectNode().set("k".repeat(fits + 1), infinite)))
+          .containsExactly(new SchemaViolation("", CompiledSchema.TOO_MANY));
+    }
+
+    @Test
+    void long_messages_stop_the_call_at_the_text_bound() {
+      // Each wrong property name is quoted in its message.
+      ObjectNode value = json.createObjectNode();
+      for (int i = 0; i < 100; i++) {
+        value.put(i + "k".repeat(100_000), 1);
+      }
+
+      List<SchemaViolation> violations =
+          compile("{\"propertyNames\": {\"maxLength\": 3}}").validate(value);
+
+      assertThat(violations)
+          .hasSizeLessThan(12)
+          .first()
+          .isEqualTo(new SchemaViolation("", CompiledSchema.TOO_MANY));
+    }
+
+    @Test
     void out_of_range_numbers_are_listed_up_to_the_bound() {
       ArrayNode huge = json.createArrayNode();
       JsonNode infinite = tree("1e400");

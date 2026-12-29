@@ -238,6 +238,11 @@ included.
   interceptor can serve any number of invokers.
 - **The work is bounded.** The validator never fetches a remote `$ref`, asserts `format`, refuses
   numbers too large for a double, and stops a hostile argument after 10,000 violations.
+- **A name the schema does not describe is not checked.** Inside the types described, Jackson
+  can bind a property the schema does not list: an `@JsonAlias` name, or any spelling when the
+  mapper accepts property names case-insensitively. Such a value reaches binding unchecked. To
+  refuse names the schema does not list, forbid additional properties:
+  `configure(config -> config.with(Option.FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT))`.
 - **It does not replace Bean Validation.** A JSON Schema `pattern` matches anywhere in the value,
   where Jakarta's `@Pattern` must match all of it, and a schema cannot express cross-field or custom
   constraints. Keep the [Jakarta Validation interceptor](jakarta-validation.md) for those.
