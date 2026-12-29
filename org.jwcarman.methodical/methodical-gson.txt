@@ -1,46 +1,50 @@
 classPath:
-- {name: org.jwcarman.methodical.AbsentValues, hash: 1366869272, hierarchicalHash: 5178c518}
+- {name: org.jwcarman.methodical.AbsentValues, hash: 3881901309, hierarchicalHash: e7611cfd}
 - {name: org.jwcarman.methodical.Argument, hash: 2111209332, hierarchicalHash: 7dd67f74}
-- {name: org.jwcarman.methodical.ArgumentParameterResolver, hash: 738733920, hierarchicalHash: 2c082f60}
+- {name: org.jwcarman.methodical.ArgumentParameterResolver, hash: 2545368731, hierarchicalHash: 97b73e9b}
 - {name: org.jwcarman.methodical.BoundMethod, hash: 1325228563, hierarchicalHash: 4efd6213}
 - {name: org.jwcarman.methodical.BoundParameter, hash: 2974189332, hierarchicalHash: b1468714}
 - {name: org.jwcarman.methodical.DefaultMethodInvocation, hash: 1701025153, hierarchicalHash: '65639581'}
-- {name: org.jwcarman.methodical.DefaultMethodInvoker, hash: 3828749853, hierarchicalHash: e436161d}
-- {name: org.jwcarman.methodical.DefaultMethodInvoker$Cursor, hash: 4253822791, hierarchicalHash: 1e1c24564}
-- {name: org.jwcarman.methodical.DefaultMethodInvokerBuilder, hash: 839321000, hierarchicalHash: 320705a8}
+- {name: org.jwcarman.methodical.DefaultMethodInvoker, hash: 199109015, hierarchicalHash: bde2997}
+- {name: org.jwcarman.methodical.DefaultMethodInvoker$Cursor, hash: 44249178, hierarchicalHash: e8159f1}
+- {name: org.jwcarman.methodical.DefaultMethodInvokerBuilder, hash: 1633490158, hierarchicalHash: 615d14ee}
 - {name: org.jwcarman.methodical.DefaultMethodInvokerBuilder$Claim, hash: 1879892641,
-  hierarchicalHash: a213e849}
+  hierarchicalHash: d169f78f}
+- {name: org.jwcarman.methodical.MethodConfigurationException, hash: 1707472915, hierarchicalHash: bc6b8de3}
 - {name: org.jwcarman.methodical.MethodInterceptor, hash: 3195702890, hierarchicalHash: be7a8e6a}
 - {name: org.jwcarman.methodical.MethodInterceptorFactory, hash: 3840254310, hierarchicalHash: e4e5a166}
 - {name: org.jwcarman.methodical.MethodInterceptors, hash: 1220225654, hierarchicalHash: 48bb2a76}
 - {name: org.jwcarman.methodical.MethodInvocation, hash: 878478218, hierarchicalHash: 345c838a}
 - {name: org.jwcarman.methodical.MethodInvocationException, hash: 393648388, hierarchicalHash: 6e1c2ed4}
-- {name: org.jwcarman.methodical.MethodInvoker, hash: 2189767453, hierarchicalHash: 8285331d}
-- {name: org.jwcarman.methodical.MethodInvoker$Builder, hash: 4242861810, hierarchicalHash: 17f6a220f}
-- {name: org.jwcarman.methodical.MethodInvoker$Descriptor, hash: 161678159, hierarchicalHash: 8c28366c}
+- {name: org.jwcarman.methodical.MethodInvoker, hash: 3548590926, hierarchicalHash: d383334e}
+- {name: org.jwcarman.methodical.MethodInvoker$Builder, hash: 4242861810, hierarchicalHash: 1d0682240}
+- {name: org.jwcarman.methodical.MethodInvoker$Descriptor, hash: 1230570368, hierarchicalHash: 11cdc36ce}
 - {name: org.jwcarman.methodical.MethodicalException, hash: 1453692368, hierarchicalHash: 56a595d0}
 - {name: org.jwcarman.methodical.Named, hash: 769164244, hierarchicalHash: 2dd883d4}
 - {name: org.jwcarman.methodical.Nullables, hash: 599220238, hierarchicalHash: 23b7600e}
 - {name: org.jwcarman.methodical.ParameterInfo, hash: 2445073641, hierarchicalHash: 91bcdce9}
 - {name: org.jwcarman.methodical.ParameterNameResolver, hash: 3877732450, hierarchicalHash: e7218062}
-- {name: org.jwcarman.methodical.ParameterResolutionException, hash: 2590222393, hierarchicalHash: f1093e09}
-- {name: org.jwcarman.methodical.ParameterResolver, hash: 2869730904, hierarchicalHash: ab0c9e58}
-- {name: org.jwcarman.methodical.ParameterResolver$Adapted, hash: 1445727049, hierarchicalHash: 10138a9a1}
-- {name: org.jwcarman.methodical.ParameterResolver$Binding, hash: 412651660, hierarchicalHash: c3a52ee4}
-- {name: org.jwcarman.methodical.gson.GsonParameterResolver, hash: 722167740, hierarchicalHash: 2b0b67bc}
-- {name: org.jwcarman.methodical.gson.GsonParameterResolverTest, hash: 4162811102, hierarchicalHash: f81f74de}
-- {name: org.jwcarman.methodical.gson.GsonParameterResolverTest$Consumer, hash: 3058033863,
-  hierarchicalHash: 1ae6559a5}
-- {name: org.jwcarman.methodical.gson.GsonParameterResolverTest$GenericTarget, hash: 3068265755,
-  hierarchicalHash: 1af0179f9}
-- {name: org.jwcarman.methodical.gson.GsonParameterResolverTest$Item, hash: 3401881777,
-  hierarchicalHash: 1c2e40d8f}
-- {name: org.jwcarman.methodical.gson.GsonParameterResolverTest$ItemConsumer, hash: 1744301729,
-  hierarchicalHash: 2165d4846}
-- {name: org.jwcarman.methodical.gson.GsonParameterResolverTest$TestTarget, hash: 3862865031,
-  hierarchicalHash: 1de5e1965}
+- {name: org.jwcarman.methodical.ParameterResolutionException, hash: 395937486, hierarchicalHash: 6e3f1c9e}
+- {name: org.jwcarman.methodical.ParameterResolutionException$Reason, hash: 1993893653,
+  hierarchicalHash: 8e71ede3}
+- {name: org.jwcarman.methodical.ParameterResolver, hash: 1420670577, hierarchicalHash: 54adb671}
+- {name: org.jwcarman.methodical.ParameterResolver$Adapted, hash: 1997344003, hierarchicalHash: cbbac374}
+- {name: org.jwcarman.methodical.ParameterResolver$Binding, hash: 3843151490, hierarchicalHash: 139bf8cf3}
+- {name: org.jwcarman.methodical.ParameterResolver$SentNull, hash: 798575272, hierarchicalHash: '84470119'}
+- {name: org.jwcarman.methodical.gson.GsonParameterResolver, hash: 1584963381, hierarchicalHash: 5e789f35}
+- {name: org.jwcarman.methodical.gson.GsonParameterResolverTest, hash: 2363500730, hierarchicalHash: 8ce028ba}
+- {name: org.jwcarman.methodical.gson.GsonParameterResolverTest$Consumer, hash: 3608339709,
+  hierarchicalHash: 163f30db7}
+- {name: org.jwcarman.methodical.gson.GsonParameterResolverTest$GenericTarget, hash: 3551331665,
+  hierarchicalHash: 1608d2e0b}
+- {name: org.jwcarman.methodical.gson.GsonParameterResolverTest$Item, hash: 1222416696,
+  hierarchicalHash: d5bcc1f2}
+- {name: org.jwcarman.methodical.gson.GsonParameterResolverTest$ItemConsumer, hash: 1880551100,
+  hierarchicalHash: 1d409fc73}
+- {name: org.jwcarman.methodical.gson.GsonParameterResolverTest$TestTarget, hash: 4275152061,
+  hierarchicalHash: 18bb1cd77}
 - {name: org.jwcarman.methodical.gson.GsonParameterResolverTest$When_parameter_type_is_generic,
-  hash: 2559929188, hierarchicalHash: 190b4e042}
+  hash: 1508142302, hierarchicalHash: e6c49598}
 files:
 - name: GsonParameterResolver.java
   classes:
@@ -53,7 +57,7 @@ files:
       indexes: [24]
       status: KILLED
       killingTest: org.jwcarman.methodical.gson.GsonParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.gson.GsonParameterResolverTest]/[test-template:shouldReturnNullWhenExpected(java.lang.String,
-        com.google.gson.JsonElement, java.lang.String, int)]/[test-template-invocation:#6]
+        com.google.gson.JsonElement, java.lang.String, int)]/[test-template-invocation:#5]
       killingTestClass: org.jwcarman.methodical.gson.GsonParameterResolverTest
       coveringTestClasses: [org.jwcarman.methodical.gson.GsonParameterResolverTest]
     - line: 50
@@ -78,26 +82,72 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [24]
       status: KILLED
-      killingTest: org.jwcarman.methodical.gson.GsonParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.gson.GsonParameterResolverTest]/[method:shouldResolveFromArrayParamsByPosition()]
+      killingTest: org.jwcarman.methodical.gson.GsonParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.gson.GsonParameterResolverTest]/[test-template:shouldReturnNullWhenExpected(java.lang.String,
+        com.google.gson.JsonElement, java.lang.String, int)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.methodical.gson.GsonParameterResolverTest
       coveringTestClasses: [org.jwcarman.methodical.gson.GsonParameterResolverTest]
     - line: 54
       method: resolve
       methodDesc: (Lcom/google/gson/JsonElement;Ljava/lang/String;ILjava/lang/reflect/Type;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.gson.GsonParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.gson.GsonParameterResolverTest]/[method:shouldReturnSentNullForJsonNull()]
+      killingTestClass: org.jwcarman.methodical.gson.GsonParameterResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.gson.GsonParameterResolverTest]
+    - line: 57
+      method: resolve
+      methodDesc: (Lcom/google/gson/JsonElement;Ljava/lang/String;ILjava/lang/reflect/Type;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [27]
+      indexes: [34]
       status: SURVIVED
+      coveringTestClasses: [org.jwcarman.methodical.gson.GsonParameterResolverTest]
+    - line: 57
+      method: resolve
+      methodDesc: (Lcom/google/gson/JsonElement;Ljava/lang/String;ILjava/lang/reflect/Type;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.gson.GsonParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.gson.GsonParameterResolverTest]/[method:shouldResolveFromArrayParamsByPosition()]
+      killingTestClass: org.jwcarman.methodical.gson.GsonParameterResolverTest
       coveringTestClasses: [org.jwcarman.methodical.gson.GsonParameterResolverTest]
     - line: 58
       method: resolve
       methodDesc: (Lcom/google/gson/JsonElement;Ljava/lang/String;ILjava/lang/reflect/Type;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [42]
+      indexes: [38]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.gson.GsonParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.gson.GsonParameterResolverTest]/[method:shouldReturnSentNullForJsonNull()]
+      killingTestClass: org.jwcarman.methodical.gson.GsonParameterResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.gson.GsonParameterResolverTest]
+    - line: 62
+      method: resolve
+      methodDesc: (Lcom/google/gson/JsonElement;Ljava/lang/String;ILjava/lang/reflect/Type;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [51]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.gson.GsonParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.gson.GsonParameterResolverTest]/[method:shouldReturnSentNullForAValueThatReadsAsNull()]
+      killingTestClass: org.jwcarman.methodical.gson.GsonParameterResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.gson.GsonParameterResolverTest]
+    - line: 62
+      method: resolve
+      methodDesc: (Lcom/google/gson/JsonElement;Ljava/lang/String;ILjava/lang/reflect/Type;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [51]
       status: KILLED
       killingTest: org.jwcarman.methodical.gson.GsonParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.gson.GsonParameterResolverTest]/[method:shouldResolveFromArrayParamsByPosition()]
       killingTestClass: org.jwcarman.methodical.gson.GsonParameterResolverTest
       coveringTestClasses: [org.jwcarman.methodical.gson.GsonParameterResolverTest]
-    - line: 66
+    - line: 62
+      method: resolve
+      methodDesc: (Lcom/google/gson/JsonElement;Ljava/lang/String;ILjava/lang/reflect/Type;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [59]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.gson.GsonParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.gson.GsonParameterResolverTest]/[method:shouldResolveFromArrayParamsByPosition()]
+      killingTestClass: org.jwcarman.methodical.gson.GsonParameterResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.gson.GsonParameterResolverTest]
+    - line: 69
       method: extractElement
       methodDesc: (Lcom/google/gson/JsonElement;Ljava/lang/String;I)Lcom/google/gson/JsonElement;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -106,7 +156,7 @@ files:
       killingTest: org.jwcarman.methodical.gson.GsonParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.gson.GsonParameterResolverTest]/[method:shouldResolveFromObjectParamsByName()]
       killingTestClass: org.jwcarman.methodical.gson.GsonParameterResolverTest
       coveringTestClasses: [org.jwcarman.methodical.gson.GsonParameterResolverTest]
-    - line: 66
+    - line: 69
       method: extractElement
       methodDesc: (Lcom/google/gson/JsonElement;Ljava/lang/String;I)Lcom/google/gson/JsonElement;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -115,7 +165,7 @@ files:
       killingTest: org.jwcarman.methodical.gson.GsonParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.gson.GsonParameterResolverTest]/[method:shouldReturnNullForScalarParams()]
       killingTestClass: org.jwcarman.methodical.gson.GsonParameterResolverTest
       coveringTestClasses: [org.jwcarman.methodical.gson.GsonParameterResolverTest]
-    - line: 67
+    - line: 70
       method: extractElement
       methodDesc: (Lcom/google/gson/JsonElement;Ljava/lang/String;I)Lcom/google/gson/JsonElement;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -124,7 +174,7 @@ files:
       killingTest: org.jwcarman.methodical.gson.GsonParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.gson.GsonParameterResolverTest]/[method:shouldResolveFromObjectParamsByName()]
       killingTestClass: org.jwcarman.methodical.gson.GsonParameterResolverTest
       coveringTestClasses: [org.jwcarman.methodical.gson.GsonParameterResolverTest]
-    - line: 69
+    - line: 72
       method: extractElement
       methodDesc: (Lcom/google/gson/JsonElement;Ljava/lang/String;I)Lcom/google/gson/JsonElement;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -133,7 +183,7 @@ files:
       killingTest: org.jwcarman.methodical.gson.GsonParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.gson.GsonParameterResolverTest]/[method:shouldResolveFromArrayParamsByPosition()]
       killingTestClass: org.jwcarman.methodical.gson.GsonParameterResolverTest
       coveringTestClasses: [org.jwcarman.methodical.gson.GsonParameterResolverTest]
-    - line: 69
+    - line: 72
       method: extractElement
       methodDesc: (Lcom/google/gson/JsonElement;Ljava/lang/String;I)Lcom/google/gson/JsonElement;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -142,17 +192,17 @@ files:
       killingTest: org.jwcarman.methodical.gson.GsonParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.gson.GsonParameterResolverTest]/[method:shouldReturnNullForScalarParams()]
       killingTestClass: org.jwcarman.methodical.gson.GsonParameterResolverTest
       coveringTestClasses: [org.jwcarman.methodical.gson.GsonParameterResolverTest]
-    - line: 71
+    - line: 74
       method: extractElement
       methodDesc: (Lcom/google/gson/JsonElement;Ljava/lang/String;I)Lcom/google/gson/JsonElement;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
       indexes: [29]
       status: KILLED
       killingTest: org.jwcarman.methodical.gson.GsonParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.gson.GsonParameterResolverTest]/[test-template:shouldReturnNullWhenExpected(java.lang.String,
-        com.google.gson.JsonElement, java.lang.String, int)]/[test-template-invocation:#5]
+        com.google.gson.JsonElement, java.lang.String, int)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.methodical.gson.GsonParameterResolverTest
       coveringTestClasses: [org.jwcarman.methodical.gson.GsonParameterResolverTest]
-    - line: 71
+    - line: 74
       method: extractElement
       methodDesc: (Lcom/google/gson/JsonElement;Ljava/lang/String;I)Lcom/google/gson/JsonElement;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
