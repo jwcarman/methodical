@@ -26,6 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `methodical-bom` is flattened: importing it manages Methodical's modules only. Before, it also
+  brought in its parent's managed versions, which were all of Spring Boot's.
+- Methodical builds on `org.jwcarman:oss-parent` instead of `spring-boot-starter-parent`. The
+  published jars and their dependencies are unchanged.
 - **Parameters are bound lazily when an invoker has interceptors**: the resolvers run the first time an interceptor calls `resolvedParameters()`, or when the chain reaches the method, not before the first interceptor. An interceptor that only reads `argument()` now runs before binding, and a binding failure (`ParameterResolutionException`, say) is thrown inside the chain, where the interceptors around it see it, rather than from `invoke` before any of them runs. Invokers without interceptors are unchanged.
 
 ### Fixed
