@@ -145,6 +145,12 @@ class ScalarDefinitionsTest {
     assertSchema(schemaOf(AtomicBoolean.class), "{\"type\":\"boolean\"}");
   }
 
+  @ParameterizedTest
+  @ValueSource(classes = {byte.class, Byte.class})
+  void a_byte_is_an_integer_in_its_range(Class<?> type) {
+    assertSchema(schemaOf(type), "{\"type\":\"integer\",\"minimum\":-128,\"maximum\":127}");
+  }
+
   @Test
   void a_byte_array_is_base64_text() {
     assertSchema(schemaOf(byte[].class), "{\"type\":\"string\",\"contentEncoding\":\"base64\"}");
