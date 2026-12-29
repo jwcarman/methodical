@@ -85,6 +85,13 @@ public final class SchemaValidation<A> implements MethodInterceptorFactory<A> {
    */
   public static SchemaValidation<JsonNode> of(
       MethodSchemas schemas, ParameterResolver<? super JsonNode> boundBy) {
+    if (boundBy instanceof ParameterResolver.Adapted<?, ?>) {
+      // It reads its JSON out of the argument; validating the argument itself would check other
+      // JSON than the binding reads.
+      throw new IllegalArgumentException(
+          "boundBy is adapted with from(...): use of(schemas, boundBy, boundBy.argument()), so"
+              + " SchemaValidation reads the JSON the way the binding does");
+    }
     return new SchemaValidation<>(schemas, boundBy, Function.identity());
   }
 
@@ -136,6 +143,7 @@ public final class SchemaValidation<A> implements MethodInterceptorFactory<A> {
   public MethodInterceptor<A> create(BoundMethod method) {
     String name =
         method.method().getDeclaringClass().getSimpleName() + "." + method.method().getName();
+    requireRegistered(method, name);
     CompiledSchema compiled;
     try {
       compiled = CompiledSchema.compile(schemas.parameters(method.parameters(), boundBy));
@@ -150,6 +158,35 @@ public final class SchemaValidation<A> implements MethodInterceptorFactory<A> {
       positions.put(parameter.info().name(), parameter.info().index());
     }
     return new Validating<>(method.method(), name, compiled, Map.copyOf(positions), json);
+  }
+
+  /**
+   * Refuses a {@code boundBy} that claims no parameter while a resolver over the same underlying
+   * resolver claimed one: another {@code from(...)} of it, or the resolver it adapts. The schema
+   * would describe nothing, and every argument would pass.
+   */
+  private void requireRegistered(BoundMethod method, String name) {
+    List<BoundParameter> parameters = method.parameters();
+    if (parameters.stream().anyMatch(parameter -> parameter.boundBy(boundBy))) {
+      return;
+    }
+    ParameterResolver<?> underlying = underlying(boundBy);
+    if (parameters.stream().anyMatch(parameter -> underlying(parameter.resolver()) == underlying)) {
+      throw new IllegalStateException(
+          "Cannot validate arguments of "
+              + name
+              + ": boundBy is not the resolver registered on the invoker but another over the same"
+              + " resolver; give SchemaValidation the very instance registered");
+    }
+  }
+
+  /** The resolver {@code resolver} adapts, through any number of {@code from(...)}s. */
+  private static ParameterResolver<?> underlying(ParameterResolver<?> resolver) {
+    ParameterResolver<?> current = resolver;
+    while (current instanceof ParameterResolver.Adapted<?, ?> adapted) {
+      current = adapted.resolver();
+    }
+    return current;
   }
 
   @Override

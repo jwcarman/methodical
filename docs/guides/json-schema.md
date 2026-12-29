@@ -242,6 +242,10 @@ MethodInvoker<ToolCall> invoker =
         .build();
 ```
 
+Call `from(...)` once and use that one instance for both: the schema describes the parameters the
+very instance registered claims. Given another (a second `from(...)`, or the unadapted resolver),
+`build()` fails rather than validating nothing.
+
 If your resolver is your own, wrapping a JSON resolver, give `SchemaValidation` that resolver and
 a function that reads the JSON: `SchemaValidation.of(schemas, yourResolver, ToolCall::arguments)`.
 
