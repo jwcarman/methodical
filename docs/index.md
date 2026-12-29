@@ -105,6 +105,7 @@ interceptors; none is on by default.
 | `methodical-jackson2` | `Jackson2ParameterResolver`, binding parameters from a Jackson 2 (`com.fasterxml.jackson`) `JsonNode` |
 | `methodical-gson` | `GsonParameterResolver`, binding parameters from a Gson `JsonElement` |
 | `methodical-jakarta-validation` | `JakartaValidationInterceptor` and `@ValidationGroups` |
+| `methodical-schema` | `MethodSchemas`, JSON Schemas of an invoker's parameters and return type (victools) |
 | `methodical-bom` | Bill of materials that keeps the module versions aligned |
 
 Every module is a plain Java library with no Spring or other DI-framework dependency.

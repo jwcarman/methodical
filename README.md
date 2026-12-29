@@ -32,6 +32,7 @@ Reflective method invocation for Java 25+, with pluggable parameter resolvers an
 | `methodical-jackson2` | Jackson 2 (`com.fasterxml.jackson`) parameter resolver |
 | `methodical-gson` | Gson parameter resolver |
 | `methodical-jakarta-validation` | Jakarta Bean Validation interceptor (`@NotNull`, `@NotBlank`, etc. on invoked-method parameters and return values) |
+| `methodical-schema` | JSON Schemas of an invoker's parameters and return type, generated with victools |
 | `methodical-bom` | Bill of materials for dependency management |
 
 All modules are plain Java libraries with no Spring or other DI-framework dependency.

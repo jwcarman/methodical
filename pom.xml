@@ -63,6 +63,8 @@
     <properties>
         <java.version>25</java.version>
         <specular.version>0.6.0</specular.version>
+        <victools.version>5.0.0</victools.version>
+        <swagger-annotations.version>2.2.41</swagger-annotations.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <spotless.version>3.12.0</spotless.version>
         <jacocoArgLine></jacocoArgLine>
@@ -127,6 +129,36 @@
                 <artifactId>methodical-jakarta-validation</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>org.jwcarman.methodical</groupId>
+                <artifactId>methodical-schema</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.victools</groupId>
+                <artifactId>jsonschema-generator</artifactId>
+                <version>${victools.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.victools</groupId>
+                <artifactId>jsonschema-module-jackson</artifactId>
+                <version>${victools.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.victools</groupId>
+                <artifactId>jsonschema-module-jakarta-validation</artifactId>
+                <version>${victools.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.victools</groupId>
+                <artifactId>jsonschema-module-swagger-2</artifactId>
+                <version>${victools.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.swagger.core.v3</groupId>
+                <artifactId>swagger-annotations</artifactId>
+                <version>${swagger-annotations.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -137,6 +169,7 @@
         <module>methodical-jackson3</module>
         <module>methodical-gson</module>
         <module>methodical-jakarta-validation</module>
+        <module>methodical-schema</module>
     </modules>
 
     <dependencies>
