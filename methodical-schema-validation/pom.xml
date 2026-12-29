@@ -88,14 +88,17 @@
                     <execution>
                         <id>analyze-dependencies</id>
                         <configuration>
-                            <!-- jsonschema-generator arrives at compile scope through methodical-schema;
-                                 only the tests import it. Declaring it test-scoped here would drop it
-                                 from this module's runtime class path. -->
+                            <!-- jsonschema-generator and jackson-annotations arrive at compile scope
+                                 through methodical-schema and jackson-databind; only the tests import
+                                 them. Declaring them test-scoped here would drop them from this
+                                 module's runtime class path. -->
                             <ignoredUsedUndeclaredDependencies combine.children="append">
                                 <ignoredUsedUndeclaredDependency>com.github.victools:jsonschema-generator</ignoredUsedUndeclaredDependency>
+                                <ignoredUsedUndeclaredDependency>com.fasterxml.jackson.core:jackson-annotations</ignoredUsedUndeclaredDependency>
                             </ignoredUsedUndeclaredDependencies>
                             <ignoredNonTestScopedDependencies combine.children="append">
                                 <ignoredNonTestScopedDependency>com.github.victools:jsonschema-generator</ignoredNonTestScopedDependency>
+                                <ignoredNonTestScopedDependency>com.fasterxml.jackson.core:jackson-annotations</ignoredNonTestScopedDependency>
                             </ignoredNonTestScopedDependencies>
                             <!-- The tests' JakartaValidationAnnotations loads this module at runtime. -->
                             <ignoredUnusedDeclaredDependencies combine.children="append">
