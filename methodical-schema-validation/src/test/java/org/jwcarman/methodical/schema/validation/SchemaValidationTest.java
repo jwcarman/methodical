@@ -32,6 +32,7 @@ import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
+import org.jwcarman.methodical.MethodConfigurationException;
 import org.jwcarman.methodical.MethodInvoker;
 import org.jwcarman.methodical.ParameterResolver;
 import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
@@ -251,7 +252,7 @@ class SchemaValidationTest {
     Class<?>[] types = {String.class};
 
     assertThatThrownBy(() -> invoker("code", types, validation))
-        .isInstanceOf(IllegalStateException.class)
+        .isInstanceOf(MethodConfigurationException.class)
         .hasMessageStartingWith("Cannot validate arguments of Bookings.code: ")
         .hasMessageContaining("[a-");
   }
@@ -343,7 +344,7 @@ class SchemaValidationTest {
     var other = json.from(Call::arguments);
 
     assertThatThrownBy(() -> carried(arguments, SchemaValidation.of(schemas, other)))
-        .isInstanceOf(IllegalStateException.class)
+        .isInstanceOf(MethodConfigurationException.class)
         .hasMessageStartingWith("Cannot validate arguments of Bookings.code: boundBy is not");
   }
 
@@ -356,7 +357,7 @@ class SchemaValidationTest {
             .interceptorFactory(SchemaValidation.of(schemas, json));
 
     assertThatThrownBy(builder::build)
-        .isInstanceOf(IllegalStateException.class)
+        .isInstanceOf(MethodConfigurationException.class)
         .hasMessageContaining("boundBy is not the resolver registered");
   }
 

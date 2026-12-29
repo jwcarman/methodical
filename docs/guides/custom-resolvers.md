@@ -24,8 +24,12 @@ each call is a single `request.getHeader(headerName)`.
 
 Return `Optional.empty()` for a parameter the resolver does not handle. The builder then asks
 the next resolver. If no resolver binds a parameter, `build()` fails with a
-`ParameterResolutionException`, so a resolver never needs to return a placeholder `null`
+`MethodConfigurationException`, so a resolver never needs to return a placeholder `null`
 binding just to be safe.
+
+If a resolver claims a parameter it can't serve, such as a header parameter of a type it
+can't convert to, throw `MethodConfigurationException` from `bind`, naming the parameter. The
+invoker then fails to build, not on the first call.
 
 ## `ParameterInfo`
 
@@ -87,10 +91,51 @@ resolver is asked first and always binds them.
 
 ## Reporting bad input
 
-If the binding cannot produce a value from the argument it was given, throw
-`ParameterResolutionException`, with the parameter name in the message. Callers catch it to
-tell bad input apart from failures inside the method. The bundled JSON resolvers do this when
-deserialization fails.
+A binding has three ways to say it has no usable value:
+
+- return `null` when no value was sent;
+- return `ParameterResolver.Binding.NULL` when a value was sent, and it binds to `null`;
+- throw `ParameterResolutionException` with reason `INVALID` when the value sent can't be read.
+
+The invoker turns the first two into `null` or the empty `Optional` for the method, or into a
+`MISSING` or `NULL` failure for a parameter that needs a value. See
+[Missing values](parameter-resolution.md#missing-values).
+
+```java
+public class NumberHeaderResolver implements ParameterResolver<HttpServletRequest> {
+
+  @Override
+  public Optional<Binding<HttpServletRequest>> bind(ParameterInfo info) {
+    if (!info.hasAnnotation(NumberHeader.class)) {
+      return Optional.empty();
+    }
+    if (info.resolvedType() != int.class && info.resolvedType() != Integer.class) {
+      throw new MethodConfigurationException(info, "@NumberHeader supports only int parameters");
+    }
+    String headerName = info.annotation(NumberHeader.class).orElseThrow().value();
+    return Optional.of(request -> {
+      String header = request.getHeader(headerName);
+      if (header == null) {
+        return null; // not sent
+      }
+      if (header.isBlank()) {
+        return Binding.NULL; // sent, but empty
+      }
+      try {
+        return Integer.valueOf(header.trim());
+      } catch (NumberFormatException e) {
+        throw new ParameterResolutionException(
+            ParameterResolutionException.Reason.INVALID, "integer", e);
+      }
+    });
+  }
+}
+```
+
+Don't put a message in the exception: Methodical writes it, from the reason, the parameter's
+name and what you expected, so it is safe to send back to the caller. Put your detail in the
+cause. The invoker adds the method, the parameter and your resolver; see
+[Exception Handling](exceptions.md).
 
 ## In a Spring application
 

@@ -133,7 +133,8 @@ final class DefaultMethodInvokerBuilder<A> implements MethodInvoker.Builder<A> {
         return new Claim<>(resolver, bound.get());
       }
     }
-    throw new ParameterResolutionException(
+    throw new MethodConfigurationException(
+        info,
         String.format(
             "No resolver found for parameter \"%s\" (type %s) on %s. "
                 + "Argument type: %s. Tried: [%s]. "

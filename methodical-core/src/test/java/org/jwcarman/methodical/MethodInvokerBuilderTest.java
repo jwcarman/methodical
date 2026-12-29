@@ -107,7 +107,7 @@ class MethodInvokerBuilderTest {
     Method method = Target.class.getMethod("greet", String.class);
     var builder = MethodInvoker.builder(method, new Target(), String.class);
     assertThatThrownBy(builder::build)
-        .isInstanceOf(ParameterResolutionException.class)
+        .isInstanceOf(MethodConfigurationException.class)
         .hasMessageContaining("No resolver found")
         .hasMessageContaining("name")
         .hasMessageContaining("Target.greet")
@@ -140,14 +140,16 @@ class MethodInvokerBuilderTest {
     ParameterResolver<String> failing =
         info ->
             java.util.Optional.of(argument -> {
-              throw new ParameterResolutionException("bad param", new RuntimeException("cause"));
+              throw new ParameterResolutionException(
+                  ParameterResolutionException.Reason.INVALID, new RuntimeException("cause"));
             });
     Method method = Target.class.getMethod("greet", String.class);
     MethodInvoker<String> invoker =
         MethodInvoker.builder(method, new Target(), String.class).resolver(failing).build();
     assertThatThrownBy(() -> invoker.invoke("test"))
         .isInstanceOf(ParameterResolutionException.class)
-        .hasMessage("bad param");
+        .hasMessage("Invalid value for argument 'name'")
+        .hasRootCauseMessage("cause");
   }
 
   @Test
@@ -183,7 +185,7 @@ class MethodInvokerBuilderTest {
     Method method = IncompatibleArgumentTarget.class.getMethod("process", Integer.class);
     var builder = MethodInvoker.builder(method, new IncompatibleArgumentTarget(), String.class);
     assertThatThrownBy(builder::build)
-        .isInstanceOf(ParameterResolutionException.class)
+        .isInstanceOf(MethodConfigurationException.class)
         .hasMessageContaining("@Argument")
         .hasMessageContaining("Integer")
         .hasMessageContaining("String");

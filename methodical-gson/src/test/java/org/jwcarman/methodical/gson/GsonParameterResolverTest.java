@@ -20,6 +20,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.InstanceOfAssertFactories.LIST;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonParser;
@@ -36,6 +38,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.jwcarman.methodical.ParameterInfo;
+import org.jwcarman.methodical.ParameterResolver;
 import org.jwcarman.specular.TypeRef;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
@@ -70,7 +73,6 @@ class GsonParameterResolverTest {
     return Stream.of(
         Arguments.of("null params", null, "name", 0),
         Arguments.of("missing key", JsonParser.parseString("{\"other\": \"value\"}"), "name", 0),
-        Arguments.of("null node value", JsonParser.parseString("{\"name\": null}"), "name", 0),
         Arguments.of("array out of bounds", JsonParser.parseString("[\"Alice\"]"), "name", 5),
         Arguments.of("array index equal to size", JsonParser.parseString("[\"Alice\"]"), "name", 1),
         Arguments.of("JsonNull params", JsonNull.INSTANCE, "name", 0));
@@ -105,7 +107,8 @@ class GsonParameterResolverTest {
     JsonElement params = JsonParser.parseString("{\"value\": \"not a number\"}");
     assertThatThrownBy(() -> resolver.bind(info).orElseThrow().resolve(params))
         .isInstanceOf(org.jwcarman.methodical.ParameterResolutionException.class)
-        .hasMessageContaining("Unable to deserialize parameter");
+        .hasMessage("Invalid value for argument")
+        .hasCauseInstanceOf(com.google.gson.JsonSyntaxException.class);
   }
 
   @Test
@@ -114,6 +117,30 @@ class GsonParameterResolverTest {
     JsonElement params = JsonParser.parseString("\"just a string\"");
     Object result = resolver.bind(info).orElseThrow().resolve(params);
     assertThat(result).isNull();
+  }
+
+  @Test
+  void shouldReturnSentNullForJsonNull() throws Exception {
+    ParameterInfo info = paramInfo("name", 0, String.class);
+    JsonElement params = JsonParser.parseString("{\"name\": null}");
+    Object result = resolver.bind(info).orElseThrow().resolve(params);
+    assertThat(result).isSameAs(ParameterResolver.Binding.NULL);
+  }
+
+  @Test
+  void shouldReturnSentNullForAValueThatReadsAsNull() throws Exception {
+    Gson blankAsNull =
+        new GsonBuilder()
+            .registerTypeAdapter(
+                String.class,
+                (JsonDeserializer<String>)
+                    (json, type, context) ->
+                        json.getAsString().isEmpty() ? null : json.getAsString())
+            .create();
+    ParameterInfo info = paramInfo("name", 0, String.class);
+    JsonElement params = JsonParser.parseString("{\"name\": \"\"}");
+    Object result = new GsonParameterResolver(blankAsNull).bind(info).orElseThrow().resolve(params);
+    assertThat(result).isSameAs(ParameterResolver.Binding.NULL);
   }
 
   private ParameterInfo paramInfo(String paramName, int index, Class<?> type) throws Exception {

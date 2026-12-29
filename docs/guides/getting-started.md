@@ -91,7 +91,7 @@ MethodInvoker<JsonNode> invoker =
 
 `build()` does the reflective work once: it resolves each parameter's type and picks the
 resolver that will supply it. If any parameter has no resolver, `build()` throws a
-`ParameterResolutionException` straight away.
+`MethodConfigurationException` straight away.
 
 ## Invoke it
 
@@ -114,6 +114,10 @@ parameter when the whole argument is `null`. Two kinds of parameter are handled 
 - a primitive parameter cannot hold `null`, so the call fails with a
   `ParameterResolutionException` that names it. Declare it with the wrapper type, such as
   `Integer`, if the value is optional.
+
+A value the resolver can't read, such as `"three"` for an `int`, also fails with a
+`ParameterResolutionException`, whose message is safe to send back to the caller. See
+[Exception Handling](exceptions.md).
 
 `invoke` returns whatever the method returns, or `null` for a `void` method.
 

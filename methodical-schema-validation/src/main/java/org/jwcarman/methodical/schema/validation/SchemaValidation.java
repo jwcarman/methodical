@@ -23,6 +23,7 @@ import java.util.Objects;
 import java.util.function.Function;
 import org.jwcarman.methodical.BoundMethod;
 import org.jwcarman.methodical.BoundParameter;
+import org.jwcarman.methodical.MethodConfigurationException;
 import org.jwcarman.methodical.MethodInterceptor;
 import org.jwcarman.methodical.MethodInterceptorFactory;
 import org.jwcarman.methodical.MethodInvocation;
@@ -136,8 +137,9 @@ public final class SchemaValidation<A> implements MethodInterceptorFactory<A> {
   /**
    * Generates and compiles the schema of {@code method}'s parameters.
    *
-   * @throws IllegalStateException naming the method, when the validator rejects the schema (a
-   *     {@code pattern} the JDK cannot compile, say)
+   * @throws MethodConfigurationException when the validator rejects the schema (a {@code pattern}
+   *     the JDK cannot compile, say), or when {@code boundBy} is not the resolver registered on the
+   *     invoker but another over the same resolver
    */
   @Override
   public MethodInterceptor<A> create(BoundMethod method) {
@@ -148,8 +150,8 @@ public final class SchemaValidation<A> implements MethodInterceptorFactory<A> {
     try {
       compiled = SchemaValidator.compile(schemas.parameters(method.parameters(), boundBy));
     } catch (IllegalArgumentException e) {
-      throw new IllegalStateException(
-          "Cannot validate arguments of " + name + ": " + e.getMessage(), e);
+      throw new MethodConfigurationException(
+          method.method(), "Cannot validate arguments of " + name + ": " + e.getMessage(), e);
     }
     // Every parameter's position: one the schema does not describe is an extra property, which
     // the schema allows, so mapping it changes nothing.
@@ -172,7 +174,8 @@ public final class SchemaValidation<A> implements MethodInterceptorFactory<A> {
     }
     ParameterResolver<?> underlying = underlying(boundBy);
     if (parameters.stream().anyMatch(parameter -> underlying(parameter.resolver()) == underlying)) {
-      throw new IllegalStateException(
+      throw new MethodConfigurationException(
+          method.method(),
           "Cannot validate arguments of "
               + name
               + ": boundBy is not the resolver registered on the invoker but another over the same"

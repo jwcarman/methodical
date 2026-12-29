@@ -51,14 +51,17 @@ public class GsonParameterResolver implements ParameterResolver<JsonElement> {
       return null;
     }
     JsonElement element = extractElement(params, name, index);
-    if (element == null || element.isJsonNull()) {
+    if (element == null) {
       return null;
     }
+    if (element.isJsonNull()) {
+      return Binding.NULL;
+    }
     try {
-      return gson.fromJson(element, type);
+      Object value = gson.fromJson(element, type);
+      return value == null ? Binding.NULL : value;
     } catch (JsonSyntaxException e) {
-      throw new ParameterResolutionException(
-          String.format("Unable to deserialize parameter \"%s\": %s", name, e.getMessage()), e);
+      throw new ParameterResolutionException(ParameterResolutionException.Reason.INVALID, e);
     }
   }
 

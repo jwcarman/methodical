@@ -96,7 +96,7 @@ class ArgumentParameterResolverTest {
     var resolver = new ArgumentParameterResolver<Integer>(TypeRef.of(Integer.class));
     ParameterInfo info = infoFor("takesStringWithAnnotation");
     assertThatThrownBy(() -> resolver.bind(info))
-        .isInstanceOf(ParameterResolutionException.class)
+        .isInstanceOf(MethodConfigurationException.class)
         .hasMessageContaining("@Argument")
         .hasMessageContaining("Integer")
         .hasMessageContaining("String");
@@ -109,7 +109,7 @@ class ArgumentParameterResolverTest {
     var resolver =
         new ArgumentParameterResolver<Map<String, Object>>(new TypeRef<Map<String, Object>>() {});
     ParameterInfo info = infoFor("takesMapWithAnnotation");
-    assertThatThrownBy(() -> resolver.bind(info)).isInstanceOf(ParameterResolutionException.class);
+    assertThatThrownBy(() -> resolver.bind(info)).isInstanceOf(MethodConfigurationException.class);
   }
 
   @Test
@@ -124,14 +124,14 @@ class ArgumentParameterResolverTest {
     // A method's own <T> is one fixed but unknown type: nothing but T itself is assignable to it.
     var resolver = new ArgumentParameterResolver<Object>(TypeRef.of(Object.class));
     ParameterInfo info = infoFor("takesMethodVariableWithAnnotation");
-    assertThatThrownBy(() -> resolver.bind(info)).isInstanceOf(ParameterResolutionException.class);
+    assertThatThrownBy(() -> resolver.bind(info)).isInstanceOf(MethodConfigurationException.class);
   }
 
   @Test
   void bind_rejects_an_unresolved_bounded_method_type_variable_even_for_its_bound() {
     var resolver = new ArgumentParameterResolver<Integer>(TypeRef.of(Integer.class));
     ParameterInfo info = infoFor("takesBoundedMethodVariableWithAnnotation");
-    assertThatThrownBy(() -> resolver.bind(info)).isInstanceOf(ParameterResolutionException.class);
+    assertThatThrownBy(() -> resolver.bind(info)).isInstanceOf(MethodConfigurationException.class);
   }
 
   @Test
@@ -140,7 +140,7 @@ class ArgumentParameterResolverTest {
     // earlier accepted this; 0.6.0 does not.
     var resolver = new ArgumentParameterResolver<List<String>>(new TypeRef<List<String>>() {});
     ParameterInfo info = infoFor("takesListOfMethodVariableWithAnnotation");
-    assertThatThrownBy(() -> resolver.bind(info)).isInstanceOf(ParameterResolutionException.class);
+    assertThatThrownBy(() -> resolver.bind(info)).isInstanceOf(MethodConfigurationException.class);
   }
 
   @Test

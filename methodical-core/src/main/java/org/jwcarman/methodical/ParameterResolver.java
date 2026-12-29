@@ -65,10 +65,44 @@ public interface ParameterResolver<A> {
    * A pre-bound resolver for a specific parameter. Holds all per-parameter state needed to produce
    * the value at invocation time — {@link #resolve(Object)} is the hot path and should avoid
    * per-call work beyond consulting the supplied argument.
+   *
+   * <p>{@link #resolve} returns {@code null} when there is no value, and {@link #NULL} when a value
+   * was sent that binds to {@code null}. The invoker treats both the same way for the method, which
+   * receives {@code null} or the empty {@code Optional}, but tells them apart when a value is
+   * required: {@link ParameterResolutionException.Reason#MISSING} or {@link
+   * ParameterResolutionException.Reason#NULL}.
+   *
+   * @param <A> the invoker's argument type
    */
   @FunctionalInterface
   interface Binding<A> {
+
+    /**
+     * Returned by {@link #resolve} when a value was sent and it binds to {@code null}: JSON {@code
+     * null}, say, or an empty string for a date. The method never receives it.
+     */
+    Object NULL = SentNull.INSTANCE;
+
+    /**
+     * The parameter's value for {@code argument}.
+     *
+     * @param argument the invoker's argument
+     * @return the value; {@code null} when there is none, or {@link #NULL} when the value sent
+     *     binds to {@code null}
+     * @throws ParameterResolutionException when the value sent cannot be read
+     */
     Object resolve(A argument);
+  }
+
+  /** The type of {@link Binding#NULL}. */
+  enum SentNull {
+    /** The only value. */
+    INSTANCE;
+
+    @Override
+    public String toString() {
+      return "Binding.NULL";
+    }
   }
 
   /**

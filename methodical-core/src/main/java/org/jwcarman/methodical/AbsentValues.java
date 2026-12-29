@@ -22,45 +22,36 @@ import java.util.OptionalInt;
 import java.util.OptionalLong;
 
 /**
- * Decides what a parameter receives when its resolver produces {@code null}: the matching empty
- * value for {@code Optional} types, and a {@link ParameterResolutionException} for primitives,
- * which cannot hold {@code null}, and for parameters made required by {@link
- * MethodInvoker.Builder#requireValues()}. Every other parameter receives {@code null} unchanged.
+ * Decides what a parameter receives when its resolver produces {@code null} or {@link
+ * ParameterResolver.Binding#NULL}: the matching empty value for {@code Optional} types, and a
+ * {@link ParameterResolutionException} for primitives, which cannot hold {@code null}, and for
+ * parameters made required by {@link MethodInvoker.Builder#requireValues()}. Every other parameter
+ * receives {@code null}.
  */
 final class AbsentValues {
 
   private AbsentValues() {}
 
   /**
-   * Wraps {@code binding} so a {@code null} result is replaced as described above. Returns {@code
-   * binding} itself when the parameter's type can hold {@code null}.
+   * Wraps {@code binding} so a {@code null} or {@code NULL} result is replaced as described above.
    */
   static <A> ParameterResolver.Binding<A> guard(
       ParameterResolver.Binding<A> binding, ParameterInfo info, boolean requireValues) {
-    Class<?> type = info.resolvedType();
-    Object empty = emptyValue(type);
-    if (empty != null) {
-      return argument -> {
-        Object value = binding.resolve(argument);
-        return value != null ? value : empty;
-      };
-    }
-    if (required(info, requireValues)) {
-      String message =
-          String.format(
-              "No value for %s parameter \"%s\" (type %s)",
-              type.isPrimitive() ? "primitive" : "required",
-              info.name(),
-              info.genericType().getTypeName());
-      return argument -> {
-        Object value = binding.resolve(argument);
-        if (value == null) {
-          throw new ParameterResolutionException(message);
-        }
+    Object empty = emptyValue(info.resolvedType());
+    boolean required = required(info, requireValues);
+    return argument -> {
+      Object value = binding.resolve(argument);
+      if (value != null && value != ParameterResolver.Binding.NULL) {
         return value;
-      };
-    }
-    return binding;
+      }
+      if (required) {
+        throw new ParameterResolutionException(
+            value == null
+                ? ParameterResolutionException.Reason.MISSING
+                : ParameterResolutionException.Reason.NULL);
+      }
+      return empty;
+    };
   }
 
   /**
