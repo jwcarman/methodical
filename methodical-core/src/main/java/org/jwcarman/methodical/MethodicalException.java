@@ -15,8 +15,13 @@
  */
 package org.jwcarman.methodical;
 
+import java.io.Serial;
+
 /** Base exception for all Methodical errors. */
 public abstract class MethodicalException extends RuntimeException {
+
+  @Serial private static final long serialVersionUID = 1L;
+
   protected MethodicalException(String message) {
     super(message);
   }

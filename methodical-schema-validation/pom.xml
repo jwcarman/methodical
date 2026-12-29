@@ -32,12 +32,6 @@
     <name>Methodical Schema Validation</name>
     <description>A Methodical interceptor that validates a JSON argument against the invoker's JSON Schema before any parameter is bound, with networknt json-schema-validator</description>
 
-    <properties>
-        <!-- In a reactor build PIT scans methodical-schema's classes too, and its OpenAPI support
-             does not load without swagger, which this module does not have. -->
-        <pitest.targetPackage>org.jwcarman.methodical.schema.validation</pitest.targetPackage>
-    </properties>
-
     <dependencies>
         <dependency>
             <groupId>org.jwcarman.methodical</groupId>
@@ -46,6 +40,10 @@
         <dependency>
             <groupId>org.jwcarman.methodical</groupId>
             <artifactId>methodical-schema</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
         </dependency>
         <dependency>
             <groupId>tools.jackson.core</groupId>
@@ -75,5 +73,52 @@
             <artifactId>jspecify</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-params</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>analyze-dependencies</id>
+                        <configuration>
+                            <!-- jsonschema-generator arrives at compile scope through methodical-schema;
+                                 only the tests import it. Declaring it test-scoped here would drop it
+                                 from this module's runtime class path. -->
+                            <ignoredUsedUndeclaredDependencies combine.children="append">
+                                <ignoredUsedUndeclaredDependency>com.github.victools:jsonschema-generator</ignoredUsedUndeclaredDependency>
+                            </ignoredUsedUndeclaredDependencies>
+                            <ignoredNonTestScopedDependencies combine.children="append">
+                                <ignoredNonTestScopedDependency>com.github.victools:jsonschema-generator</ignoredNonTestScopedDependency>
+                            </ignoredNonTestScopedDependencies>
+                            <!-- The tests' JakartaValidationAnnotations loads this module at runtime. -->
+                            <ignoredUnusedDeclaredDependencies combine.children="append">
+                                <ignoredUnusedDeclaredDependency>com.github.victools:jsonschema-module-jakarta-validation</ignoredUnusedDeclaredDependency>
+                            </ignoredUnusedDeclaredDependencies>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- In a reactor build PIT scans methodical-schema's classes too, and its OpenAPI
+                 support does not load without swagger, which this module does not have. -->
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <configuration>
+                    <targetClasses combine.self="override">
+                        <param>org.jwcarman.methodical.schema.validation.*</param>
+                    </targetClasses>
+                    <targetTests combine.self="override">
+                        <param>org.jwcarman.methodical.schema.validation.*</param>
+                    </targetTests>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

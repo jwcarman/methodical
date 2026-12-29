@@ -15,8 +15,13 @@
  */
 package org.jwcarman.methodical;
 
+import java.io.Serial;
+
 /** Thrown when method invocation fails due to reflection errors or checked exceptions. */
 public class MethodInvocationException extends MethodicalException {
+
+  @Serial private static final long serialVersionUID = 1L;
+
   public MethodInvocationException(String message, Throwable cause) {
     super(message, cause);
   }
