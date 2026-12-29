@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Schemas describe types the mapper reads as text or numbers as text or numbers.** `Currency`, `Locale`, `Charset`, `YearMonth`, `MonthDay`, `ZoneOffset`, `InetAddress`, `Pattern`, `File`, `Path`, `TimeZone`, `URL`, `StringBuilder`, `Year`, `AtomicInteger`, and your own types with `@JsonValue` or a scalar serializer, were described as objects of their fields, so `SchemaValidation` refused the text the mapper reads and passed objects the mapper could not read. `MethodSchemas` now asks the mapper what each type is written as. `byte[]` is base64 text and `char[]` is text, `JsonNode` is any value, and `LocalTime`, `OffsetTime`, `Duration`, `Period` and `URI` no longer carry a `format` the mapper's own text fails (`URI` is `uri-reference`).
 - **`Optional` parameters receive an empty value, not `null`, when their value is missing.** This applies to `Optional`, `OptionalInt`, `OptionalLong` and `OptionalDouble`, and to every resolver, including your own.
 
 ## [0.14.0] - 2026-12-17

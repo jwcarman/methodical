@@ -119,6 +119,25 @@ parameter yourself, read `invoker.parameters()`: each `BoundParameter` carries t
 `required` lists only what the invoker, or its validation, actually refuses. See
 [Required values](parameter-resolution.md#required-values) for `requireValues()`.
 
+## Types the mapper reads as text or numbers
+
+Each type is described the way the mapper writes and reads it, so an argument the mapper reads
+also fits the schema:
+
+| Type | In the schema |
+|---|---|
+| a type the mapper writes as text, a number or a boolean: `Currency`, `Locale`, `Charset`, `YearMonth`, `Path`, `URL`, `Year`, `AtomicInteger`, or one of your own with `@JsonValue` or a scalar serializer | `string`, `integer`, `number` or `boolean`, not an object of its fields |
+| `byte[]` | `string` with `contentEncoding: base64` |
+| `char[]` | `string` |
+| `LocalTime`, `OffsetTime` | `string`, without `format: time`, which requires an offset and seconds the mapper may leave out |
+| `Duration`, `Period` | `string`, without `format: duration`, which refuses negative values |
+| `URI` | `string` with `format: uri-reference`, since a `URI` may be relative |
+| `JsonNode` | any value |
+
+Other types keep victools' description, including its `format` (`date` for `LocalDate`,
+`date-time` for `Instant`, `uuid` for `UUID`). A definition provider you register with
+`configure(...)` runs first, so it wins over all of these.
+
 ## Annotations
 
 Annotations add keywords only through a library you register on the builder; none is

@@ -30,9 +30,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.OptionalDouble;
-import java.util.OptionalInt;
-import java.util.OptionalLong;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import org.jwcarman.methodical.BoundParameter;
@@ -149,6 +146,8 @@ public final class MethodSchemas {
             JacksonOption.FLATTENED_ENUMS_FROM_JSONVALUE,
             JacksonOption.FLATTENED_ENUMS_FROM_JSONPROPERTY));
     builder.customizer.accept(config);
+    // After your own definitions, so they win; still ahead of the generator's built-in ones.
+    config.forTypesInGeneral().withCustomDefinitionProvider(new ScalarDefinitions(mapper));
     return config;
   }
 
@@ -251,21 +250,15 @@ public final class MethodSchemas {
     return schema;
   }
 
-  /** The type of the value an {@code Optional} of any kind holds, or {@code type} itself. */
+  /**
+   * The type of the value an {@code Optional} holds, or {@code type} itself. {@code OptionalInt},
+   * {@code OptionalLong} and {@code OptionalDouble} need no unwrapping: the mapper writes them as
+   * the number they hold, so {@link ScalarDefinitions} describes them as that.
+   */
   static TypeRef<?> valueType(TypeRef<?> type) {
-    Class<?> erasure = type.erasure();
-    if (erasure == Optional.class) {
+    if (type.erasure() == Optional.class) {
       // A wildcard argument is described as victools describes any value.
       return type.typeArgument(Optional.class, 0).orElse(TypeRef.of(Object.class));
-    }
-    if (erasure == OptionalInt.class) {
-      return TypeRef.of(Integer.class);
-    }
-    if (erasure == OptionalLong.class) {
-      return TypeRef.of(Long.class);
-    }
-    if (erasure == OptionalDouble.class) {
-      return TypeRef.of(Double.class);
     }
     return type;
   }
