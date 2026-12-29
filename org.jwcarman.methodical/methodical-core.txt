@@ -1,5 +1,5 @@
 classPath:
-- {name: org.jwcarman.methodical.AbsentValues, hash: 1428933386, hierarchicalHash: 552bcb0a}
+- {name: org.jwcarman.methodical.AbsentValues, hash: 1366869272, hierarchicalHash: 5178c518}
 - {name: org.jwcarman.methodical.AbsentValuesTest, hash: 2435685720, hierarchicalHash: 912d9d58}
 - {name: org.jwcarman.methodical.AbsentValuesTest$1, hash: 1508488314, hierarchicalHash: 18930a145}
 - {name: org.jwcarman.methodical.AbsentValuesTest$MapResolver, hash: 4040974811, hierarchicalHash: 18209ff33}
@@ -146,6 +146,9 @@ classPath:
   hierarchicalHash: 30aed704}
 - {name: org.jwcarman.methodical.MethodicalException, hash: 1453692368, hierarchicalHash: 56a595d0}
 - {name: org.jwcarman.methodical.Named, hash: 769164244, hierarchicalHash: 2dd883d4}
+- {name: org.jwcarman.methodical.Nullables, hash: 599220238, hierarchicalHash: 23b7600e}
+- {name: org.jwcarman.methodical.NullablesTest, hash: 2692984191, hierarchicalHash: a083ad7f}
+- {name: org.jwcarman.methodical.NullablesTest$Fields, hash: 3455950161, hierarchicalHash: 16e814ad0}
 - {name: org.jwcarman.methodical.ParameterInfo, hash: 2445073641, hierarchicalHash: 91bcdce9}
 - {name: org.jwcarman.methodical.ParameterInfoAnnotationTest, hash: 2123042286, hierarchicalHash: 7e8b0dee}
 - {name: org.jwcarman.methodical.ParameterInfoAnnotationTest$Fixtures, hash: 2603469772,
@@ -199,7 +202,7 @@ files:
   classes:
   - name: org.jwcarman.methodical.AbsentValues
     mutants:
-    - line: 45
+    - line: 42
       method: guard
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Lorg/jwcarman/methodical/ParameterInfo;Z)Lorg/jwcarman/methodical/ParameterResolver$Binding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -213,7 +216,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 45
+    - line: 42
       method: guard
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Lorg/jwcarman/methodical/ParameterInfo;Z)Lorg/jwcarman/methodical/ParameterResolver$Binding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -227,7 +230,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 46
+    - line: 43
       method: guard
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Lorg/jwcarman/methodical/ParameterInfo;Z)Lorg/jwcarman/methodical/ParameterResolver$Binding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -236,7 +239,7 @@ files:
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_optional_receives_optional_empty()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest]
-    - line: 48
+    - line: 45
       method: lambda$guard$0
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -245,7 +248,7 @@ files:
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:present_primitive_optionals_are_passed_through()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest]
-    - line: 48
+    - line: 45
       method: lambda$guard$0
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -254,7 +257,7 @@ files:
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_optional_receives_optional_empty()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest]
-    - line: 48
+    - line: 45
       method: lambda$guard$0
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -263,7 +266,7 @@ files:
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_optional_receives_optional_empty()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest]
-    - line: 51
+    - line: 48
       method: guard
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Lorg/jwcarman/methodical/ParameterInfo;Z)Lorg/jwcarman/methodical/ParameterResolver$Binding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -277,7 +280,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 51
+    - line: 48
       method: guard
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Lorg/jwcarman/methodical/ParameterInfo;Z)Lorg/jwcarman/methodical/ParameterResolver$Binding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -291,7 +294,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 55
+    - line: 52
       method: guard
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Lorg/jwcarman/methodical/ParameterInfo;Z)Lorg/jwcarman/methodical/ParameterResolver$Binding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -300,7 +303,7 @@ files:
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_primitive_throws_parameter_resolution_exception_naming_the_parameter()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest]
-    - line: 55
+    - line: 52
       method: guard
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Lorg/jwcarman/methodical/ParameterInfo;Z)Lorg/jwcarman/methodical/ParameterResolver$Binding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -309,7 +312,7 @@ files:
       killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Requiring_values]/[method:a_missing_required_value_fails_naming_the_parameter()]
       killingTestClass: org.jwcarman.methodical.BoundParameterTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest]
-    - line: 58
+    - line: 55
       method: guard
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Lorg/jwcarman/methodical/ParameterInfo;Z)Lorg/jwcarman/methodical/ParameterResolver$Binding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -318,7 +321,7 @@ files:
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_boolean_primitive_also_throws()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest]
-    - line: 60
+    - line: 57
       method: lambda$guard$1
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -327,7 +330,7 @@ files:
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_boolean_primitive_also_throws()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest]
-    - line: 60
+    - line: 57
       method: lambda$guard$1
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -336,7 +339,7 @@ files:
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:present_primitive_is_passed_through()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest]
-    - line: 63
+    - line: 60
       method: lambda$guard$1
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -345,7 +348,7 @@ files:
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:present_primitive_is_passed_through()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest]
-    - line: 66
+    - line: 63
       method: guard
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Lorg/jwcarman/methodical/ParameterInfo;Z)Lorg/jwcarman/methodical/ParameterResolver$Binding;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -359,7 +362,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 90
+    - line: 71
       method: required
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;Z)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -373,7 +376,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 90
+    - line: 71
       method: required
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;Z)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -387,7 +390,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 91
+    - line: 72
       method: required
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;Z)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -396,7 +399,7 @@ files:
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_boolean_primitive_also_throws()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest]
-    - line: 93
+    - line: 74
       method: required
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;Z)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -410,7 +413,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 93
+    - line: 74
       method: required
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;Z)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -424,7 +427,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 93
+    - line: 74
       method: required
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;Z)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -433,7 +436,7 @@ files:
       killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Requiring_values]/[method:a_missing_required_value_fails_naming_the_parameter()]
       killingTestClass: org.jwcarman.methodical.BoundParameterTest
       coveringTestClasses: [org.jwcarman.methodical.BoundParameterTest]
-    - line: 93
+    - line: 74
       method: required
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;Z)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -442,7 +445,7 @@ files:
       killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Requiring_values]/[method:a_nullable_parameter_still_receives_null()]
       killingTestClass: org.jwcarman.methodical.BoundParameterTest
       coveringTestClasses: [org.jwcarman.methodical.BoundParameterTest]
-    - line: 93
+    - line: 74
       method: required
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;Z)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -456,7 +459,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 103
+    - line: 84
       method: nullable
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -470,7 +473,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 103
+    - line: 84
       method: nullable
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -484,7 +487,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 104
+    - line: 85
       method: nullable
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -493,7 +496,7 @@ files:
       killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Reporting]/[method:reports_required_with_require_values()]
       killingTestClass: org.jwcarman.methodical.BoundParameterTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest]
-    - line: 106
+    - line: 87
       method: nullable
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -507,7 +510,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 106
+    - line: 87
       method: nullable
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -521,7 +524,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 107
+    - line: 88
       method: nullable
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -530,11 +533,11 @@ files:
       killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Reporting]/[method:reports_nullability_and_required_without_require_values()]
       killingTestClass: org.jwcarman.methodical.BoundParameterTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest]
-    - line: 110
+    - line: 90
       method: nullable
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
-      indexes: [53]
+      indexes: [31]
       status: KILLED
       killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Requiring_values]/[method:a_nullable_parameter_still_receives_null()]
       killingTestClass: org.jwcarman.methodical.BoundParameterTest
@@ -544,11 +547,11 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 110
+    - line: 90
       method: nullable
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [53]
+      indexes: [31]
       status: KILLED
       killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Requiring_values]/[method:a_missing_required_value_fails_naming_the_parameter()]
       killingTestClass: org.jwcarman.methodical.BoundParameterTest
@@ -558,31 +561,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 113
-      method: lambda$nullable$0
-      methodDesc: (Ljava/lang/annotation/Annotation;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
-      indexes: [8]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Requiring_values]/[method:a_nullable_parameter_still_receives_null()]
-      killingTestClass: org.jwcarman.methodical.BoundParameterTest
-      coveringTestClasses: [org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
-        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
-        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
-        org.jwcarman.methodical.ParameterNameResolverTest]
-    - line: 113
-      method: lambda$nullable$0
-      methodDesc: (Ljava/lang/annotation/Annotation;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [8]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Reporting]/[method:reports_required_with_require_values()]
-      killingTestClass: org.jwcarman.methodical.BoundParameterTest
-      coveringTestClasses: [org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
-        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
-        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
-        org.jwcarman.methodical.ParameterNameResolverTest]
-    - line: 117
+    - line: 94
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -596,7 +575,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 117
+    - line: 94
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -610,7 +589,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 118
+    - line: 95
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -619,7 +598,7 @@ files:
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_optional_receives_optional_empty()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest]
-    - line: 120
+    - line: 97
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -633,7 +612,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 120
+    - line: 97
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -647,7 +626,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 121
+    - line: 98
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -656,7 +635,7 @@ files:
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_primitive_optionals_receive_their_empty_values()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest]
-    - line: 123
+    - line: 100
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -670,7 +649,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 123
+    - line: 100
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -684,7 +663,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 124
+    - line: 101
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -693,7 +672,7 @@ files:
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_primitive_optionals_receive_their_empty_values()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest]
-    - line: 126
+    - line: 103
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -707,7 +686,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 126
+    - line: 103
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -721,7 +700,7 @@ files:
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
-    - line: 127
+    - line: 104
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1650,6 +1629,112 @@ files:
       killingTestClass: org.jwcarman.methodical.ParameterNameResolverTest
       coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.ParameterNameResolverTest,
+        org.jwcarman.methodical.PerInvokerResolverTest]
+- name: Nullables.java
+  classes:
+  - name: org.jwcarman.methodical.Nullables
+    mutants:
+    - line: 56
+      method: isNullable
+      methodDesc: (Ljava/lang/annotation/Annotation;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.NullablesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.NullablesTest]/[method:a_marked_field_is_nullable()]
+      killingTestClass: org.jwcarman.methodical.NullablesTest
+      coveringTestClasses: [org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.NullablesTest, org.jwcarman.methodical.ParameterNameResolverTest]
+    - line: 56
+      method: isNullable
+      methodDesc: (Ljava/lang/annotation/Annotation;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.NullablesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.NullablesTest]/[method:only_the_known_annotations_count()]
+      killingTestClass: org.jwcarman.methodical.NullablesTest
+      coveringTestClasses: [org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.NullablesTest, org.jwcarman.methodical.ParameterNameResolverTest]
+    - line: 67
+      method: isMarkedNullable
+      methodDesc: (Ljava/lang/reflect/Parameter;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.NullablesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.NullablesTest]/[method:a_marked_parameter_is_nullable()]
+      killingTestClass: org.jwcarman.methodical.NullablesTest
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.NullablesTest, org.jwcarman.methodical.ParameterNameResolverTest,
+        org.jwcarman.methodical.PerInvokerResolverTest]
+    - line: 67
+      method: isMarkedNullable
+      methodDesc: (Ljava/lang/reflect/Parameter;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.NullablesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.NullablesTest]/[method:a_marked_parameter_is_nullable()]
+      killingTestClass: org.jwcarman.methodical.NullablesTest
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.NullablesTest, org.jwcarman.methodical.ParameterNameResolverTest,
+        org.jwcarman.methodical.PerInvokerResolverTest]
+    - line: 78
+      method: isMarkedNullable
+      methodDesc: (Ljava/lang/reflect/Field;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.NullablesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.NullablesTest]/[method:a_marked_field_is_nullable()]
+      killingTestClass: org.jwcarman.methodical.NullablesTest
+      coveringTestClasses: [org.jwcarman.methodical.NullablesTest]
+    - line: 78
+      method: isMarkedNullable
+      methodDesc: (Ljava/lang/reflect/Field;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.NullablesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.NullablesTest]/[method:a_marked_field_is_nullable()]
+      killingTestClass: org.jwcarman.methodical.NullablesTest
+      coveringTestClasses: [org.jwcarman.methodical.NullablesTest]
+    - line: 82
+      method: marked
+      methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.NullablesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.NullablesTest]/[method:a_marked_field_is_nullable()]
+      killingTestClass: org.jwcarman.methodical.NullablesTest
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.NullablesTest, org.jwcarman.methodical.ParameterNameResolverTest,
+        org.jwcarman.methodical.PerInvokerResolverTest]
+    - line: 82
+      method: marked
+      methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.NullablesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.NullablesTest]/[method:a_marked_field_is_nullable()]
+      killingTestClass: org.jwcarman.methodical.NullablesTest
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.NullablesTest, org.jwcarman.methodical.ParameterNameResolverTest,
         org.jwcarman.methodical.PerInvokerResolverTest]
 - name: ParameterInfo.java
   classes:

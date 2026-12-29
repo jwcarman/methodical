@@ -17,6 +17,20 @@ classPath:
   hierarchicalHash: 168f770b5}
 - {name: org.jwcarman.methodical.schema.validation.CompiledSchemaTest$Violations, hash: 1951028060,
   hierarchicalHash: '110369389'}
+- {name: org.jwcarman.methodical.schema.validation.RoundTripTest, hash: 2332316221,
+  hierarchicalHash: 8b04523d}
+- {name: org.jwcarman.methodical.schema.validation.RoundTripTest$1, hash: 3509130064,
+  hierarchicalHash: 1fa46b500}
+- {name: org.jwcarman.methodical.schema.validation.RoundTripTest$2, hash: 224726237,
+  hierarchicalHash: 13682ae8d}
+- {name: org.jwcarman.methodical.schema.validation.RoundTripTest$Note, hash: 3469586230,
+  hierarchicalHash: 159d20173}
+- {name: org.jwcarman.methodical.schema.validation.RoundTripTest$Pick, hash: 792317257,
+  hierarchicalHash: ba3e1f86}
+- {name: org.jwcarman.methodical.schema.validation.RoundTripTest$Shade, hash: 3487732872,
+  hierarchicalHash: 15ae6e6c5}
+- {name: org.jwcarman.methodical.schema.validation.RoundTripTest$Split, hash: 2457580921,
+  hierarchicalHash: 11d8007b6}
 - {name: org.jwcarman.methodical.schema.validation.SchemaValidation, hash: 1564556039,
   hierarchicalHash: 5d413b07}
 - {name: org.jwcarman.methodical.schema.validation.SchemaValidation$Validating, hash: 390688920,
@@ -53,7 +67,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Compiling]/[method:a_file_reference_is_rejected()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 145
       method: compile
       methodDesc: (Ltools/jackson/databind/JsonNode;)Lorg/jwcarman/methodical/schema/validation/CompiledSchema;
@@ -63,7 +77,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_number_the_library_cannot_compare_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 172
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
@@ -142,7 +156,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 184
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
@@ -152,7 +166,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 187
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
@@ -162,7 +176,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 187
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
@@ -172,7 +186,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 188
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
@@ -192,7 +206,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 220
       method: alternativePaths
       methodDesc: (Ljava/util/List;)Ljava/util/Set;
@@ -220,7 +234,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_const_mismatch_outside_the_failed_alternatives_is_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 236
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
@@ -230,7 +244,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 236
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
@@ -240,7 +254,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 240
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
@@ -250,7 +264,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:non_finite_numbers_are_rejected()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 241
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
@@ -260,7 +274,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 241
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
@@ -270,7 +284,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:an_unexpected_property_is_named_in_the_pointer()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 242
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
@@ -289,7 +303,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 245
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
@@ -299,7 +313,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 246
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
@@ -309,7 +323,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:non_finite_numbers_are_rejected()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 246
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
@@ -319,7 +333,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 249
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
@@ -329,7 +343,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 250
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
@@ -339,7 +353,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_are_listed_up_to_the_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 250
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
@@ -349,7 +363,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 251
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
@@ -368,7 +382,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 254
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
@@ -378,7 +392,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 255
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/CompiledSchema$Collector;)Z
@@ -406,7 +420,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 262
       method: isNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
@@ -416,7 +430,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 262
       method: isNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
@@ -426,7 +440,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 263
       method: isNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
@@ -436,7 +450,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 266
       method: isNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
@@ -651,7 +665,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:a_missing_property_is_named_in_the_pointer_escaped()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
   - name: org.jwcarman.methodical.schema.validation.CompiledSchema$Bounded
     mutants:
     - line: 330
@@ -663,7 +677,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:branches_that_fail_over_and_over_stop_the_call_in_bounded_time()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 330
       method: addError
       methodDesc: (Lcom/networknt/schema/Error;)V
@@ -671,7 +685,7 @@ files:
       indexes: [11]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 330
       method: addError
       methodDesc: (Lcom/networknt/schema/Error;)V
@@ -681,7 +695,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Bounds]/[method:branches_that_fail_over_and_over_stop_the_call_in_bounded_time()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 330
       method: addError
       methodDesc: (Lcom/networknt/schema/Error;)V
@@ -689,7 +703,7 @@ files:
       indexes: [16]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 330
       method: addError
       methodDesc: (Lcom/networknt/schema/Error;)V
@@ -699,7 +713,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 333
       method: addError
       methodDesc: (Lcom/networknt/schema/Error;)V
@@ -709,7 +723,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 338
       method: setErrors
       methodDesc: (Ljava/util/List;)V
@@ -719,7 +733,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.validation.CompiledSchemaTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.CompiledSchemaTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.CompiledSchemaTest
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 339
       method: setErrors
       methodDesc: (Ljava/util/List;)V
@@ -727,7 +741,7 @@ files:
       indexes: [11]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
     - line: 339
       method: setErrors
       methodDesc: (Ljava/util/List;)V
@@ -735,7 +749,7 @@ files:
       indexes: [11]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.methodical.schema.validation.CompiledSchemaTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest]
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest]
   - name: org.jwcarman.methodical.schema.validation.CompiledSchema$Collector
     mutants:
     - line: 205
