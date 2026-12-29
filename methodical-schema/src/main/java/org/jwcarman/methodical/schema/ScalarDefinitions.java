@@ -25,7 +25,6 @@ import java.time.Duration;
 import java.time.LocalTime;
 import java.time.OffsetTime;
 import java.time.Period;
-import java.util.List;
 import java.util.Map;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.JsonNode;
@@ -35,6 +34,7 @@ import tools.jackson.databind.jsonFormatVisitors.JsonFormatVisitorWrapper;
 import tools.jackson.databind.jsonFormatVisitors.JsonIntegerFormatVisitor;
 import tools.jackson.databind.jsonFormatVisitors.JsonNumberFormatVisitor;
 import tools.jackson.databind.jsonFormatVisitors.JsonStringFormatVisitor;
+import tools.jackson.databind.node.JsonNodeFactory;
 import tools.jackson.databind.node.ObjectNode;
 
 /**
@@ -48,8 +48,8 @@ import tools.jackson.databind.node.ObjectNode;
  *   <li>A few types the generator describes with a {@code format} the mapper's own text fails: a
  *       {@code LocalTime} or {@code OffsetTime} the mapper may write without an offset or seconds,
  *       a {@code Duration} or {@code Period} that may be negative, and a {@code URI} that may be
- *       relative. {@code byte[]} (base64) and {@code char[]}, which the mapper writes as one
- *       string, and {@code JsonNode}, which is any value.
+ *       relative. A {@code byte}, bounded to the range it holds; {@code byte[]} (base64) and {@code
+ *       char[]}, which the mapper writes as one string, and {@code JsonNode}, which is any value.
  * </ul>
  *
  * <p>Registered after any definitions of your own, so those win; ahead of the generator's built-in
@@ -59,19 +59,30 @@ import tools.jackson.databind.node.ObjectNode;
 final class ScalarDefinitions implements CustomDefinitionProviderV2 {
 
   private static final String TYPE = "type";
-  private static final String STRING = "string";
 
-  /** The types with a definition of their own, as keywords and values in pairs. */
-  private static final Map<Class<?>, List<String>> FIXED =
+  /**
+   * A {@code byte} the mapper reads from -128 to 255, taking 128 to 255 as negative: only the range
+   * it holds is let through. The generator alone describes it as a string.
+   */
+  private static final ObjectNode BYTE =
+      definition()
+          .put(TYPE, "integer")
+          .put("minimum", Byte.MIN_VALUE)
+          .put("maximum", Byte.MAX_VALUE);
+
+  /** The types with a definition of their own. */
+  private static final Map<Class<?>, ObjectNode> FIXED =
       Map.of(
-          byte[].class, List.of(TYPE, STRING, "contentEncoding", "base64"),
-          char[].class, List.of(TYPE, STRING),
-          LocalTime.class, List.of(TYPE, STRING),
-          OffsetTime.class, List.of(TYPE, STRING),
-          Duration.class, List.of(TYPE, STRING),
-          Period.class, List.of(TYPE, STRING),
-          URI.class, List.of(TYPE, STRING, "format", "uri-reference"),
-          JsonNode.class, List.of());
+          byte.class, BYTE,
+          Byte.class, BYTE,
+          byte[].class, string().put("contentEncoding", "base64"),
+          char[].class, string(),
+          LocalTime.class, string(),
+          OffsetTime.class, string(),
+          Duration.class, string(),
+          Period.class, string(),
+          URI.class, string().put("format", "uri-reference"),
+          JsonNode.class, definition());
 
   private final ObjectMapper mapper;
 
@@ -83,13 +94,9 @@ final class ScalarDefinitions implements CustomDefinitionProviderV2 {
   public CustomDefinition provideCustomSchemaDefinition(
       ResolvedType type, SchemaGenerationContext context) {
     Class<?> erased = type.getErasedType();
-    List<String> fixed = FIXED.get(erased);
+    ObjectNode fixed = FIXED.get(erased);
     if (fixed != null) {
-      ObjectNode definition = context.getGeneratorConfig().createObjectNode();
-      for (int i = 0; i < fixed.size(); i += 2) {
-        definition.put(fixed.get(i), fixed.get(i + 1));
-      }
-      return inline(definition);
+      return inline(fixed.deepCopy());
     }
     SchemaKeyword scalar = scalarOf(erased);
     if (scalar == null || !describedAsStructure(type, context)) {
@@ -116,6 +123,14 @@ final class ScalarDefinitions implements CustomDefinitionProviderV2 {
             .asString();
     return standard.equals(context.getKeyword(SchemaKeyword.TAG_TYPE_OBJECT))
         || standard.equals(context.getKeyword(SchemaKeyword.TAG_TYPE_ARRAY));
+  }
+
+  private static ObjectNode definition() {
+    return JsonNodeFactory.instance.objectNode();
+  }
+
+  private static ObjectNode string() {
+    return definition().put(TYPE, "string");
   }
 
   /** Inline, with the attributes of the member it describes (a {@code @Pattern}, a description). */

@@ -127,6 +127,7 @@ also fits the schema:
 | Type | In the schema |
 |---|---|
 | a type the mapper writes as text, a number or a boolean: `Currency`, `Locale`, `Charset`, `YearMonth`, `Path`, `URL`, `Year`, `AtomicInteger`, or one of your own with `@JsonValue` or a scalar serializer | `string`, `integer`, `number` or `boolean`, not an object of its fields |
+| `byte`, `Byte` | `integer` from -128 to 127: the mapper reads 128 to 255 as negative |
 | `byte[]` | `string` with `contentEncoding: base64` |
 | `char[]` | `string` |
 | `LocalTime`, `OffsetTime` | `string`, without `format: time`, which requires an offset and seconds the mapper may leave out |
