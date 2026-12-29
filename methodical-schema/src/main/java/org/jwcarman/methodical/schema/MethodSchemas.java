@@ -124,6 +124,16 @@ public final class MethodSchemas {
     return new Builder(mapper);
   }
 
+  /**
+   * The mapper these schemas were built with. Schemas name parameters and properties the way this
+   * mapper reads them, so a JSON resolver should bind with the same one.
+   *
+   * @return the mapper
+   */
+  public ObjectMapper mapper() {
+    return mapper;
+  }
+
   private SchemaGeneratorConfigBuilder config(Builder builder) {
     SchemaGeneratorConfigBuilder config =
         new SchemaGeneratorConfigBuilder(

@@ -26,7 +26,7 @@ change between minor versions. The rules an agent needs:
   added is the outermost.
 - Validation is a factory: `.interceptorFactory(new JakartaValidation(validator))` (throws
   `jakarta.validation.ConstraintViolationException`) and, with `methodical-schema-validation`,
-  `.interceptorFactory(new SchemaValidation(schemas, resolver))`, which checks the JSON argument
+  `.interceptorFactory(SchemaValidation.of(schemas, resolver))`, which checks the JSON argument
   against the method's JSON Schema before binding (throws `SchemaViolationException`).
   `JakartaValidationInterceptor` no longer exists.
 - `MethodSchemas.create(mapper)` or `MethodSchemas.builder(mapper)` describes an invoker:
