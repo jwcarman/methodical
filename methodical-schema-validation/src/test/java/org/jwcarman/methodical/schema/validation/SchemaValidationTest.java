@@ -339,6 +339,61 @@ class SchemaValidationTest {
   }
 
   @Test
+  void another_from_of_the_same_resolver_fails_the_build() {
+    var other = json.from(Call::arguments);
+
+    assertThatThrownBy(() -> carried(arguments, SchemaValidation.of(schemas, other)))
+        .isInstanceOf(IllegalStateException.class)
+        .hasMessageStartingWith("Cannot validate arguments of Bookings.code: boundBy is not");
+  }
+
+  @Test
+  void the_resolver_an_adapted_one_wraps_fails_the_build() throws Exception {
+    Method code = Bookings.class.getMethod("code", String.class);
+    var builder =
+        MethodInvoker.builder(code, bookings, JsonNode.class)
+            .resolver(json.from((JsonNode envelope) -> envelope.get("params")))
+            .interceptorFactory(SchemaValidation.of(schemas, json));
+
+    assertThatThrownBy(builder::build)
+        .isInstanceOf(IllegalStateException.class)
+        .hasMessageContaining("boundBy is not the resolver registered");
+  }
+
+  @Test
+  void a_resolver_claiming_nothing_validates_an_empty_schema() throws Exception {
+    MethodInvoker<Call> invoker = carried(wrapper, SchemaValidation.of(schemas, arguments));
+
+    assertThat(invoker.invoke(new Call("req-1", tree("{\"code\": \"x\"}")))).isEqualTo("x");
+  }
+
+  @Test
+  void an_adapted_resolver_over_json_reads_its_own_json() throws Exception {
+    Method code = Bookings.class.getMethod("code", String.class);
+    ParameterResolver.Adapted<JsonNode, JsonNode> params =
+        json.from(envelope -> envelope.get("params"));
+    MethodInvoker<JsonNode> invoker =
+        MethodInvoker.builder(code, bookings, JsonNode.class)
+            .resolver(params)
+            .requireValues()
+            .interceptorFactory(SchemaValidation.of(schemas, params, params.argument()))
+            .build();
+
+    assertThat(invoker.invoke(tree("{\"params\": {\"code\": \"x\"}}"))).isEqualTo("x");
+    assertThatThrownBy(() -> invoker.invoke(tree("{\"params\": {}, \"code\": \"x\"}")))
+        .isInstanceOf(SchemaViolationException.class);
+  }
+
+  @Test
+  void an_adapted_resolver_given_as_a_plain_one_is_refused() {
+    ParameterResolver<JsonNode> params = json.from(envelope -> envelope.get("params"));
+
+    assertThatThrownBy(() -> SchemaValidation.of(schemas, params))
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessageStartingWith("boundBy is adapted with from(...)");
+  }
+
+  @Test
   void the_exception_names_the_method_that_threw() throws Exception {
     MethodInvoker<JsonNode> invoker =
         invoker("code", new Class<?>[] {String.class}, SchemaValidation.of(schemas, json));
