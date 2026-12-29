@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`ParameterResolver.from(...)`** adapts any resolver to invokers whose argument carries that resolver's argument: `new Jackson3ParameterResolver(mapper).from(ToolCall::arguments)` binds from the JSON a `ToolCall` holds. It returns a `ParameterResolver.Adapted`, which keeps the resolver and the function.
 - **`MethodSchemas.mapper()`** returns the mapper the schemas were built with, so a framework can check that its JSON resolver binds with the same one.
 - **`MethodSchemas.parameters(List<BoundParameter>, resolver)`** describes bound parameters, as a `BoundMethod` reports them.
+- **`SchemaValidator`** in `methodical-schema-validation` validates any JSON against a schema, as `SchemaValidation` validates arguments: `SchemaValidator.compile(schema).validate(json)` returns the violations, and `SchemaValidator.describe(violations)` gives them as text, one safe-to-log line each.
 - **`Nullables`** in core tells whether an annotation, a parameter or a field is marked with one of the `@Nullable` annotations `requireValues()` honors, so custom resolvers and schema generators can treat nullability the same way.
 
 ### Changed

@@ -50,18 +50,28 @@ import tools.jackson.databind.JsonNode;
  * errors reaches {@value #MAX_ERRORS}, or {@value #MAX_WORK} errors were built in all ({@value
  * #TOO_MANY}). Messages are in English, whatever the default locale.
  *
- * <p>A compiled validator is immutable and thread-safe.
+ * <p>A compiled validator is immutable and thread-safe. {@link SchemaValidation} uses one per
+ * invoker; use one yourself to check any other JSON against a schema the same way, such as a
+ * method's output against {@code MethodSchemas.returns(...)}:
+ *
+ * <pre>{@code
+ * SchemaValidator validator = SchemaValidator.compile(schema);
+ * List<SchemaViolation> violations = validator.validate(json);
+ * if (!violations.isEmpty()) {
+ *   log.warn("Invalid reply:\n{}", SchemaValidator.describe(violations));
+ * }
+ * }</pre>
  */
-final class CompiledSchema {
+public final class SchemaValidator {
 
   /** The message of a number too large for a double, which parses as infinity. */
-  static final String OUT_OF_RANGE = "number is out of range";
+  public static final String OUT_OF_RANGE = "number is out of range";
 
   /**
    * The message of a call that stopped after {@value #MAX_ERRORS} errors, so that a huge failing
    * value cannot exhaust memory or time; the violations found until then follow it.
    */
-  static final String TOO_MANY = "too many violations; checking stopped";
+  public static final String TOO_MANY = "too many violations; checking stopped";
 
   /**
    * The most errors one list of a validation holds before the validation stops with {@value
@@ -70,21 +80,29 @@ final class CompiledSchema {
    * branches already thrown away do not count, so a large valid value is never refused; a value one
    * of whose branches fails more than this many times is refused, failing closed.
    */
-  static final int MAX_ERRORS = 10_000;
+  public static final int MAX_ERRORS = 10_000;
 
   /**
    * The most characters the violations of one validation hold in all, pointers and messages
    * together, before it stops with {@value #TOO_MANY}: a deeply nested value with long property
    * names could otherwise make each of {@value #MAX_ERRORS} pointers huge.
    */
-  static final int MAX_TEXT = 1_000_000;
+  public static final int MAX_TEXT = 1_000_000;
 
   /**
    * The most errors one validation builds in all, those of branches thrown away included, before it
    * stops with {@value #TOO_MANY}: bounds the work on a value whose branches fail over and over. A
    * valid value that makes discarded branches fail more often than this is refused, failing closed.
    */
-  static final int MAX_WORK = 100 * MAX_ERRORS;
+  public static final int MAX_WORK = 100 * MAX_ERRORS;
+
+  /** The most violations {@link #describe} lists. */
+  public static final int MAX_LINES = 20;
+
+  /** The most characters of one line {@link #describe} keeps. */
+  public static final int MAX_LINE_LENGTH = 200;
+
+  private static final String CUT = "...";
 
   private static final String CONST = "const";
   private static final String TYPE = "type";
@@ -111,16 +129,18 @@ final class CompiledSchema {
 
   private final Schema schema;
 
-  private CompiledSchema(Schema schema) {
+  private SchemaValidator(Schema schema) {
     this.schema = schema;
   }
 
   /**
    * Compiles {@code schema}.
    *
+   * @param schema the schema
+   * @return the validator
    * @throws IllegalArgumentException saying why the schema cannot be used
    */
-  static CompiledSchema compile(JsonNode schema) {
+  public static SchemaValidator compile(JsonNode schema) {
     SchemaRegistry registry =
         SchemaRegistry.withDefaultDialect(
             DIALECT,
@@ -142,7 +162,7 @@ final class CompiledSchema {
     } catch (SchemaException | IllegalArgumentException | JacksonException e) {
       throw new IllegalArgumentException("the validator rejects the schema: " + e.getMessage(), e);
     }
-    return new CompiledSchema(compiled);
+    return new SchemaValidator(compiled);
   }
 
   /**
@@ -157,8 +177,11 @@ final class CompiledSchema {
    * (its own or a branch's) to {@value #MAX_ERRORS}, builds {@value #MAX_WORK} errors in all, or
    * whose violations would hold more than {@value #MAX_TEXT} characters, stops: {@value #TOO_MANY}
    * comes first, then what was found until then.
+   *
+   * @param instance the value to check
+   * @return the violations, empty when {@code instance} is valid
    */
-  List<SchemaViolation> validate(JsonNode instance) {
+  public List<SchemaViolation> validate(JsonNode instance) {
     Bounded context = new Bounded();
     List<Error> errors = context.getErrors();
     boolean stopped = false;
@@ -350,5 +373,47 @@ final class CompiledSchema {
     TooManyErrors() {
       super("too many schema violations", null, false, false);
     }
+  }
+
+  /**
+   * One line per violation, {@code <pointer>: <message>} ({@code (root)} for the root), made safe
+   * to log and cut to {@value #MAX_LINE_LENGTH} characters ({@code ...} marks a cut); at most
+   * {@value #MAX_LINES} lines, then {@code …and N more}. {@link SchemaViolationException}'s message
+   * is made with it.
+   *
+   * @param violations the violations, as {@link #validate} returns them
+   * @return the text, empty when there are none
+   */
+  public static String describe(List<SchemaViolation> violations) {
+    StringBuilder text = new StringBuilder();
+    int shown = Math.min(violations.size(), MAX_LINES);
+    for (int i = 0; i < shown; i++) {
+      SchemaViolation violation = violations.get(i);
+      if (i > 0) {
+        text.append('\n');
+      }
+      String where = violation.pointer().isEmpty() ? "(root)" : violation.pointer();
+      text.append(logSafe(where + ": " + violation.message()));
+    }
+    if (violations.size() > shown) {
+      text.append("\n…and ").append(violations.size() - shown).append(" more");
+    }
+    return text.toString();
+  }
+
+  /** {@code value} without control or line-separator characters, cut to the line length. */
+  private static String logSafe(String value) {
+    StringBuilder safe = new StringBuilder(Math.min(value.length(), MAX_LINE_LENGTH));
+    for (int i = 0; i < value.length(); i++) {
+      char c = value.charAt(i);
+      if (Character.isISOControl(c) || c == '\u2028' || c == '\u2029') {
+        continue;
+      }
+      if (safe.length() == MAX_LINE_LENGTH) {
+        return safe.append(CUT).toString();
+      }
+      safe.append(c);
+    }
+    return safe.toString();
   }
 }

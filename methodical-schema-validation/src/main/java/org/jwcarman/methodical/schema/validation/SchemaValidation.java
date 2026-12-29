@@ -144,9 +144,9 @@ public final class SchemaValidation<A> implements MethodInterceptorFactory<A> {
     String name =
         method.method().getDeclaringClass().getSimpleName() + "." + method.method().getName();
     requireRegistered(method, name);
-    CompiledSchema compiled;
+    SchemaValidator compiled;
     try {
-      compiled = CompiledSchema.compile(schemas.parameters(method.parameters(), boundBy));
+      compiled = SchemaValidator.compile(schemas.parameters(method.parameters(), boundBy));
     } catch (IllegalArgumentException e) {
       throw new IllegalStateException(
           "Cannot validate arguments of " + name + ": " + e.getMessage(), e);
@@ -199,14 +199,14 @@ public final class SchemaValidation<A> implements MethodInterceptorFactory<A> {
 
     private final Method method;
     private final String name;
-    private final CompiledSchema schema;
+    private final SchemaValidator schema;
     private final Map<String, Integer> positions;
     private final Function<? super A, ? extends JsonNode> json;
 
     Validating(
         Method method,
         String name,
-        CompiledSchema schema,
+        SchemaValidator schema,
         Map<String, Integer> positions,
         Function<? super A, ? extends JsonNode> json) {
       this.method = method;
