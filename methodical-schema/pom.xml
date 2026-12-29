@@ -92,12 +92,18 @@
             <artifactId>jspecify</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-params</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
     <build>
         <plugins>
             <!-- classmate's types come through victools' API. Declaring it here would publish
                  a second version beside victools' own and break consumers' dependency
-                 convergence, so its version is left to victools. -->
+                 convergence, so its version is left to victools. jackson-annotations reaches the
+                 tests (@JsonValue) through jackson-databind, which keeps its version. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
@@ -107,7 +113,11 @@
                         <configuration>
                             <ignoredUsedUndeclaredDependencies combine.children="append">
                                 <ignoredUsedUndeclaredDependency>com.fasterxml:classmate</ignoredUsedUndeclaredDependency>
+                                <ignoredUsedUndeclaredDependency>com.fasterxml.jackson.core:jackson-annotations</ignoredUsedUndeclaredDependency>
                             </ignoredUsedUndeclaredDependencies>
+                            <ignoredNonTestScopedDependencies combine.children="append">
+                                <ignoredNonTestScopedDependency>com.fasterxml.jackson.core:jackson-annotations</ignoredNonTestScopedDependency>
+                            </ignoredNonTestScopedDependencies>
                         </configuration>
                     </execution>
                 </executions>
