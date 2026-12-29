@@ -21,8 +21,8 @@ import java.util.Objects;
 import org.jwcarman.methodical.MethodicalException;
 
 /**
- * Thrown by a {@link SchemaValidationInterceptor} when an argument breaks the method's JSON Schema,
- * before any parameter is bound.
+ * Thrown by an interceptor from {@link SchemaValidation} when an argument breaks the method's JSON
+ * Schema, before any parameter is bound.
  *
  * <p>Its message names the method and lists the violations, one per line, made safe to log: control
  * characters are dropped, each line is cut to {@value #MAX_LINE_LENGTH} characters and at most

@@ -143,31 +143,4 @@ class LazyBindingTest {
         .isInstanceOf(ParameterResolutionException.class)
         .hasMessage("cannot bind hi");
   }
-
-  @Test
-  void an_interceptor_sees_the_bound_parameters_without_binding() throws Exception {
-    List<BoundParameter> seen = new ArrayList<>();
-    MethodInvoker<String> invoker =
-        invoker(invocation -> {
-          seen.addAll(invocation.parameters());
-          return "stopped";
-        });
-
-    invoker.invoke("hi");
-
-    assertThat(seen).isEqualTo(invoker.parameters());
-    assertThat(seen.get(0).boundBy(resolver)).isTrue();
-    assertThat(resolver.calls).hasValue(0);
-  }
-
-  @Test
-  void a_hand_made_invocation_cannot_report_parameters() throws Exception {
-    Method echo = Target.class.getMethod("echo", String.class);
-    MethodInvocation<String> invocation =
-        MethodInvocation.of(echo, new Target(), "hi", new Object[] {"hi"}, () -> "done");
-
-    assertThatThrownBy(invocation::parameters)
-        .isInstanceOf(UnsupportedOperationException.class)
-        .hasMessageContaining("MethodInvoker.builder");
-  }
 }

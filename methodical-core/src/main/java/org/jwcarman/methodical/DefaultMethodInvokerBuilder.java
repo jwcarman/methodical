@@ -35,7 +35,7 @@ final class DefaultMethodInvokerBuilder<A> implements MethodInvoker.Builder<A> {
   private final Object target;
   private final TypeRef<A> argumentType;
   private final List<ParameterResolver<? super A>> resolvers = new ArrayList<>();
-  private final List<MethodInterceptor<? super A>> interceptors = new ArrayList<>();
+  private final List<MethodInterceptorFactory<? super A>> interceptors = new ArrayList<>();
   private final List<ParameterNameResolver> nameResolvers = new ArrayList<>();
   private boolean requireValues;
 
@@ -59,7 +59,14 @@ final class DefaultMethodInvokerBuilder<A> implements MethodInvoker.Builder<A> {
 
   @Override
   public MethodInvoker.Builder<A> interceptor(MethodInterceptor<? super A> interceptor) {
-    interceptors.add(Objects.requireNonNull(interceptor, "interceptor"));
+    Objects.requireNonNull(interceptor, "interceptor");
+    interceptors.add(bound -> interceptor);
+    return this;
+  }
+
+  @Override
+  public MethodInvoker.Builder<A> interceptorFactory(MethodInterceptorFactory<? super A> factory) {
+    interceptors.add(Objects.requireNonNull(factory, "factory"));
     return this;
   }
 
@@ -94,8 +101,15 @@ final class DefaultMethodInvokerBuilder<A> implements MethodInvoker.Builder<A> {
               AbsentValues.nullable(info)));
     }
 
+    BoundMethod boundMethod = new BoundMethod(method, target.getClass(), bound);
+    List<MethodInterceptor<? super A>> chain = new ArrayList<>(interceptors.size());
+    for (MethodInterceptorFactory<? super A> factory : interceptors) {
+      chain.add(
+          Objects.requireNonNull(
+              factory.create(boundMethod), "an interceptor factory returned null"));
+    }
     return new DefaultMethodInvoker<>(
-        method, target, bindings, List.copyOf(bound), List.copyOf(interceptors));
+        method, target, bindings, boundMethod.parameters(), List.copyOf(chain));
   }
 
   private String nameOf(Parameter parameter) {

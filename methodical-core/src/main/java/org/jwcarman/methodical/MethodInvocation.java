@@ -16,7 +16,6 @@
 package org.jwcarman.methodical;
 
 import java.lang.reflect.Method;
-import java.util.List;
 import java.util.function.Supplier;
 
 /**
@@ -52,23 +51,6 @@ public interface MethodInvocation<A> {
    * it throws what a resolver throws.
    */
   Object[] resolvedParameters();
-
-  /**
-   * How each parameter of the method gets its value, in declaration order, as {@link
-   * MethodInvoker#parameters()} reports it. An interceptor reads this to know the method's
-   * parameters without binding them.
-   *
-   * <p>The default implementation throws {@link UnsupportedOperationException}. Invocations created
-   * by a {@link MethodInvoker} built with {@link MethodInvoker#builder} support it; those created
-   * by {@link #of} do not.
-   *
-   * @return one entry per method parameter, in declaration order
-   * @throws UnsupportedOperationException if this invocation cannot report its parameters
-   */
-  default List<BoundParameter> parameters() {
-    throw new UnsupportedOperationException(
-        "Only an invocation from an invoker built by MethodInvoker.builder(...) reports this");
-  }
 
   /**
    * Continues the interceptor chain.

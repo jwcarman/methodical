@@ -19,8 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`MethodInvoker.Builder.requireValues()`** makes a value required for every reference-type parameter not marked nullable: a missing one fails with `ParameterResolutionException` naming the parameter. A parameter opts out with `Optional` or a known `@Nullable` (JSpecify's, Jakarta's, JSR-305's, Spring's, JetBrains', the Checker Framework's, AndroidX's or SpotBugs').
 - **`MethodInvoker.parameters()`, `method()` and `targetType()`** report what a built invoker binds: each `BoundParameter` carries the parameter's `ParameterInfo`, the resolver that claimed it, and whether it is required or nullable. They are default methods that throw `UnsupportedOperationException`, so existing `MethodInvoker` implementations and lambdas still compile.
 
-- **`methodical-schema-validation`**, a new module: `SchemaValidationInterceptor` validates a JSON argument against the method's schema (from `methodical-schema`) before any parameter is bound, with the networknt json-schema-validator, and throws `SchemaViolationException` listing each violation as a JSON Pointer and a message. Register it as the first interceptor.
-- **`MethodInvocation.parameters()`** reports the method's bound parameters to an interceptor without binding them, and **`MethodSchemas.parameters(List<BoundParameter>, resolver)`** describes them.
+- **`MethodInterceptorFactory`**, registered with `MethodInvoker.Builder.interceptorFactory(...)`, makes the interceptor for one invoker when it is built: `create(BoundMethod)` receives the method, the target type and the bound parameters, so an interceptor can prepare what it needs once rather than on every call. Factories and interceptors share one order; `interceptor(...)` is unchanged.
+- **`methodical-schema-validation`**, a new module: `SchemaValidation`, an interceptor factory, validates a JSON argument against the method's schema (from `methodical-schema`) before any parameter is bound, with the networknt json-schema-validator, and throws `SchemaViolationException` listing each violation as a JSON Pointer and a message. The schema is compiled when the invoker is built. Register it first.
+- **`MethodSchemas.parameters(List<BoundParameter>, resolver)`** describes bound parameters, as a `BoundMethod` reports them.
 
 ### Changed
 

@@ -106,7 +106,7 @@ interceptors; none is on by default.
 | `methodical-gson` | `GsonParameterResolver`, binding parameters from a Gson `JsonElement` |
 | `methodical-jakarta-validation` | `JakartaValidationInterceptor` and `@ValidationGroups` |
 | `methodical-schema` | `MethodSchemas`, JSON Schemas of an invoker's parameters and return type (victools) |
-| `methodical-schema-validation` | `SchemaValidationInterceptor`, which validates a JSON argument against that schema before binding (networknt) |
+| `methodical-schema-validation` | `SchemaValidation`, an interceptor factory that validates a JSON argument against that schema before binding (networknt) |
 | `methodical-bom` | Bill of materials that keeps the module versions aligned |
 
 Every module is a plain Java library with no Spring or other DI-framework dependency.

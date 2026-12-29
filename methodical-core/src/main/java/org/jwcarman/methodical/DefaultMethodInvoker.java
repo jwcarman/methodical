@@ -164,11 +164,6 @@ class DefaultMethodInvoker<A> implements MethodInvoker<A> {
     }
 
     @Override
-    public List<BoundParameter> parameters() {
-      return DefaultMethodInvoker.this.parameters;
-    }
-
-    @Override
     public Object proceed() {
       final int next = index + 1;
       if (next == interceptors.size()) {

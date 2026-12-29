@@ -145,6 +145,13 @@ public interface MethodInvoker<A> {
     Builder<A> interceptor(MethodInterceptor<? super A> interceptor);
 
     /**
+     * Register a {@link MethodInterceptorFactory}, which {@link #build()} calls once, after binding
+     * the parameters, to make this invoker's interceptor. Factories and interceptors share one
+     * order: the first registered is the outermost.
+     */
+    Builder<A> interceptorFactory(MethodInterceptorFactory<? super A> factory);
+
+    /**
      * Makes a value required for every parameter of reference type that is not marked as nullable.
      * When such a parameter's resolver produces {@code null}, the invocation fails with a {@link
      * ParameterResolutionException} naming the parameter, before the method is called.

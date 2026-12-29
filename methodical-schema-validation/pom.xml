@@ -32,6 +32,12 @@
     <name>Methodical Schema Validation</name>
     <description>A Methodical interceptor that validates a JSON argument against the invoker's JSON Schema before any parameter is bound, with networknt json-schema-validator</description>
 
+    <properties>
+        <!-- In a reactor build PIT scans methodical-schema's classes too, and its OpenAPI support
+             does not load without swagger, which this module does not have. -->
+        <pitest.targetPackage>org.jwcarman.methodical.schema.validation</pitest.targetPackage>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>org.jwcarman.methodical</groupId>

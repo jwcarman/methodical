@@ -159,10 +159,9 @@ public final class MethodSchemas {
   }
 
   /**
-   * The object schema of the parameters {@code boundBy} claimed, from the bound parameters an
-   * invoker or an invocation reports ({@link MethodInvoker#parameters()}, {@link
-   * org.jwcarman.methodical.MethodInvocation#parameters()}). Otherwise as {@link
-   * #parameters(MethodInvoker, ParameterResolver)}.
+   * The object schema of the parameters {@code boundBy} claimed, from bound parameters such as
+   * {@link MethodInvoker#parameters()} or {@link org.jwcarman.methodical.BoundMethod#parameters()}
+   * report. Otherwise as {@link #parameters(MethodInvoker, ParameterResolver)}.
    *
    * @param parameters the bound parameters, in declaration order
    * @param boundBy the resolver whose parameters to describe

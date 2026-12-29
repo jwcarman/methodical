@@ -32,7 +32,6 @@ import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
-import org.jwcarman.methodical.MethodInvocation;
 import org.jwcarman.methodical.MethodInvoker;
 import org.jwcarman.methodical.ParameterResolver;
 import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
@@ -46,7 +45,7 @@ import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
-class SchemaValidationInterceptorTest {
+class SchemaValidationTest {
 
   public record Guest(@NotBlank String name, @Email String email) {}
 
@@ -77,21 +76,21 @@ class SchemaValidationInterceptorTest {
   private final Bookings bookings = new Bookings();
 
   private MethodInvoker<JsonNode> invoker(
-      String name, Class<?>[] types, SchemaValidationInterceptor interceptor) throws Exception {
+      String name, Class<?>[] types, SchemaValidation interceptor) throws Exception {
     Method method = Bookings.class.getMethod(name, types);
     return MethodInvoker.builder(method, bookings, JsonNode.class)
         .resolver(requestIds)
         .resolver(json)
         .requireValues()
-        .interceptor(interceptor)
+        .interceptorFactory(interceptor)
         .build();
   }
 
   private MethodInvoker<JsonNode> book() throws Exception {
-    return book(new SchemaValidationInterceptor(schemas, json));
+    return book(new SchemaValidation(schemas, json));
   }
 
-  private MethodInvoker<JsonNode> book(SchemaValidationInterceptor interceptor) throws Exception {
+  private MethodInvoker<JsonNode> book(SchemaValidation interceptor) throws Exception {
     return invoker(
         "book", new Class<?>[] {Guest.class, int.class, String.class, String.class}, interceptor);
   }
@@ -199,7 +198,7 @@ class SchemaValidationInterceptorTest {
   @Test
   void a_positional_root_violation_keeps_its_pointer() throws Exception {
     MethodInvoker<JsonNode> invoker =
-        invoker("tag", new Class<?>[] {List.class}, new SchemaValidationInterceptor(schemas, json));
+        invoker("tag", new Class<?>[] {List.class}, new SchemaValidation(schemas, json));
     ArrayNode tags = mapper.createArrayNode();
     for (int i = 0; i <= CompiledSchema.MAX_ERRORS; i++) {
       tags.add(i);
@@ -218,7 +217,7 @@ class SchemaValidationInterceptorTest {
             .nameResolver(parameter -> Optional.of("a/b~c"))
             .resolver(json)
             .requireValues()
-            .interceptor(new SchemaValidationInterceptor(schemas, json))
+            .interceptorFactory(new SchemaValidation(schemas, json))
             .build();
 
     assertThat(pointers(invoker, tree("[]"))).containsExactly("/0");
@@ -226,13 +225,14 @@ class SchemaValidationInterceptorTest {
   }
 
   @Test
-  void the_schema_is_generated_once_per_method() throws Exception {
+  void the_schema_is_generated_once_per_invoker_when_it_is_built() throws Exception {
     AtomicInteger applied = new AtomicInteger();
     MethodSchemas counting =
         MethodSchemas.builder(mapper).annotations(counting(applied, null)).build();
-    SchemaValidationInterceptor interceptor = new SchemaValidationInterceptor(counting, json);
+    SchemaValidation interceptor = new SchemaValidation(counting, json);
     MethodInvoker<JsonNode> booking = book(interceptor);
     MethodInvoker<JsonNode> code = invoker("code", new Class<?>[] {String.class}, interceptor);
+    assertThat(applied).hasValue(4);
     JsonNode argument = tree("{\"guest\": {\"name\": \"Ann\"}, \"nights\": 3, \"code\": \"x\"}");
 
     booking.invoke(argument);
@@ -244,37 +244,35 @@ class SchemaValidationInterceptorTest {
   }
 
   @Test
-  void a_schema_the_validator_rejects_names_the_method() throws Exception {
+  void a_schema_the_validator_rejects_fails_the_build_naming_the_method() {
     MethodSchemas broken =
         MethodSchemas.builder(mapper).annotations(counting(new AtomicInteger(), "[a-")).build();
-    MethodInvoker<JsonNode> invoker =
-        invoker(
-            "code", new Class<?>[] {String.class}, new SchemaValidationInterceptor(broken, json));
-    JsonNode argument = tree("{\"code\": \"x\"}");
+    SchemaValidation validation = new SchemaValidation(broken, json);
+    Class<?>[] types = {String.class};
 
-    assertThatThrownBy(() -> invoker.invoke(argument))
+    assertThatThrownBy(() -> invoker("code", types, validation))
         .isInstanceOf(IllegalStateException.class)
         .hasMessageStartingWith("Cannot validate arguments of Bookings.code: ")
         .hasMessageContaining("[a-");
   }
 
   @Test
-  void a_hand_made_invocation_is_refused() throws Exception {
-    Method code = Bookings.class.getMethod("code", String.class);
-    MethodInvocation<JsonNode> invocation =
-        MethodInvocation.of(code, bookings, tree("{}"), new Object[] {"x"}, () -> "done");
-    SchemaValidationInterceptor interceptor = new SchemaValidationInterceptor(schemas, json);
+  void the_factory_and_each_bound_interceptor_say_what_they_do() throws Exception {
+    SchemaValidation validation = new SchemaValidation(schemas, json);
+    MethodInvoker<JsonNode> invoker = book(validation);
 
-    assertThatThrownBy(() -> interceptor.intercept(invocation))
-        .isInstanceOf(UnsupportedOperationException.class);
+    assertThat(validation)
+        .hasToString("Validates JSON arguments against their method's JSON Schema");
+    assertThat(invoker.describe().interceptors())
+        .containsExactly("Validates the JSON argument of Bookings.book against its JSON Schema");
   }
 
   @Test
   void requires_schemas_and_a_resolver() {
-    assertThatThrownBy(() -> new SchemaValidationInterceptor(null, json))
+    assertThatThrownBy(() -> new SchemaValidation(null, json))
         .isInstanceOf(NullPointerException.class)
         .hasMessage("schemas");
-    assertThatThrownBy(() -> new SchemaValidationInterceptor(schemas, null))
+    assertThatThrownBy(() -> new SchemaValidation(schemas, null))
         .isInstanceOf(NullPointerException.class)
         .hasMessage("boundBy");
   }

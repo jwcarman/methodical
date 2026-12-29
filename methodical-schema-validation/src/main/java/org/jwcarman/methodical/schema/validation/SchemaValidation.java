@@ -20,9 +20,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.concurrent.ConcurrentHashMap;
+import org.jwcarman.methodical.BoundMethod;
 import org.jwcarman.methodical.BoundParameter;
 import org.jwcarman.methodical.MethodInterceptor;
+import org.jwcarman.methodical.MethodInterceptorFactory;
 import org.jwcarman.methodical.MethodInvocation;
 import org.jwcarman.methodical.ParameterResolver;
 import org.jwcarman.methodical.schema.MethodSchemas;
@@ -34,75 +35,93 @@ import tools.jackson.databind.node.ObjectNode;
  * Validates a JSON argument against the method's JSON Schema before any parameter is bound, and
  * throws {@link SchemaViolationException} listing every violation when it breaks it.
  *
- * <p>The schema is {@link MethodSchemas#parameters(List, ParameterResolver)} for the parameters
- * {@code boundBy} claimed, so it is the schema the method advertises. Register this interceptor
+ * <p>Register it with {@link
+ * org.jwcarman.methodical.MethodInvoker.Builder#interceptorFactory(MethodInterceptorFactory)},
  * first: parameters are bound lazily, so an interceptor ahead of it that asks for {@link
- * MethodInvocation#resolvedParameters()} would bind them before the argument is checked.
+ * MethodInvocation#resolvedParameters()} would bind them before the argument is checked. When the
+ * invoker is built, it generates the schema of the parameters {@code boundBy} claimed ({@link
+ * MethodSchemas#parameters(List, ParameterResolver)}, the schema the method advertises) and
+ * compiles it, so a schema the validator rejects fails the build. Each call then only validates.
  *
  * <p>The argument is read the way the JSON resolvers read it: an object by parameter name, an array
  * by parameter position (its violations then point at positions, such as {@code /1}), and a {@code
- * null} argument as one with no values. Each method's schema is generated and compiled on its first
- * call and kept. The validator never fetches a remote {@code $ref}, asserts {@code format}, and
- * bounds the work a hostile argument can cause.
+ * null} argument as one with no values. The validator never fetches a remote {@code $ref}, asserts
+ * {@code format}, and bounds the work a hostile argument can cause.
  *
- * <p>An instance is thread-safe and may be shared by any number of invokers.
+ * <p>An instance holds no state of any invoker, so it may be shared by any number of builders.
  */
-public final class SchemaValidationInterceptor implements MethodInterceptor<JsonNode> {
+public final class SchemaValidation implements MethodInterceptorFactory<JsonNode> {
 
   private final MethodSchemas schemas;
   private final ParameterResolver<?> boundBy;
-  private final Map<List<BoundParameter>, Prepared> prepared = new ConcurrentHashMap<>();
 
   /**
-   * Creates an interceptor validating the parameters {@code boundBy} claims.
+   * Creates a factory validating the parameters {@code boundBy} claims.
    *
    * @param schemas generates the schemas, with the annotation libraries to read
    * @param boundBy the JSON resolver whose parameters the argument supplies
    */
-  public SchemaValidationInterceptor(MethodSchemas schemas, ParameterResolver<?> boundBy) {
+  public SchemaValidation(MethodSchemas schemas, ParameterResolver<?> boundBy) {
     this.schemas = Objects.requireNonNull(schemas, "schemas");
     this.boundBy = Objects.requireNonNull(boundBy, "boundBy");
   }
 
+  /**
+   * Generates and compiles the schema of {@code method}'s parameters.
+   *
+   * @throws IllegalStateException naming the method, when the validator rejects the schema (a
+   *     {@code pattern} the JDK cannot compile, say)
+   */
   @Override
-  public Object intercept(MethodInvocation<? extends JsonNode> invocation) {
-    Prepared schema =
-        prepared.computeIfAbsent(
-            invocation.parameters(), parameters -> prepare(invocation.method(), parameters));
-    List<SchemaViolation> violations = schema.validate(invocation.argument());
-    if (!violations.isEmpty()) {
-      throw new SchemaViolationException(invocation.method(), violations);
-    }
-    return invocation.proceed();
-  }
-
-  private Prepared prepare(Method method, List<BoundParameter> parameters) {
+  public MethodInterceptor<JsonNode> create(BoundMethod method) {
+    String name =
+        method.method().getDeclaringClass().getSimpleName() + "." + method.method().getName();
     CompiledSchema compiled;
     try {
-      compiled = CompiledSchema.compile(schemas.parameters(parameters, boundBy));
+      compiled = CompiledSchema.compile(schemas.parameters(method.parameters(), boundBy));
     } catch (IllegalArgumentException e) {
       throw new IllegalStateException(
-          "Cannot validate arguments of "
-              + method.getDeclaringClass().getSimpleName()
-              + "."
-              + method.getName()
-              + ": "
-              + e.getMessage(),
-          e);
+          "Cannot validate arguments of " + name + ": " + e.getMessage(), e);
     }
     // Every parameter's position: one the schema does not describe is an extra property, which
     // the schema allows, so mapping it changes nothing.
     Map<String, Integer> positions = new HashMap<>();
-    for (BoundParameter parameter : parameters) {
+    for (BoundParameter parameter : method.parameters()) {
       positions.put(parameter.info().name(), parameter.info().index());
     }
-    return new Prepared(compiled, Map.copyOf(positions));
+    return new Validating(method.method(), name, compiled, Map.copyOf(positions));
   }
 
-  /** A method's compiled schema, and the position of each parameter it describes. */
-  private record Prepared(CompiledSchema schema, Map<String, Integer> positions) {
+  @Override
+  public String toString() {
+    return "Validates JSON arguments against their method's JSON Schema";
+  }
 
-    List<SchemaViolation> validate(JsonNode argument) {
+  /** The interceptor of one invoker: its compiled schema and parameter positions. */
+  private static final class Validating implements MethodInterceptor<JsonNode> {
+
+    private final Method method;
+    private final String name;
+    private final CompiledSchema schema;
+    private final Map<String, Integer> positions;
+
+    Validating(Method method, String name, CompiledSchema schema, Map<String, Integer> positions) {
+      this.method = method;
+      this.name = name;
+      this.schema = schema;
+      this.positions = positions;
+    }
+
+    @Override
+    public Object intercept(MethodInvocation<? extends JsonNode> invocation) {
+      List<SchemaViolation> violations = validate(invocation.argument());
+      if (!violations.isEmpty()) {
+        throw new SchemaViolationException(method, violations);
+      }
+      return invocation.proceed();
+    }
+
+    private List<SchemaViolation> validate(JsonNode argument) {
       if (argument == null || argument.isNull() || argument.isMissingNode()) {
         return schema.validate(JsonNodeFactory.instance.objectNode());
       }
@@ -111,11 +130,11 @@ public final class SchemaValidationInterceptor implements MethodInterceptor<Json
       }
       ObjectNode byName = JsonNodeFactory.instance.objectNode();
       Map<String, String> pointers = new HashMap<>();
-      positions.forEach((name, index) -> {
+      positions.forEach((parameter, index) -> {
         if (index < argument.size()) {
-          byName.set(name, argument.get(index));
+          byName.set(parameter, argument.get(index));
         }
-        pointers.put("/" + escape(name), "/" + index);
+        pointers.put("/" + escape(parameter), "/" + index);
       });
       return schema.validate(byName).stream()
           .map(violation -> positional(violation, pointers))
@@ -139,6 +158,11 @@ public final class SchemaValidationInterceptor implements MethodInterceptor<Json
     /** Escapes a property name as a JSON Pointer token (RFC 6901). */
     private static String escape(String token) {
       return token.replace("~", "~0").replace("/", "~1");
+    }
+
+    @Override
+    public String toString() {
+      return "Validates the JSON argument of " + name + " against its JSON Schema";
     }
   }
 }

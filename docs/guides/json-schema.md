@@ -191,8 +191,9 @@ Shared types are described once under `$defs` and referenced with `$ref`.
 
 ## Validating arguments
 
-`methodical-schema-validation` adds `SchemaValidationInterceptor`, which validates the raw JSON
-argument against the method's schema before any parameter is bound, with the networknt
+`methodical-schema-validation` adds `SchemaValidation`, an
+[interceptor factory](interceptors.md#interceptor-factories) whose interceptor validates the raw
+JSON argument against the method's schema before any parameter is bound, with the networknt
 [json-schema-validator](https://github.com/networknt/json-schema-validator):
 
 ```xml
@@ -202,7 +203,8 @@ argument against the method's schema before any parameter is bound, with the net
 </dependency>
 ```
 
-Register it first, so no interceptor binds the parameters ahead of it:
+Register it first, so no interceptor binds the parameters ahead of it. A factory is registered
+with `interceptorFactory(...)`:
 
 ```java
 Jackson3ParameterResolver json = new Jackson3ParameterResolver(mapper);
@@ -212,7 +214,7 @@ MethodInvoker<JsonNode> invoker =
         .resolver(requestIds)
         .resolver(json)
         .requireValues()
-        .interceptor(new SchemaValidationInterceptor(schemas, json)) // first
+        .interceptorFactory(new SchemaValidation(schemas, json)) // first
         .interceptor(new JakartaValidationInterceptor(validator))
         .build();
 ```
@@ -234,8 +236,9 @@ included.
 - **The argument is read as the JSON resolvers read it.** An object is read by parameter name. An
   array is read by position, and its violations point at positions (`/1`). A `null` argument has
   no values, so it fails only on required parameters.
-- **Each method's schema is generated and compiled on its first call**, then kept. One
-  interceptor can serve any number of invokers.
+- **Each invoker's schema is generated and compiled when it is built**, so a schema the validator
+  rejects (a `pattern` the JDK cannot compile, say) fails `build()`, and a call only validates.
+  One `SchemaValidation` can serve any number of builders.
 - **The work is bounded.** The validator never fetches a remote `$ref`, asserts `format`, refuses
   numbers too large for a double, and stops a hostile argument after 10,000 violations.
 - **A name the schema does not describe is not checked.** Inside the types described, Jackson
