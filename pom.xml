@@ -191,13 +191,8 @@
                 <artifactId>methodical-schema-validation</artifactId>
                 <version>${project.version}</version>
             </dependency>
-            <!-- Transitive versions of the victools and networknt trees, pinned to the versions
-                 they had under the Spring Boot BOM, so leaving it moves no version. -->
-            <dependency>
-                <groupId>com.fasterxml</groupId>
-                <artifactId>classmate</artifactId>
-                <version>1.8.0</version>
-            </dependency>
+            <!-- slf4j-api comes through the victools and networknt trees; pinned to the version it
+                 had under the Spring Boot BOM. -->
             <dependency>
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-api</artifactId>
