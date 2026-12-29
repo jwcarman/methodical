@@ -4,6 +4,9 @@ classPath:
 - {name: org.jwcarman.methodical.AbsentValuesTest$1, hash: 1508488314, hierarchicalHash: 18930a145}
 - {name: org.jwcarman.methodical.AbsentValuesTest$MapResolver, hash: 4040974811, hierarchicalHash: 18209ff33}
 - {name: org.jwcarman.methodical.AbsentValuesTest$Target, hash: 3537977437, hierarchicalHash: 1640eddb5}
+- {name: org.jwcarman.methodical.AdaptedResolverTest, hash: 3404053368, hierarchicalHash: cae5bb78}
+- {name: org.jwcarman.methodical.AdaptedResolverTest$Greeter, hash: 2012681748, hierarchicalHash: 142dcd18c}
+- {name: org.jwcarman.methodical.AdaptedResolverTest$Request, hash: 3460755920, hierarchicalHash: 1992cad48}
 - {name: org.jwcarman.methodical.Argument, hash: 2111209332, hierarchicalHash: 7dd67f74}
 - {name: org.jwcarman.methodical.ArgumentParameterResolver, hash: 738733920, hierarchicalHash: 2c082f60}
 - {name: org.jwcarman.methodical.ArgumentParameterResolverTest, hash: 4215284056, hierarchicalHash: fb402158}
@@ -184,8 +187,9 @@ classPath:
 - {name: org.jwcarman.methodical.ParameterNameResolverTest$ToolParam, hash: 3048123195,
   hierarchicalHash: 1b3dcecc6}
 - {name: org.jwcarman.methodical.ParameterResolutionException, hash: 2590222393, hierarchicalHash: f1093e09}
-- {name: org.jwcarman.methodical.ParameterResolver, hash: 4150377766, hierarchicalHash: f761bd26}
-- {name: org.jwcarman.methodical.ParameterResolver$Binding, hash: 412651660, hierarchicalHash: 10ffa4db2}
+- {name: org.jwcarman.methodical.ParameterResolver, hash: 2869730904, hierarchicalHash: ab0c9e58}
+- {name: org.jwcarman.methodical.ParameterResolver$Adapted, hash: 1445727049, hierarchicalHash: 10138a9a1}
+- {name: org.jwcarman.methodical.ParameterResolver$Binding, hash: 412651660, hierarchicalHash: c3a52ee4}
 - {name: org.jwcarman.methodical.PerInvokerResolverTest, hash: 2577859424, hierarchicalHash: 99a70360}
 - {name: org.jwcarman.methodical.PerInvokerResolverTest$ConstantResolver, hash: 1980987448,
   hierarchicalHash: 10fba7b98}
@@ -203,12 +207,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_optional_receives_optional_empty()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 45
       method: guard
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Lorg/jwcarman/methodical/ParameterInfo;Z)Lorg/jwcarman/methodical/ParameterResolver$Binding;
@@ -217,12 +221,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_boolean_primitive_also_throws()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 46
       method: guard
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Lorg/jwcarman/methodical/ParameterInfo;Z)Lorg/jwcarman/methodical/ParameterResolver$Binding;
@@ -267,12 +271,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_boolean_primitive_also_throws()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 51
       method: guard
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Lorg/jwcarman/methodical/ParameterInfo;Z)Lorg/jwcarman/methodical/ParameterResolver$Binding;
@@ -281,12 +285,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_reference_type_still_receives_null()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 55
       method: guard
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Lorg/jwcarman/methodical/ParameterInfo;Z)Lorg/jwcarman/methodical/ParameterResolver$Binding;
@@ -349,12 +353,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_reference_type_still_receives_null()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 90
       method: required
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;Z)Z
@@ -363,12 +367,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_boolean_primitive_also_throws()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 90
       method: required
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;Z)Z
@@ -377,12 +381,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_reference_type_still_receives_null()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 91
       method: required
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;Z)Z
@@ -400,12 +404,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Requiring_values]/[method:a_missing_required_value_fails_naming_the_parameter()]
       killingTestClass: org.jwcarman.methodical.BoundParameterTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 93
       method: required
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;Z)Z
@@ -414,12 +418,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_reference_type_still_receives_null()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 93
       method: required
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;Z)Z
@@ -446,12 +450,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_reference_type_still_receives_null()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 103
       method: nullable
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Z
@@ -460,12 +464,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Reporting]/[method:reports_required_with_require_values()]
       killingTestClass: org.jwcarman.methodical.BoundParameterTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 103
       method: nullable
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Z
@@ -474,12 +478,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Requiring_values]/[method:a_missing_required_value_fails_naming_the_parameter()]
       killingTestClass: org.jwcarman.methodical.BoundParameterTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 104
       method: nullable
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Z
@@ -497,12 +501,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Reporting]/[method:reports_nullability_and_required_without_require_values()]
       killingTestClass: org.jwcarman.methodical.BoundParameterTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 106
       method: nullable
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Z
@@ -511,12 +515,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Requiring_values]/[method:a_nullable_parameter_still_receives_null()]
       killingTestClass: org.jwcarman.methodical.BoundParameterTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 107
       method: nullable
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Z
@@ -534,12 +538,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Requiring_values]/[method:a_nullable_parameter_still_receives_null()]
       killingTestClass: org.jwcarman.methodical.BoundParameterTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 110
       method: nullable
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Z
@@ -548,12 +552,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Requiring_values]/[method:a_missing_required_value_fails_naming_the_parameter()]
       killingTestClass: org.jwcarman.methodical.BoundParameterTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 113
       method: lambda$nullable$0
       methodDesc: (Ljava/lang/annotation/Annotation;)Z
@@ -586,12 +590,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_optional_receives_optional_empty()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 117
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
@@ -600,12 +604,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_boolean_primitive_also_throws()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 118
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
@@ -623,12 +627,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_primitive_optionals_receive_their_empty_values()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 120
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
@@ -637,12 +641,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_boolean_primitive_also_throws()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 121
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
@@ -660,12 +664,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_primitive_optionals_receive_their_empty_values()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 123
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
@@ -674,12 +678,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_boolean_primitive_also_throws()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 124
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
@@ -697,12 +701,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_primitive_optionals_receive_their_empty_values()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 126
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
@@ -711,12 +715,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.AbsentValuesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AbsentValuesTest]/[method:missing_boolean_primitive_also_throws()]
       killingTestClass: org.jwcarman.methodical.AbsentValuesTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 127
       method: emptyValue
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Object;
@@ -738,12 +742,13 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.ArgumentParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.ArgumentParameterResolverTest]/[method:bind_returns_empty_when_parameter_lacks_argument_annotation()]
       killingTestClass: org.jwcarman.methodical.ArgumentParameterResolverTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.ArgumentParameterResolverTest,
-        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
-        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
-        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
-        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
-        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.ArgumentParameterResolverTest, org.jwcarman.methodical.BoundParameterTest,
+        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
+        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
+        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
+        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
+        org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 37
       method: bind
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Ljava/util/Optional;
@@ -752,12 +757,13 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.ArgumentParameterResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.ArgumentParameterResolverTest]/[method:bind_accepts_a_class_type_variable_resolved_against_the_target_class()]
       killingTestClass: org.jwcarman.methodical.ArgumentParameterResolverTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.ArgumentParameterResolverTest,
-        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
-        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
-        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
-        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
-        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.ArgumentParameterResolverTest, org.jwcarman.methodical.BoundParameterTest,
+        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
+        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
+        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
+        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
+        org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 40
       method: bind
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Ljava/util/Optional;
@@ -960,12 +966,13 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest]/[method:can_invoke_private_method_on_private_nested_class()]
       killingTestClass: org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
-        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
-        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
-        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
-        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest,
+        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
+        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
+        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
+        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
+        org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 65
       method: describe
       methodDesc: ()Lorg/jwcarman/methodical/MethodInvoker$Descriptor;
@@ -1001,19 +1008,20 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.BoundParameterTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.BoundParameterTest]/[nested-class:Reporting]/[method:resolves_types_against_the_target()]
       killingTestClass: org.jwcarman.methodical.BoundParameterTest
-      coveringTestClasses: [org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.MethodInterceptorFactoryTest]
+      coveringTestClasses: [org.jwcarman.methodical.AdaptedResolverTest, org.jwcarman.methodical.BoundParameterTest,
+        org.jwcarman.methodical.MethodInterceptorFactoryTest]
     - line: 85
       method: invoke
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [6]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 85
       method: invoke
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
@@ -1022,12 +1030,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.LazyBindingTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.LazyBindingTest]/[method:an_interceptor_that_stops_the_call_binds_nothing()]
       killingTestClass: org.jwcarman.methodical.LazyBindingTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 86
       method: invoke
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
@@ -1036,11 +1044,11 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest]/[method:can_invoke_private_method_on_private_nested_class()]
       killingTestClass: org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 90
       method: invoke
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
@@ -1060,12 +1068,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest]/[method:can_invoke_private_method_on_private_nested_class()]
       killingTestClass: org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 98
       method: invokeMethod
       methodDesc: ([Ljava/lang/Object;)Ljava/lang/Object;
@@ -1094,12 +1102,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest]/[method:can_invoke_private_method_on_private_nested_class()]
       killingTestClass: org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 109
       method: resolveArguments
       methodDesc: (Ljava/lang/Object;)[Ljava/lang/Object;
@@ -1108,12 +1116,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest]/[method:can_invoke_private_method_on_private_nested_class()]
       killingTestClass: org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 112
       method: resolveArguments
       methodDesc: (Ljava/lang/Object;)[Ljava/lang/Object;
@@ -1122,12 +1130,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest]/[method:can_invoke_private_method_on_private_nested_class()]
       killingTestClass: org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerAccessibilityTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
   - name: org.jwcarman.methodical.DefaultMethodInvoker$Cursor
     mutants:
     - line: 140
@@ -1278,10 +1286,11 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.MethodInterceptorFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.MethodInterceptorFactoryTest]/[method:a_factory_returning_null_fails_the_build()]
       killingTestClass: org.jwcarman.methodical.MethodInterceptorFactoryTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
-        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
-        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.LazyBindingTest,
+        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
+        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
+        org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 57
       method: nameResolver
       methodDesc: (Lorg/jwcarman/methodical/ParameterNameResolver;)Lorg/jwcarman/methodical/MethodInvoker$Builder;
@@ -1341,12 +1350,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.MethodInvokerBuilderTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.MethodInvokerBuilderTest]/[method:shouldReturnNullForBoxedVoidReturnType()]
       killingTestClass: org.jwcarman.methodical.MethodInvokerBuilderTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 91
       method: build
       methodDesc: ()Lorg/jwcarman/methodical/MethodInvoker;
@@ -1355,12 +1364,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.MethodInvokerBuilderTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.MethodInvokerBuilderTest]/[method:shouldReturnNullForBoxedVoidReturnType()]
       killingTestClass: org.jwcarman.methodical.MethodInvokerBuilderTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 91
       method: build
       methodDesc: ()Lorg/jwcarman/methodical/MethodInvoker;
@@ -1369,12 +1378,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.MethodInvokerBuilderTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.MethodInvokerBuilderTest]/[method:argumentAnnotationThrowsWhenTypeIncompatible()]
       killingTestClass: org.jwcarman.methodical.MethodInvokerBuilderTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 111
       method: build
       methodDesc: ()Lorg/jwcarman/methodical/MethodInvoker;
@@ -1383,12 +1392,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.MethodInvokerBuilderTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.MethodInvokerBuilderTest]/[method:shouldReturnNullForBoxedVoidReturnType()]
       killingTestClass: org.jwcarman.methodical.MethodInvokerBuilderTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 118
       method: nameOf
       methodDesc: (Ljava/lang/reflect/Parameter;)Ljava/lang/String;
@@ -1424,12 +1433,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.MethodInvokerBuilderTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.MethodInvokerBuilderTest]/[method:shouldFailFastWhenNoResolverMatches()]
       killingTestClass: org.jwcarman.methodical.MethodInvokerBuilderTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 132
       method: bindParameter
       methodDesc: (Ljava/util/List;Lorg/jwcarman/methodical/ParameterInfo;)Lorg/jwcarman/methodical/DefaultMethodInvokerBuilder$Claim;
@@ -1438,12 +1447,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.MethodInterceptorFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.MethodInterceptorFactoryTest]/[method:a_factory_returning_null_fails_the_build()]
       killingTestClass: org.jwcarman.methodical.MethodInterceptorFactoryTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 132
       method: bindParameter
       methodDesc: (Ljava/util/List;Lorg/jwcarman/methodical/ParameterInfo;)Lorg/jwcarman/methodical/DefaultMethodInvokerBuilder$Claim;
@@ -1452,12 +1461,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.MethodInvokerBuilderTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.MethodInvokerBuilderTest]/[method:shouldFailFastWhenNoResolverMatches()]
       killingTestClass: org.jwcarman.methodical.MethodInvokerBuilderTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 133
       method: bindParameter
       methodDesc: (Ljava/util/List;Lorg/jwcarman/methodical/ParameterInfo;)Lorg/jwcarman/methodical/DefaultMethodInvokerBuilder$Claim;
@@ -1466,12 +1475,12 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.MethodInterceptorFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.MethodInterceptorFactoryTest]/[method:a_factory_returning_null_fails_the_build()]
       killingTestClass: org.jwcarman.methodical.MethodInterceptorFactoryTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 146
       method: lambda$bindParameter$0
       methodDesc: (Lorg/jwcarman/methodical/ParameterResolver;)Ljava/lang/String;
@@ -1627,7 +1636,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.MethodInterceptorFactoryTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.MethodInterceptorFactoryTest]/[method:requires_a_factory()]
       killingTestClass: org.jwcarman.methodical.MethodInterceptorFactoryTest
-      coveringTestClasses: [org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+      coveringTestClasses: [org.jwcarman.methodical.AdaptedResolverTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
         org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
         org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest]
@@ -1665,13 +1674,14 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.MethodInvokerBuilderTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.MethodInvokerBuilderTest]/[method:shouldFailFastWhenNoResolverMatches()]
       killingTestClass: org.jwcarman.methodical.MethodInvokerBuilderTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.ArgumentParameterResolverTest,
-        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
-        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
-        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
-        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
-        org.jwcarman.methodical.ParameterInfoAnnotationTest, org.jwcarman.methodical.ParameterInfoTest,
-        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.ArgumentParameterResolverTest, org.jwcarman.methodical.BoundParameterTest,
+        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
+        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
+        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
+        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterInfoAnnotationTest,
+        org.jwcarman.methodical.ParameterInfoTest, org.jwcarman.methodical.ParameterNameResolverTest,
+        org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 57
       method: resolvedType
       methodDesc: ()Ljava/lang/Class;
@@ -1680,12 +1690,13 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.ParameterInfoTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.ParameterInfoTest]/[nested-class:type_accessors]/[method:resolved_type_returns_erased_raw_class()]
       killingTestClass: org.jwcarman.methodical.ParameterInfoTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.BoundParameterTest,
-        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
-        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
-        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
-        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterInfoTest,
-        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
+        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
+        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
+        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
+        org.jwcarman.methodical.ParameterInfoTest, org.jwcarman.methodical.ParameterNameResolverTest,
+        org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 66
       method: genericType
       methodDesc: ()Ljava/lang/reflect/Type;
@@ -1778,13 +1789,13 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.ParameterInfoAnnotationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.ParameterInfoAnnotationTest]/[method:has_annotation_reports_true_when_present()]
       killingTestClass: org.jwcarman.methodical.ParameterInfoAnnotationTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.ArgumentParameterResolverTest,
-        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
-        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
-        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
-        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
-        org.jwcarman.methodical.ParameterInfoAnnotationTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.ArgumentParameterResolverTest, org.jwcarman.methodical.BoundParameterTest,
+        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
+        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
+        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
+        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterInfoAnnotationTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
     - line: 117
       method: hasAnnotation
       methodDesc: (Ljava/lang/Class;)Z
@@ -1793,10 +1804,70 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.ParameterInfoAnnotationTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.ParameterInfoAnnotationTest]/[method:has_annotation_reports_false_when_absent()]
       killingTestClass: org.jwcarman.methodical.ParameterInfoAnnotationTest
-      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.ArgumentParameterResolverTest,
-        org.jwcarman.methodical.BoundParameterTest, org.jwcarman.methodical.DefaultMethodInvokerDescribeTest,
-        org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest, org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest,
-        org.jwcarman.methodical.LazyBindingTest, org.jwcarman.methodical.MethodInterceptorFactoryTest,
-        org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
-        org.jwcarman.methodical.ParameterInfoAnnotationTest, org.jwcarman.methodical.ParameterNameResolverTest,
-        org.jwcarman.methodical.PerInvokerResolverTest]
+      coveringTestClasses: [org.jwcarman.methodical.AbsentValuesTest, org.jwcarman.methodical.AdaptedResolverTest,
+        org.jwcarman.methodical.ArgumentParameterResolverTest, org.jwcarman.methodical.BoundParameterTest,
+        org.jwcarman.methodical.DefaultMethodInvokerDescribeTest, org.jwcarman.methodical.DefaultMethodInvokerInterceptorTest,
+        org.jwcarman.methodical.DefaultMethodInvokerMethodShapesTest, org.jwcarman.methodical.LazyBindingTest,
+        org.jwcarman.methodical.MethodInterceptorFactoryTest, org.jwcarman.methodical.MethodInvokerBuilderOverloadTest,
+        org.jwcarman.methodical.MethodInvokerBuilderTest, org.jwcarman.methodical.ParameterInfoAnnotationTest,
+        org.jwcarman.methodical.ParameterNameResolverTest, org.jwcarman.methodical.PerInvokerResolverTest]
+- name: ParameterResolver.java
+  classes:
+  - name: org.jwcarman.methodical.ParameterResolver
+    mutants:
+    - line: 61
+      method: from
+      methodDesc: (Ljava/util/function/Function;)Lorg/jwcarman/methodical/ParameterResolver$Adapted;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.AdaptedResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AdaptedResolverTest]/[method:keeps_the_resolver_and_the_accessor()]
+      killingTestClass: org.jwcarman.methodical.AdaptedResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.AdaptedResolverTest]
+  - name: org.jwcarman.methodical.ParameterResolver$Adapted
+    mutants:
+    - line: 99
+      method: bind
+      methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.AdaptedResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AdaptedResolverTest]/[method:a_null_argument_reaches_the_adapted_resolver_as_null()]
+      killingTestClass: org.jwcarman.methodical.AdaptedResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.AdaptedResolverTest]
+    - line: 104
+      method: adapt
+      methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;)Lorg/jwcarman/methodical/ParameterResolver$Binding;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.AdaptedResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AdaptedResolverTest]/[method:a_null_argument_reaches_the_adapted_resolver_as_null()]
+      killingTestClass: org.jwcarman.methodical.AdaptedResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.AdaptedResolverTest]
+    - line: 104
+      method: lambda$adapt$0
+      methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.AdaptedResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AdaptedResolverTest]/[method:a_null_argument_reaches_the_adapted_resolver_as_null()]
+      killingTestClass: org.jwcarman.methodical.AdaptedResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.AdaptedResolverTest]
+    - line: 104
+      method: lambda$adapt$0
+      methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.AdaptedResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AdaptedResolverTest]/[method:binds_from_what_the_argument_carries()]
+      killingTestClass: org.jwcarman.methodical.AdaptedResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.AdaptedResolverTest]
+    - line: 104
+      method: lambda$adapt$0
+      methodDesc: (Lorg/jwcarman/methodical/ParameterResolver$Binding;Ljava/lang/Object;)Ljava/lang/Object;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.AdaptedResolverTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.AdaptedResolverTest]/[method:a_null_argument_reaches_the_adapted_resolver_as_null()]
+      killingTestClass: org.jwcarman.methodical.AdaptedResolverTest
+      coveringTestClasses: [org.jwcarman.methodical.AdaptedResolverTest]

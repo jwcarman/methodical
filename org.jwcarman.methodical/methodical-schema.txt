@@ -23,8 +23,9 @@ classPath:
 - {name: org.jwcarman.methodical.ParameterInfo, hash: 2445073641, hierarchicalHash: 91bcdce9}
 - {name: org.jwcarman.methodical.ParameterNameResolver, hash: 3877732450, hierarchicalHash: e7218062}
 - {name: org.jwcarman.methodical.ParameterResolutionException, hash: 2590222393, hierarchicalHash: f1093e09}
-- {name: org.jwcarman.methodical.ParameterResolver, hash: 4150377766, hierarchicalHash: f761bd26}
-- {name: org.jwcarman.methodical.ParameterResolver$Binding, hash: 412651660, hierarchicalHash: 10ffa4db2}
+- {name: org.jwcarman.methodical.ParameterResolver, hash: 2869730904, hierarchicalHash: ab0c9e58}
+- {name: org.jwcarman.methodical.ParameterResolver$Adapted, hash: 1445727049, hierarchicalHash: 10138a9a1}
+- {name: org.jwcarman.methodical.ParameterResolver$Binding, hash: 412651660, hierarchicalHash: c3a52ee4}
 - {name: org.jwcarman.methodical.jackson3.Jackson3ParameterResolver, hash: 2017402121,
   hierarchicalHash: 783f1d09}
 - {name: org.jwcarman.methodical.jackson3.Jackson3ParameterResolver$1, hash: 1140774501,
@@ -32,28 +33,28 @@ classPath:
 - {name: org.jwcarman.methodical.schema.AnnotationLibrary, hash: 2379728733, hierarchicalHash: 8dd7c75d}
 - {name: org.jwcarman.methodical.schema.JakartaValidationAnnotations, hash: 3250134300,
   hierarchicalHash: c1b91d1c}
-- {name: org.jwcarman.methodical.schema.MethodSchemas, hash: 4239663328, hierarchicalHash: fcb420e0}
-- {name: org.jwcarman.methodical.schema.MethodSchemas$Builder, hash: 2150884250, hierarchicalHash: 17ce8047a}
-- {name: org.jwcarman.methodical.schema.MethodSchemasTest, hash: 1573812276, hierarchicalHash: 5dce7834}
+- {name: org.jwcarman.methodical.schema.MethodSchemas, hash: 1547121029, hierarchicalHash: 5c373185}
+- {name: org.jwcarman.methodical.schema.MethodSchemas$Builder, hash: 1673061414, hierarchicalHash: bff015ab}
+- {name: org.jwcarman.methodical.schema.MethodSchemasTest, hash: 2209609005, hierarchicalHash: 83b3f52d}
 - {name: org.jwcarman.methodical.schema.MethodSchemasTest$Named2, hash: 1953996996,
-  hierarchicalHash: d24618f8}
-- {name: org.jwcarman.methodical.schema.MethodSchemasTest$Pair, hash: 2429285790, hierarchicalHash: ee9a6dd2}
+  hierarchicalHash: f82b95f1}
+- {name: org.jwcarman.methodical.schema.MethodSchemasTest$Pair, hash: 2429285790, hierarchicalHash: 1147feacb}
 - {name: org.jwcarman.methodical.schema.MethodSchemasTest$Parameters, hash: 616017071,
-  hierarchicalHash: '828624e3'}
-- {name: org.jwcarman.methodical.schema.MethodSchemasTest$Point, hash: 3130294542, hierarchicalHash: 11862f942}
+  hierarchicalHash: a86ba1dc}
+- {name: org.jwcarman.methodical.schema.MethodSchemasTest$Point, hash: 3130294542, hierarchicalHash: 13e48763b}
 - {name: org.jwcarman.methodical.schema.MethodSchemasTest$PointRepository, hash: 4158251243,
-  hierarchicalHash: 17b6a3139}
+  hierarchicalHash: 1a14fae32}
 - {name: org.jwcarman.methodical.schema.MethodSchemasTest$Repository, hash: 633460762,
-  hierarchicalHash: 8390504e}
+  hierarchicalHash: a975cd47}
 - {name: org.jwcarman.methodical.schema.MethodSchemasTest$Returns, hash: 4211312796,
-  hierarchicalHash: 158d200d0}
+  hierarchicalHash: 17eb77dc9}
 - {name: org.jwcarman.methodical.schema.MethodSchemasTest$Service, hash: 119277048,
-  hierarchicalHash: 64ea7e2c}
-- {name: org.jwcarman.methodical.schema.MethodSchemasTest$Types, hash: 1758692844, hierarchicalHash: c6a1fe20}
+  hierarchicalHash: 8acffb25}
+- {name: org.jwcarman.methodical.schema.MethodSchemasTest$Types, hash: 1758692844, hierarchicalHash: ec877b19}
 - {name: org.jwcarman.methodical.schema.MethodSchemasTest$Types$1, hash: 1538671954,
   hierarchicalHash: 162a31ab1}
 - {name: org.jwcarman.methodical.schema.MethodSchemasTest$Wrapper, hash: 3954296962,
-  hierarchicalHash: 1498040b6}
+  hierarchicalHash: 16f65bdaf}
 - {name: org.jwcarman.methodical.schema.OpenApiAnnotations, hash: 2237741651, hierarchicalHash: 85613a53}
 - {name: org.jwcarman.methodical.schema.ParameterKeywordsTest, hash: 2476714947, hierarchicalHash: 939fabc3}
 - {name: org.jwcarman.methodical.schema.ParameterKeywordsTest$1, hash: 2910914406, hierarchicalHash: 14120b329}
@@ -392,7 +393,16 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Types]/[method:requires_a_type()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 136
+    - line: 134
+      method: mapper
+      methodDesc: ()Ltools/jackson/databind/ObjectMapper;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[method:keeps_the_mapper_it_was_built_with()]
+      killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest]
+    - line: 146
       method: config
       methodDesc: (Lorg/jwcarman/methodical/schema/MethodSchemas$Builder;)Lcom/github/victools/jsonschema/generator/SchemaGeneratorConfigBuilder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -401,7 +411,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:describes_the_parameters_the_json_resolver_binds()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 136
+    - line: 146
       method: lambda$config$0
       methodDesc: (Lcom/github/victools/jsonschema/generator/SchemaGeneratorConfigBuilder;Lorg/jwcarman/methodical/schema/AnnotationLibrary;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -410,7 +420,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:describes_the_parameters_the_json_resolver_binds()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 141
+    - line: 151
       method: config
       methodDesc: (Lorg/jwcarman/methodical/schema/MethodSchemas$Builder;)Lcom/github/victools/jsonschema/generator/SchemaGeneratorConfigBuilder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -419,7 +429,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:the_generator_settings_can_be_adjusted()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 142
+    - line: 152
       method: config
       methodDesc: (Lorg/jwcarman/methodical/schema/MethodSchemas$Builder;)Lcom/github/victools/jsonschema/generator/SchemaGeneratorConfigBuilder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -428,7 +438,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Types]/[method:requires_a_type()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 158
+    - line: 168
       method: parameters
       methodDesc: (Lorg/jwcarman/methodical/MethodInvoker;Lorg/jwcarman/methodical/ParameterResolver;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -437,7 +447,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:a_method_without_parameters_has_no_properties()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 176
+    - line: 186
       method: parameters
       methodDesc: (Ljava/util/List;Lorg/jwcarman/methodical/ParameterResolver;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -446,7 +456,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:the_generator_settings_can_be_adjusted()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 176
+    - line: 186
       method: parameters
       methodDesc: (Ljava/util/List;Lorg/jwcarman/methodical/ParameterResolver;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -455,7 +465,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:another_resolvers_parameters_are_described_by_that_resolver()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 187
+    - line: 197
       method: parameters
       methodDesc: (Ljava/util/List;Lorg/jwcarman/methodical/ParameterResolver;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -464,7 +474,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:the_generator_settings_can_be_adjusted()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 189
+    - line: 199
       method: lambda$parameters$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/node/ArrayNode;Lorg/jwcarman/methodical/BoundParameter;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -473,7 +483,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:describes_the_parameters_the_json_resolver_binds()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 189
+    - line: 199
       method: lambda$parameters$1
       methodDesc: (Ljava/lang/reflect/Parameter;Ltools/jackson/databind/node/ObjectNode;Lorg/jwcarman/methodical/schema/AnnotationLibrary;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -482,7 +492,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:describes_the_parameters_the_json_resolver_binds()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 190
+    - line: 200
       method: lambda$parameters$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/node/ArrayNode;Lorg/jwcarman/methodical/BoundParameter;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -491,7 +501,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:optionals_are_described_as_the_value_inside_and_admit_null()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 190
+    - line: 200
       method: lambda$parameters$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/node/ArrayNode;Lorg/jwcarman/methodical/BoundParameter;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -500,7 +510,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:uses_the_name_the_invoker_resolves_by()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 192
+    - line: 202
       method: lambda$parameters$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/node/ArrayNode;Lorg/jwcarman/methodical/BoundParameter;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -509,7 +519,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:uses_the_name_the_invoker_resolves_by()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 192
+    - line: 202
       method: lambda$parameters$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/node/ArrayNode;Lorg/jwcarman/methodical/BoundParameter;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -518,7 +528,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:another_resolvers_parameters_are_described_by_that_resolver()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 192
+    - line: 202
       method: lambda$parameters$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/node/ArrayNode;Lorg/jwcarman/methodical/BoundParameter;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -527,7 +537,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:Jakarta_constraints]/[method:not_null_not_empty_and_not_blank_make_a_parameter_required()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 192
+    - line: 202
       method: lambda$parameters$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/node/ArrayNode;Lorg/jwcarman/methodical/BoundParameter;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -536,7 +546,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:uses_the_name_the_invoker_resolves_by()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 192
+    - line: 202
       method: lambda$parameters$2
       methodDesc: (Ljava/lang/reflect/Parameter;Lorg/jwcarman/methodical/schema/AnnotationLibrary;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -545,7 +555,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:Jakarta_constraints]/[method:not_null_not_empty_and_not_blank_make_a_parameter_required()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 192
+    - line: 202
       method: lambda$parameters$2
       methodDesc: (Ljava/lang/reflect/Parameter;Lorg/jwcarman/methodical/schema/AnnotationLibrary;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -554,7 +564,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:uses_the_name_the_invoker_resolves_by()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 196
+    - line: 206
       method: parameters
       methodDesc: (Ljava/util/List;Lorg/jwcarman/methodical/ParameterResolver;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -563,7 +573,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:another_resolvers_parameters_are_described_by_that_resolver()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 196
+    - line: 206
       method: parameters
       methodDesc: (Ljava/util/List;Lorg/jwcarman/methodical/ParameterResolver;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -572,7 +582,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:a_method_without_parameters_has_no_properties()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 199
+    - line: 209
       method: parameters
       methodDesc: (Ljava/util/List;Lorg/jwcarman/methodical/ParameterResolver;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -581,7 +591,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:a_type_used_twice_is_described_once_under_defs()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 199
+    - line: 209
       method: parameters
       methodDesc: (Ljava/util/List;Lorg/jwcarman/methodical/ParameterResolver;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -590,7 +600,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:a_method_without_parameters_has_no_properties()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 202
+    - line: 212
       method: parameters
       methodDesc: (Ljava/util/List;Lorg/jwcarman/methodical/ParameterResolver;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -599,7 +609,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:a_method_without_parameters_has_no_properties()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 221
+    - line: 231
       method: returns
       methodDesc: (Lorg/jwcarman/methodical/MethodInvoker;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -608,7 +618,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Returns]/[method:describes_the_return_type()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest]
-    - line: 221
+    - line: 231
       method: returns
       methodDesc: (Lorg/jwcarman/methodical/MethodInvoker;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -617,7 +627,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Returns]/[method:void_and_Void_have_none()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest]
-    - line: 224
+    - line: 234
       method: returns
       methodDesc: (Lorg/jwcarman/methodical/MethodInvoker;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -626,7 +636,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Returns]/[method:describes_the_return_type()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest]
-    - line: 238
+    - line: 248
       method: schemaOf
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -635,7 +645,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Types]/[method:shared_types_go_under_defs()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest]
-    - line: 238
+    - line: 248
       method: schemaOf
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -644,7 +654,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Types]/[method:describes_a_type_as_a_standalone_document()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest]
-    - line: 241
+    - line: 251
       method: schemaOf
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -653,7 +663,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Types]/[method:describes_a_type_as_a_standalone_document()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest]
-    - line: 247
+    - line: 257
       method: valueType
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/specular/TypeRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -662,7 +672,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:optionals_are_described_as_the_value_inside_and_admit_null()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 247
+    - line: 257
       method: valueType
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/specular/TypeRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -671,7 +681,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:the_generator_settings_can_be_adjusted()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 249
+    - line: 259
       method: valueType
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/specular/TypeRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -680,7 +690,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:optionals_are_described_as_the_value_inside_and_admit_null()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest]
-    - line: 251
+    - line: 261
       method: valueType
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/specular/TypeRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -689,7 +699,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:optionals_are_described_as_the_value_inside_and_admit_null()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 251
+    - line: 261
       method: valueType
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/specular/TypeRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -698,7 +708,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:the_generator_settings_can_be_adjusted()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 252
+    - line: 262
       method: valueType
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/specular/TypeRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -707,7 +717,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:optionals_are_described_as_the_value_inside_and_admit_null()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest]
-    - line: 254
+    - line: 264
       method: valueType
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/specular/TypeRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -716,7 +726,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:optionals_are_described_as_the_value_inside_and_admit_null()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 254
+    - line: 264
       method: valueType
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/specular/TypeRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -725,7 +735,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:the_generator_settings_can_be_adjusted()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 255
+    - line: 265
       method: valueType
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/specular/TypeRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -734,7 +744,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:optionals_are_described_as_the_value_inside_and_admit_null()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest]
-    - line: 257
+    - line: 267
       method: valueType
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/specular/TypeRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -743,7 +753,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:optionals_are_described_as_the_value_inside_and_admit_null()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 257
+    - line: 267
       method: valueType
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/specular/TypeRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -752,7 +762,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:the_generator_settings_can_be_adjusted()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 258
+    - line: 268
       method: valueType
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/specular/TypeRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -761,7 +771,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:optionals_are_described_as_the_value_inside_and_admit_null()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest]
-    - line: 260
+    - line: 270
       method: valueType
       methodDesc: (Lorg/jwcarman/specular/TypeRef;)Lorg/jwcarman/specular/TypeRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -772,7 +782,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
   - name: org.jwcarman.methodical.schema.MethodSchemas$Builder
     mutants:
-    - line: 292
+    - line: 302
       method: returnType
       methodDesc: (Ljava/util/function/UnaryOperator;)Lorg/jwcarman/methodical/schema/MethodSchemas$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -781,7 +791,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Returns]/[method:a_mapper_must_return_a_type()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest]
-    - line: 311
+    - line: 321
       method: annotations
       methodDesc: (Lorg/jwcarman/methodical/schema/AnnotationLibrary;)Lorg/jwcarman/methodical/schema/MethodSchemas$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -790,7 +800,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Types]/[method:requires_a_type()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 323
+    - line: 333
       method: configure
       methodDesc: (Ljava/util/function/Consumer;)Lorg/jwcarman/methodical/schema/MethodSchemas$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -799,7 +809,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Parameters]/[method:the_generator_settings_can_be_adjusted()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest]
-    - line: 332
+    - line: 342
       method: build
       methodDesc: ()Lorg/jwcarman/methodical/schema/MethodSchemas;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator

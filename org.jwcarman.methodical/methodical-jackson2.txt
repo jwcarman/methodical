@@ -23,8 +23,9 @@ classPath:
 - {name: org.jwcarman.methodical.ParameterInfo, hash: 2445073641, hierarchicalHash: 91bcdce9}
 - {name: org.jwcarman.methodical.ParameterNameResolver, hash: 3877732450, hierarchicalHash: e7218062}
 - {name: org.jwcarman.methodical.ParameterResolutionException, hash: 2590222393, hierarchicalHash: f1093e09}
-- {name: org.jwcarman.methodical.ParameterResolver, hash: 4150377766, hierarchicalHash: f761bd26}
-- {name: org.jwcarman.methodical.ParameterResolver$Binding, hash: 412651660, hierarchicalHash: 10ffa4db2}
+- {name: org.jwcarman.methodical.ParameterResolver, hash: 2869730904, hierarchicalHash: ab0c9e58}
+- {name: org.jwcarman.methodical.ParameterResolver$Adapted, hash: 1445727049, hierarchicalHash: 10138a9a1}
+- {name: org.jwcarman.methodical.ParameterResolver$Binding, hash: 412651660, hierarchicalHash: c3a52ee4}
 - {name: org.jwcarman.methodical.jackson2.Jackson2ParameterResolver, hash: 3705824475,
   hierarchicalHash: dce264db}
 - {name: org.jwcarman.methodical.jackson2.Jackson2ParameterResolver$1, hash: 3527533249,

@@ -23,8 +23,9 @@ classPath:
 - {name: org.jwcarman.methodical.ParameterInfo, hash: 2445073641, hierarchicalHash: 91bcdce9}
 - {name: org.jwcarman.methodical.ParameterNameResolver, hash: 3877732450, hierarchicalHash: e7218062}
 - {name: org.jwcarman.methodical.ParameterResolutionException, hash: 2590222393, hierarchicalHash: f1093e09}
-- {name: org.jwcarman.methodical.ParameterResolver, hash: 4150377766, hierarchicalHash: f761bd26}
-- {name: org.jwcarman.methodical.ParameterResolver$Binding, hash: 412651660, hierarchicalHash: 10ffa4db2}
+- {name: org.jwcarman.methodical.ParameterResolver, hash: 2869730904, hierarchicalHash: ab0c9e58}
+- {name: org.jwcarman.methodical.ParameterResolver$Adapted, hash: 1445727049, hierarchicalHash: 10138a9a1}
+- {name: org.jwcarman.methodical.ParameterResolver$Binding, hash: 412651660, hierarchicalHash: c3a52ee4}
 - {name: org.jwcarman.methodical.gson.GsonParameterResolver, hash: 722167740, hierarchicalHash: 2b0b67bc}
 - {name: org.jwcarman.methodical.gson.GsonParameterResolverTest, hash: 4162811102, hierarchicalHash: f81f74de}
 - {name: org.jwcarman.methodical.gson.GsonParameterResolverTest$Consumer, hash: 3058033863,
