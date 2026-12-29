@@ -37,6 +37,7 @@ final class DefaultMethodInvokerBuilder<A> implements MethodInvoker.Builder<A> {
   private final List<ParameterResolver<? super A>> resolvers = new ArrayList<>();
   private final List<MethodInterceptor<? super A>> interceptors = new ArrayList<>();
   private final List<ParameterNameResolver> nameResolvers = new ArrayList<>();
+  private boolean requireValues;
 
   DefaultMethodInvokerBuilder(Method method, Object target, TypeRef<A> argumentType) {
     this.method = Objects.requireNonNull(method, "method");
@@ -63,6 +64,12 @@ final class DefaultMethodInvokerBuilder<A> implements MethodInvoker.Builder<A> {
   }
 
   @Override
+  public MethodInvoker.Builder<A> requireValues() {
+    this.requireValues = true;
+    return this;
+  }
+
+  @Override
   public MethodInvoker<A> build() {
     // @Argument is consulted first, so a resolver that binds every parameter (as the JSON
     // resolvers do) cannot claim a parameter that asked for the raw argument.
@@ -72,14 +79,23 @@ final class DefaultMethodInvokerBuilder<A> implements MethodInvoker.Builder<A> {
 
     Parameter[] parameters = method.getParameters();
     List<ParameterResolver.Binding<? super A>> bindings = new ArrayList<>(parameters.length);
+    List<BoundParameter> bound = new ArrayList<>(parameters.length);
 
     for (int i = 0; i < parameters.length; i++) {
       TypeRef<?> type = TypeRef.parameterType(parameters[i], target.getClass());
       ParameterInfo info = new ParameterInfo(parameters[i], i, nameOf(parameters[i]), type);
-      bindings.add(AbsentValues.guard(bindParameter(effective, info), info));
+      Claim<A> claim = bindParameter(effective, info);
+      bindings.add(AbsentValues.guard(claim.binding(), info, requireValues));
+      bound.add(
+          new BoundParameter(
+              info,
+              claim.resolver(),
+              AbsentValues.required(info, requireValues),
+              AbsentValues.nullable(info)));
     }
 
-    return new DefaultMethodInvoker<>(method, target, bindings, List.copyOf(interceptors));
+    return new DefaultMethodInvoker<>(
+        method, target, bindings, List.copyOf(bound), List.copyOf(interceptors));
   }
 
   private String nameOf(Parameter parameter) {
@@ -92,12 +108,15 @@ final class DefaultMethodInvokerBuilder<A> implements MethodInvoker.Builder<A> {
     return ParameterInfo.defaultName(parameter);
   }
 
-  private ParameterResolver.Binding<? super A> bindParameter(
-      List<ParameterResolver<? super A>> effective, ParameterInfo info) {
+  /** A parameter's binding together with the resolver that produced it. */
+  private record Claim<A>(
+      ParameterResolver<? super A> resolver, ParameterResolver.Binding<? super A> binding) {}
+
+  private Claim<A> bindParameter(List<ParameterResolver<? super A>> effective, ParameterInfo info) {
     for (ParameterResolver<? super A> resolver : effective) {
       Optional<? extends ParameterResolver.Binding<? super A>> bound = resolver.bind(info);
       if (bound.isPresent()) {
-        return bound.get();
+        return new Claim<>(resolver, bound.get());
       }
     }
     throw new ParameterResolutionException(

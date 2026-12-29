@@ -148,7 +148,7 @@ before calling the method:
 | `Optional<T>` | `Optional.empty()` |
 | `OptionalInt`, `OptionalLong`, `OptionalDouble` | the matching empty value |
 | a primitive, such as `int` or `boolean` | nothing: the call fails with `ParameterResolutionException`, for example `No value for primitive parameter "qty" (type int)` |
-| anything else | `null` |
+| anything else | `null`, or a `ParameterResolutionException` with [`requireValues()`](#required-values) |
 
 This applies to every resolver, including your own, so a resolver can return `null` for
 "no value" without knowing the parameter's type.
@@ -157,6 +157,33 @@ This applies to every resolver, including your own, so a resolver can return `nu
     Up to 0.14.0 a resolver's `null` reached the method unchanged. An `Optional` parameter
     received `null`, and a primitive parameter failed inside `Method.invoke` with an
     `IllegalArgumentException` that did not name the parameter.
+
+## Required values
+
+By default a parameter of reference type, such as `String`, receives `null` when its value
+is missing. Call `requireValues()` on the builder to refuse that instead:
+
+```java
+MethodInvoker<JsonNode> invoker =
+    MethodInvoker.builder(method, target, JsonNode.class)
+        .resolver(new Jackson3ParameterResolver(mapper))
+        .requireValues()
+        .build();
+```
+
+A missing value then fails before the method is called, with a
+`ParameterResolutionException` naming the parameter:
+`No value for required parameter "city" (type java.lang.String)`.
+
+A parameter opts out by being an `Optional` (it receives the empty value), or by carrying a
+known `@Nullable` as a declaration or type-use annotation: JSpecify's, Jakarta's
+(`jakarta.annotation`), JSR-305's (`javax.annotation`), Spring's, JetBrains', the Checker
+Framework's, AndroidX's or SpotBugs'. Another annotation named `Nullable` does not count.
+Primitives are always required.
+
+`invoker.parameters()` reports the outcome for each parameter, as `BoundParameter.required()`
+and `BoundParameter.nullable()`, along with the resolver that bound it. The
+[JSON Schema](json-schema.md) module reads it to build its `required` list.
 
 ## Per-invoker configuration
 

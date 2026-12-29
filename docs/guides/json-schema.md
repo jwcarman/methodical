@@ -1,0 +1,190 @@
+# JSON Schema
+
+`methodical-schema` describes a built `MethodInvoker` as JSON Schema (draft 2020-12): an
+object schema of the parameters your JSON resolver binds, and a schema of the return type.
+Use it wherever a caller needs to know what to send, such as a tool an LLM calls or an
+RPC endpoint.
+
+The schemas are read from the invoker itself, so they agree with how it binds: the same
+parameter names, the same types (resolved against the target class), and the same rule for
+which parameters are required. Schema generation is done by
+[victools jsonschema-generator](https://github.com/victools/jsonschema-generator), and the
+nodes it returns are Jackson 3 (`tools.jackson`) nodes.
+
+## Add the dependency
+
+```xml
+<dependency>
+  <groupId>org.jwcarman.methodical</groupId>
+  <artifactId>methodical-schema</artifactId>
+</dependency>
+```
+
+To have Jakarta Validation or OpenAPI annotations add keywords, register their library (see
+[Annotations](#annotations)) and add its dependencies:
+
+| Library | Dependencies |
+|---|---|
+| `JakartaValidationAnnotations` | `jakarta.validation:jakarta.validation-api`, `com.github.victools:jsonschema-module-jakarta-validation` |
+| `OpenApiAnnotations` | `io.swagger.core.v3:swagger-annotations`, `com.github.victools:jsonschema-module-swagger-2` |
+
+## Describe an invoker
+
+```java
+public record Location(
+    @Schema(description = "City name") @NotBlank String city,
+    @Schema(description = "ISO 3166 country code") @Pattern(regexp = "[A-Z]{2}") String country) {}
+
+public Forecast forecast(
+    @Parameter(description = "Where to forecast") Location location,
+    @Schema(description = "How many days ahead") @Min(1) @Max(14) int days,
+    @Schema(description = "Units to report in") Optional<Units> units,
+    @Size(max = 200) @Nullable String note,
+    String requestId) {
+  // ...
+}
+```
+
+```java
+Jackson3ParameterResolver json = new Jackson3ParameterResolver(mapper);
+
+MethodInvoker<JsonNode> invoker =
+    MethodInvoker.builder(method, weatherService, JsonNode.class)
+        .resolver(new RequestIdResolver())   // supplies requestId; the caller never sends it
+        .resolver(json)
+        .requireValues()
+        .build();
+
+MethodSchemas schemas =
+    MethodSchemas.builder(mapper)
+        .annotations(new JakartaValidationAnnotations())
+        .annotations(new OpenApiAnnotations())
+        .build();
+ObjectNode input = schemas.parameters(invoker, json);
+Optional<ObjectNode> output = schemas.returns(invoker);
+```
+
+`input` is:
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "location": {
+      "type": "object",
+      "description": "Where to forecast",
+      "properties": {
+        "city": { "type": "string", "description": "City name", "minLength": 1 },
+        "country": { "type": "string", "description": "ISO 3166 country code", "pattern": "[A-Z]{2}" }
+      },
+      "required": ["city"]
+    },
+    "days": { "type": "integer", "description": "How many days ahead", "minimum": 1, "maximum": 14 },
+    "units": {
+      "description": "Units to report in",
+      "anyOf": [ { "type": "string", "enum": ["METRIC", "IMPERIAL"] }, { "type": "null" } ]
+    },
+    "note": { "type": ["string", "null"], "maxLength": 200 }
+  },
+  "required": ["location", "days"]
+}
+```
+
+Build `MethodSchemas` from the same `ObjectMapper` your resolver binds with: the members of
+the types described then carry the names that mapper reads, including its naming strategy.
+`MethodSchemas` is immutable; build it once and share it.
+
+## Which parameters are described
+
+`parameters(invoker, json)` describes only the parameters that `json`, the resolver instance
+you registered, binds. A parameter another resolver supplies, such as `requestId` above, is
+left out, and so is a parameter annotated with `@Argument`. To see which resolver bound each
+parameter yourself, read `invoker.parameters()`: each `BoundParameter` carries the parameter's
+`ParameterInfo`, the resolver that claimed it, and whether it is required or nullable.
+
+| Parameter | In the schema |
+|---|---|
+| named by a `ParameterNameResolver`, `@Named` or the Java name | under the name the invoker resolves it by |
+| `Optional<T>`, `OptionalInt`, `OptionalLong`, `OptionalDouble` | described as the value inside, admitting `null`, and never required |
+| annotated with a known `@Nullable` | admits `null`, and not required |
+| a primitive | required |
+| any other type, with `requireValues()` | required |
+| any other type, without `requireValues()` | not required |
+| annotated with Jakarta `@NotNull`, `@NotEmpty` or `@NotBlank`, with `JakartaValidationAnnotations` registered | required (enforced by [`methodical-jakarta-validation`](jakarta-validation.md)) |
+
+`required` lists only what the invoker, or its validation, actually refuses. See
+[Required values](parameter-resolution.md#required-values) for `requireValues()`.
+
+## Annotations
+
+Annotations add keywords only through a library you register on the builder; none is
+registered by default, and nothing is guessed from the class path. methodical provides two:
+
+```java
+MethodSchemas.builder(mapper)
+    .annotations(new JakartaValidationAnnotations())
+    .annotations(new OpenApiAnnotations())
+    .build();
+```
+
+Each library adds keywords in two places:
+
+- **On the fields of the types described**, victools' own Jakarta and Swagger modules write
+  them.
+- **On method parameters**, which victools never sees because it describes types, methodical
+  writes the same keywords.
+
+| Annotation | Keywords |
+|---|---|
+| `@Size` | `minLength`/`maxLength`, `minItems`/`maxItems` or `minProperties`/`maxProperties`, by type |
+| `@NotEmpty`, `@NotBlank` (on text) | a minimum size of 1 |
+| `@Min`, `@Max`, `@DecimalMin`, `@DecimalMax`, `@Positive`, `@PositiveOrZero`, `@Negative`, `@NegativeOrZero` | `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum` |
+| `@Pattern`, `@Email(regexp)` | `pattern` |
+| `@Email` | `format: email` |
+| `@Schema` | `title`, `description`, `examples`, bounds, `multipleOf`, lengths, `format`, `pattern`, `enum` (allowable values), `default` |
+| `@ArraySchema` | `minItems`, `maxItems`, `uniqueItems` |
+| `@Parameter` (OpenAPI) | `description`, when `@Schema` gives none |
+
+When a Jakarta constraint and `@Schema` set the same keyword, the Jakarta value wins, as it
+does in victools.
+
+For annotations of your own, implement `AnnotationLibrary`: `register` adds what you need for
+the fields of the types described (usually a victools module), `apply` writes keywords for a
+method parameter, and `requires` says whether a parameter's annotations require a value. Claim
+`requires` only for annotations something enforces.
+
+## Return types
+
+`returns(invoker)` describes the method's return type, resolved against the target class, so
+a method inherited from `Repository<Point>` returning `T` is described as `Point`. It is
+empty for `void` and `Void`.
+
+When your methods return a wrapper the caller unwraps, such as `Result<T>`, give a return
+type mapper. It receives the resolved return type and returns the type to describe, or
+`void` to describe nothing:
+
+```java
+MethodSchemas schemas =
+    MethodSchemas.builder(mapper)
+        .returnType(type -> type.erasure() == Result.class
+            ? type.typeArgument(Result.class, 0).orElse(TypeRef.of(void.class))
+            : type)
+        .build();
+```
+
+Mappers are `UnaryOperator<TypeRef<?>>`, so they chain with `andThen`. To describe any other
+type, call `schemaOf(TypeRef)`.
+
+## Tuning victools
+
+`configure(...)` hands you victools' `SchemaGeneratorConfigBuilder` after methodical's own
+settings, to add a module, an option or a definition provider:
+
+```java
+MethodSchemas schemas =
+    MethodSchemas.builder(mapper)
+        .configure(config -> config.with(Option.FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT))
+        .build();
+```
+
+Shared types are described once under `$defs` and referenced with `$ref`.

@@ -45,7 +45,7 @@ class DefaultMethodInvokerAccessibilityTest {
     ParameterResolver.Binding<String> passThrough = argument -> argument;
 
     MethodInvoker<String> invoker =
-        new DefaultMethodInvoker<>(method, target, List.of(passThrough), List.of());
+        new DefaultMethodInvoker<>(method, target, List.of(passThrough), List.of(), List.of());
 
     assertThat(invoker.invoke("hello")).isEqualTo("got: hello");
   }
@@ -62,7 +62,7 @@ class DefaultMethodInvokerAccessibilityTest {
     when(method.invoke(any(), any(Object[].class))).thenThrow(denied);
 
     MethodInvoker<String> invoker =
-        new DefaultMethodInvoker<>(method, new PrivateService(), List.of(), List.of());
+        new DefaultMethodInvoker<>(method, new PrivateService(), List.of(), List.of(), List.of());
 
     assertThatThrownBy(() -> invoker.invoke("hello"))
         .isInstanceOf(MethodInvocationException.class)

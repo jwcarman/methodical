@@ -55,6 +55,55 @@ public interface MethodInvoker<A> {
    */
   record Descriptor(String declaringClassName, String methodName, List<String> interceptors) {}
 
+  /**
+   * The method this invoker calls.
+   *
+   * <p>The default implementation throws {@link UnsupportedOperationException}: a bare lambda has
+   * no method to report. Invokers built by {@link #builder} support it.
+   *
+   * @return the invoked method
+   * @throws UnsupportedOperationException if this invoker was not built by {@link #builder}
+   */
+  default Method method() {
+    throw notBuilt();
+  }
+
+  /**
+   * The runtime class of the target the method is called on. Generic parameter and return types are
+   * resolved against it, so a method inherited from a generic base class reports the types the
+   * target binds.
+   *
+   * <p>The default implementation throws {@link UnsupportedOperationException}; invokers built by
+   * {@link #builder} support it.
+   *
+   * @return the target's class
+   * @throws UnsupportedOperationException if this invoker was not built by {@link #builder}
+   */
+  default Class<?> targetType() {
+    throw notBuilt();
+  }
+
+  /**
+   * How each parameter gets its value, in declaration order: its metadata (with the name and
+   * resolved type the invoker uses), the resolver that claimed it, and whether a value is required.
+   * Tools that describe a method, such as a schema generator, read this so their description agrees
+   * with how the invoker binds.
+   *
+   * <p>The default implementation throws {@link UnsupportedOperationException}; invokers built by
+   * {@link #builder} support it.
+   *
+   * @return one entry per method parameter, in declaration order
+   * @throws UnsupportedOperationException if this invoker was not built by {@link #builder}
+   */
+  default List<BoundParameter> parameters() {
+    throw notBuilt();
+  }
+
+  private static UnsupportedOperationException notBuilt() {
+    return new UnsupportedOperationException(
+        "Only an invoker built by MethodInvoker.builder(...) reports this");
+  }
+
   /** Starts a fluent build of a {@code MethodInvoker<A>} for {@code method} on {@code target}. */
   static <A> Builder<A> builder(Method method, Object target, Class<A> argumentType) {
     return new DefaultMethodInvokerBuilder<>(method, target, TypeRef.of(argumentType));
@@ -94,6 +143,22 @@ public interface MethodInvoker<A> {
      * first); the last is innermost (runs closest to the reflective call).
      */
     Builder<A> interceptor(MethodInterceptor<? super A> interceptor);
+
+    /**
+     * Makes a value required for every parameter of reference type that is not marked as nullable.
+     * When such a parameter's resolver produces {@code null}, the invocation fails with a {@link
+     * ParameterResolutionException} naming the parameter, before the method is called.
+     *
+     * <p>A parameter is nullable when it carries a known {@code @Nullable} (JSpecify's, Jakarta's,
+     * JSR-305's, Spring's, JetBrains', the Checker Framework's, AndroidX's or SpotBugs'), as a
+     * declaration or a type-use annotation; see {@link BoundParameter#nullable()}. {@code Optional}
+     * parameters are never required: a missing value becomes the empty value. Primitive parameters
+     * are always required, with or without this setting.
+     *
+     * <p>Without this setting, a parameter of reference type receives {@code null} when its value
+     * is missing. {@link BoundParameter#required()} reports the outcome for each parameter.
+     */
+    Builder<A> requireValues();
 
     /** Builds the {@link MethodInvoker}. Each call produces an independent invoker. */
     MethodInvoker<A> build();
