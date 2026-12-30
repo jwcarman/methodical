@@ -19,6 +19,7 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.AnnotatedType;
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.util.Arrays;
 import java.util.Set;
@@ -76,6 +77,17 @@ public final class Nullables {
    */
   public static boolean isMarkedNullable(Field field) {
     return marked(field, field.getAnnotatedType());
+  }
+
+  /**
+   * Whether {@code method} is marked with a known {@code @Nullable}, on the method or on the type
+   * it returns.
+   *
+   * @param method the method
+   * @return whether what it returns is marked nullable
+   */
+  public static boolean isMarkedNullable(Method method) {
+    return marked(method, method.getAnnotatedReturnType());
   }
 
   private static boolean marked(AnnotatedElement declaration, AnnotatedType type) {

@@ -34,7 +34,8 @@ public interface AnnotationLibrary {
 
   /**
    * Registers what the library adds for the fields of the types described, typically a victools
-   * module. Called once, when {@link MethodSchemas.Builder#build()} runs.
+   * module. Called twice when {@link MethodSchemas.Builder#build()} runs: for the settings that
+   * describe parameters, and for those that describe results.
    *
    * @param config the victools generator settings
    */
