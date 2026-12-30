@@ -56,7 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **A property the mapper reads to a setter or a constructor parameter is described when no field has its name.** It was left out, so a caller wasn't told of it. A constraint on that parameter or on the property's getter is now in the schema, where it was refused.
+- **A property the mapper reads to a setter or a constructor parameter is described when no field has its name.** It was left out, so a caller wasn't told of it. What the annotations on that parameter and on the property's getter say is in the schema; a constraint there was refused.
 - **A `@JsonUnwrapped` property is described by the properties that take its place**, with its prefix and suffix. The schema required the property itself, which the mapper never writes, so it refused every valid value.
 - **A property is described by the type and format the mapper uses for it.** The type is the getter's when written and the setter's or constructor parameter's when read, where that differs from the field's: an `Optional<String> getNick()` over a `String` field admits `null`. A `@JsonFormat(pattern)` drops the type's `format`. In what is written, `@JsonFormat(shape)` and `@JsonSerialize` count too, and a property whose serializer doesn't tell what it writes is described as any value. A constraint that doesn't fit the value written, such as `@Max` on a number written as a string, is refused.
 - **A `List<Optional<...>>` or `Optional<...>[]` is described with its items.** For an enum or a record inside, on a parameter or nested, the items admitted anything; on a field, they refused the `null` the mapper reads.

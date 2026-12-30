@@ -46,13 +46,14 @@ public interface AnnotationLibrary {
 
   /**
    * Writes the keywords of the element's own annotations into the schema of the value it declares.
-   * Called with each {@link Parameter}, and then with each {@link java.lang.reflect.AnnotatedType
-   * AnnotatedType} written inside its type: the elements of a collection, the keys and values of a
-   * map, and what an {@code Optional} holds. So for {@code List<@Size(max = 4) String> tags} it is
-   * called with {@code tags} and the list's schema, then with {@code @Size(max = 4) String} and the
-   * schema of an item.
+   * Called with each {@link Parameter}, and the getter of a property the mapper reads to one when
+   * no field has its name, and then with each {@link java.lang.reflect.AnnotatedType AnnotatedType}
+   * written inside its type: the elements of a collection, the keys and values of a map, and what
+   * an {@code Optional} holds. So for {@code List<@Size(max = 4) String> tags} it is called with
+   * {@code tags} and the list's schema, then with {@code @Size(max = 4) String} and the schema of
+   * an item.
    *
-   * @param element the method parameter, or a type inside the parameter's type
+   * @param element the parameter, the getter, or a type inside the type of one
    * @param schema the value's schema; its {@code type}, when it states one, tells which keywords
    *     apply
    * @param mapper the mapper the schemas are built with, for turning annotation text into values
