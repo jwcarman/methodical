@@ -144,6 +144,10 @@ A property is described by the type the mapper uses, which can differ from its f
 
 Your own `@Schema(implementation = ...)`, or a type or definition you `configure`, comes first.
 
+A `@JsonUnwrapped` property isn't in the schema itself. The properties of its type are, with its
+prefix and suffix. They are required as in their own type, or not at all when the unwrapped property
+is `@Nullable` or an `Optional`.
+
 A constraint that doesn't fit what is written is refused, such as `@Max(9)` on a number written as a
 string: see [Constraints a schema can't enforce](#constraints-a-schema-cant-enforce).
 

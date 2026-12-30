@@ -25,8 +25,10 @@ import com.fasterxml.jackson.annotation.Nulls;
 import com.github.victools.jsonschema.generator.FieldScope;
 import com.github.victools.jsonschema.generator.MemberScope;
 import com.github.victools.jsonschema.generator.MethodScope;
+import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Executable;
 import java.lang.reflect.Field;
+import java.lang.reflect.Member;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.Parameter;
@@ -57,12 +59,14 @@ import tools.jackson.databind.JavaType;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.SerializationConfig;
 import tools.jackson.databind.cfg.MapperConfig;
+import tools.jackson.databind.introspect.AnnotatedField;
 import tools.jackson.databind.introspect.AnnotatedMember;
 import tools.jackson.databind.introspect.AnnotatedMethod;
 import tools.jackson.databind.introspect.AnnotatedParameter;
 import tools.jackson.databind.introspect.BeanPropertyDefinition;
 import tools.jackson.databind.introspect.ClassIntrospector;
 import tools.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.util.NameTransformer;
 
 /**
  * How the mapper reads, or writes, each field of a described type, and each getter it writes a
@@ -81,12 +85,14 @@ final class PropertyNames {
   private static final TypeResolver TYPES = new TypeResolver();
 
   private final ObjectMapper mapper;
+  private final boolean writing;
   private final boolean refusesMissingPrimitive;
   private final Function<Class<?>, Map<String, Property>> introspection;
   private final Map<Class<?>, Map<String, Property>> views = new ConcurrentHashMap<>();
 
   private PropertyNames(ObjectMapper mapper, boolean writing) {
     this.mapper = mapper;
+    this.writing = writing;
     this.refusesMissingPrimitive = refusesMissingPrimitive(mapper);
     this.introspection = writing ? this::write : this::read;
   }
@@ -121,7 +127,10 @@ final class PropertyNames {
    * applies.
    */
   String nameOf(MemberScope<?, ?> member) {
-    return find(member).map(Property::name).orElse(null);
+    return find(member)
+        .filter(property -> unwrapped(ownerOf(member), property).isEmpty())
+        .map(Property::name)
+        .orElse(null);
   }
 
   /** Whether {@code member} is one the mapper reads, or writes, a property by. */
@@ -176,6 +185,35 @@ final class PropertyNames {
     return wider ? field.getDeclaredType() : type;
   }
 
+  /**
+   * The properties of {@code type} in whose place the mapper reads, or writes, the properties of
+   * their own types ({@code @JsonUnwrapped}).
+   */
+  List<Unwrapped> unwrapped(ResolvedType type) {
+    return annotated(type.getErasedType()).values().stream()
+        .flatMap(property -> unwrapped(type, property).stream())
+        .toList();
+  }
+
+  private Optional<Unwrapped> unwrapped(ResolvedType owner, Property property) {
+    return Optional.ofNullable(property.unwrapping())
+        .map(unwrapping -> {
+          ResolvedType type = resolve(owner, unwrapping.accessor(), unwrapping.type());
+          boolean orNone = type.getErasedType() == Optional.class;
+          return new Unwrapped(
+              orNone ? type.getTypeParameters().getFirst() : type,
+              unwrapping.names(),
+              orNone || property.nullable() || !property.supplied(),
+              unwrapping.elements());
+        })
+        .filter(unwrapped -> !writing || writtenAsObject(unwrapped.type().getErasedType()));
+  }
+
+  /** The mapper ignores {@code @JsonUnwrapped} on a value it doesn't write as an object. */
+  private boolean writtenAsObject(Class<?> type) {
+    return WrittenShapes.of(type, mapper).isObject();
+  }
+
   /** The type of the value the mapper writes, or reads. */
   private ResolvedType typeOf(MemberScope<?, ?> member) {
     Property property = propertyOf(member);
@@ -191,7 +229,10 @@ final class PropertyNames {
   }
 
   private static ResolvedType resolve(MemberScope<?, ?> member, Executable accessor, Type type) {
-    ResolvedType owner = member.getDeclaringTypeMembers().mainTypeAndOverrides().get(0).getType();
+    return resolve(ownerOf(member), accessor, type);
+  }
+
+  private static ResolvedType resolve(ResolvedType owner, Member accessor, Type type) {
     return TYPES.resolve(owner.findSupertype(accessor.getDeclaringClass()).getTypeBindings(), type);
   }
 
@@ -210,16 +251,22 @@ final class PropertyNames {
     Set<String> fields = fields(type).map(Field::getName).collect(Collectors.toSet());
     return annotated(type).entrySet().stream()
         .filter(property -> !fields.contains(property.getKey()))
+        .filter(property -> property.getValue().unwrapping() == null)
         .map(property -> property.getValue().input())
         .filter(Objects::nonNull)
         .toList();
   }
 
-  /** The getters the mapper writes a property of {@code type} by that has no field. */
+  /**
+   * The getters the mapper writes a property of {@code type} by that has no field, and those of
+   * {@linkplain #unwrapped unwrapped} ones.
+   */
   Collection<Method> getters(Class<?> type) {
     return annotated(type).values().stream()
-        .filter(Property::fieldless)
-        .map(Property::getter)
+        .flatMap(property ->
+            property.unwrapping() == null
+                ? Stream.of(property).filter(Property::fieldless).map(Property::getter)
+                : property.unwrapping().getters())
         .toList();
   }
 
@@ -238,8 +285,12 @@ final class PropertyNames {
     return find(member).orElseThrow();
   }
 
+  private static ResolvedType ownerOf(MemberScope<?, ?> member) {
+    return member.getDeclaringTypeMembers().mainTypeAndOverrides().get(0).getType();
+  }
+
   private Optional<Property> find(MemberScope<?, ?> member) {
-    Class<?> owner = member.getDeclaringTypeMembers().mainTypeAndOverrides().get(0).getErasedType();
+    Class<?> owner = ownerOf(member).getErasedType();
     Map<String, Property> properties = views.computeIfAbsent(owner, introspection);
     if (member instanceof MethodScope method) {
       return properties.values().stream()
@@ -283,7 +334,8 @@ final class PropertyNames {
                 null,
                 false,
                 null,
-                hasPattern(property.getPrimaryMember())));
+                hasPattern(property.getPrimaryMember()),
+                unwrapping(property, property.getPrimaryMember(), config)));
       }
     }
     return read;
@@ -323,10 +375,48 @@ final class PropertyNames {
                 fieldless,
                 shapes.definition(property),
                 hasPattern(property.getAccessor())
-                    || WrittenShapes.shapeOf(property) == JsonFormat.Shape.BINARY));
+                    || WrittenShapes.shapeOf(property) == JsonFormat.Shape.BINARY,
+                unwrapping(property, property.getAccessor(), config)));
       }
     }
     return written;
+  }
+
+  private static Unwrapping unwrapping(
+      BeanPropertyDefinition property, AnnotatedMember accessor, MapperConfig<?> config) {
+    NameTransformer names =
+        config.getAnnotationIntrospector().findUnwrappingNameTransformer(config, accessor);
+    if (names == null) {
+      return null;
+    }
+    List<AnnotatedElement> elements =
+        Stream.of(
+                property.getField(),
+                property.getGetter(),
+                property.getSetter(),
+                property.getConstructorParameter())
+            .filter(Objects::nonNull)
+            .map(PropertyNames::declared)
+            .toList();
+    return new Unwrapping(names, accessor.getMember(), genericType(declared(accessor)), elements);
+  }
+
+  /** The field, the getter, or the parameter of a setter or creator that {@code member} is. */
+  private static AnnotatedElement declared(AnnotatedMember member) {
+    return switch (member) {
+      case AnnotatedParameter creator -> declared(creator);
+      case AnnotatedMethod setter when setter.getParameterCount() == 1 ->
+          setter.getAnnotated().getParameters()[0];
+      default -> (AnnotatedElement) member.getMember();
+    };
+  }
+
+  private static Type genericType(AnnotatedElement element) {
+    return switch (element) {
+      case Parameter parameter -> parameter.getParameterizedType();
+      case Method getter -> getter.getGenericReturnType();
+      default -> ((Field) element).getGenericType();
+    };
   }
 
   private static boolean hasPattern(AnnotatedMember member) {
@@ -379,13 +469,15 @@ final class PropertyNames {
   private static boolean markedNullable(AnnotatedMember member) {
     return member.annotations().anyMatch(Nullables::isNullable)
         || switch (member) {
+          case AnnotatedField field -> Nullables.isMarkedNullable(field.getAnnotated());
           case AnnotatedParameter creator -> Nullables.isMarkedNullable(declared(creator));
-          case AnnotatedMethod accessor ->
-              Nullables.isMarkedNullable(accessor.getAnnotated())
-                  || Arrays.stream(accessor.getAnnotated().getParameters())
-                      .anyMatch(Nullables::isMarkedNullable);
-          default -> false;
+          default -> markedNullable(((AnnotatedMethod) member).getAnnotated());
         };
+  }
+
+  private static boolean markedNullable(Method accessor) {
+    return Nullables.isMarkedNullable(accessor)
+        || Arrays.stream(accessor.getParameters()).anyMatch(Nullables::isMarkedNullable);
   }
 
   private static Parameter declared(AnnotatedParameter creator) {
@@ -476,6 +568,7 @@ final class PropertyNames {
    * @param fieldless whether only its getter can describe it
    * @param definition what is written for it when its type doesn't say, or null
    * @param reformatted whether it has a format other than its type's own
+   * @param unwrapping how its type's properties take its place, or null
    */
   private record Property(
       String name,
@@ -486,7 +579,41 @@ final class PropertyNames {
       Method getter,
       boolean fieldless,
       ObjectNode definition,
-      boolean reformatted) {}
+      boolean reformatted,
+      Unwrapping unwrapping) {}
+
+  /**
+   * How a property marked {@code @JsonUnwrapped} is.
+   *
+   * @param names adds the prefix and suffix
+   * @param accessor what the mapper reads or writes the property by
+   * @param type the declared type of its value
+   * @param elements what else it is declared by: its field, getter, setter and creator parameter
+   */
+  private record Unwrapping(
+      NameTransformer names, Member accessor, Type type, List<AnnotatedElement> elements) {
+
+    Stream<Method> getters() {
+      return elements.stream().filter(Method.class::isInstance).map(Method.class::cast);
+    }
+  }
+
+  /**
+   * A property with those of {@code type} in its place.
+   *
+   * @param type the type whose properties they are
+   * @param names adds the prefix and suffix
+   * @param optional whether there can be no value, and so none of them
+   * @param elements what declares the property
+   */
+  record Unwrapped(
+      ResolvedType type, NameTransformer names, boolean optional, List<AnnotatedElement> elements) {
+
+    /** The mapper's name for the property that {@code type} calls {@code name}. */
+    String nameOf(String name) {
+      return names.transform(name);
+    }
+  }
 
   /** What {@link #refusesMissingPrimitive} tries to read. */
   private record Primitive(int value) {
