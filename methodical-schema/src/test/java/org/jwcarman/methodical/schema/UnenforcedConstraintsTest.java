@@ -81,10 +81,10 @@ class UnenforcedConstraintsTest {
 
   private final ObjectMapper mapper = JsonMapper.builder().build();
   private final Jackson3ParameterResolver json = new Jackson3ParameterResolver(mapper);
-  private final MethodSchemas schemas =
-      MethodSchemas.builder(mapper).annotations(new JakartaValidationAnnotations()).build();
-  private final MethodSchemas lenient =
-      MethodSchemas.builder(mapper)
+  private final JsonSchemas schemas =
+      JsonSchemas.builder(mapper).annotations(new JakartaValidationAnnotations()).build();
+  private final JsonSchemas lenient =
+      JsonSchemas.builder(mapper)
           .annotations(JakartaValidationAnnotations.enforcedElsewhere())
           .build();
 
@@ -95,8 +95,10 @@ class UnenforcedConstraintsTest {
         .build();
   }
 
-  private JsonNode parameter(MethodSchemas schemas, Object target, String method) {
-    return schemas.parameters(invoker(target, method), json).at("/properties/value");
+  private JsonNode parameter(JsonSchemas schemas, Object target, String method) {
+    return MethodSchemas.create(schemas)
+        .parameters(invoker(target, method), json)
+        .at("/properties/value");
   }
 
   private void assertSchema(JsonNode actual, String expected) {
@@ -214,7 +216,7 @@ class UnenforcedConstraintsTest {
 
     @Test
     void as_the_keywords_that_enforce_them() {
-      JsonNode properties = schemas.schemaOf(TypeRef.of(Fields.class)).get("properties");
+      JsonNode properties = schemas.forReading(Fields.class).get("properties");
 
       assertSchema(
           properties,
@@ -269,7 +271,7 @@ class UnenforcedConstraintsTest {
 
     @Test
     void as_required_on_a_getter() {
-      assertThat(schemas.schemaOf(TypeRef.of(OnAGetter.class)).get("required"))
+      assertThat(schemas.forReading(OnAGetter.class).get("required"))
           .extracting(JsonNode::asString)
           .containsExactly("text");
     }
@@ -332,7 +334,7 @@ class UnenforcedConstraintsTest {
     @Test
     void on_the_parameter_a_property_is_read_to() {
       assertSchema(
-          schemas.schemaOf(TypeRef.of(Setter.class)),
+          schemas.forReading(Setter.class),
           """
           {
             "type": "object",
@@ -341,7 +343,7 @@ class UnenforcedConstraintsTest {
           }
           """);
       assertSchema(
-          schemas.schemaOf(TypeRef.of(Creator.class)),
+          schemas.forReading(Creator.class),
           """
           {
             "type": "object",
@@ -354,7 +356,7 @@ class UnenforcedConstraintsTest {
           }
           """);
       assertSchema(
-          schemas.schemaOf(TypeRef.of(Component.class)).at("/properties/text"),
+          schemas.forReading(Component.class).at("/properties/text"),
           "{\"type\": \"string\", \"maxLength\": 2}");
     }
 
@@ -381,7 +383,7 @@ class UnenforcedConstraintsTest {
 
     @Test
     void on_a_maps_keys_wherever_each_is_written() {
-      JsonNode properties = schemas.schemaOf(TypeRef.of(Keys.class)).get("properties");
+      JsonNode properties = schemas.forReading(Keys.class).get("properties");
 
       assertSchema(
           properties.at("/tight/propertyNames"),
@@ -397,7 +399,7 @@ class UnenforcedConstraintsTest {
 
     @Test
     void but_not_on_a_result_which_is_not_read() {
-      assertThat(schemas.returns(invoker(new Inputs(), "read")))
+      assertThat(MethodSchemas.create(schemas).returns(invoker(new Inputs(), "read")))
           .hasValueSatisfying(result ->
               assertSchema(
                   result,
@@ -408,7 +410,7 @@ class UnenforcedConstraintsTest {
 
     @Test
     void digits_up_to_the_most_a_json_number_is_held_with() {
-      JsonNode value = schemas.schemaOf(TypeRef.of(Large.class)).at("/properties/value");
+      JsonNode value = schemas.forReading(Large.class).at("/properties/value");
 
       assertThat(value.get("exclusiveMinimum").decimalValue()).isEqualByComparingTo("-1E308");
       assertThat(value.get("exclusiveMaximum").decimalValue()).isEqualByComparingTo("1E308");
@@ -417,8 +419,9 @@ class UnenforcedConstraintsTest {
 
     @Test
     void on_a_parameter_as_on_a_field() {
-      ObjectNode fields = schemas.schemaOf(TypeRef.of(Fields.class));
-      ObjectNode parameters = schemas.parameters(invoker(new Methods(), "all"), json);
+      ObjectNode fields = schemas.forReading(Fields.class);
+      ObjectNode parameters =
+          MethodSchemas.create(schemas).parameters(invoker(new Methods(), "all"), json);
       // Null is added to a parameter's schema last, so it is written another way.
       ((ObjectNode) fields.get("properties")).remove("refused");
       JsonNode refused = ((ObjectNode) parameters.get("properties")).remove("refused");
@@ -440,10 +443,7 @@ class UnenforcedConstraintsTest {
     @Test
     void not_blank_as_a_pattern_for_what_java_calls_whitespace() {
       String pattern =
-          schemas
-              .schemaOf(TypeRef.of(Fields.class))
-              .at("/properties/word/allOf/0/pattern")
-              .asString();
+          schemas.forReading(Fields.class).at("/properties/word/allOf/0/pattern").asString();
       java.util.regex.Pattern notBlank = java.util.regex.Pattern.compile(pattern);
 
       assertThat(IntStream.rangeClosed(0, Character.MAX_CODE_POINT))
@@ -476,7 +476,7 @@ class UnenforcedConstraintsTest {
 
     @Test
     void on_a_methods_result() {
-      assertThat(schemas.returns(invoker(new Results(), "names")))
+      assertThat(MethodSchemas.create(schemas).returns(invoker(new Results(), "names")))
           .hasValueSatisfying(result ->
               assertSchema(
                   result,
@@ -488,10 +488,7 @@ class UnenforcedConstraintsTest {
     @Test
     void but_not_on_a_result_described_as_another_type() {
       MethodSchemas mapped =
-          MethodSchemas.builder(mapper)
-              .annotations(new JakartaValidationAnnotations())
-              .returnType(_ -> TypeRef.of(String.class))
-              .build();
+          MethodSchemas.builder(schemas).returnType(_ -> TypeRef.of(String.class)).build();
 
       assertThat(mapped.returns(invoker(new Results(), "sized")))
           .hasValueSatisfying(result -> assertSchema(result, "{\"type\": \"string\"}"));
@@ -502,7 +499,7 @@ class UnenforcedConstraintsTest {
       MethodInvoker<JsonNode> invoker = invoker(new Results(), "wildcard");
 
       assertThatIllegalArgumentException()
-          .isThrownBy(() -> schemas.returns(invoker))
+          .isThrownBy(() -> MethodSchemas.create(schemas).returns(invoker))
           .withMessageStartingWith("Cannot describe the result of ")
           .withMessageContaining("wildcard()")
           .withMessageContaining("@Size is where a JSON Schema can't express it");
@@ -511,11 +508,7 @@ class UnenforcedConstraintsTest {
     @Test
     void or_refused_inside_a_result_described_as_another_type() {
       UnaryOperator<TypeRef<?>> text = _ -> TypeRef.of(String.class);
-      MethodSchemas mapped =
-          MethodSchemas.builder(mapper)
-              .annotations(new JakartaValidationAnnotations())
-              .returnType(text)
-              .build();
+      MethodSchemas mapped = MethodSchemas.builder(schemas).returnType(text).build();
       MethodInvoker<JsonNode> invoker = invoker(new Results(), "dates");
 
       assertThatIllegalArgumentException()
@@ -666,7 +659,7 @@ class UnenforcedConstraintsTest {
 
       assertSchema(
           parameter(lenient, methods, method),
-          parameter(MethodSchemas.create(mapper), methods, method).toString());
+          parameter(JsonSchemas.create(mapper), methods, method).toString());
     }
 
     public record OnAField(@Past LocalDate date) {}
@@ -746,11 +739,11 @@ class UnenforcedConstraintsTest {
       TypeRef<?> type = TypeRef.of(Class.forName(Refused.class.getName() + "$" + name));
 
       assertThatIllegalArgumentException()
-          .isThrownBy(() -> schemas.schemaOf(type))
+          .isThrownBy(() -> schemas.forReading(type))
           .withMessageStartingWith("Cannot describe ")
           .withMessageContaining(where)
           .withMessageContaining("@" + constraint);
-      assertThat(lenient.schemaOf(type).isObject()).isTrue();
+      assertThat(lenient.forReading(type).isObject()).isTrue();
     }
 
     public record Flagged(@Pattern(regexp = "a", flags = Pattern.Flag.COMMENTS) String text) {}
@@ -758,7 +751,7 @@ class UnenforcedConstraintsTest {
     @Test
     void a_regular_expression_without_an_equivalent_unless_enforced_elsewhere() {
       assertSchema(
-          lenient.schemaOf(TypeRef.of(Flagged.class)),
+          lenient.forReading(Flagged.class),
           "{\"type\": \"object\", \"properties\": {\"text\": {\"type\": \"string\"}}}");
     }
 
@@ -767,7 +760,7 @@ class UnenforcedConstraintsTest {
     @Test
     void but_not_on_a_component_named_as_a_getter() {
       assertSchema(
-          schemas.schemaOf(TypeRef.of(Door.class)).get("properties"),
+          schemas.forReading(Door.class).get("properties"),
           "{\"isOpen\": {\"type\": \"boolean\", \"const\": true}}");
     }
 
@@ -856,7 +849,7 @@ class UnenforcedConstraintsTest {
     @Test
     void but_not_where_nothing_is_described() {
       assertSchema(
-          schemas.schemaOf(TypeRef.of(Unaffected.class)),
+          schemas.forReading(Unaffected.class),
           "{\"type\": \"object\", \"properties\": {\"text\": {\"type\": \"string\", \"maxLength\": 1}}}");
     }
   }
@@ -953,7 +946,7 @@ class UnenforcedConstraintsTest {
     void the_values_own_are_written(String name, String expected) throws ClassNotFoundException {
       Class<?> type = Class.forName(On_a_type_written_as_one_value.class.getName() + "$" + name);
 
-      assertSchema(schemas.schemaOf(TypeRef.of(type)), expected);
+      assertSchema(schemas.forReading(TypeRef.of(type)), expected);
     }
 
     public record Range(@NotNull Integer from, @Positive int to) {
@@ -970,9 +963,9 @@ class UnenforcedConstraintsTest {
           TypeRef.of(Class.forName(On_a_type_written_as_one_value.class.getName() + "$" + name));
 
       assertThatIllegalArgumentException()
-          .isThrownBy(() -> schemas.schemaOf(range))
+          .isThrownBy(() -> schemas.forReading(range))
           .withMessageContaining(name + ": @" + constraint);
-      assertSchema(lenient.schemaOf(range), "{\"type\": \"string\"}");
+      assertSchema(lenient.forReading(range), "{\"type\": \"string\"}");
     }
   }
 
@@ -1016,10 +1009,10 @@ class UnenforcedConstraintsTest {
             schema.put("title", "Item");
           }
         };
-    MethodSchemas own = MethodSchemas.builder(mapper).annotations(titles).build();
+    JsonSchemas own = JsonSchemas.builder(mapper).annotations(titles).build();
 
     assertSchema(
-        own.schemaOf(TypeRef.of(Items.class)).at("/properties/items"),
+        own.forReading(Items.class).at("/properties/items"),
         "{\"type\": \"array\", \"items\": {\"type\": \"string\", \"title\": \"Item\"}}");
   }
 

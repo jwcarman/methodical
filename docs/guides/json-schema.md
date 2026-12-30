@@ -59,11 +59,12 @@ MethodInvoker<JsonNode> invoker =
         .requireValues()
         .build();
 
-MethodSchemas schemas =
-    MethodSchemas.builder(mapper)
+JsonSchemas types =
+    JsonSchemas.builder(mapper)
         .annotations(new JakartaValidationAnnotations())
         .annotations(new OpenApiAnnotations())
         .build();
+MethodSchemas schemas = MethodSchemas.create(types);
 ObjectNode input = schemas.parameters(invoker, json);
 Optional<ObjectNode> output = schemas.returns(invoker);
 ```
@@ -94,9 +95,35 @@ Optional<ObjectNode> output = schemas.returns(invoker);
 }
 ```
 
-Build `MethodSchemas` from the same `ObjectMapper` your resolver binds with: the members of
+`JsonSchemas` describes types and holds the rules for doing it: annotations, required properties
+and victools' settings. `MethodSchemas` describes a method's parameters and result by those rules.
+With the defaults, `MethodSchemas.create(mapper)` is enough.
+
+Build them from the same `ObjectMapper` your resolver binds with: the members of
 the types described then carry the names that mapper reads, including its naming strategy.
-`MethodSchemas` is immutable; build it once and share it.
+Both are immutable; build them once and share them.
+
+## Describe a type
+
+`JsonSchemas` works without a method too, for a type of your own such as a message or a
+configuration file:
+
+```java
+ObjectNode accepted = types.forReading(Order.class);
+ObjectNode produced = types.forWriting(new TypeRef<List<Order>>() {});
+```
+
+`forReading` describes the JSON the mapper accepts for the type, and `forWriting` the JSON it
+produces. They differ when a property goes in one direction only or has another name in each. Each schema is a
+standalone document.
+
+Reading and writing are the mapper's, as in `readValue` and `writeValue`. Jackson names a
+property's access from the caller's side instead: a password marked `Access.WRITE_ONLY` is one the
+caller sends, so it is in `forReading` and not in `forWriting`, and `READ_ONLY` is the reverse.
+
+For what a method returns, use `MethodSchemas.returns(invoker)` rather than `forWriting` with its
+return type. Annotations on the method and inside its return type, as in
+`List<@Size(max = 20) String> tags()`, belong to the method, so `forWriting` can't see them.
 
 ## Which parameters are described
 
@@ -132,7 +159,7 @@ A record's primitive depends on Jackson's version: before 3.2 the mapper refuses
 missing `sku` as `null` in both. To require them all, call `requireProperties()`:
 
 ```java
-MethodSchemas schemas = MethodSchemas.builder(mapper).requireProperties().build();
+JsonSchemas types = JsonSchemas.builder(mapper).requireProperties().build();
 ```
 
 | Property | By default | With `requireProperties()` |
@@ -194,7 +221,7 @@ Annotations add keywords only through a library you register on the builder; non
 registered by default, and nothing is guessed from the class path. methodical provides two:
 
 ```java
-MethodSchemas.builder(mapper)
+JsonSchemas.builder(mapper)
     .annotations(new JakartaValidationAnnotations())
     .annotations(new OpenApiAnnotations())
     .build();
@@ -248,7 +275,7 @@ If something else enforces your constraints, such as
 [`methodical-jakarta-validation`](jakarta-validation.md), say so, and the schema leaves those out:
 
 ```java
-MethodSchemas.builder(mapper)
+JsonSchemas.builder(mapper)
     .annotations(JakartaValidationAnnotations.enforcedElsewhere())
     .build();
 ```
@@ -339,7 +366,7 @@ type mapper. It receives the resolved return type and returns the type to descri
 
 ```java
 MethodSchemas schemas =
-    MethodSchemas.builder(mapper)
+    MethodSchemas.builder(types)
         .returnType(type -> type.erasure() == Result.class
             ? type.typeArgument(Result.class, 0).orElse(TypeRef.of(void.class))
             : type)
@@ -347,17 +374,17 @@ MethodSchemas schemas =
 ```
 
 Mappers are `UnaryOperator<TypeRef<?>>`, so they chain with `andThen`. To describe any other
-type, call `schemaOf(TypeRef)`, which describes it as the mapper reads it.
+type, see [Describe a type](#describe-a-type).
 
 ## Tuning victools
 
 `configure(...)` hands you victools' `SchemaGeneratorConfigBuilder` after methodical's own
 settings, to add a module, an option or a definition provider. It is called twice, for the settings
-that describe parameters and for those that describe results:
+that describe what the mapper reads and for those that describe what it writes:
 
 ```java
-MethodSchemas schemas =
-    MethodSchemas.builder(mapper)
+JsonSchemas types =
+    JsonSchemas.builder(mapper)
         .configure(config -> config.with(Option.FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT))
         .build();
 ```

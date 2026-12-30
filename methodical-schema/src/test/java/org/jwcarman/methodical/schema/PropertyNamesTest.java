@@ -38,10 +38,10 @@ import tools.jackson.databind.json.JsonMapper;
 class PropertyNamesTest {
 
   private final ObjectMapper mapper = JsonMapper.builder().build();
-  private final MethodSchemas schemas = MethodSchemas.create(mapper);
+  private final JsonSchemas schemas = JsonSchemas.create(mapper);
 
   private JsonNode schemaOf(Class<?> type) {
-    return schemas.schemaOf(TypeRef.of(type));
+    return schemas.forReading(TypeRef.of(type));
   }
 
   private Set<String> properties(Class<?> type) {
@@ -93,37 +93,33 @@ class PropertyNamesTest {
 
   @Test
   void an_inclusion_list_from_a_mixin_applies() {
-    MethodSchemas mixed =
-        MethodSchemas.create(JsonMapper.builder().addMixIn(Plain.class, FirstOnly.class).build());
+    JsonSchemas mixed =
+        JsonSchemas.create(JsonMapper.builder().addMixIn(Plain.class, FirstOnly.class).build());
     Set<String> names = new TreeSet<>();
-    mixed.schemaOf(TypeRef.of(Plain.class)).path("properties").propertyNames().forEach(names::add);
+    mixed.forReading(Plain.class).path("properties").propertyNames().forEach(names::add);
     assertThat(names).containsExactly("first");
   }
 
   @Test
   void an_ignoral_from_a_mixin_applies() {
-    MethodSchemas mixed =
-        MethodSchemas.create(JsonMapper.builder().addMixIn(Plain.class, NotFirst.class).build());
+    JsonSchemas mixed =
+        JsonSchemas.create(JsonMapper.builder().addMixIn(Plain.class, NotFirst.class).build());
     Set<String> names = new TreeSet<>();
-    mixed.schemaOf(TypeRef.of(Plain.class)).path("properties").propertyNames().forEach(names::add);
+    mixed.forReading(Plain.class).path("properties").propertyNames().forEach(names::add);
     assertThat(names).containsExactly("second");
   }
 
   @Test
   void an_ignoral_from_a_config_override_applies() {
-    MethodSchemas overridden =
-        MethodSchemas.create(
+    JsonSchemas overridden =
+        JsonSchemas.create(
             JsonMapper.builder()
                 .withConfigOverride(
                     Plain.class,
                     o -> o.setIgnorals(JsonIgnoreProperties.Value.forIgnoredProperties("first")))
                 .build());
     Set<String> names = new TreeSet<>();
-    overridden
-        .schemaOf(TypeRef.of(Plain.class))
-        .path("properties")
-        .propertyNames()
-        .forEach(names::add);
+    overridden.forReading(Plain.class).path("properties").propertyNames().forEach(names::add);
     assertThat(names).containsExactly("second");
   }
 

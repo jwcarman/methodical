@@ -32,7 +32,10 @@ change between minor versions. The rules an agent needs:
   `.interceptorFactory(SchemaValidation.of(schemas, resolver))`, which checks the JSON argument
   against the method's JSON Schema before binding (throws `SchemaViolationException`).
   `JakartaValidationInterceptor` no longer exists.
-- `MethodSchemas.create(mapper)` or `MethodSchemas.builder(mapper)` describes an invoker:
+- `JsonSchemas.create(mapper)` or `JsonSchemas.builder(mapper)` (annotations, `requireProperties()`,
+  `configure(...)`) describes a type: `forReading(type)` as the mapper accepts it,
+  `forWriting(type)` as it produces it. `type` is a `Class` or a `TypeRef`.
+- `MethodSchemas.create(mapper)` or `MethodSchemas.create(jsonSchemas)` describes an invoker:
   `parameters(invoker, resolver)` returns the object schema of the parameters that resolver
   binds; `returns(invoker)` the return type's schema, empty for `void`.
 - `new JakartaValidationAnnotations()` fails for a constraint a schema can't enforce (`@Past`);
@@ -56,7 +59,7 @@ change between minor versions. The rules an agent needs:
 - [Parameter Resolution](https://jwcarman.org/methodical/guides/parameter-resolution/index.md): how resolvers are chosen, generic types, `@Argument`, `@Named`, `ParameterNameResolver`, missing values
 - [Interceptors](https://jwcarman.org/methodical/guides/interceptors/index.md): `MethodInterceptor`, `MethodInvocation`, lazy binding, interceptor factories
 - [Jakarta Bean Validation](https://jwcarman.org/methodical/guides/jakarta-validation/index.md): `JakartaValidation`, validation groups, return values
-- [JSON Schema](https://jwcarman.org/methodical/guides/json-schema/index.md): `MethodSchemas`, Jakarta Validation and OpenAPI annotations, return types, validating arguments with `SchemaValidation`
+- [JSON Schema](https://jwcarman.org/methodical/guides/json-schema/index.md): `MethodSchemas`, `JsonSchemas`, Jakarta Validation and OpenAPI annotations, return types, validating arguments with `SchemaValidation`
 - [Writing a Custom Resolver](https://jwcarman.org/methodical/guides/custom-resolvers/index.md): implementing `ParameterResolver`
 - [Exception Handling](https://jwcarman.org/methodical/guides/exceptions/index.md): every exception, and what passes through unchanged
 - [Native Image](https://jwcarman.org/methodical/guides/native-image/index.md): GraalVM reflection configuration

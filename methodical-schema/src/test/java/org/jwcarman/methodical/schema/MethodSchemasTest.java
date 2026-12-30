@@ -48,8 +48,8 @@ class MethodSchemasTest {
 
   private final ObjectMapper mapper = JsonMapper.builder().build();
   private final Jackson3ParameterResolver json = new Jackson3ParameterResolver(mapper);
-  private final MethodSchemas schemas =
-      MethodSchemas.builder(mapper)
+  private final JsonSchemas schemas =
+      JsonSchemas.builder(mapper)
           .annotations(new JakartaValidationAnnotations())
           .annotations(new OpenApiAnnotations())
           .build();
@@ -146,7 +146,7 @@ class MethodSchemasTest {
       MethodInvoker<JsonNode> invoker = invoker(new WeatherService(), "forecast");
 
       assertSchema(
-          schemas.parameters(invoker, json),
+          MethodSchemas.create(schemas).parameters(invoker, json),
           """
           {
             "type": "object",
@@ -193,7 +193,7 @@ class MethodSchemasTest {
     void annotations_add_nothing_unless_their_library_is_registered() {
       MethodInvoker<JsonNode> invoker = invoker(new WeatherService(), "forecast");
 
-      ObjectNode plain = MethodSchemas.create(mapper).parameters(invoker, json);
+      ObjectNode plain = MethodSchemas.create(JsonSchemas.create(mapper)).parameters(invoker, json);
 
       assertSchema(
           plain.at("/properties/days"),
@@ -229,7 +229,7 @@ class MethodSchemasTest {
       MethodInvoker<JsonNode> invoker = invoker(new WeatherService(), "forecast");
 
       assertSchema(
-          schemas.parameters(invoker, requestIds),
+          MethodSchemas.create(schemas).parameters(invoker, requestIds),
           """
           {"type": "object", "properties": {"requestId": {"type": "string"}}, "required": ["requestId"]}
           """);
@@ -238,7 +238,7 @@ class MethodSchemasTest {
     @Test
     void a_method_without_parameters_has_no_properties() {
       assertSchema(
-          schemas.parameters(invoker(new Service(), "none"), json),
+          MethodSchemas.create(schemas).parameters(invoker(new Service(), "none"), json),
           """
           {"type": "object", "properties": {}}
           """);
@@ -247,7 +247,7 @@ class MethodSchemasTest {
     @Test
     void optionals_are_described_as_the_value_inside_and_admit_null() {
       assertSchema(
-          schemas.parameters(invoker(new Service(), "optional"), json),
+          MethodSchemas.create(schemas).parameters(invoker(new Service(), "optional"), json),
           """
           {
             "type": "object",
@@ -267,7 +267,7 @@ class MethodSchemasTest {
     @Test
     void a_wildcard_optional_is_any_value() {
       assertSchema(
-          schemas.parameters(invoker(new Service(), "raw"), json),
+          MethodSchemas.create(schemas).parameters(invoker(new Service(), "raw"), json),
           """
           {"type": "object", "properties": {"anything": {}}}
           """);
@@ -282,7 +282,7 @@ class MethodSchemasTest {
               .build();
 
       assertSchema(
-          schemas.parameters(invoker, json),
+          MethodSchemas.create(schemas).parameters(invoker, json),
           """
           {"type": "object", "properties": {"search.q": {"type": "string"}}}
           """);
@@ -291,7 +291,7 @@ class MethodSchemasTest {
     @Test
     void a_type_used_twice_is_described_once_under_defs() {
       assertSchema(
-          schemas.parameters(invoker(new Service(), "route"), json),
+          MethodSchemas.create(schemas).parameters(invoker(new Service(), "route"), json),
           """
           {
             "type": "object",
@@ -320,7 +320,8 @@ class MethodSchemasTest {
               .resolver(snakeJson)
               .build();
 
-      ObjectNode schema = MethodSchemas.create(snake).parameters(invoker, snakeJson);
+      ObjectNode schema =
+          MethodSchemas.create(JsonSchemas.create(snake)).parameters(invoker, snakeJson);
 
       assertThat(schema.at("/properties/person/properties").propertyNames())
           .containsExactlyInAnyOrder("first_name", "last_name");
@@ -332,12 +333,13 @@ class MethodSchemasTest {
 
     @Test
     void the_generator_settings_can_be_adjusted() {
-      MethodSchemas strict =
-          MethodSchemas.builder(mapper)
+      JsonSchemas strict =
+          JsonSchemas.builder(mapper)
               .configure(config -> config.with(Option.FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT))
               .build();
 
-      ObjectNode schema = strict.parameters(invoker(new Service(), "person"), json);
+      ObjectNode schema =
+          MethodSchemas.create(strict).parameters(invoker(new Service(), "person"), json);
 
       assertThat(schema.at("/properties/person/additionalProperties").asBoolean(true)).isFalse();
     }
@@ -345,13 +347,15 @@ class MethodSchemasTest {
     @Test
     void requires_an_invoker_and_a_resolver() {
       MethodInvoker<JsonNode> invoker = invoker(new Service(), "none");
-      assertThatThrownBy(() -> schemas.parameters((MethodInvoker<?>) null, json))
+      assertThatThrownBy(
+              () -> MethodSchemas.create(schemas).parameters((MethodInvoker<?>) null, json))
           .isInstanceOf(NullPointerException.class)
           .hasMessage("invoker");
-      assertThatThrownBy(() -> schemas.parameters(invoker, null))
+      assertThatThrownBy(() -> MethodSchemas.create(schemas).parameters(invoker, null))
           .isInstanceOf(NullPointerException.class)
           .hasMessage("boundBy");
-      assertThatThrownBy(() -> schemas.parameters((List<BoundParameter>) null, json))
+      assertThatThrownBy(
+              () -> MethodSchemas.create(schemas).parameters((List<BoundParameter>) null, json))
           .isInstanceOf(NullPointerException.class)
           .hasMessage("parameters");
     }
@@ -360,14 +364,14 @@ class MethodSchemasTest {
     void describes_the_bound_parameters_an_invocation_reports() {
       MethodInvoker<JsonNode> invoker = invoker(new Service(), "person");
 
-      assertThat(schemas.parameters(invoker.parameters(), json))
-          .isEqualTo(schemas.parameters(invoker, json));
+      assertThat(MethodSchemas.create(schemas).parameters(invoker.parameters(), json))
+          .isEqualTo(MethodSchemas.create(schemas).parameters(invoker, json));
     }
 
     @Test
     void a_bare_invoker_cannot_be_described() {
       MethodInvoker<JsonNode> lambda = argument -> argument;
-      assertThatThrownBy(() -> schemas.parameters(lambda, json))
+      assertThatThrownBy(() -> MethodSchemas.create(schemas).parameters(lambda, json))
           .isInstanceOf(UnsupportedOperationException.class);
     }
   }
@@ -378,7 +382,7 @@ class MethodSchemasTest {
     @Test
     void describes_the_return_type() {
       assertSchema(
-          schemas.returns(invoker(new Service(), "points")).orElseThrow(),
+          MethodSchemas.create(schemas).returns(invoker(new Service(), "points")).orElseThrow(),
           """
           {
             "type": "array",
@@ -392,22 +396,29 @@ class MethodSchemasTest {
 
     @Test
     void void_and_Void_have_none() {
-      assertThat(schemas.returns(invoker(new WeatherService(), "reset"))).isEmpty();
-      assertThat(schemas.returns(invoker(new Service(), "nothing"))).isEmpty();
+      assertThat(MethodSchemas.create(schemas).returns(invoker(new WeatherService(), "reset")))
+          .isEmpty();
+      assertThat(MethodSchemas.create(schemas).returns(invoker(new Service(), "nothing")))
+          .isEmpty();
     }
 
     @Test
     void resolves_the_return_type_against_the_target() {
       MethodInvoker<JsonNode> invoker = invoker(new PointRepository(), "find");
 
-      assertThat(schemas.returns(invoker).orElseThrow().at("/properties").propertyNames())
+      assertThat(
+              MethodSchemas.create(schemas)
+                  .returns(invoker)
+                  .orElseThrow()
+                  .at("/properties")
+                  .propertyNames())
           .containsExactlyInAnyOrder("x", "y");
     }
 
     @Test
     void a_mapper_picks_the_type_to_describe() {
       MethodSchemas unwrapping =
-          MethodSchemas.builder(mapper)
+          MethodSchemas.builder(JsonSchemas.create(mapper))
               .returnType(type ->
                   type.erasure() == Wrapper.class
                       ? type.typeArgument(Wrapper.class, 0).orElse(TypeRef.of(void.class))
@@ -433,7 +444,7 @@ class MethodSchemasTest {
     @Test
     void a_mapper_returns_void_to_describe_nothing() {
       MethodSchemas textless =
-          MethodSchemas.builder(mapper)
+          MethodSchemas.builder(JsonSchemas.create(mapper))
               .returnType(type -> type.erasure() == String.class ? TypeRef.of(void.class) : type)
               .build();
 
@@ -442,7 +453,8 @@ class MethodSchemasTest {
 
     @Test
     void a_mapper_must_return_a_type() {
-      MethodSchemas broken = MethodSchemas.builder(mapper).returnType(type -> null).build();
+      MethodSchemas broken =
+          MethodSchemas.builder(JsonSchemas.create(mapper)).returnType(type -> null).build();
       MethodInvoker<JsonNode> invoker = invoker(new Service(), "text");
 
       assertThatThrownBy(() -> broken.returns(invoker))
@@ -452,7 +464,7 @@ class MethodSchemasTest {
 
     @Test
     void requires_an_invoker() {
-      assertThatThrownBy(() -> schemas.returns(null))
+      assertThatThrownBy(() -> MethodSchemas.create(schemas).returns(null))
           .isInstanceOf(NullPointerException.class)
           .hasMessage("invoker");
     }
@@ -464,7 +476,7 @@ class MethodSchemasTest {
     @Test
     void describes_a_type_as_a_standalone_document() {
       assertSchema(
-          schemas.schemaOf(new TypeRef<Map<String, Point>>() {}),
+          schemas.forReading(new TypeRef<Map<String, Point>>() {}),
           """
           {
             "type": "object",
@@ -478,7 +490,7 @@ class MethodSchemasTest {
 
     @Test
     void shared_types_go_under_defs() {
-      ObjectNode schema = schemas.schemaOf(TypeRef.of(Pair.class));
+      ObjectNode schema = schemas.forReading(Pair.class);
 
       assertThat(schema.at("/$defs/Point/properties").propertyNames())
           .containsExactlyInAnyOrder("x", "y");
@@ -486,7 +498,7 @@ class MethodSchemasTest {
 
     @Test
     void requires_a_type() {
-      assertThatThrownBy(() -> schemas.schemaOf(null))
+      assertThatThrownBy(() -> schemas.forReading((TypeRef<?>) null))
           .isInstanceOf(NullPointerException.class)
           .hasMessage("type");
     }
@@ -498,18 +510,23 @@ class MethodSchemasTest {
   void keeps_the_mapper_it_was_built_with() {
     JsonMapper own = JsonMapper.builder().build();
 
-    assertThat(MethodSchemas.create(own).mapper()).isSameAs(own);
+    assertThat(JsonSchemas.create(own).mapper()).isSameAs(own);
   }
 
   @Test
   void the_builder_rejects_nulls() {
-    assertThatThrownBy(() -> MethodSchemas.create(null))
+    assertThatThrownBy(() -> JsonSchemas.create(null))
         .isInstanceOf(NullPointerException.class)
         .hasMessage("mapper");
-    MethodSchemas.Builder builder = MethodSchemas.builder(mapper);
-    assertThatThrownBy(() -> builder.returnType(null))
+    JsonSchemas nothing = null;
+    assertThatThrownBy(() -> MethodSchemas.create(nothing))
+        .isInstanceOf(NullPointerException.class)
+        .hasMessage("schemas");
+    MethodSchemas.Builder methods = MethodSchemas.builder(schemas);
+    assertThatThrownBy(() -> methods.returnType(null))
         .isInstanceOf(NullPointerException.class)
         .hasMessage("returnType");
+    JsonSchemas.Builder builder = JsonSchemas.builder(mapper);
     assertThatThrownBy(() -> builder.configure(null))
         .isInstanceOf(NullPointerException.class)
         .hasMessage("customizer");

@@ -24,7 +24,7 @@ import tools.jackson.databind.node.ObjectNode;
 
 /**
  * A library of annotations that add schema keywords, registered with {@link
- * MethodSchemas.Builder#annotations}. It adds them in two places: on the fields of the types
+ * JsonSchemas.Builder#annotations}. It adds them in two places: on the fields of the types
  * described, by registering a victools module, and on method parameters, which victools never sees
  * because it describes types.
  *
@@ -35,8 +35,8 @@ public interface AnnotationLibrary {
 
   /**
    * Registers what the library adds for the fields of the types described, typically a victools
-   * module. Called twice when {@link MethodSchemas.Builder#build()} runs: for the settings that
-   * describe parameters, and for those that describe results.
+   * module. Called twice when {@link JsonSchemas.Builder#build()} runs: for the settings that
+   * describe what the mapper reads, and for those that describe what it writes.
    *
    * @param config the victools generator settings
    */

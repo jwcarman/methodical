@@ -28,7 +28,7 @@ import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.jwcarman.methodical.schema.MethodSchemas;
+import org.jwcarman.methodical.schema.JsonSchemas;
 import org.jwcarman.specular.TypeRef;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -99,7 +99,7 @@ class OptionalItemsTest {
   void what_the_mapper_reads_passes_and_anything_else_is_refused(
       TypeRef<?> type, String valid, String invalid) {
     SchemaValidator validator =
-        SchemaValidator.compile(MethodSchemas.create(MAPPER).schemaOf(type));
+        SchemaValidator.compile(JsonSchemas.create(MAPPER).forReading(type));
     JsonNode read = MAPPER.readTree(valid);
 
     Object bound = MAPPER.treeToValue(read, MAPPER.constructType(type.type()));

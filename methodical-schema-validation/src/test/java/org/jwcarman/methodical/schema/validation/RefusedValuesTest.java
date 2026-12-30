@@ -25,7 +25,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.jwcarman.methodical.schema.MethodSchemas;
+import org.jwcarman.methodical.schema.JsonSchemas;
 import org.jwcarman.specular.TypeRef;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.DeserializationFeature;
@@ -45,7 +45,7 @@ class RefusedValuesTest {
   }
 
   private static boolean accepts(ObjectMapper mapper, Class<?> type, String json) {
-    JsonNode schema = MethodSchemas.create(mapper).schemaOf(TypeRef.of(type));
+    JsonNode schema = JsonSchemas.create(mapper).forReading(TypeRef.of(type));
     return SchemaValidator.compile(schema).validate(mapper.readTree(json)).isEmpty();
   }
 
@@ -76,7 +76,7 @@ class RefusedValuesTest {
   void a_long_far_past_its_range_names_the_argument(String json) {
     ObjectMapper mapper = JsonMapper.builder().build();
     SchemaValidator validator =
-        SchemaValidator.compile(MethodSchemas.create(mapper).schemaOf(TypeRef.of(Call.class)));
+        SchemaValidator.compile(JsonSchemas.create(mapper).forReading(Call.class));
 
     assertThat(validator.validate(mapper.readTree("{\"id\": " + json + "}")))
         .extracting(SchemaViolation::pointer)

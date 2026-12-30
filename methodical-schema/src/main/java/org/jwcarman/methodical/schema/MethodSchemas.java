@@ -15,24 +15,14 @@
  */
 package org.jwcarman.methodical.schema;
 
-import com.github.victools.jsonschema.generator.FieldScope;
-import com.github.victools.jsonschema.generator.Option;
-import com.github.victools.jsonschema.generator.OptionPreset;
 import com.github.victools.jsonschema.generator.SchemaBuilder;
-import com.github.victools.jsonschema.generator.SchemaGenerator;
-import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
-import com.github.victools.jsonschema.generator.SchemaVersion;
-import com.github.victools.jsonschema.module.jackson.JacksonSchemaModule;
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import org.jwcarman.methodical.BoundParameter;
 import org.jwcarman.methodical.MethodInvoker;
@@ -73,17 +63,16 @@ import tools.jackson.databind.node.ObjectNode;
  * methodical-jakarta-validation enforces). An {@code Optional} parameter is described as the value
  * inside. A {@link BoundParameter#nullable() nullable} parameter also admits {@code null}.
  *
- * <p><b>Properties.</b> A property of a type described is {@code required} when the mapper refuses
- * an object without it, or when a registered {@link AnnotationLibrary} requires it. {@link
- * Builder#requireProperties()} requires the rest, unless they are optional or nullable.
+ * <p><b>Types.</b> {@link JsonSchemas} describes the types of the parameters and the result, and
+ * holds the rules for all of them: the annotation libraries registered, which properties are
+ * required, and victools' settings. A library's annotations add keywords on parameters and results
+ * too. To change any of them, build one and pass it here:
  *
- * <p><b>Annotations.</b> Register an {@link AnnotationLibrary}, such as {@link
- * JakartaValidationAnnotations} or {@link OpenApiAnnotations}, with {@link Builder#annotations},
- * and its annotations add keywords on parameters, on the types inside a parameter's type (as in
- * {@code List<@Size(max = 4) String>}), and on the fields of the types described. None is
- * registered by default. Jackson's {@code @JsonProperty}, {@code @JsonIgnore}, {@code @JsonValue}
- * and the mapper's naming strategy decide the members of the types described. Anything else is
- * victools' to configure: see {@link Builder#configure}.
+ * <pre>{@code
+ * MethodSchemas schemas =
+ *     MethodSchemas.create(
+ *         JsonSchemas.builder(mapper).annotations(new JakartaValidationAnnotations()).build());
+ * }</pre>
  *
  * <p><b>Return type.</b> The method's return type, resolved against the target class, is passed
  * through the {@link Builder#returnType return type mapper} (by default it is left as it is), and
@@ -98,48 +87,42 @@ import tools.jackson.databind.node.ObjectNode;
  */
 public final class MethodSchemas {
 
-  private static final String DEFS = "$defs";
-
-  private final ObjectMapper mapper;
-
-  /** Describes what the mapper reads. */
-  private final SchemaGenerator generator;
-
-  /** Describes what the mapper writes. */
-  private final SchemaGenerator resultGenerator;
-
-  private final AnnotationLibraries annotations;
-  private final UndescribedAnnotations undescribed;
+  private final JsonSchemas schemas;
   private final UnaryOperator<TypeRef<?>> returnType;
 
   private MethodSchemas(Builder builder) {
-    this.mapper = builder.mapper;
-    this.annotations = new AnnotationLibraries(List.copyOf(builder.annotations), mapper);
-    this.undescribed = new UndescribedAnnotations(annotations, mapper);
+    this.schemas = builder.schemas;
     this.returnType = builder.returnType;
-    this.generator = new SchemaGenerator(config(builder, PropertyNames.read(mapper)).build());
-    this.resultGenerator =
-        new SchemaGenerator(config(builder, PropertyNames.written(mapper)).build());
   }
 
   /**
-   * Creates generator settings with the defaults.
+   * Creates method schemas with the defaults, as {@code create(JsonSchemas.create(mapper))}.
    *
    * @param mapper the mapper your JSON resolver binds with
    * @return the schemas
    */
   public static MethodSchemas create(ObjectMapper mapper) {
-    return builder(mapper).build();
+    return create(JsonSchemas.create(mapper));
   }
 
   /**
-   * Starts building {@code MethodSchemas}.
+   * Creates method schemas that describe types as {@code schemas} does.
    *
-   * @param mapper the mapper your JSON resolver binds with
+   * @param schemas describes the types, built with the mapper your JSON resolver binds with
+   * @return the schemas
+   */
+  public static MethodSchemas create(JsonSchemas schemas) {
+    return builder(schemas).build();
+  }
+
+  /**
+   * Starts building {@code MethodSchemas} that describe types as {@code schemas} does.
+   *
+   * @param schemas describes the types, built with the mapper your JSON resolver binds with
    * @return a builder
    */
-  public static Builder builder(ObjectMapper mapper) {
-    return new Builder(mapper);
+  public static Builder builder(JsonSchemas schemas) {
+    return new Builder(schemas);
   }
 
   /**
@@ -149,61 +132,7 @@ public final class MethodSchemas {
    * @return the mapper
    */
   public ObjectMapper mapper() {
-    return mapper;
-  }
-
-  private SchemaGeneratorConfigBuilder config(Builder builder, PropertyNames names) {
-    SchemaGeneratorConfigBuilder config =
-        new SchemaGeneratorConfigBuilder(
-            mapper, SchemaVersion.DRAFT_2020_12, OptionPreset.PLAIN_JSON);
-    // It defines nothing. Registered first, so it is shown the types your definitions describe too.
-    config
-        .forTypesInGeneral()
-        .withCustomDefinitionProvider((type, _) -> {
-          undescribed.on(type.getErasedType());
-          undescribed.inputs(type.getErasedType(), names.inputsWithoutField(type.getErasedType()));
-          return null;
-        });
-    // Registered before the Jackson module so it wins: victools takes the first name it is given.
-    config.forFields().withPropertyNameOverrideResolver(names::nameOf);
-    // A field marked @Nullable admits null, as the mapper reads and writes it. Its items don't.
-    config
-        .forFields()
-        .withNullableCheck(field ->
-            !field.isFakeContainerItemScope() && names.nullable(field) ? Boolean.TRUE : null);
-    config.forFields().withRequiredCheck(names::enforced);
-    config
-        .forFields()
-        .withRequiredCheck(field -> {
-          Parameter input = names.input(field);
-          return input != null && annotations.requires(input);
-        });
-    if (builder.requireProperties) {
-      config.forFields().withRequiredCheck(names::expected);
-    }
-    config
-        .forFields()
-        .withInstanceAttributeOverride(
-            (node, field, _) -> TypeArguments.mark(field, names.input(field), node));
-    config.with(Option.FLATTENED_OPTIONALS);
-    config.with(Option.MAP_VALUES_AS_ADDITIONAL_PROPERTIES);
-    annotations.libraries().forEach(library -> library.register(config));
-    // No enum options: BindingDefinitions asks the mapper for every enum's values, where the
-    // module's own enum definitions always say "string", even for an int @JsonValue.
-    config.with(
-        new JacksonSchemaModule() {
-          /** The module can't tell a field ignored in one direction from one ignored in both. */
-          @Override
-          protected boolean shouldIgnoreField(FieldScope field) {
-            return !names.used(field);
-          }
-        });
-    builder.customizer.accept(config);
-    // After your own definitions, so they win; still ahead of the generator's built-in ones.
-    config
-        .forTypesInGeneral()
-        .withCustomDefinitionProvider(new BindingDefinitions(mapper, undescribed));
-    return config;
+    return schemas.mapper();
   }
 
   /**
@@ -234,7 +163,8 @@ public final class MethodSchemas {
   public ObjectNode parameters(List<BoundParameter> parameters, ParameterResolver<?> boundBy) {
     Objects.requireNonNull(parameters, "parameters");
     Objects.requireNonNull(boundBy, "boundBy");
-    SchemaBuilder builder = generator.buildMultipleSchemaDefinitions();
+    AnnotationLibraries annotations = schemas.annotations();
+    SchemaBuilder builder = schemas.readingBuilder();
     Map<BoundParameter, ObjectNode> references = new LinkedHashMap<>();
     for (BoundParameter parameter : parameters) {
       if (parameter.boundBy(boundBy)) {
@@ -242,14 +172,14 @@ public final class MethodSchemas {
             parameter, builder.createSchemaReference(valueType(parameter.info().type()).type()));
       }
     }
-    ObjectNode defs = builder.collectDefinitions(DEFS);
-    TypeArguments annotated = new TypeArguments(defs, annotations, undescribed);
+    ObjectNode defs = builder.collectDefinitions(JsonSchemas.DEFS);
+    TypeArguments annotated = new TypeArguments(defs, annotations, schemas.undescribed());
     annotated.describeFields(defs);
 
-    ObjectNode schema = mapper.createObjectNode();
+    ObjectNode schema = mapper().createObjectNode();
     schema.put("type", "object");
     ObjectNode properties = schema.putObject("properties");
-    ArrayNode required = mapper.createArrayNode();
+    ArrayNode required = mapper().createArrayNode();
     references.forEach((parameter, reference) -> {
       Parameter declared = parameter.info().parameter();
       annotated.describeFields(reference);
@@ -264,12 +194,7 @@ public final class MethodSchemas {
     if (!required.isEmpty()) {
       schema.set("required", required);
     }
-    annotated.removeUnshared(schema);
-    if (!defs.isEmpty()) {
-      schema.set(DEFS, defs);
-    }
-    SchemaNodes.dropRedundantBounds(schema);
-    return schema;
+    return JsonSchemas.finish(schema, defs, annotated);
   }
 
   /** Adds the keywords of the annotations on a parameter, and on the types inside its type. */
@@ -303,23 +228,10 @@ public final class MethodSchemas {
       return Optional.empty();
     }
     return Optional.of(
-        schemaOf(
+        schemas.forWriting(
             described,
-            resultGenerator,
             (annotated, schema) ->
                 describeResult(invoker.method(), described.equals(declared), annotated, schema)));
-  }
-
-  /**
-   * The schema of {@code type}, as the mapper reads it, as a standalone document, its shared types
-   * under {@code $defs}.
-   *
-   * @param type the type to describe
-   * @return the schema
-   */
-  public ObjectNode schemaOf(TypeRef<?> type) {
-    Objects.requireNonNull(type, "type");
-    return schemaOf(type, generator, (_, _) -> {});
   }
 
   /** Adds the keywords of the annotations on a method and inside its return type. */
@@ -330,30 +242,11 @@ public final class MethodSchemas {
         annotated.describe(method, schema);
       } else {
         // The mapper has put another type in its place, so where they belong is not known.
-        undescribed.in(method.getAnnotatedReturnType(), List.of(method.getAnnotations()));
+        schemas.undescribed().in(method.getAnnotatedReturnType(), List.of(method.getAnnotations()));
       }
     } catch (IllegalArgumentException e) {
       throw UndescribedAnnotations.cannotDescribe("the result of " + method, e);
     }
-  }
-
-  private ObjectNode schemaOf(
-      TypeRef<?> type,
-      SchemaGenerator generator,
-      BiConsumer<TypeArguments, ObjectNode> annotations) {
-    SchemaBuilder builder = generator.buildMultipleSchemaDefinitions();
-    ObjectNode schema = builder.createSchemaReference(type.type());
-    ObjectNode defs = builder.collectDefinitions(DEFS);
-    TypeArguments annotated = new TypeArguments(defs, this.annotations, undescribed);
-    annotated.describeFields(defs);
-    annotated.describeFields(schema);
-    annotations.accept(annotated, schema);
-    annotated.removeUnshared(schema);
-    if (!defs.isEmpty()) {
-      schema.set(DEFS, defs);
-    }
-    SchemaNodes.dropRedundantBounds(schema);
-    return schema;
   }
 
   /**
@@ -372,14 +265,11 @@ public final class MethodSchemas {
   /** Builds {@link MethodSchemas}. */
   public static final class Builder {
 
-    private final ObjectMapper mapper;
+    private final JsonSchemas schemas;
     private UnaryOperator<TypeRef<?>> returnType = UnaryOperator.identity();
-    private Consumer<SchemaGeneratorConfigBuilder> customizer = config -> {};
-    private final List<AnnotationLibrary> annotations = new ArrayList<>();
-    private boolean requireProperties;
 
-    private Builder(ObjectMapper mapper) {
-      this.mapper = Objects.requireNonNull(mapper, "mapper");
+    private Builder(JsonSchemas schemas) {
+      this.schemas = Objects.requireNonNull(schemas, "schemas");
     }
 
     /**
@@ -399,63 +289,6 @@ public final class MethodSchemas {
      */
     public Builder returnType(UnaryOperator<TypeRef<?>> returnType) {
       this.returnType = Objects.requireNonNull(returnType, "returnType");
-      return this;
-    }
-
-    /**
-     * Registers an annotation library, whose annotations then add keywords on parameters and on the
-     * fields of the types described. Libraries run in registration order.
-     *
-     * <pre>{@code
-     * MethodSchemas.builder(mapper)
-     *     .annotations(new JakartaValidationAnnotations())
-     *     .annotations(new OpenApiAnnotations())
-     *     .build();
-     * }</pre>
-     *
-     * @param library the library
-     * @return this builder
-     */
-    public Builder annotations(AnnotationLibrary library) {
-      annotations.add(Objects.requireNonNull(library, "library"));
-      return this;
-    }
-
-    /**
-     * Lists every property of the types described as {@code required}, at any depth, unless it is
-     * an {@code Optional} of any kind, or is marked with a {@code @Nullable} that {@link
-     * org.jwcarman.methodical.Nullables Nullables} knows on its field, an accessor or its creator
-     * parameter. A property the mapper doesn't read from the object is never listed, nor is one of
-     * a result that the mapper leaves out for some values, as {@code @JsonInclude(NON_NULL)} has it
-     * do. Without this, only a property the mapper refuses an object without, or one an {@link
-     * AnnotationLibrary} requires, is listed.
-     *
-     * <p>This is to the properties inside a parameter's type what {@link
-     * MethodInvoker.Builder#requireValues()} is to the parameters themselves, with one difference:
-     * the invoker enforces that, while this only describes. To refuse a call without such a
-     * property, validate its argument against the schema, as {@code SchemaValidation} in
-     * methodical-schema-validation does.
-     *
-     * <p>A property with a default of its own, such as {@code int count = 5} in a class with
-     * setters, is listed too; make it {@code @Nullable Integer} to leave it out.
-     *
-     * @return this builder
-     */
-    public Builder requireProperties() {
-      this.requireProperties = true;
-      return this;
-    }
-
-    /**
-     * Adjusts the victools generator settings after methodical's own: add a module, set an option,
-     * or register a definition provider of your own. Called twice when {@link #build()} runs: for
-     * the settings that describe parameters, and for those that describe results.
-     *
-     * @param customizer receives the settings
-     * @return this builder
-     */
-    public Builder configure(Consumer<SchemaGeneratorConfigBuilder> customizer) {
-      this.customizer = Objects.requireNonNull(customizer, "customizer");
       return this;
     }
 

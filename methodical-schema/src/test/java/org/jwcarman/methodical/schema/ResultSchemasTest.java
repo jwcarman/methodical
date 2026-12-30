@@ -61,10 +61,10 @@ class ResultSchemasTest {
     }
   }
 
-  private static ObjectNode result(MethodSchemas.Builder schemas, Class<?> type) {
+  private static ObjectNode result(JsonSchemas.Builder schemas, Class<?> type) {
     try {
       Method method = Service.class.getMethod("call");
-      return schemas
+      return MethodSchemas.builder(schemas.build())
           .returnType(_ -> TypeRef.of(type))
           .build()
           .returns(MethodInvoker.builder(method, new Service(), JsonNode.class).build())
@@ -183,25 +183,23 @@ class ResultSchemasTest {
   @ParameterizedTest
   @MethodSource("written")
   void the_properties_are_those_the_mapper_writes(ObjectMapper mapper, Object value) {
-    assertThat(properties(result(MethodSchemas.builder(mapper), value.getClass())))
+    assertThat(properties(result(JsonSchemas.builder(mapper), value.getClass())))
         .isNotEmpty()
         .isEqualTo(new TreeSet<>(mapper.valueToTree(value).propertyNames()));
   }
 
   @Test
   void the_same_type_as_a_parameter_is_as_the_mapper_reads_it() {
-    MethodSchemas schemas = MethodSchemas.create(MAPPER);
+    JsonSchemas schemas = JsonSchemas.create(MAPPER);
 
-    assertThat(properties(schemas.schemaOf(TypeRef.of(Account.class))))
-        .containsExactly("id", "password");
-    assertThat(properties(schemas.schemaOf(TypeRef.of(Bean.class)))).contains("read", "setOnly");
-    assertThat(properties(schemas.schemaOf(TypeRef.of(Setting.class))))
-        .containsExactly("both", "kept");
-    assertThat(properties(schemas.schemaOf(TypeRef.of(Getting.class)))).containsExactly("kept");
-    assertThat(properties(schemas.schemaOf(TypeRef.of(Child.class)))).containsExactly("name");
-    assertThat(properties(schemas.schemaOf(TypeRef.of(Parent.class)))).containsExactly("child");
-    assertThat(properties(schemas.schemaOf(TypeRef.of(Ignored.class)))).containsExactly("kept");
-    assertThat(properties(schemas.schemaOf(TypeRef.of(OneWay.class)))).isEmpty();
+    assertThat(properties(schemas.forReading(Account.class))).containsExactly("id", "password");
+    assertThat(properties(schemas.forReading(Bean.class))).contains("read", "setOnly");
+    assertThat(properties(schemas.forReading(Setting.class))).containsExactly("both", "kept");
+    assertThat(properties(schemas.forReading(Getting.class))).containsExactly("kept");
+    assertThat(properties(schemas.forReading(Child.class))).containsExactly("name");
+    assertThat(properties(schemas.forReading(Parent.class))).containsExactly("child");
+    assertThat(properties(schemas.forReading(Ignored.class))).containsExactly("kept");
+    assertThat(properties(schemas.forReading(OneWay.class))).isEmpty();
   }
 
   /** Only an {@code Optional} or a {@code @Nullable} may be missing, or null. */
@@ -266,14 +264,14 @@ class ResultSchemasTest {
       always.removeAll(optional);
 
       assertThat(
-              required(result(MethodSchemas.builder(mapper).requireProperties(), empty.getClass())))
+              required(result(JsonSchemas.builder(mapper).requireProperties(), empty.getClass())))
           .isEqualTo(always);
     }
   }
 
   @Test
   void nothing_is_required_of_a_result_by_default() {
-    assertThat(required(result(MethodSchemas.builder(MAPPER), Everything.class))).isEmpty();
+    assertThat(required(result(JsonSchemas.builder(MAPPER), Everything.class))).isEmpty();
   }
 
   public static class MarkedGetter {
@@ -349,10 +347,10 @@ class ResultSchemasTest {
   @FieldSource("MARKED")
   void one_marked_nullable_admits_null_and_is_not_required(Class<?> type) {
     ObjectMapper mapper = JsonMapper.builder().addMixIn(Mixed.class, Mixin.class).build();
-    MethodSchemas.Builder schemas = MethodSchemas.builder(mapper).requireProperties();
+    JsonSchemas.Builder schemas = JsonSchemas.builder(mapper).requireProperties();
 
     for (ObjectNode schema :
-        List.of(schemas.build().schemaOf(TypeRef.of(type)), result(schemas, type))) {
+        List.of(schemas.build().forReading(TypeRef.of(type)), result(schemas, type))) {
       assertThat(schema.at("/properties/text/type").valueStream().map(JsonNode::asString))
           .containsExactly("string", "null");
       assertThat(required(schema)).isEmpty();
@@ -363,12 +361,10 @@ class ResultSchemasTest {
 
   @Test
   void a_primitive_is_never_null_whatever_it_is_marked() {
-    MethodSchemas.Builder schemas = MethodSchemas.builder(MAPPER).requireProperties();
+    JsonSchemas.Builder schemas = JsonSchemas.builder(MAPPER).requireProperties();
 
     for (ObjectNode schema :
-        List.of(
-            schemas.build().schemaOf(TypeRef.of(Primitive.class)),
-            result(schemas, Primitive.class))) {
+        List.of(schemas.build().forReading(Primitive.class), result(schemas, Primitive.class))) {
       assertThat(schema.at("/properties/number/type").asString()).isEqualTo("integer");
       assertThat(required(schema)).containsExactly("number");
     }
@@ -386,7 +382,7 @@ class ResultSchemasTest {
 
   @Test
   void a_type_inside_the_result_is_as_written_too() {
-    ObjectNode schema = result(MethodSchemas.builder(MAPPER).requireProperties(), Nested.class);
+    ObjectNode schema = result(JsonSchemas.builder(MAPPER).requireProperties(), Nested.class);
 
     assertThat(schema.findValues("password")).isEmpty();
     assertThat(schema.findValues("created")).isNotEmpty();
@@ -396,7 +392,7 @@ class ResultSchemasTest {
   void your_settings_and_libraries_reach_it() {
     ObjectNode schema =
         result(
-            MethodSchemas.builder(MAPPER)
+            JsonSchemas.builder(MAPPER)
                 .annotations(new OpenApiAnnotations())
                 .configure(
                     config -> config.forFields().withDescriptionResolver(MemberScope::getName)),
