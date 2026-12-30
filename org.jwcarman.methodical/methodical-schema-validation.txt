@@ -1,4 +1,6 @@
 classPath:
+- {name: org.jwcarman.methodical.schema.validation.RefusedValuesTest, hash: 259777537,
+  hierarchicalHash: f7be401}
 - {name: org.jwcarman.methodical.schema.validation.RoundTripTest, hash: 3767685937,
   hierarchicalHash: e0925331}
 - {name: org.jwcarman.methodical.schema.validation.RoundTripTest$1, hash: 3509130064,
@@ -17,16 +19,16 @@ classPath:
   hierarchicalHash: dbff6558}
 - {name: org.jwcarman.methodical.schema.validation.SchemaValidation$Validating, hash: 2529914872,
   hierarchicalHash: 172cad550}
-- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest, hash: 995918041,
-  hierarchicalHash: 3b5c80d9}
-- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$1, hash: 2193493256,
-  hierarchicalHash: be1a8de1}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest, hash: 453215573,
+  hierarchicalHash: 1b038555}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$1, hash: 1959596491,
+  hierarchicalHash: 8fd09720}
 - {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Bookings, hash: 3711732015,
-  hierarchicalHash: 118990a08}
+  hierarchicalHash: f8400e84}
 - {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Call, hash: 2339954670,
-  hierarchicalHash: c6d560c7}
+  hierarchicalHash: a67c6543}
 - {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Guest, hash: 1714685183,
-  hierarchicalHash: a19085d8}
+  hierarchicalHash: 81378a54}
 - {name: org.jwcarman.methodical.schema.validation.SchemaValidator, hash: 1015686470,
   hierarchicalHash: 3c8a2546}
 - {name: org.jwcarman.methodical.schema.validation.SchemaValidator$Bounded, hash: 3588190110,
@@ -468,8 +470,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Compiling]/[method:a_file_reference_is_rejected()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 165
       method: compile
       methodDesc: (Ltools/jackson/databind/JsonNode;)Lorg/jwcarman/methodical/schema/validation/SchemaValidator;
@@ -478,8 +481,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_number_the_library_cannot_compare_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 195
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
@@ -488,7 +492,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_number_the_library_cannot_compare_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 200
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
@@ -497,8 +502,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 200
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
@@ -507,8 +512,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_const_mismatch_outside_the_failed_alternatives_is_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 201
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
@@ -517,8 +522,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 201
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
@@ -527,8 +532,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:non_finite_numbers_are_rejected()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 202
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
@@ -537,8 +542,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Bounds]/[method:long_messages_stop_the_call_at_the_text_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 202
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
@@ -547,28 +552,30 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:formats_are_asserted()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+    - line: 207
+      method: validate
+      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [119]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Bounds]/[method:out_of_range_numbers_are_listed_up_to_the_bound()]
+      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
         org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 207
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [119]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Bounds]/[method:out_of_range_numbers_are_listed_up_to_the_bound()]
-      killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
-    - line: 207
-      method: validate
-      methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [119]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 210
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
@@ -577,8 +584,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Bounds]/[method:out_of_range_numbers_are_listed_up_to_the_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 210
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
@@ -587,8 +595,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 211
       method: validate
       methodDesc: (Ltools/jackson/databind/JsonNode;)Ljava/util/List;
@@ -607,8 +616,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 243
       method: alternativePaths
       methodDesc: (Ljava/util/List;)Ljava/util/Set;
@@ -617,16 +627,16 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_const_mismatch_outside_the_failed_alternatives_is_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 243
       method: alternativePaths
       methodDesc: (Ljava/util/List;)Ljava/util/Set;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [27]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 247
       method: alternativePaths
       methodDesc: (Ljava/util/List;)Ljava/util/Set;
@@ -635,8 +645,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_const_mismatch_outside_the_failed_alternatives_is_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 259
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/SchemaValidator$Collector;)Z
@@ -645,8 +656,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Bounds]/[method:out_of_range_numbers_inside_an_object_are_listed_up_to_the_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 259
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/SchemaValidator$Collector;)Z
@@ -655,8 +667,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 263
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/SchemaValidator$Collector;)Z
@@ -704,8 +717,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Bounds]/[method:out_of_range_numbers_are_listed_up_to_the_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 268
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/SchemaValidator$Collector;)Z
@@ -714,8 +728,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 269
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/SchemaValidator$Collector;)Z
@@ -783,8 +798,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 277
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/SchemaValidator$Collector;)Z
@@ -793,8 +809,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 278
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/SchemaValidator$Collector;)Z
@@ -803,7 +820,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 278
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/SchemaValidator$Collector;)Z
@@ -812,7 +830,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Bounds]/[method:out_of_range_numbers_are_listed_up_to_the_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 280
       method: addNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;Ljava/lang/StringBuilder;Lorg/jwcarman/methodical/schema/validation/SchemaValidator$Collector;)Z
@@ -821,8 +840,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 285
       method: isNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
@@ -831,8 +851,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_valid_value_has_none()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 285
       method: isNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
@@ -841,8 +862,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 286
       method: isNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
@@ -851,8 +873,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Compiling]/[method:an_unknown_keyword_is_an_annotation()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 289
       method: isNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
@@ -861,7 +884,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:other_violations_of_a_non_finite_number_are_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 289
       method: isNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
@@ -870,7 +894,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:non_finite_numbers_are_rejected()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 292
       method: isNonFinite
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
@@ -879,7 +904,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 298
       method: nonFiniteType
       methodDesc: (Lcom/networknt/schema/Error;)Z
@@ -888,8 +914,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:non_finite_numbers_are_rejected()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 298
       method: nonFiniteType
       methodDesc: (Lcom/networknt/schema/Error;)Z
@@ -898,8 +924,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:other_violations_of_a_non_finite_number_are_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 298
       method: nonFiniteType
       methodDesc: (Lcom/networknt/schema/Error;)Z
@@ -908,8 +934,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:non_finite_numbers_are_rejected()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 298
       method: nonFiniteType
       methodDesc: (Lcom/networknt/schema/Error;)Z
@@ -918,8 +944,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 298
       method: nonFiniteType
       methodDesc: (Lcom/networknt/schema/Error;)Z
@@ -928,8 +954,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 307
       method: underAlternative
       methodDesc: (Lcom/networknt/schema/Error;Ljava/util/Set;)Z
@@ -938,8 +964,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:the_other_errors_of_a_failed_one_of_are_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 307
       method: underAlternative
       methodDesc: (Lcom/networknt/schema/Error;Ljava/util/Set;)Z
@@ -948,8 +974,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_const_mismatch_outside_the_failed_alternatives_is_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 308
       method: underAlternative
       methodDesc: (Lcom/networknt/schema/Error;Ljava/util/Set;)Z
@@ -958,8 +984,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 311
       method: underAlternative
       methodDesc: (Lcom/networknt/schema/Error;Ljava/util/Set;)Z
@@ -1036,8 +1062,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 326
       method: pointer
       methodDesc: (Lcom/networknt/schema/Error;)Ljava/lang/String;
@@ -1046,8 +1072,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_missing_property_is_named_in_the_pointer_escaped()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 326
       method: pointer
       methodDesc: (Lcom/networknt/schema/Error;)Ljava/lang/String;
@@ -1056,8 +1082,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_missing_property_is_named_in_the_pointer_escaped()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 331
       method: escape
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
@@ -1297,16 +1323,18 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Bounds]/[method:branches_that_fail_over_and_over_stop_the_call_in_bounded_time()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 353
       method: addError
       methodDesc: (Lcom/networknt/schema/Error;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
       indexes: [11]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 353
       method: addError
       methodDesc: (Lcom/networknt/schema/Error;)V
@@ -1315,16 +1343,18 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Bounds]/[method:branches_that_fail_over_and_over_stop_the_call_in_bounded_time()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 353
       method: addError
       methodDesc: (Lcom/networknt/schema/Error;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
       indexes: [16]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 353
       method: addError
       methodDesc: (Lcom/networknt/schema/Error;)V
@@ -1333,8 +1363,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 356
       method: addError
       methodDesc: (Lcom/networknt/schema/Error;)V
@@ -1343,8 +1374,9 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:other_errors_under_an_alternative_are_kept()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RoundTripTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.RoundTripTest, org.jwcarman.methodical.schema.validation.SchemaValidationTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 361
       method: setErrors
       methodDesc: (Ljava/util/List;)V
@@ -1381,8 +1413,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Bounds]/[method:long_pointers_stop_the_call_at_the_text_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 228
       method: add
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
@@ -1391,8 +1423,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Bounds]/[method:long_pointers_stop_the_call_at_the_text_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 229
       method: add
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
@@ -1401,8 +1433,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Bounds]/[method:out_of_range_numbers_are_listed_up_to_the_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 229
       method: add
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
@@ -1411,8 +1443,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 229
       method: add
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
@@ -1421,8 +1453,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Bounds]/[method:exactly_the_text_bound_is_listed()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 229
       method: add
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
@@ -1431,8 +1463,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Bounds]/[method:long_pointers_stop_the_call_at_the_text_bound()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
     - line: 230
       method: add
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
@@ -1450,8 +1482,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.validation.SchemaValidatorTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.validation.SchemaValidatorTest]/[nested-class:Violations]/[method:a_decimal_past_a_double_is_out_of_range()]
       killingTestClass: org.jwcarman.methodical.schema.validation.SchemaValidatorTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.validation.SchemaValidationTest,
-        org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.validation.RefusedValuesTest,
+        org.jwcarman.methodical.schema.validation.SchemaValidationTest, org.jwcarman.methodical.schema.validation.SchemaValidatorTest]
 - name: SchemaViolationException.java
   classes:
   - name: org.jwcarman.methodical.schema.validation.SchemaViolationException
