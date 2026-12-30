@@ -241,6 +241,9 @@ since they change nothing then. Any other flag fails with an `IllegalArgumentExc
 schema is generated, which with `SchemaValidation` is when the invoker is built. An OpenAPI `@Schema(pattern)` already means what JSON Schema does, so it is
 written as it is.
 
+For a schema you build yourself, `JakartaPatterns.wholeValue(regexp, flags)` does the same
+conversion.
+
 Some validators, Python's among them, let `$` match before one final newline, so they accept
 `"abc\n"` for `^[a-z]+$`. `SchemaValidation` does not.
 

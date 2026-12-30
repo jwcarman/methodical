@@ -21,9 +21,11 @@ import java.util.List;
 
 /**
  * Jakarta Validation's regular expressions as JSON Schema's {@code pattern}. Jakarta matches the
- * whole value; {@code pattern} is found anywhere in it unless it is anchored.
+ * whole value; {@code pattern} is found anywhere in it unless it is anchored. {@link
+ * JakartaValidationAnnotations} writes its patterns this way; use this for a schema you build
+ * yourself.
  */
-final class JakartaPatterns {
+public final class JakartaPatterns {
 
   private static final String ANY_EMAIL = ".*";
 
@@ -46,11 +48,19 @@ final class JakartaPatterns {
   }
 
   /**
-   * {@code regexp} anchored at both ends, in the plainest form that means the same: grouped only
-   * for flags or when an alternative could otherwise escape the anchors, and left alone when it is
-   * already anchored.
+   * {@code regexp} as a {@code pattern} that matches the whole value. It is anchored at both ends
+   * in the plainest form that means the same: {@code [a-z]+} becomes {@code ^[a-z]+$}, {@code a|b}
+   * becomes {@code ^(?:a|b)$}, and one already anchored is unchanged. With flags it becomes {@code
+   * ^(?i:[a-z]+)$}.
+   *
+   * @param regexp the regular expression of a {@code @Pattern} or {@code @Email}
+   * @param flags its flags; only {@code CASE_INSENSITIVE} and {@code DOTALL} have an equivalent
+   * @return the {@code pattern}
+   * @throws IllegalArgumentException for any other flag, unless it changes nothing: {@code
+   *     MULTILINE} without a {@code ^} or {@code $}, or {@code UNICODE_CASE} without {@code
+   *     CASE_INSENSITIVE}
    */
-  static String wholeValue(String regexp, Pattern.Flag... flags) {
+  public static String wholeValue(String regexp, Pattern.Flag... flags) {
     String modifiers = modifiers(regexp, flags);
     if (!modifiers.isEmpty()) {
       return "^(?" + modifiers + ":" + regexp + ")$";
