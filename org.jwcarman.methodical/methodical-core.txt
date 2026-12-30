@@ -147,9 +147,9 @@ classPath:
   hierarchicalHash: 30aed704}
 - {name: org.jwcarman.methodical.MethodicalException, hash: 1453692368, hierarchicalHash: 56a595d0}
 - {name: org.jwcarman.methodical.Named, hash: 769164244, hierarchicalHash: 2dd883d4}
-- {name: org.jwcarman.methodical.Nullables, hash: 599220238, hierarchicalHash: 23b7600e}
-- {name: org.jwcarman.methodical.NullablesTest, hash: 2692984191, hierarchicalHash: a083ad7f}
-- {name: org.jwcarman.methodical.NullablesTest$Fields, hash: 3455950161, hierarchicalHash: 16e814ad0}
+- {name: org.jwcarman.methodical.Nullables, hash: 1434489961, hierarchicalHash: '55809469'}
+- {name: org.jwcarman.methodical.NullablesTest, hash: 1658643446, hierarchicalHash: 62dce3f6}
+- {name: org.jwcarman.methodical.NullablesTest$Fields, hash: 3455950161, hierarchicalHash: 130da8147}
 - {name: org.jwcarman.methodical.ParameterInfo, hash: 2445073641, hierarchicalHash: 91bcdce9}
 - {name: org.jwcarman.methodical.ParameterInfoAnnotationTest, hash: 2123042286, hierarchicalHash: 7e8b0dee}
 - {name: org.jwcarman.methodical.ParameterInfoAnnotationTest$Fixtures, hash: 2603469772,
@@ -1726,7 +1726,7 @@ files:
   classes:
   - name: org.jwcarman.methodical.Nullables
     mutants:
-    - line: 56
+    - line: 57
       method: isNullable
       methodDesc: (Ljava/lang/annotation/Annotation;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1739,7 +1739,7 @@ files:
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.NullablesTest, org.jwcarman.methodical.ParameterNameResolverTest,
         org.jwcarman.methodical.StructuredFailuresTest]
-    - line: 56
+    - line: 57
       method: isNullable
       methodDesc: (Ljava/lang/annotation/Annotation;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1752,7 +1752,7 @@ files:
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.NullablesTest, org.jwcarman.methodical.ParameterNameResolverTest,
         org.jwcarman.methodical.StructuredFailuresTest]
-    - line: 67
+    - line: 68
       method: isMarkedNullable
       methodDesc: (Ljava/lang/reflect/Parameter;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1767,7 +1767,7 @@ files:
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.NullablesTest, org.jwcarman.methodical.ParameterNameResolverTest,
         org.jwcarman.methodical.PerInvokerResolverTest, org.jwcarman.methodical.StructuredFailuresTest]
-    - line: 67
+    - line: 68
       method: isMarkedNullable
       methodDesc: (Ljava/lang/reflect/Parameter;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1782,7 +1782,7 @@ files:
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.NullablesTest, org.jwcarman.methodical.ParameterNameResolverTest,
         org.jwcarman.methodical.PerInvokerResolverTest, org.jwcarman.methodical.StructuredFailuresTest]
-    - line: 78
+    - line: 79
       method: isMarkedNullable
       methodDesc: (Ljava/lang/reflect/Field;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1791,7 +1791,7 @@ files:
       killingTest: org.jwcarman.methodical.NullablesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.NullablesTest]/[method:a_marked_field_is_nullable()]
       killingTestClass: org.jwcarman.methodical.NullablesTest
       coveringTestClasses: [org.jwcarman.methodical.NullablesTest]
-    - line: 78
+    - line: 79
       method: isMarkedNullable
       methodDesc: (Ljava/lang/reflect/Field;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1800,7 +1800,25 @@ files:
       killingTest: org.jwcarman.methodical.NullablesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.NullablesTest]/[method:a_marked_field_is_nullable()]
       killingTestClass: org.jwcarman.methodical.NullablesTest
       coveringTestClasses: [org.jwcarman.methodical.NullablesTest]
-    - line: 82
+    - line: 90
+      method: isMarkedNullable
+      methodDesc: (Ljava/lang/reflect/Method;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.NullablesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.NullablesTest]/[method:a_marked_method_is_nullable()]
+      killingTestClass: org.jwcarman.methodical.NullablesTest
+      coveringTestClasses: [org.jwcarman.methodical.NullablesTest]
+    - line: 90
+      method: isMarkedNullable
+      methodDesc: (Ljava/lang/reflect/Method;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.NullablesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.NullablesTest]/[method:a_marked_method_is_nullable()]
+      killingTestClass: org.jwcarman.methodical.NullablesTest
+      coveringTestClasses: [org.jwcarman.methodical.NullablesTest]
+    - line: 94
       method: marked
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1815,7 +1833,7 @@ files:
         org.jwcarman.methodical.MethodInvokerBuilderOverloadTest, org.jwcarman.methodical.MethodInvokerBuilderTest,
         org.jwcarman.methodical.NullablesTest, org.jwcarman.methodical.ParameterNameResolverTest,
         org.jwcarman.methodical.PerInvokerResolverTest, org.jwcarman.methodical.StructuredFailuresTest]
-    - line: 82
+    - line: 94
       method: marked
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator

@@ -21,7 +21,7 @@ classPath:
 - {name: org.jwcarman.methodical.MethodInvoker$Descriptor, hash: 1230570368, hierarchicalHash: 11cdc36ce}
 - {name: org.jwcarman.methodical.MethodicalException, hash: 1453692368, hierarchicalHash: 56a595d0}
 - {name: org.jwcarman.methodical.Named, hash: 769164244, hierarchicalHash: 2dd883d4}
-- {name: org.jwcarman.methodical.Nullables, hash: 599220238, hierarchicalHash: 23b7600e}
+- {name: org.jwcarman.methodical.Nullables, hash: 1434489961, hierarchicalHash: '55809469'}
 - {name: org.jwcarman.methodical.ParameterInfo, hash: 2445073641, hierarchicalHash: 91bcdce9}
 - {name: org.jwcarman.methodical.ParameterNameResolver, hash: 3877732450, hierarchicalHash: e7218062}
 - {name: org.jwcarman.methodical.ParameterResolutionException, hash: 395937486, hierarchicalHash: 6e3f1c9e}

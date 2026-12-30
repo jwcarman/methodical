@@ -1,30 +1,34 @@
 classPath:
-- {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest, hash: 1665053509,
-  hierarchicalHash: 633eb345}
-- {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$1, hash: 3731351960,
-  hierarchicalHash: 1dfbfec50}
-- {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$2, hash: 23718269,
-  hierarchicalHash: 102c1ec35}
-- {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$3, hash: 732884916,
-  hierarchicalHash: 12d06f26c}
+- {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest, hash: 2970159714,
+  hierarchicalHash: b1090a62}
+- {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$1, hash: 3752061340,
+  hierarchicalHash: 22ec64371}
+- {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$2, hash: 44427649,
+  hierarchicalHash: 151c84356}
+- {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$3, hash: 753594296,
+  hierarchicalHash: 17c0d498d}
+- {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Arrays, hash: 870575873,
+  hierarchicalHash: e4ecf963}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Color, hash: 2860869163,
-  hierarchicalHash: 10dc41970}
+  hierarchicalHash: 15b8e708d}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Colors, hash: 1789545978,
-  hierarchicalHash: cde9013f}
+  hierarchicalHash: 11bb3585c}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Ints, hash: 3063341062,
-  hierarchicalHash: 119d5934b}
-- {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Lists, hash: 1282173227,
-  hierarchicalHash: afab1c70}
+  hierarchicalHash: 1679fea68}
+- {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Lists, hash: 1633708351,
+  hierarchicalHash: 1126973a1}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Numbers, hash: 4086824324,
-  hierarchicalHash: 156d6b0c9}
+  hierarchicalHash: 1a4a107e6}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Point, hash: 85168952,
-  hierarchicalHash: 6852467d}
+  hierarchicalHash: b61c9d9a}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Points, hash: 4188491325,
-  hierarchicalHash: 15ce60182}
+  hierarchicalHash: 1aab0589f}
+- {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$PrimitiveArrays,
+  hash: 2357839865, hierarchicalHash: 13d92d25b}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Shared, hash: 4162939762,
-  hierarchicalHash: 15b601eb7}
+  hierarchicalHash: 1a92a75d4}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Tree, hash: 3320201336,
-  hierarchicalHash: 12924f3bd}
+  hierarchicalHash: 176ef4ada}
 - {name: org.jwcarman.methodical.schema.validation.RefusedValuesTest, hash: 2187113609,
   hierarchicalHash: 825cb489}
 - {name: org.jwcarman.methodical.schema.validation.RefusedValuesTest$Call, hash: 263033132,
