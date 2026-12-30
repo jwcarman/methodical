@@ -60,6 +60,10 @@ class OptionalItemsTest {
 
   public record Ints(List<OptionalInt> v) {}
 
+  public record Arrays(Optional<BigDecimal>[] v) {}
+
+  public record PrimitiveArrays(OptionalInt[] v) {}
+
   public record Lists(Optional<List<Optional<Point>>> v) {}
 
   static Stream<Arguments> types() {
@@ -83,6 +87,8 @@ class OptionalItemsTest {
             "{\"first\": {\"x\": 1}, \"v\": [null, {\"x\": 1}], \"map\": {\"a\": null}}",
             "{\"first\": {\"x\": 1}, \"v\": [{\"x\": \"y\"}]}"),
         Arguments.of(TypeRef.of(Numbers.class), "{\"v\": [1, null]}", "{\"v\": [\"x\"]}"),
+        Arguments.of(TypeRef.of(Arrays.class), "{\"v\": [1, null]}", "{\"v\": [\"x\"]}"),
+        Arguments.of(TypeRef.of(PrimitiveArrays.class), "{\"v\": [1, null]}", "{\"v\": [\"x\"]}"),
         Arguments.of(TypeRef.of(Ints.class), "{\"v\": [1, null]}", "{\"v\": [\"x\"]}"),
         Arguments.of(
             TypeRef.of(Lists.class), "{\"v\": [{\"x\": 1}, null]}", "{\"v\": [{\"x\": \"y\"}]}"));

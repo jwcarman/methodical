@@ -517,6 +517,21 @@ class ConstraintSchemasTest {
           """);
     }
 
+    public record Arrays(Optional<String>[] optional, OptionalInt[] primitive, String[] plain) {}
+
+    @Test
+    void an_empty_item_of_an_array_of_optionals_is_null() {
+      assertSchema(
+          schemas.schemaOf(TypeRef.of(Arrays.class)).get("properties"),
+          """
+          {
+            "optional": {"type": "array", "items": {"type": ["string", "null"]}},
+            "primitive": {"type": "array", "items": {"type": ["integer", "null"]}},
+            "plain": {"type": "array", "items": {"type": "string"}}
+          }
+          """);
+    }
+
     public record Maps(List<Optional<@Size(max = 2) Map<String, @Size(max = 3) String>>> maps) {}
 
     @Test

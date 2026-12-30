@@ -17,6 +17,7 @@ package org.jwcarman.methodical.schema;
 
 import com.github.victools.jsonschema.generator.FieldScope;
 import com.github.victools.jsonschema.generator.MethodScope;
+import java.lang.reflect.AnnotatedArrayType;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.AnnotatedParameterizedType;
 import java.lang.reflect.AnnotatedType;
@@ -130,6 +131,10 @@ final class TypeArguments {
   private void describeValue(AnnotatedElement element, AnnotatedType type, ObjectNode schema) {
     if (element != null) {
       keywords.accept(element, schema);
+    }
+    if (type instanceof AnnotatedArrayType array
+        && rawType(array.getAnnotatedGenericComponentType()) == Optional.class) {
+      admitNull(schema);
     }
     if (type instanceof AnnotatedParameterizedType parameterized) {
       describe(argument(parameterized, Optional.class, 0), schema);

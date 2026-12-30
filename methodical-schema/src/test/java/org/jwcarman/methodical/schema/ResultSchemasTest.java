@@ -18,11 +18,13 @@ package org.jwcarman.methodical.schema;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonIncludeProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.github.victools.jsonschema.generator.MemberScope;
 import java.lang.reflect.Method;
 import java.time.LocalDate;
 import java.util.List;
@@ -97,6 +99,23 @@ class ResultSchemasTest {
   @JsonIgnoreProperties(value = "both", allowSetters = true)
   public record Setting(String kept, String both) {}
 
+  public record Ignored(String kept, @JsonIgnore String secret) {}
+
+  /** Ignored when read, and written. */
+  public static class OneWay {
+    private String text;
+
+    @JsonProperty
+    public String getText() {
+      return text;
+    }
+
+    @JsonIgnore
+    public void setText(String text) {
+      this.text = text;
+    }
+  }
+
   public static class Parent {
     @JsonManagedReference public Child child;
   }
@@ -155,6 +174,8 @@ class ResultSchemasTest {
                     o -> o.setIgnorals(JsonIgnoreProperties.Value.forIgnoredProperties("id")))
                 .build(),
             new Account("a", "secret", "now")),
+        Arguments.of(MAPPER, new Ignored("a", "b")),
+        Arguments.of(MAPPER, new OneWay()),
         Arguments.of(MAPPER, new Child()),
         Arguments.of(MAPPER, new Parent()));
   }
@@ -179,6 +200,8 @@ class ResultSchemasTest {
     assertThat(properties(schemas.schemaOf(TypeRef.of(Getting.class)))).containsExactly("kept");
     assertThat(properties(schemas.schemaOf(TypeRef.of(Child.class)))).containsExactly("name");
     assertThat(properties(schemas.schemaOf(TypeRef.of(Parent.class)))).containsExactly("child");
+    assertThat(properties(schemas.schemaOf(TypeRef.of(Ignored.class)))).containsExactly("kept");
+    assertThat(properties(schemas.schemaOf(TypeRef.of(OneWay.class)))).isEmpty();
   }
 
   /** Only an {@code Optional} or a {@code @Nullable} may be missing, or null. */
@@ -260,6 +283,54 @@ class ResultSchemasTest {
     public String getText() {
       return text;
     }
+
+    public void setText(String text) {
+      this.text = text;
+    }
+  }
+
+  /** Annotated on the declaration, and with a parameter that says nothing. */
+  public static class MarkedSetterDeclaration {
+    private String text;
+
+    public String getText() {
+      return text;
+    }
+
+    @jakarta.annotation.Nullable
+    public void setText(String text) {
+      this.text = text;
+    }
+  }
+
+  public static class MarkedSetter {
+    private String text;
+
+    public String getText() {
+      return text;
+    }
+
+    public void setText(@Nullable String text) {
+      this.text = text;
+    }
+  }
+
+  public static class Mixed {
+    private String text;
+
+    public String getText() {
+      return text;
+    }
+
+    public void setText(String text) {
+      this.text = text;
+    }
+  }
+
+  /** Marked on the declaration: Jackson does not merge the annotations on a mixin's types. */
+  public interface Mixin {
+    @jakarta.annotation.Nullable
+    String getText();
   }
 
   public static class MarkedCreator {
@@ -277,14 +348,39 @@ class ResultSchemasTest {
   @ParameterizedTest
   @FieldSource("MARKED")
   void one_marked_nullable_admits_null_and_is_not_required(Class<?> type) {
-    ObjectNode schema = result(MethodSchemas.builder(MAPPER).requireProperties(), type);
+    ObjectMapper mapper = JsonMapper.builder().addMixIn(Mixed.class, Mixin.class).build();
+    MethodSchemas.Builder schemas = MethodSchemas.builder(mapper).requireProperties();
 
-    assertThat(schema.at("/properties/text/type").valueStream().map(JsonNode::asString))
-        .containsExactly("string", "null");
-    assertThat(required(schema)).isEmpty();
+    for (ObjectNode schema :
+        List.of(schemas.build().schemaOf(TypeRef.of(type)), result(schemas, type))) {
+      assertThat(schema.at("/properties/text/type").valueStream().map(JsonNode::asString))
+          .containsExactly("string", "null");
+      assertThat(required(schema)).isEmpty();
+    }
   }
 
-  static final List<Class<?>> MARKED = List.of(MarkedGetter.class, MarkedCreator.class);
+  public record Primitive(@Nullable int number) {}
+
+  @Test
+  void a_primitive_is_never_null_whatever_it_is_marked() {
+    MethodSchemas.Builder schemas = MethodSchemas.builder(MAPPER).requireProperties();
+
+    for (ObjectNode schema :
+        List.of(
+            schemas.build().schemaOf(TypeRef.of(Primitive.class)),
+            result(schemas, Primitive.class))) {
+      assertThat(schema.at("/properties/number/type").asString()).isEqualTo("integer");
+      assertThat(required(schema)).containsExactly("number");
+    }
+  }
+
+  static final List<Class<?>> MARKED =
+      List.of(
+          MarkedGetter.class,
+          MarkedSetter.class,
+          MarkedSetterDeclaration.class,
+          MarkedCreator.class,
+          Mixed.class);
 
   public record Nested(Map<String, List<Account>> accounts) {}
 
@@ -303,7 +399,7 @@ class ResultSchemasTest {
             MethodSchemas.builder(MAPPER)
                 .annotations(new OpenApiAnnotations())
                 .configure(
-                    config -> config.forFields().withDescriptionResolver(field -> field.getName())),
+                    config -> config.forFields().withDescriptionResolver(MemberScope::getName)),
             Sparse.class);
 
     assertThat(schema.at("/properties/text/description").asString()).isEqualTo("text");

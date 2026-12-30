@@ -396,10 +396,10 @@ public final class MethodSchemas {
     /**
      * Lists every property of the types described as {@code required}, at any depth, unless it is
      * an {@code Optional} of any kind, or is marked with a {@code @Nullable} that {@link
-     * org.jwcarman.methodical.Nullables Nullables} knows on its field or creator parameter. A
-     * property the mapper doesn't read from the object is never listed, nor is one of a result that
-     * the mapper leaves out for some values, as {@code @JsonInclude(NON_NULL)} has it do. Without
-     * this, only a property the mapper refuses an object without, or one an {@link
+     * org.jwcarman.methodical.Nullables Nullables} knows on its field, an accessor or its creator
+     * parameter. A property the mapper doesn't read from the object is never listed, nor is one of
+     * a result that the mapper leaves out for some values, as {@code @JsonInclude(NON_NULL)} has it
+     * do. Without this, only a property the mapper refuses an object without, or one an {@link
      * AnnotationLibrary} requires, is listed.
      *
      * <p>This is to the properties inside a parameter's type what {@link
