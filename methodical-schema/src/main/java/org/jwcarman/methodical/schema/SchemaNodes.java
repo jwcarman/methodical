@@ -32,6 +32,11 @@ final class SchemaNodes {
   private static final String EXCLUSIVE_MINIMUM = "exclusiveMinimum";
   private static final String EXCLUSIVE_MAXIMUM = "exclusiveMaximum";
 
+  private static final String FORMAT = "format";
+
+  /** Those of the types whose format the mapper can be told to change. */
+  private static final List<String> FORMATS = List.of("date", "date-time", "time", "uuid");
+
   /** The keywords after which a schema's own {@code type} cannot simply be widened to null. */
   private static final List<String> CONSTRAINING =
       List.of("$ref", "allOf", ANY_OF, "oneOf", "enum", "const");
@@ -82,6 +87,22 @@ final class SchemaNodes {
       schema.set(TYPE, types.size() == 1 ? types.getFirst() : schema.arrayNode().addAll(types));
     } else if (!schema.has(TYPE) && CONSTRAINING.stream().noneMatch(schema::has)) {
       schema.putObject("not").put(TYPE, NULL);
+    }
+  }
+
+  /**
+   * Removes the {@code format} that {@code schema}'s type gives it, and its items' and map values',
+   * where the mapper uses another.
+   */
+  static void dropFormats(JsonNode schema) {
+    if (schema instanceof ObjectNode object) {
+      ObjectNode value = besidesNull(object);
+      if (FORMATS.contains(value.path(FORMAT).asString(""))) {
+        value.remove(FORMAT);
+      }
+      value.path("allOf").forEach(SchemaNodes::dropFormats);
+      dropFormats(value.path("items"));
+      dropFormats(value.path("additionalProperties"));
     }
   }
 

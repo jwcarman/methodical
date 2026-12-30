@@ -15,6 +15,7 @@
  */
 package org.jwcarman.methodical.schema;
 
+import com.github.victools.jsonschema.generator.CustomPropertyDefinition;
 import com.github.victools.jsonschema.generator.FieldScope;
 import com.github.victools.jsonschema.generator.MemberScope;
 import com.github.victools.jsonschema.generator.MethodScope;
@@ -254,11 +255,12 @@ public final class JsonSchemas {
           Parameter input = names.input(field);
           return input != null && annotations.requires(input);
         })
-        .withInstanceAttributeOverride(
-            (node, field, _) -> TypeArguments.mark(field, names.input(field), node));
+        .withInstanceAttributeOverride((node, field, _) ->
+            TypeArguments.mark(field, names.input(field), names.reformatted(field), node));
     config
         .forMethods()
-        .withInstanceAttributeOverride((node, getter, _) -> TypeArguments.mark(getter, null, node));
+        .withInstanceAttributeOverride(
+            (node, getter, _) -> TypeArguments.mark(getter, null, names.reformatted(getter), node));
     config.with(Option.FLATTENED_OPTIONALS);
     config.with(Option.MAP_VALUES_AS_ADDITIONAL_PROPERTIES);
     annotations.libraries().forEach(library -> library.register(config));
@@ -280,9 +282,23 @@ public final class JsonSchemas {
     builder.customizer.accept(config);
     // After your own definitions, so they win; still ahead of the generator's built-in ones.
     config
+        .forFields()
+        .withTargetTypeOverridesResolver(
+            field -> field.isFakeContainerItemScope() ? null : List.of(names.mappedType(field)));
+    config.forFields().withCustomDefinitionProvider((field, _) -> definition(field, names));
+    config.forMethods().withCustomDefinitionProvider((getter, _) -> definition(getter, names));
+    config
         .forTypesInGeneral()
         .withCustomDefinitionProvider(new BindingDefinitions(mapper, undescribed));
     return config;
+  }
+
+  private static CustomPropertyDefinition definition(
+      MemberScope<?, ?> member, PropertyNames names) {
+    if (member.isFakeContainerItemScope() || names.definition(member) == null) {
+      return null;
+    }
+    return new CustomPropertyDefinition(names.definition(member).deepCopy());
   }
 
   private static <M extends MemberScope<?, ?>> void describeMembers(

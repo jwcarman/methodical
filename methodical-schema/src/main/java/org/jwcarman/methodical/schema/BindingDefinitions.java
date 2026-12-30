@@ -37,14 +37,8 @@ import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
 import java.util.OptionalLong;
-import tools.jackson.databind.JavaType;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.jsonFormatVisitors.JsonBooleanFormatVisitor;
-import tools.jackson.databind.jsonFormatVisitors.JsonFormatVisitorWrapper;
-import tools.jackson.databind.jsonFormatVisitors.JsonIntegerFormatVisitor;
-import tools.jackson.databind.jsonFormatVisitors.JsonNumberFormatVisitor;
-import tools.jackson.databind.jsonFormatVisitors.JsonStringFormatVisitor;
 import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.JsonNodeFactory;
 import tools.jackson.databind.node.ObjectNode;
@@ -216,9 +210,9 @@ final class BindingDefinitions implements CustomDefinitionProviderV2 {
 
   /** The scalar type the mapper writes {@code type} as, or null when it writes something else. */
   private SchemaKeyword scalarOf(Class<?> type) {
-    Shape shape = new Shape();
+    ScalarShape shape = new ScalarShape(null);
     mapper.acceptJsonFormatVisitor(type, shape);
-    return shape.scalar;
+    return shape.scalar();
   }
 
   /**
@@ -243,35 +237,5 @@ final class BindingDefinitions implements CustomDefinitionProviderV2 {
   private static CustomDefinition inline(ObjectNode definition) {
     return new CustomDefinition(
         definition, CustomDefinition.INLINE_DEFINITION, CustomDefinition.INCLUDING_ATTRIBUTES);
-  }
-
-  /** Records the scalar type the mapper's serializer reports, if it reports one. */
-  private static final class Shape extends JsonFormatVisitorWrapper.Base {
-
-    private SchemaKeyword scalar;
-
-    @Override
-    public JsonStringFormatVisitor expectStringFormat(JavaType type) {
-      scalar = SchemaKeyword.TAG_TYPE_STRING;
-      return null;
-    }
-
-    @Override
-    public JsonIntegerFormatVisitor expectIntegerFormat(JavaType type) {
-      scalar = SchemaKeyword.TAG_TYPE_INTEGER;
-      return null;
-    }
-
-    @Override
-    public JsonNumberFormatVisitor expectNumberFormat(JavaType type) {
-      scalar = SchemaKeyword.TAG_TYPE_NUMBER;
-      return null;
-    }
-
-    @Override
-    public JsonBooleanFormatVisitor expectBooleanFormat(JavaType type) {
-      scalar = SchemaKeyword.TAG_TYPE_BOOLEAN;
-      return null;
-    }
   }
 }

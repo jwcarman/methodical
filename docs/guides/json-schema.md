@@ -130,6 +130,23 @@ A property that has only a getter, such as `getTotal()` with no `total` field, i
 and in `MethodSchemas.returns(...)`, with the annotations on the getter, because the mapper writes
 it. It isn't in `forReading`, because the mapper can't set it.
 
+A property is described by the type the mapper uses, which can differ from its field's:
+
+| Property | Described as |
+|---|---|
+| a `String nick` field with an `Optional<String> getNick()` | written: the getter's type, so `null` is allowed |
+| a `List<String> tags` field that the constructor takes as a `String` | read: the parameter's type |
+| a field with a more specific type than that, such as an `ArrayList<String>` behind a `Collection<String>` getter | the field's type |
+| `@JsonFormat(pattern = ...)` | the type, without its `format`; read and written |
+| `@JsonFormat(shape = ...)` | written: a string or a number, as the mapper writes it, or else any value |
+| `@JsonSerialize(using = ToStringSerializer.class)` | written: a string |
+| any other `@JsonSerialize`, or `@JsonRawValue` | written: any value, since what it writes isn't known |
+
+Your own `@Schema(implementation = ...)`, or a type or definition you `configure`, comes first.
+
+A constraint that doesn't fit what is written is refused, such as `@Max(9)` on a number written as a
+string: see [Constraints a schema can't enforce](#constraints-a-schema-cant-enforce).
+
 A getter that can return `null` needs a `@Nullable`, as a field does. Without one the schema says
 `"type": "string"`, say, and a result with `null` there doesn't fit it.
 
