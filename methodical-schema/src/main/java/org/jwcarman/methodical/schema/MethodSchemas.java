@@ -90,6 +90,10 @@ import tools.jackson.databind.node.ObjectNode;
  * the result is described. A mapper returns {@code void} to say there is nothing to describe, as
  * for a method returning text or a wrapper the caller unwraps itself.
  *
+ * <p>A result is described as the mapper writes it, and a parameter as the mapper reads it, so one
+ * type can have a different schema in each: a property written by another name, or in one direction
+ * only, or left out by {@code @JsonInclude} when it is empty.
+ *
  * <p>Instances are immutable and safe to share.
  */
 public final class MethodSchemas {
@@ -97,7 +101,13 @@ public final class MethodSchemas {
   private static final String DEFS = "$defs";
 
   private final ObjectMapper mapper;
+
+  /** Describes what the mapper reads. */
   private final SchemaGenerator generator;
+
+  /** Describes what the mapper writes. */
+  private final SchemaGenerator resultGenerator;
+
   private final List<AnnotationLibrary> annotations;
   private final UnaryOperator<TypeRef<?>> returnType;
 
@@ -105,7 +115,9 @@ public final class MethodSchemas {
     this.mapper = builder.mapper;
     this.annotations = List.copyOf(builder.annotations);
     this.returnType = builder.returnType;
-    this.generator = new SchemaGenerator(config(builder).build());
+    this.generator = new SchemaGenerator(config(builder, PropertyNames.read(mapper)).build());
+    this.resultGenerator =
+        new SchemaGenerator(config(builder, PropertyNames.written(mapper)).build());
   }
 
   /**
@@ -138,16 +150,13 @@ public final class MethodSchemas {
     return mapper;
   }
 
-  private SchemaGeneratorConfigBuilder config(Builder builder) {
+  private SchemaGeneratorConfigBuilder config(Builder builder, PropertyNames names) {
     SchemaGeneratorConfigBuilder config =
         new SchemaGeneratorConfigBuilder(
             mapper, SchemaVersion.DRAFT_2020_12, OptionPreset.PLAIN_JSON);
-    PropertyNames names = new PropertyNames(mapper);
     // Registered before the Jackson module so it wins: victools takes the first name it is given.
     config.forFields().withPropertyNameOverrideResolver(names::nameOf);
-    config.forFields().withIgnoreCheck(names::droppedOnRead);
-    // A field marked @Nullable admits null, as the mapper reads it. victools leaves its items
-    // alone.
+    // A field marked @Nullable admits null, as the mapper reads and writes it. Its items don't.
     config.forFields().withNullableCheck(field -> admitsNull(names, field) ? Boolean.TRUE : null);
     config.forFields().withRequiredCheck(names::enforced);
     if (builder.requireProperties) {
@@ -161,7 +170,14 @@ public final class MethodSchemas {
     annotations.forEach(library -> library.register(config));
     // No enum options: BindingDefinitions asks the mapper for every enum's values, where the
     // module's own enum definitions always say "string", even for an int @JsonValue.
-    config.with(new JacksonSchemaModule());
+    config.with(
+        new JacksonSchemaModule() {
+          /** The module can't tell a field ignored in one direction from one ignored in both. */
+          @Override
+          protected boolean shouldIgnoreField(FieldScope field) {
+            return !names.used(field);
+          }
+        });
     builder.customizer.accept(config);
     // After your own definitions, so they win; still ahead of the generator's built-in ones.
     config.forTypesInGeneral().withCustomDefinitionProvider(new BindingDefinitions(mapper));
@@ -264,8 +280,9 @@ public final class MethodSchemas {
 
   /**
    * The schema of what {@code invoker}'s method returns: its return type, resolved against the
-   * target class and passed through the {@link Builder#returnType return type mapper}. Empty when
-   * that is {@code void} or {@link Void}.
+   * target class and passed through the {@link Builder#returnType return type mapper}. It describes
+   * what the mapper writes, which can differ from what it reads: see {@link MethodSchemas}. Empty
+   * when the type is {@code void} or {@link Void}.
    *
    * @param invoker an invoker built by {@link MethodInvoker#builder}
    * @return the schema, or empty when there is nothing to describe
@@ -281,17 +298,22 @@ public final class MethodSchemas {
     if (erasure == void.class || erasure == Void.class) {
       return Optional.empty();
     }
-    return Optional.of(schemaOf(described));
+    return Optional.of(schemaOf(described, resultGenerator));
   }
 
   /**
-   * The schema of {@code type} as a standalone document, its shared types under {@code $defs}.
+   * The schema of {@code type}, as the mapper reads it, as a standalone document, its shared types
+   * under {@code $defs}.
    *
    * @param type the type to describe
    * @return the schema
    */
   public ObjectNode schemaOf(TypeRef<?> type) {
     Objects.requireNonNull(type, "type");
+    return schemaOf(type, generator);
+  }
+
+  private ObjectNode schemaOf(TypeRef<?> type, SchemaGenerator generator) {
     SchemaBuilder builder = generator.buildMultipleSchemaDefinitions();
     ObjectNode schema = builder.createSchemaReference(type.type());
     ObjectNode defs = builder.collectDefinitions(DEFS);
@@ -375,9 +397,10 @@ public final class MethodSchemas {
      * Lists every property of the types described as {@code required}, at any depth, unless it is
      * an {@code Optional} of any kind, or is marked with a {@code @Nullable} that {@link
      * org.jwcarman.methodical.Nullables Nullables} knows on its field or creator parameter. A
-     * property the mapper doesn't read from the object is never listed. Without this, only a
-     * property the mapper refuses an object without, or one an {@link AnnotationLibrary} requires,
-     * is listed.
+     * property the mapper doesn't read from the object is never listed, nor is one of a result that
+     * the mapper leaves out for some values, as {@code @JsonInclude(NON_NULL)} has it do. Without
+     * this, only a property the mapper refuses an object without, or one an {@link
+     * AnnotationLibrary} requires, is listed.
      *
      * <p>This is to the properties inside a parameter's type what {@link
      * MethodInvoker.Builder#requireValues()} is to the parameters themselves, with one difference:
@@ -397,7 +420,8 @@ public final class MethodSchemas {
 
     /**
      * Adjusts the victools generator settings after methodical's own: add a module, set an option,
-     * or register a definition provider of your own. Called once, when {@link #build()} runs.
+     * or register a definition provider of your own. Called twice when {@link #build()} runs: for
+     * the settings that describe parameters, and for those that describe results.
      *
      * @param customizer receives the settings
      * @return this builder

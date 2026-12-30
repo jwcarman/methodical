@@ -49,6 +49,18 @@ class NullablesTest {
     assertThat(Nullables.isMarkedNullable(target().getParameters()[1])).isFalse();
   }
 
+  @Nullable
+  static String markedMethod() {
+    return null;
+  }
+
+  @Test
+  void a_marked_method_is_nullable() throws NoSuchMethodException {
+    assertThat(Nullables.isMarkedNullable(NullablesTest.class.getDeclaredMethod("markedMethod")))
+        .isTrue();
+    assertThat(Nullables.isMarkedNullable(target())).isFalse();
+  }
+
   @Test
   void only_the_known_annotations_count() throws NoSuchMethodException {
     assertThat(Nullables.isNullable(target().getAnnotation(Deprecated.class))).isFalse();

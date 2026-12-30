@@ -16,6 +16,7 @@
 package org.jwcarman.methodical.schema;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.github.victools.jsonschema.generator.FieldScope;
@@ -29,24 +30,30 @@ import java.util.OptionalInt;
 import java.util.OptionalLong;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
+import java.util.function.Predicate;
 import org.jwcarman.methodical.Nullables;
 import tools.jackson.core.JacksonException;
+import tools.jackson.databind.AnnotationIntrospector;
 import tools.jackson.databind.BeanDescription;
 import tools.jackson.databind.DeserializationConfig;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.SerializationConfig;
+import tools.jackson.databind.cfg.MapperConfig;
+import tools.jackson.databind.introspect.AnnotatedMethod;
 import tools.jackson.databind.introspect.AnnotatedParameter;
 import tools.jackson.databind.introspect.BeanPropertyDefinition;
 import tools.jackson.databind.introspect.ClassIntrospector;
 
 /**
- * How the binding mapper reads each field of a described type, as its own introspection gives it:
- * the name it reads the field by, so the mapper's naming strategy, {@code @JsonNaming},
- * {@code @JsonProperty} and mixins all agree with binding; and whether it reads the field at all,
- * so a field it drops ({@code @JsonIgnoreProperties}, {@code @JsonIncludeProperties}, a config
- * override, or a getter alone with a name the setter doesn't share) is left out; and whether the
- * mapper refuses an object without it. Adapted from clew.
+ * How the mapper reads, or writes, each field of a described type, as its own introspection gives
+ * it: the name it uses for the field, so the mapper's naming strategy, {@code @JsonNaming},
+ * {@code @JsonProperty} and mixins all agree with it; and whether it uses the field at all, so one
+ * it drops ({@code @JsonIgnoreProperties}, {@code @JsonIncludeProperties}, a config override,
+ * read-only or write-only access, or an accessor for the other direction alone) is left out; and
+ * whether an object can be without it. Adapted from clew.
  */
 final class PropertyNames {
 
@@ -55,11 +62,23 @@ final class PropertyNames {
 
   private final ObjectMapper mapper;
   private final boolean refusesMissingPrimitive;
-  private final Map<Class<?>, Reading> readings = new ConcurrentHashMap<>();
+  private final Function<Class<?>, View> introspection;
+  private final Map<Class<?>, View> views = new ConcurrentHashMap<>();
 
-  PropertyNames(ObjectMapper mapper) {
+  private PropertyNames(ObjectMapper mapper, boolean writing) {
     this.mapper = mapper;
     this.refusesMissingPrimitive = refusesMissingPrimitive(mapper);
+    this.introspection = writing ? this::write : this::read;
+  }
+
+  /** The properties as {@code mapper} reads them. */
+  static PropertyNames read(ObjectMapper mapper) {
+    return new PropertyNames(mapper, false);
+  }
+
+  /** The properties as {@code mapper} writes them. */
+  static PropertyNames written(ObjectMapper mapper) {
+    return new PropertyNames(mapper, true);
   }
 
   /**
@@ -77,45 +96,48 @@ final class PropertyNames {
   }
 
   /**
-   * The name the mapper reads {@code field} by, or {@code null} to leave it to victools. For an
+   * The name the mapper uses for {@code field}, or {@code null} when it drops the field. For an
    * inherited field the subclass is introspected, so the subclass's own naming applies.
    */
   String nameOf(FieldScope field) {
-    return readingOf(field).names().get(field.getDeclaredName());
+    return viewOf(field).names().get(field.getDeclaredName());
   }
 
-  /** Whether the mapper drops {@code field} when it reads its type. */
-  boolean droppedOnRead(FieldScope field) {
-    return readingOf(field).dropped().contains(field.getDeclaredName());
+  /** Whether the mapper reads, or writes, {@code field}. */
+  boolean used(FieldScope field) {
+    return nameOf(field) != null;
   }
 
   /** Whether the mapper refuses an object without {@code field}. */
   boolean enforced(FieldScope field) {
-    return readingOf(field).enforced().contains(field.getDeclaredName());
+    return viewOf(field).enforced().contains(field.getDeclaredName());
   }
 
   /**
-   * Whether an object should have {@code field}: the mapper reads it from the object, and it is
-   * neither an {@code Optional} of any kind nor {@link #nullable}.
+   * Whether an object should have {@code field}: the mapper reads it from the object, or always
+   * writes it, and it is neither an {@code Optional} of any kind nor {@link #nullable}.
    */
   boolean expected(FieldScope field) {
-    return readingOf(field).supplied().contains(field.getDeclaredName())
+    return viewOf(field).supplied().contains(field.getDeclaredName())
         && !OPTIONALS.contains(field.getRawMember().getType())
         && !nullable(field);
   }
 
-  /** Whether the field, or the creator parameter it is set by, is marked {@code @Nullable}. */
+  /**
+   * Whether the field, the creator parameter it is set by, or, when written, the getter it is
+   * written from, is marked {@code @Nullable}.
+   */
   boolean nullable(FieldScope field) {
     return Nullables.isMarkedNullable(field.getRawMember())
-        || readingOf(field).nullable().contains(field.getDeclaredName());
+        || viewOf(field).nullable().contains(field.getDeclaredName());
   }
 
-  private Reading readingOf(FieldScope field) {
+  private View viewOf(FieldScope field) {
     Class<?> owner = field.getDeclaringTypeMembers().mainTypeAndOverrides().get(0).getErasedType();
-    return readings.computeIfAbsent(owner, this::read);
+    return views.computeIfAbsent(owner, introspection);
   }
 
-  private Reading read(Class<?> type) {
+  private View read(Class<?> type) {
     DeserializationConfig config = mapper.deserializationConfig();
     ClassIntrospector introspector = config.classIntrospectorInstance();
     JavaType javaType = mapper.getTypeFactory().constructType(type);
@@ -126,23 +148,19 @@ final class PropertyNames {
         config
             .getDefaultPropertyIgnorals(type, description.getClassInfo())
             .findIgnoredForDeserialization();
-    // Null when there is no inclusion list: every property is included.
-    Set<String> included =
-        config.getDefaultPropertyInclusions(type, description.getClassInfo()).getIncluded();
+    Predicate<String> included = included(config, type, description);
     Map<String, String> names = new HashMap<>();
-    // A getter and a setter with different names are two properties with one internal name: the
-    // field is read while one it can be read by survives.
-    Map<String, Boolean> kept = new HashMap<>();
     Set<String> supplied = new HashSet<>();
     Set<String> enforced = new HashSet<>();
     Set<String> nullable = new HashSet<>();
     for (BeanPropertyDefinition property : description.findProperties()) {
-      if (property.couldDeserialize()) {
-        String name = property.getName();
+      String name = property.getName();
+      if (property.couldDeserialize()
+          && !ignored.contains(name)
+          && included.test(name)
+          && !isBackReference(property)) {
         String field = property.getInternalName();
         names.put(field, name);
-        boolean keep = !ignored.contains(name) && (included == null || included.contains(name));
-        kept.merge(field, keep, Boolean::logicalOr);
         AnnotatedParameter creator = property.getConstructorParameter();
         if (!injected(creator, config)) {
           supplied.add(field);
@@ -155,10 +173,81 @@ final class PropertyNames {
         }
       }
     }
-    Set<String> dropped = new HashSet<>(description.getIgnoredPropertyNames());
-    kept.entrySet().removeIf(Map.Entry::getValue);
-    dropped.addAll(kept.keySet());
-    return new Reading(names, dropped, supplied, enforced, nullable);
+    return new View(names, supplied, enforced, nullable);
+  }
+
+  private View write(Class<?> type) {
+    SerializationConfig config = mapper.serializationConfig();
+    ClassIntrospector introspector = config.classIntrospectorInstance();
+    JavaType javaType = mapper.getTypeFactory().constructType(type);
+    BeanDescription description =
+        introspector.introspectForSerialization(
+            javaType, introspector.introspectClassAnnotations(javaType));
+    Set<String> ignored =
+        config
+            .getDefaultPropertyIgnorals(type, description.getClassInfo())
+            .findIgnoredForSerialization();
+    Predicate<String> included = included(config, type, description);
+    Map<String, String> names = new HashMap<>();
+    Set<String> always = new HashSet<>();
+    // A creator parameter is only seen when reading.
+    Set<String> nullable = new HashSet<>(read(type).nullable());
+    for (BeanPropertyDefinition property : description.findProperties()) {
+      String name = property.getName();
+      if (property.couldSerialize()
+          && !ignored.contains(name)
+          && included.test(name)
+          && !isBackReference(property)) {
+        String field = property.getInternalName();
+        names.put(field, name);
+        if (alwaysWritten(property, description, config)) {
+          always.add(field);
+        }
+        AnnotatedMethod getter = property.getGetter();
+        if (getter != null && Nullables.isMarkedNullable(getter.getAnnotated())) {
+          nullable.add(field);
+        }
+      }
+    }
+    return new View(names, always, Set.of(), nullable);
+  }
+
+  /** A {@code @JsonBackReference}, which the mapper sets itself and doesn't write. */
+  private static boolean isBackReference(BeanPropertyDefinition property) {
+    AnnotationIntrospector.ReferenceProperty reference = property.findReferenceType();
+    return reference != null && reference.isBackReference();
+  }
+
+  /** Whether an inclusion list, when the type has one, has a property's name. */
+  private static Predicate<String> included(
+      MapperConfig<?> config, Class<?> type, BeanDescription description) {
+    Set<String> included =
+        config.getDefaultPropertyInclusions(type, description.getClassInfo()).getIncluded();
+    return name -> included == null || included.contains(name);
+  }
+
+  /**
+   * Whether the mapper writes the property whatever its value is. {@code @JsonInclude} is looked
+   * for where Jackson does, a later one winning: the mapper, the class, the class's config
+   * override, the config override of the property's type, and the property.
+   */
+  private static boolean alwaysWritten(
+      BeanPropertyDefinition property, BeanDescription description, SerializationConfig config) {
+    Class<?> type = property.getRawPrimaryType();
+    JsonInclude.Value ofClass =
+        config
+            .getDefaultPropertyInclusion()
+            .withOverrides(description.findPropertyInclusion(JsonInclude.Value.empty()))
+            .withOverrides(
+                config.getDefaultPropertyInclusion(
+                    description.getBeanClass(), JsonInclude.Value.empty()));
+    JsonInclude.Value inclusion =
+        config.getDefaultInclusion(type, type, ofClass).withOverrides(property.findInclusion());
+    return switch (inclusion.getValueInclusion()) {
+      case ALWAYS, USE_DEFAULTS -> true;
+      case NON_NULL, NON_ABSENT, NON_EMPTY -> type.isPrimitive();
+      default -> false;
+    };
   }
 
   /** Whether the application supplies the value ({@code @JacksonInject}) and not the caller. */
@@ -195,17 +284,15 @@ final class PropertyNames {
   }
 
   /**
-   * How a type's fields are read, by field name.
+   * How a type's fields are read, or written, by field name.
    *
-   * @param names the names they are read by
-   * @param dropped those the mapper drops
-   * @param supplied those read from the object, and not injected
+   * @param names the names the mapper uses for them; one it drops has none
+   * @param supplied those read from the object, and not injected; or always written
    * @param enforced those the mapper refuses an object without
-   * @param nullable those set by a creator parameter marked {@code @Nullable}
+   * @param nullable those with a creator parameter, or a getter, marked {@code @Nullable}
    */
-  private record Reading(
+  private record View(
       Map<String, String> names,
-      Set<String> dropped,
       Set<String> supplied,
       Set<String> enforced,
       Set<String> nullable) {}

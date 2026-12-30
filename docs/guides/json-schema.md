@@ -149,7 +149,7 @@ MethodSchemas schemas = MethodSchemas.builder(mapper).requireProperties().build(
 - **A default of your own doesn't count.** `int count = 5` in a class with setters keeps 5 when
   `count` is missing, but the schema can't see that, so it is required. Make it
   `@Nullable Integer` to leave it out.
-- **It covers every type described**, return types included.
+- **It covers every type described**, return types included: see [Return types](#return-types).
 
 ## Types the mapper reads as text or numbers
 
@@ -278,6 +278,20 @@ require a value. `refusesNull` says whether a parameter's or a field's refuse `n
 
 ## Return types
 
+A result is described as the mapper **writes** it, and a parameter as the mapper **reads** it, so
+one type can have two different schemas:
+
+| Property | In a parameter | In a result |
+|---|---|---|
+| `@JsonProperty(access = WRITE_ONLY)`, or only a setter | described | left out |
+| `@JsonProperty(access = READ_ONLY)`, or only a getter for a field | left out | described |
+| a getter and a setter with different names | the setter's name | the getter's name |
+
+With `requireProperties()`, a property of a result is required when the mapper always writes it.
+One it leaves out for some values, as `@JsonInclude(NON_NULL)` has it do for `null`, is not, whether
+that is set on the property, the class or the mapper. An `Optional` or `@Nullable` property is never
+required, and admits `null`.
+
 `returns(invoker)` describes the method's return type, resolved against the target class, so
 a method inherited from `Repository<Point>` returning `T` is described as `Point`. It is
 empty for `void` and `Void`.
@@ -296,12 +310,13 @@ MethodSchemas schemas =
 ```
 
 Mappers are `UnaryOperator<TypeRef<?>>`, so they chain with `andThen`. To describe any other
-type, call `schemaOf(TypeRef)`.
+type, call `schemaOf(TypeRef)`, which describes it as the mapper reads it.
 
 ## Tuning victools
 
 `configure(...)` hands you victools' `SchemaGeneratorConfigBuilder` after methodical's own
-settings, to add a module, an option or a definition provider:
+settings, to add a module, an option or a definition provider. It is called twice, for the settings
+that describe parameters and for those that describe results:
 
 ```java
 MethodSchemas schemas =
