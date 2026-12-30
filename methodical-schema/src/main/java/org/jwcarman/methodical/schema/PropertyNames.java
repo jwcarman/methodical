@@ -121,8 +121,7 @@ final class PropertyNames {
    * applies.
    */
   String nameOf(MemberScope<?, ?> member) {
-    Property property = propertyOf(member);
-    return property == null ? null : property.name();
+    return find(member).map(Property::name).orElse(null);
   }
 
   /** Whether {@code member} is one the mapper reads, or writes, a property by. */
@@ -234,8 +233,12 @@ final class PropertyNames {
         .flatMap(each -> Stream.of(each.getDeclaredFields()));
   }
 
-  /** The property the mapper reads, or writes, by {@code member}; or null. */
+  /** The property the mapper reads, or writes, by {@code member}, which it does use. */
   private Property propertyOf(MemberScope<?, ?> member) {
+    return find(member).orElseThrow();
+  }
+
+  private Optional<Property> find(MemberScope<?, ?> member) {
     Class<?> owner = member.getDeclaringTypeMembers().mainTypeAndOverrides().get(0).getErasedType();
     Map<String, Property> properties = views.computeIfAbsent(owner, introspection);
     if (member instanceof MethodScope method) {
@@ -243,10 +246,9 @@ final class PropertyNames {
           .filter(Property::fieldless)
           .filter(property -> property.getter().getName().equals(method.getDeclaredName()))
           .filter(_ -> method.getArgumentCount() == 0)
-          .findFirst()
-          .orElse(null);
+          .findFirst();
     }
-    return properties.get(member.getDeclaredName());
+    return Optional.ofNullable(properties.get(member.getDeclaredName()));
   }
 
   private Map<String, Property> read(Class<?> type) {

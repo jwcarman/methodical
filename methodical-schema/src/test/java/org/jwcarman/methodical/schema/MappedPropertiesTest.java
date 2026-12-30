@@ -162,7 +162,7 @@ class MappedPropertiesTest {
     private String values = "";
 
     public List<T> getValues() {
-      return List.of();
+      return values.isEmpty() ? List.of() : null;
     }
 
     public void setValues(List<T> values) {
