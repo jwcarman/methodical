@@ -20,6 +20,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
@@ -89,5 +91,25 @@ class SchemaNodesTest {
     assertThat(SchemaNodes.typeOf(node("{\"type\":[\"string\",\"null\"]}"))).isEqualTo("string");
     assertThat(SchemaNodes.typeOf(node("{\"type\":[\"string\",\"integer\"]}"))).isNull();
     assertThat(SchemaNodes.typeOf(node("{}"))).isNull();
+  }
+
+  @ParameterizedTest
+  @CsvSource(
+      delimiter = '|',
+      value = {
+        "{\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}]} | {\"type\": \"string\"}",
+        "{\"anyOf\": [{\"type\": \"null\"}, {\"$ref\": \"#\"}], \"title\": \"t\"} | {\"$ref\": \"#\"}",
+        "{\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"integer\"}]} |",
+        "{\"anyOf\": [{\"type\": \"string\"}]} |",
+        "{\"anyOf\": [true, {\"type\": \"null\"}]} |",
+        "{\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"object\"}, {\"type\": \"null\"}]} |",
+        "{\"type\": \"string\"} |"
+      })
+  void the_value_besides_null_is_the_only_other_option(String schema, String value) {
+    ObjectMapper mapper = JsonMapper.builder().build();
+    ObjectNode node = (ObjectNode) mapper.readTree(schema);
+
+    assertThat(SchemaNodes.besidesNull(node))
+        .isEqualTo(value == null ? node : mapper.readTree(value));
   }
 }

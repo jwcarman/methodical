@@ -19,27 +19,40 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 import com.github.victools.jsonschema.generator.CustomDefinition;
+import com.github.victools.jsonschema.generator.Option;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.Constraint;
+import jakarta.validation.Payload;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.Set;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.jwcarman.methodical.MethodInvoker;
 import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
 import org.jwcarman.specular.TypeRef;
@@ -117,6 +130,34 @@ class ConstraintSchemasTest {
             "company": {"type": "string", "format": "email", "pattern": "^(?i:.+@x)$"}
           }
           """);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+      "[a-z]+, MULTILINE, ^[a-z]+$",
+      "[a-z]+, UNICODE_CASE, ^[a-z]+$",
+      "^a$, UNICODE_CASE, ^a$",
+      "a|b, MULTILINE, ^(?:a|b)$"
+    })
+    void a_flag_without_effect_is_left_out(String regexp, Pattern.Flag flag, String pattern) {
+      assertThat(JakartaPatterns.wholeValue(regexp, flag)).isEqualTo(pattern);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"^a, MULTILINE", "a$, MULTILINE", "a, COMMENTS", "a, UNIX_LINES", "a, CANON_EQ"})
+    void any_other_is_refused(String regexp, Pattern.Flag flag) {
+      assertThatIllegalArgumentException()
+          .isThrownBy(() -> JakartaPatterns.wholeValue(regexp, flag))
+          .withMessageContaining(flag.name());
+    }
+
+    @Test
+    void unicode_case_is_refused_beside_case_insensitive() {
+      assertThatIllegalArgumentException()
+          .isThrownBy(() ->
+              JakartaPatterns.wholeValue(
+                  "a", Pattern.Flag.CASE_INSENSITIVE, Pattern.Flag.UNICODE_CASE))
+          .withMessageContaining("UNICODE_CASE");
     }
 
     @Test
@@ -371,6 +412,340 @@ class ConstraintSchemasTest {
   }
 
   @Nested
+  class Inside_a_fields_type {
+
+    public record Point(@Positive int x) {}
+
+    public record Fields(
+        List<@Size(max = 2) String> flat,
+        List<List<@Size(max = 3) String>> nested,
+        Optional<@Size(max = 2) List<@Size(max = 3) String>> optional,
+        List<Optional<@Positive Integer>> optionals,
+        Optional<@Size(max = 2) List<String>> optionalAlone,
+        Map<@Size(max = 3) String, List<@NotBlank String>> map,
+        Point point) {}
+
+    /** The same types as {@link Fields}, on parameters. */
+    public static class Methods {
+      public void same(
+          List<@Size(max = 2) String> flat,
+          List<List<@Size(max = 3) String>> nested,
+          Optional<@Size(max = 2) List<@Size(max = 3) String>> optional,
+          List<Optional<@Positive Integer>> optionals,
+          Optional<@Size(max = 2) List<String>> optionalAlone,
+          Map<@Size(max = 3) String, List<@NotBlank String>> map,
+          Point point) {
+        // Only its signature matters.
+      }
+
+      public void maps(List<Optional<@Size(max = 2) Map<String, @Size(max = 3) String>>> maps) {
+        // Only its signature matters.
+      }
+
+      public void beside(Shared shared, @Size(max = 9) Map<String, String> own) {
+        // Only its signature matters.
+      }
+    }
+
+    public record Shared(
+        Map<@Size(max = 3) String, String> keys,
+        Map<String, @Size(max = 4) String> values,
+        Map<String, String> plain) {}
+
+    /** Constrained by the type its getter returns, as Jakarta Validation reads it. */
+    public static class Bean {
+      private List<List<String>> names;
+
+      public List<List<@Size(max = 3) String>> getNames() {
+        return names;
+      }
+
+      public void setNames(List<List<String>> names) {
+        this.names = names;
+      }
+    }
+
+    /** Contains itself through a type it shares with another of its fields. */
+    public record Node(Map<@Size(max = 3) String, Node> first, Map<String, Node> second) {}
+
+    public record Holder(List<Map<String, Item>> all, Map<@Size(max = 5) String, Item> keyed) {}
+
+    public record Item(List<List<@Size(max = 3) String>> names) {}
+
+    @Test
+    void a_record_and_a_methods_parameters_are_described_alike() {
+      JsonNode fields = schemas.schemaOf(TypeRef.of(Fields.class)).get("properties");
+
+      assertSchema(fields, parameters(new Methods(), "same").get("properties").toString());
+      assertSchema(
+          fields.get("map"),
+          """
+          {
+            "type": "object",
+            "propertyNames": {"maxLength": 3},
+            "additionalProperties": {
+              "type": "array", "items": {"type": "string", "minLength": 1}
+            }
+          }
+          """);
+    }
+
+    @Test
+    void those_of_an_optional_item_are_on_its_value_and_not_on_null() {
+      assertSchema(
+          schemas.schemaOf(TypeRef.of(Maps.class)).at("/properties/maps/items"),
+          """
+          {
+            "type": ["object", "null"],
+            "maxProperties": 2,
+            "additionalProperties": {"type": "string", "maxLength": 3}
+          }
+          """);
+      assertSchema(
+          parameters(new Methods(), "maps").at("/properties/maps/items"),
+          """
+          {
+            "anyOf": [
+              {
+                "type": "object",
+                "maxProperties": 2,
+                "additionalProperties": {"type": "string", "maxLength": 3}
+              },
+              {"type": "null"}
+            ]
+          }
+          """);
+    }
+
+    public record Maps(List<Optional<@Size(max = 2) Map<String, @Size(max = 3) String>>> maps) {}
+
+    @Test
+    void a_nullable_list_has_no_nullable_items_even_when_items_may_be() {
+      MethodSchemas own =
+          MethodSchemas.builder(mapper)
+              .configure(config -> config.with(Option.NULLABLE_ARRAY_ITEMS_ALLOWED))
+              .build();
+
+      assertSchema(
+          own.schemaOf(TypeRef.of(Tags.class)).at("/properties/tags"),
+          """
+          {"type": ["array", "null"], "items": {"type": "string"}}
+          """);
+    }
+
+    public record Tags(@Nullable List<String> tags) {}
+
+    @Test
+    void each_use_of_a_shared_map_keeps_its_own() {
+      assertSchema(
+          schemas.schemaOf(TypeRef.of(Shared.class)),
+          """
+          {
+            "type": "object",
+            "properties": {
+              "keys": {
+                "type": "object",
+                "propertyNames": {"maxLength": 3},
+                "additionalProperties": {"type": "string"}
+              },
+              "values": {
+                "$ref": "#/$defs/Map(String,String)",
+                "additionalProperties": {"type": "string", "maxLength": 4}
+              },
+              "plain": {"$ref": "#/$defs/Map(String,String)"}
+            },
+            "$defs": {
+              "Map(String,String)": {
+                "type": "object", "additionalProperties": {"type": "string"}
+              }
+            }
+          }
+          """);
+    }
+
+    @Test
+    void a_parameters_are_kept_apart_from_a_fields() {
+      JsonNode properties = parameters(new Methods(), "beside").get("properties");
+
+      assertThat(properties.at("/shared/properties/keys/propertyNames/maxLength").asInt())
+          .isEqualTo(3);
+      assertThat(properties.at("/shared/properties/keys").has("maxProperties")).isFalse();
+      assertThat(properties.at("/own/maxProperties").asInt()).isEqualTo(9);
+      assertThat(properties.get("own").has("propertyNames")).isFalse();
+    }
+
+    public record AllCopied(
+        Map<@Size(max = 3) String, String> first,
+        Map<String, List<@Size(max = 4) String>> second,
+        Map<@Size(max = 5) String, String> third) {}
+
+    @Test
+    void a_shared_map_every_field_copied_is_removed() {
+      ObjectNode schema = schemas.schemaOf(TypeRef.of(AllCopied.class));
+
+      assertThat(schema.has("$defs")).isFalse();
+      assertThat(schema.at("/properties/third/propertyNames/maxLength").asInt()).isEqualTo(5);
+    }
+
+    /** Shared, and described before the map it copies: definitions are in order of name. */
+    public record Alpha(Map<@Size(max = 5) String, Item> keyed) {}
+
+    public static class SharedTypes {
+      public void both(Alpha first, Alpha second, Map<String, Item> plain) {
+        // Only its signature matters.
+      }
+    }
+
+    @Test
+    void a_copy_inside_a_shared_type_has_them_too() {
+      ObjectNode schema = parameters(new SharedTypes(), "both");
+
+      assertThat(schema.at("/$defs/Alpha/properties/keyed/propertyNames/maxLength").asInt())
+          .isEqualTo(5);
+      assertThat(schema.findValues("names"))
+          .isNotEmpty()
+          .allSatisfy(names -> assertThat(names.at("/items/items/maxLength").asInt()).isEqualTo(3));
+      assertThat(schema.toString()).doesNotContain("methodical-field");
+    }
+
+    /** Described inside the shared map that each of its own fields copies. */
+    public record Branch(
+        Map<@Size(max = 3) String, Branch> left, Map<@Size(max = 3) String, Branch> right) {}
+
+    public record Root(Map<String, Branch> all) {}
+
+    @Test
+    void copying_a_shared_map_of_a_type_that_holds_that_map_ends() {
+      ObjectNode schema = schemas.schemaOf(TypeRef.of(Root.class));
+
+      assertThat(schema.toString()).doesNotContain("methodical-field");
+      assertThat(schema.findValues("propertyNames"))
+          .isNotEmpty()
+          .allSatisfy(names -> assertThat(names.path("maxLength").asInt()).isEqualTo(3));
+    }
+
+    @Size(max = 2)
+    @Constraint(validatedBy = {})
+    @Target({ElementType.FIELD, ElementType.PARAMETER, ElementType.TYPE_USE})
+    @Retention(RetentionPolicy.RUNTIME)
+    public @interface Code {
+      String message() default "";
+
+      Class<?>[] groups() default {};
+
+      Class<? extends Payload>[] payload() default {};
+    }
+
+    public record Composed(List<@Code String> codes) {}
+
+    @Test
+    void a_constraint_composed_of_others_counts_on_a_lists_items() {
+      assertThat(
+              schemas
+                  .schemaOf(TypeRef.of(Composed.class))
+                  .at("/properties/codes/items/maxLength")
+                  .asInt())
+          .isEqualTo(2);
+    }
+
+    @Test
+    void those_of_a_getters_type_count() {
+      assertThat(
+              schemas
+                  .schemaOf(TypeRef.of(Bean.class))
+                  .at("/properties/names/items/items/maxLength")
+                  .asInt())
+          .isEqualTo(3);
+    }
+
+    @Test
+    void a_type_that_contains_itself_is_described_once() {
+      ObjectNode schema = schemas.schemaOf(TypeRef.of(Node.class));
+
+      assertThat(schema.findValues("propertyNames")).isNotEmpty();
+      assertThat(schema.toString()).doesNotContain("methodical-field");
+      assertThat(schema.at("/$defs/Node/properties/first/propertyNames/maxLength").asInt())
+          .isEqualTo(3);
+    }
+
+    @Test
+    void a_copy_of_a_shared_map_has_the_constraints_inside_it() {
+      ObjectNode schema = schemas.schemaOf(TypeRef.of(Holder.class));
+
+      assertThat(schema.at("/properties/keyed/propertyNames/maxLength").asInt()).isEqualTo(5);
+      assertThat(schema.findValues("names"))
+          .isNotEmpty()
+          .allSatisfy(names -> assertThat(names.at("/items/items/maxLength").asInt()).isEqualTo(3));
+    }
+  }
+
+  @Nested
+  class Nulls {
+
+    public record Fields(
+        @NotNull Optional<String> optional,
+        @NotNull OptionalInt primitive,
+        @NotNull @Nullable String both,
+        @Nullable List<String> nullable) {}
+
+    public static class Bean {
+      @Nullable public String text;
+
+      @NotNull
+      public String getText() {
+        return text;
+      }
+    }
+
+    public static class Methods {
+      public void same(
+          @NotNull Optional<String> optional,
+          @NotNull OptionalInt primitive,
+          @NotNull @Nullable String both,
+          @Nullable List<String> nullable) {
+        // Only its signature matters.
+      }
+    }
+
+    @Test
+    void not_null_allows_an_empty_optional_and_overrules_nullable() {
+      ObjectNode parameters = parameters(new Methods(), "same");
+
+      assertSchema(parameters.get("required"), "[\"primitive\", \"both\"]");
+      assertSchema(parameters.at("/properties/optional/type"), "[\"string\", \"null\"]");
+      assertSchema(parameters.at("/properties/both/type"), "\"string\"");
+      assertSchema(
+          parameters.at("/properties/nullable"),
+          "{\"type\": [\"array\", \"null\"], \"items\": {\"type\": \"string\"}}");
+    }
+
+    @Test
+    void a_field_does_as_a_parameter() {
+      ObjectNode fields = schemas.schemaOf(TypeRef.of(Fields.class));
+
+      assertThat(fields.get("required"))
+          .extracting(JsonNode::asString)
+          .containsExactlyInAnyOrder("primitive", "both");
+      assertSchema(fields.at("/properties/optional/type"), "[\"string\", \"null\"]");
+      assertSchema(fields.at("/properties/both/type"), "\"string\"");
+      assertSchema(
+          fields.at("/properties/nullable"),
+          "{\"type\": [\"array\", \"null\"], \"items\": {\"type\": \"string\"}}");
+    }
+
+    @Test
+    void a_getters_not_null_overrules_the_fields_nullable() {
+      assertSchema(
+          schemas.schemaOf(TypeRef.of(Bean.class)).at("/properties/text/type"), "\"string\"");
+    }
+
+    @Test
+    void an_element_that_is_no_parameter_or_member_refuses_nothing() {
+      assertThat(new JakartaValidationAnnotations().refusesNull(String.class)).isFalse();
+    }
+  }
+
+  @Nested
   class Byte_arrays {
 
     public static class Methods {
@@ -380,6 +755,34 @@ class ConstraintSchemasTest {
           @Size(max = Integer.MAX_VALUE - 1) byte[] huge) {
         // Only its signature matters.
       }
+    }
+
+    public record Fields(
+        @Size(min = 2, max = 4) byte[] some,
+        @NotEmpty byte[] any,
+        byte[] plain,
+        @Size(max = Integer.MAX_VALUE - 1) byte[] huge,
+        @Size(min = 2, max = 4) char[] chars,
+        @Size(min = 2, max = 4) int[] numbers) {}
+
+    @Test
+    void a_fields_do_too() {
+      assertSchema(
+          schemas.schemaOf(TypeRef.of(Fields.class)).get("properties"),
+          """
+          {
+            "some": {
+              "type": "string", "contentEncoding": "base64", "minLength": 3, "maxLength": 8
+            },
+            "any": {"type": "string", "contentEncoding": "base64", "minLength": 2},
+            "plain": {"type": "string", "contentEncoding": "base64"},
+            "huge": {"type": "string", "contentEncoding": "base64"},
+            "chars": {"type": "string", "minLength": 2, "maxLength": 4},
+            "numbers": {
+              "type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 4
+            }
+          }
+          """);
     }
 
     @Test
@@ -403,7 +806,7 @@ class ConstraintSchemasTest {
 
     private static final String LONG =
         """
-        {"type": "integer", "minimum": -9223372036854775808, "exclusiveMaximum": 9223372036854775808}
+        {"type": "integer", "exclusiveMaximum": 9223372036854775808}
         """;
     private static final String FLOAT =
         """
@@ -448,9 +851,9 @@ class ConstraintSchemasTest {
             "positive": {
               "type": "integer", "exclusiveMinimum": 0, "exclusiveMaximum": 9223372036854775808
             },
-            "few": {"type": "integer", "minimum": -9223372036854775808, "maximum": 5},
+            "few": {"type": "integer", "maximum": 5},
             "below": {
-              "type": "integer", "minimum": -9223372036854775808, "exclusiveMaximum": 9
+              "type": "integer", "exclusiveMaximum": 9
             },
             "openApi": {"type": "integer", "minimum": 1, "maximum": 9},
             "small": {"type": "integer", "minimum": -128, "maximum": 7},
@@ -469,7 +872,7 @@ class ConstraintSchemasTest {
           """
           {
             "id": {"type": "integer", "exclusiveMinimum": 0, "exclusiveMaximum": 9223372036854775808},
-            "few": {"type": "integer", "minimum": -9223372036854775808, "maximum": 5},
+            "few": {"type": "integer", "maximum": 5},
             "rate": {"type": "number", "minimum": -3.4028235E+38, "maximum": 1.5}
           }
           """);

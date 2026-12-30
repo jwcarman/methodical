@@ -19,7 +19,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
 
 /** Small helpers for reading and widening schema nodes. */
@@ -27,6 +26,7 @@ final class SchemaNodes {
 
   private static final String TYPE = "type";
   private static final String NULL = "null";
+  private static final String ANY_OF = "anyOf";
   private static final String MINIMUM = "minimum";
   private static final String MAXIMUM = "maximum";
   private static final String EXCLUSIVE_MINIMUM = "exclusiveMinimum";
@@ -53,6 +53,25 @@ final class SchemaNodes {
     List<String> types =
         type.valueStream().map(JsonNode::asString).filter(t -> !NULL.equals(t)).toList();
     return types.size() == 1 ? types.getFirst() : null;
+  }
+
+  /**
+   * The schema of the value itself, where {@code schema} is {@code anyOf} it and {@code null}; else
+   * {@code schema}.
+   */
+  static ObjectNode besidesNull(ObjectNode schema) {
+    List<JsonNode> options = schema.path(ANY_OF).valueStream().toList();
+    List<JsonNode> values =
+        options.stream().filter(o -> !NULL.equals(o.path(TYPE).asString(""))).toList();
+    boolean orNull = options.size() == 2 && values.size() == 1;
+    return orNull && values.getFirst() instanceof ObjectNode value ? value : schema;
+  }
+
+  /** {@code anyOf} {@code value} and {@code null}, whatever {@code value} is yet to hold. */
+  static ObjectNode anyOfNull(ObjectNode value) {
+    ObjectNode schema = value.objectNode();
+    schema.putArray(ANY_OF).add(value).addObject().put(TYPE, NULL);
+    return schema;
   }
 
   /**
@@ -124,9 +143,6 @@ final class SchemaNodes {
         wrapped.set(keyword, value);
       }
     }
-    ArrayNode anyOf = wrapped.putArray("anyOf");
-    anyOf.add(schema);
-    anyOf.addObject().put(TYPE, NULL);
-    return wrapped;
+    return wrapped.setAll(anyOfNull(schema));
   }
 }

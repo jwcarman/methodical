@@ -114,7 +114,7 @@ parameter yourself, read `invoker.parameters()`: each `BoundParameter` carries t
 | a primitive | required |
 | any other type, with `requireValues()` | required |
 | any other type, without `requireValues()` | not required |
-| annotated with Jakarta `@NotNull`, `@NotEmpty` or `@NotBlank`, with `JakartaValidationAnnotations` registered | required (enforced by [`methodical-jakarta-validation`](jakarta-validation.md)) |
+| annotated with Jakarta `@NotNull`, `@NotEmpty` or `@NotBlank`, and not an `Optional<T>`, with `JakartaValidationAnnotations` registered | required, without `null` (enforced by [`methodical-jakarta-validation`](jakarta-validation.md)) |
 
 `required` lists only what the invoker, or its validation, actually refuses. See
 [Required values](parameter-resolution.md#required-values) for `requireValues()`.
@@ -160,7 +160,7 @@ also fits the schema:
 |---|---|
 | a type the mapper writes as text, a number or a boolean: `Currency`, `Locale`, `Charset`, `YearMonth`, `Path`, `URL`, `Year`, `AtomicInteger`, or one of your own with `@JsonValue` or a scalar serializer | `string`, `integer`, `number` or `boolean`, not an object of its fields |
 | `byte`, `Byte` | `integer` from -128 to 127: the mapper reads 128 to 255 as negative |
-| `long`, `Long` | `integer` from -2^63 to below 2^63: the mapper reads `9223372036854775808.0` as one less |
+| `long`, `Long` | `integer` below 2^63: the mapper reads `9223372036854775808.0` as one less. It refuses a number below -2^63 itself |
 | `float`, `Float` | `number` within the range of a `float`: the mapper reads `1e39` as infinity |
 | `byte[]` | `string` with `contentEncoding: base64` |
 | `char[]` | `string` |
@@ -206,8 +206,8 @@ Each library adds keywords in three places:
   them.
 - **On method parameters**, which victools never sees because it describes types, methodical
   writes the same keywords.
-- **Inside a method parameter's type**, as in `List<@Size(max = 20) String> tags`, methodical
-  writes them where that value is described: see [Inside a type](#inside-a-type).
+- **Inside the type of a method parameter or a field**, as in `List<@Size(max = 20) String> tags`,
+  methodical writes them where that value is described: see [Inside a type](#inside-a-type).
 
 | Annotation | Keywords |
 |---|---|
@@ -235,9 +235,10 @@ found anywhere in it. So a Jakarta one is anchored:
 | `^\d{3}$` | `^\d{3}$` |
 | `[a-z]+` with `CASE_INSENSITIVE` | `^(?i:[a-z]+)$` |
 
-`CASE_INSENSITIVE` and `DOTALL` are the only flags with an equivalent. Any other fails with an
-`IllegalArgumentException` when the schema is generated, which with `SchemaValidation` is when the
-invoker is built. An OpenAPI `@Schema(pattern)` already means what JSON Schema does, so it is
+`CASE_INSENSITIVE` and `DOTALL` are the only flags with an equivalent. `MULTILINE` is left out when
+the regular expression has no `^` or `$`, and `UNICODE_CASE` when `CASE_INSENSITIVE` isn't set too,
+since they change nothing then. Any other flag fails with an `IllegalArgumentException` when the
+schema is generated, which with `SchemaValidation` is when the invoker is built. An OpenAPI `@Schema(pattern)` already means what JSON Schema does, so it is
 written as it is.
 
 Some validators, Python's among them, let `$` match before one final newline, so they accept
@@ -245,7 +246,8 @@ Some validators, Python's among them, let `$` match before one final newline, so
 
 ### Inside a type
 
-Annotations inside a method parameter's type are read in the places Jakarta Validation validates:
+Annotations inside the type of a method parameter or a field are read in the places Jakarta
+Validation validates:
 
 | Written on | Keywords go to |
 |---|---|
@@ -260,18 +262,16 @@ of the schema without an error**: after an array's element type (`String @Size(m
 wildcard's bound (`List<? extends @NotBlank String>`), a map key that isn't a `String`, or the type argument of
 a superclass (`class Names extends ArrayList<@NotBlank String>`).
 
-On a field, victools reads one level: `List<@NotBlank String>`, but not
-`List<List<@NotBlank String>>` or a map's keys.
-
-`@Size` on a `byte[]` parameter counts bytes, and the value is base64 text, so
+`@Size` on a `byte[]` counts bytes, and the value is base64 text, so
 `@Size(max = 4) byte[]` is `maxLength: 8`. A byte or two more can fit in the same length.
 
 ### Your own annotations
 
 For annotations of your own, implement `AnnotationLibrary`: `register` adds what you need for
 the fields of the types described (usually a victools module), `apply` writes keywords for a
-method parameter or a type inside its type, and `requires` says whether a parameter's annotations require a value. Claim
-`requires` only for annotations something enforces.
+method parameter or a type inside a type, and `requires` says whether a parameter's annotations
+require a value. `refusesNull` says whether a parameter's or a field's refuse `null`, even beside
+`@Nullable`. Claim either only for annotations something enforces.
 
 ## Return types
 

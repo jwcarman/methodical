@@ -16,6 +16,7 @@
 package org.jwcarman.methodical.schema.validation;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 import java.util.stream.Stream;
 import org.junit.jupiter.api.DisplayNameGeneration;
@@ -26,6 +27,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.jwcarman.methodical.schema.MethodSchemas;
 import org.jwcarman.specular.TypeRef;
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -54,7 +56,31 @@ class RefusedValuesTest {
     assertThat(accepts(mapper, long.class, "-9223372036854775808")).isTrue();
     assertThat(accepts(mapper, long.class, "9223372036854775808")).isFalse();
     assertThat(accepts(mapper, long.class, "9223372036854775808.0")).isFalse();
-    assertThat(accepts(mapper, long.class, "-9223372036854777856.0")).isFalse();
+  }
+
+  /** So the schema has no minimum, and the caller is told by the binding failure instead. */
+  @ParameterizedTest
+  @ValueSource(strings = {"-9223372036854775809", "-9223372036854777856.0", "-1e19"})
+  void the_mapper_itself_refuses_a_long_below_its_range(String json) {
+    ObjectMapper mapper = JsonMapper.builder().build();
+
+    assertThat(accepts(mapper, long.class, json)).isTrue();
+    assertThatExceptionOfType(JacksonException.class)
+        .isThrownBy(() -> mapper.readValue(json, long.class));
+  }
+
+  public record Call(long id) {}
+
+  @ParameterizedTest
+  @ValueSource(strings = {"1e19", "1e300", "1e400"})
+  void a_long_far_past_its_range_names_the_argument(String json) {
+    ObjectMapper mapper = JsonMapper.builder().build();
+    SchemaValidator validator =
+        SchemaValidator.compile(MethodSchemas.create(mapper).schemaOf(TypeRef.of(Call.class)));
+
+    assertThat(validator.validate(mapper.readTree("{\"id\": " + json + "}")))
+        .extracting(SchemaViolation::pointer)
+        .containsExactly("/id");
   }
 
   @ParameterizedTest

@@ -15,6 +15,8 @@
  */
 package org.jwcarman.methodical.schema;
 
+import com.github.victools.jsonschema.generator.FieldScope;
+import com.github.victools.jsonschema.generator.MethodScope;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.AnnotatedParameterizedType;
 import java.lang.reflect.AnnotatedType;
@@ -32,6 +34,7 @@ import java.util.function.BiConsumer;
 import org.jwcarman.specular.TypeRef;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.node.POJONode;
 
 /**
  * Finds the annotations on a parameter and inside its type, such as {@code List<@Size(max = 4)
@@ -43,8 +46,12 @@ import tools.jackson.databind.node.ObjectNode;
  */
 final class TypeArguments {
 
+  /** Marks a node with the field it describes, until {@link #describeFields} runs. */
+  private static final String FIELD = "methodical-field";
+
   private static final String TYPE = "type";
   private static final String REF = "$ref";
+  private static final String ITEMS = "items";
   private static final String DEFS_PREFIX = "#/$defs/";
 
   private final ObjectNode defs;
@@ -67,6 +74,30 @@ final class TypeArguments {
     describe(parameter, parameter.getAnnotatedType(), schema);
   }
 
+  /** Has {@code node}, which describes {@code field}, found by {@link #describeFields}. */
+  static void mark(FieldScope field, ObjectNode node) {
+    if (!field.isFakeContainerItemScope()) {
+      node.putPOJO(FIELD, field);
+    }
+  }
+
+  /**
+   * Writes the keywords of each type inside the type of a field, or of its getter, for every field
+   * {@linkplain #mark marked} in {@code schema}. The field's own are written as it is generated.
+   */
+  void describeFields(ObjectNode schema) {
+    for (JsonNode node = schema.findParent(FIELD);
+        node instanceof ObjectNode property;
+        node = schema.findParent(FIELD)) {
+      FieldScope field = (FieldScope) ((POJONode) property.remove(FIELD)).getPojo();
+      describe(null, field.getRawMember().getAnnotatedType(), property);
+      MethodScope getter = field.findGetter();
+      if (getter != null) {
+        describe(null, getter.getRawMember().getAnnotatedReturnType(), property);
+      }
+    }
+  }
+
   /** Removes each shared definition that every use in {@code schema} now has a copy of. */
   void removeUnshared(ObjectNode schema) {
     copied.removeAll(schema.findValuesAsString(REF));
@@ -74,30 +105,48 @@ final class TypeArguments {
     copied.forEach(reference -> defs.remove(reference.replace(DEFS_PREFIX, "")));
   }
 
+  /** {@code element} is null for a value whose own keywords are already written. */
   private void describe(AnnotatedElement element, AnnotatedType type, ObjectNode schema) {
-    String reference = schema.path(REF).asString("");
+    ObjectNode value = SchemaNodes.besidesNull(schema);
+    String reference = value.path(REF).asString("");
     JsonNode shared = defs.path(reference.replace(DEFS_PREFIX, ""));
     if (shared instanceof ObjectNode definition && Map.class.isAssignableFrom(rawType(type))) {
       // Keywords for this use alone can't go in the shared definition, so it gets a copy.
-      ObjectNode own = definition.deepCopy();
-      describeValue(element, type, own);
-      if (!own.equals(definition)) {
+      ObjectNode shape = definition.deepCopy();
+      shape.setAll(value);
+      shape.remove(REF);
+      ObjectNode own = shape.deepCopy();
+      describe(element, type, own);
+      if (!own.equals(shape)) {
         copied.add(reference);
-        schema.remove(REF);
-        schema.setAll(own);
+        value.remove(REF);
+        value.setAll(own);
       }
     } else {
-      describeValue(element, type, schema);
+      describeValue(element, type, value);
     }
   }
 
   private void describeValue(AnnotatedElement element, AnnotatedType type, ObjectNode schema) {
-    keywords.accept(element, schema);
+    if (element != null) {
+      keywords.accept(element, schema);
+    }
     if (type instanceof AnnotatedParameterizedType parameterized) {
       describe(argument(parameterized, Optional.class, 0), schema);
-      describe(argument(parameterized, Collection.class, 0), schema.get("items"));
+      Optional<AnnotatedType> item = argument(parameterized, Collection.class, 0);
+      if (item.filter(of -> rawType(of) == Optional.class).isPresent()) {
+        admitNull(schema);
+      }
+      describe(item, schema.get(ITEMS));
       describeKeys(argument(parameterized, Map.class, 0), schema);
       describe(argument(parameterized, Map.class, 1), schema.get("additionalProperties"));
+    }
+  }
+
+  /** An empty {@code Optional} item is null, which the generator leaves out for a field. */
+  private static void admitNull(ObjectNode list) {
+    if (list.get(ITEMS) instanceof ObjectNode items && SchemaNodes.besidesNull(items) == items) {
+      list.set(ITEMS, SchemaNodes.orNull(items));
     }
   }
 

@@ -17,6 +17,7 @@ package org.jwcarman.methodical.schema;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Pattern;
+import java.util.List;
 
 /**
  * Jakarta Validation's regular expressions as JSON Schema's {@code pattern}. Jakarta matches the
@@ -49,9 +50,10 @@ final class JakartaPatterns {
    * for flags or when an alternative could otherwise escape the anchors, and left alone when it is
    * already anchored.
    */
-  private static String wholeValue(String regexp, Pattern.Flag[] flags) {
-    if (flags.length > 0) {
-      return "^(?" + modifiers(regexp, flags) + ":" + regexp + ")$";
+  static String wholeValue(String regexp, Pattern.Flag... flags) {
+    String modifiers = modifiers(regexp, flags);
+    if (!modifiers.isEmpty()) {
+      return "^(?" + modifiers + ":" + regexp + ")$";
     }
     if (regexp.contains("|")) {
       return "^(?:" + regexp + ")$";
@@ -61,18 +63,30 @@ final class JakartaPatterns {
   }
 
   private static String modifiers(String regexp, Pattern.Flag[] flags) {
+    List<Pattern.Flag> given = List.of(flags);
     StringBuilder modifiers = new StringBuilder();
-    for (Pattern.Flag flag : flags) {
-      modifiers.append(
-          switch (flag) {
-            case CASE_INSENSITIVE -> "i";
-            case DOTALL -> "s";
-            default ->
-                throw new IllegalArgumentException(
-                    "The flag %s on the regular expression \"%s\" has no equivalent in JSON Schema"
-                        .formatted(flag, regexp));
-          });
+    for (Pattern.Flag flag : given) {
+      if (matters(flag, regexp, given)) {
+        modifiers.append(
+            switch (flag) {
+              case CASE_INSENSITIVE -> "i";
+              case DOTALL -> "s";
+              default ->
+                  throw new IllegalArgumentException(
+                      "The flag %s on the regular expression \"%s\" has no equivalent in JSON Schema"
+                          .formatted(flag, regexp));
+            });
+      }
     }
     return modifiers.toString();
+  }
+
+  /** Whether {@code flag} can change what {@code regexp} matches. */
+  private static boolean matters(Pattern.Flag flag, String regexp, List<Pattern.Flag> given) {
+    return switch (flag) {
+      case MULTILINE -> regexp.contains("^") || regexp.contains("$");
+      case UNICODE_CASE -> given.contains(Pattern.Flag.CASE_INSENSITIVE);
+      default -> true;
+    };
   }
 }

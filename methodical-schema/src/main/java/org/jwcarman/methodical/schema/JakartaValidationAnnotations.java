@@ -35,8 +35,12 @@ import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.math.BigDecimal;
+import java.util.Optional;
+import java.util.function.Function;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ObjectNode;
 
@@ -45,16 +49,16 @@ import tools.jackson.databind.node.ObjectNode;
  * NotBlank}, {@code @Min}, {@code @Max}, {@code @DecimalMin}, {@code @DecimalMax}, {@code
  * Positive}, {@code @PositiveOrZero}, {@code @Negative}, {@code @NegativeOrZero}, {@code @Pattern}
  * and {@code @Email}. On the fields of the types described, victools' own Jakarta module writes
- * them; on a method parameter and inside its type ({@code List<@Size(max = 4) String>}), which
- * victools never sees, this class writes the same ones. A {@code @NotNull}, {@code @NotEmpty} or
+ * them; on a method parameter and inside a type ({@code List<@Size(max = 4) String>}), which
+ * victools doesn't see, this class writes the same ones. A {@code @NotNull}, {@code @NotEmpty} or
  * {@code @NotBlank} field or parameter is required, as methodical-jakarta-validation enforces.
  * Adapted from clew.
  *
  * <p>Jakarta matches a regular expression against the whole value and JSON Schema finds one
  * anywhere in it, so {@code [a-z]+} is written {@code ^[a-z]+$}. The flags {@code CASE_INSENSITIVE}
- * and {@code DOTALL} are written into the expression; any other is refused with an {@link
- * IllegalArgumentException}, since JSON Schema has no equivalent. {@code @Size} on a {@code byte[]}
- * parameter counts bytes, so it is written as the length of their base64 text.
+ * and {@code DOTALL} are written into the expression; any other that has an effect is refused with
+ * an {@link IllegalArgumentException}, since JSON Schema has no equivalent. {@code @Size} on a
+ * {@code byte[]} counts bytes, so it is written as the length of their base64 text.
  *
  * <p>Needs {@code jakarta.validation:jakarta.validation-api} and {@code
  * com.github.victools:jsonschema-module-jakarta-validation} on the class path.
@@ -89,15 +93,83 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
                 getAnnotationFromFieldOrGetter(member, Pattern.class, Pattern::groups),
                 getAnnotationFromFieldOrGetter(member, Email.class, Email::groups));
           }
+
+          /**
+           * An Optional is only seen as what it holds, and the generator would give that the
+           * constraints of what it holds in turn. {@link TypeArguments} writes the right ones.
+           */
+          @Override
+          protected <A extends Annotation> A getAnnotationFromFieldOrGetter(
+              MemberScope<?, ?> member, Class<A> type, Function<A, Class<?>[]> groups) {
+            return member.getDeclaredType().getErasedType() == Optional.class
+                ? null
+                : super.getAnnotationFromFieldOrGetter(member, type, groups);
+          }
+
+          @Override
+          protected Integer resolveArrayMinItems(MemberScope<?, ?> member) {
+            return isText(member) ? null : super.resolveArrayMinItems(member);
+          }
+
+          @Override
+          protected Integer resolveArrayMaxItems(MemberScope<?, ?> member) {
+            return isText(member) ? null : super.resolveArrayMaxItems(member);
+          }
+
+          @Override
+          protected Integer resolveStringMinLength(MemberScope<?, ?> member) {
+            Integer items = isText(member) ? super.resolveArrayMinItems(member) : null;
+            if (items == null) {
+              return super.resolveStringMinLength(member);
+            }
+            return isBase64(member) ? Integer.valueOf(fewestCharacters(items)) : items;
+          }
+
+          @Override
+          protected Integer resolveStringMaxLength(MemberScope<?, ?> member) {
+            Integer items = isText(member) ? super.resolveArrayMaxItems(member) : null;
+            if (items == null) {
+              return super.resolveStringMaxLength(member);
+            }
+            int characters = isBase64(member) ? mostCharacters(items) : items;
+            return characters == Integer.MAX_VALUE ? null : characters;
+          }
         });
   }
 
-  /** Whether the parameter carries {@code @NotNull}, {@code @NotEmpty} or {@code @NotBlank}. */
+  /** An array the mapper reads from one string, and so is described as one. */
+  private static boolean isText(MemberScope<?, ?> member) {
+    return isBase64(member) || member.getType().getErasedType() == char[].class;
+  }
+
+  private static boolean isBase64(MemberScope<?, ?> member) {
+    return member.getType().getErasedType() == byte[].class;
+  }
+
+  /**
+   * Whether the parameter carries {@code @NotNull}, {@code @NotEmpty} or {@code @NotBlank}. One of
+   * type {@code Optional} is never required: it is empty without a value, which {@code @NotNull}
+   * allows.
+   */
   @Override
   public boolean requires(Parameter parameter) {
-    return parameter.isAnnotationPresent(NotNull.class)
-        || parameter.isAnnotationPresent(NotEmpty.class)
-        || parameter.isAnnotationPresent(NotBlank.class);
+    return refusesNull(parameter);
+  }
+
+  /** Whether the element carries such an annotation, and is not an {@code Optional}. */
+  @Override
+  public boolean refusesNull(AnnotatedElement element) {
+    Class<?> type =
+        switch (element) {
+          case Parameter parameter -> parameter.getType();
+          case Field field -> field.getType();
+          case Method method -> method.getReturnType();
+          default -> null;
+        };
+    return type != Optional.class
+        && (element.isAnnotationPresent(NotNull.class)
+            || element.isAnnotationPresent(NotEmpty.class)
+            || element.isAnnotationPresent(NotBlank.class));
   }
 
   /** Writes the keywords of the element's constraints into {@code schema}. */

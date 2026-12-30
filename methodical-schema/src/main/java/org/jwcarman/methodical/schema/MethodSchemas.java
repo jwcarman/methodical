@@ -15,6 +15,8 @@
  */
 package org.jwcarman.methodical.schema;
 
+import com.github.victools.jsonschema.generator.FieldScope;
+import com.github.victools.jsonschema.generator.MethodScope;
 import com.github.victools.jsonschema.generator.Option;
 import com.github.victools.jsonschema.generator.OptionPreset;
 import com.github.victools.jsonschema.generator.SchemaBuilder;
@@ -146,11 +148,14 @@ public final class MethodSchemas {
     config.forFields().withIgnoreCheck(names::droppedOnRead);
     // A field marked @Nullable admits null, as the mapper reads it. victools leaves its items
     // alone.
-    config.forFields().withNullableCheck(field -> names.nullable(field) ? Boolean.TRUE : null);
+    config.forFields().withNullableCheck(field -> admitsNull(names, field) ? Boolean.TRUE : null);
     config.forFields().withRequiredCheck(names::enforced);
     if (builder.requireProperties) {
       config.forFields().withRequiredCheck(names::expected);
     }
+    config
+        .forFields()
+        .withInstanceAttributeOverride((node, field, _) -> TypeArguments.mark(field, node));
     config.with(Option.FLATTENED_OPTIONALS);
     config.with(Option.MAP_VALUES_AS_ADDITIONAL_PROPERTIES);
     annotations.forEach(library -> library.register(config));
@@ -161,6 +166,18 @@ public final class MethodSchemas {
     // After your own definitions, so they win; still ahead of the generator's built-in ones.
     config.forTypesInGeneral().withCustomDefinitionProvider(new BindingDefinitions(mapper));
     return config;
+  }
+
+  private boolean admitsNull(PropertyNames names, FieldScope field) {
+    MethodScope getter = field.findGetter();
+    return !field.isFakeContainerItemScope()
+        && names.nullable(field)
+        && !refusesNull(field.getRawMember())
+        && (getter == null || !refusesNull(getter.getRawMember()));
+  }
+
+  private boolean refusesNull(AnnotatedElement element) {
+    return annotations.stream().anyMatch(library -> library.refusesNull(element));
   }
 
   /**
@@ -201,6 +218,7 @@ public final class MethodSchemas {
     }
     ObjectNode defs = builder.collectDefinitions(DEFS);
     TypeArguments annotated = new TypeArguments(defs, this::apply);
+    annotated.describeFields(defs);
 
     ObjectNode schema = mapper.createObjectNode();
     schema.put("type", "object");
@@ -208,8 +226,10 @@ public final class MethodSchemas {
     ArrayNode required = mapper.createArrayNode();
     references.forEach((parameter, reference) -> {
       Parameter declared = parameter.info().parameter();
+      annotated.describeFields(reference);
       describe(parameter, reference, annotated);
-      ObjectNode property = parameter.nullable() ? SchemaNodes.orNull(reference) : reference;
+      boolean nullable = parameter.nullable() && !refusesNull(declared);
+      ObjectNode property = nullable ? SchemaNodes.orNull(reference) : reference;
       properties.set(parameter.info().name(), property);
       if (parameter.required() || annotations.stream().anyMatch(l -> l.requires(declared))) {
         required.add(parameter.info().name());
@@ -275,6 +295,10 @@ public final class MethodSchemas {
     SchemaBuilder builder = generator.buildMultipleSchemaDefinitions();
     ObjectNode schema = builder.createSchemaReference(type.type());
     ObjectNode defs = builder.collectDefinitions(DEFS);
+    TypeArguments annotated = new TypeArguments(defs, this::apply);
+    annotated.describeFields(defs);
+    annotated.describeFields(schema);
+    annotated.removeUnshared(schema);
     if (!defs.isEmpty()) {
       schema.set(DEFS, defs);
     }
