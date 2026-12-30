@@ -312,6 +312,7 @@ class UnenforcedConstraintsTest {
       java.util.regex.Pattern notBlank = java.util.regex.Pattern.compile(pattern);
 
       assertThat(IntStream.rangeClosed(0, Character.MAX_CODE_POINT))
+          .isNotEmpty()
           .allSatisfy(character ->
               assertThat(notBlank.matcher(Character.toString(character)).find())
                   .isEqualTo(!Character.isWhitespace(character)));
@@ -394,49 +395,93 @@ class UnenforcedConstraintsTest {
     public record Box<T>(T content) {}
 
     public static class Methods {
-      public void past(@Past LocalDate value) {}
+      public void past(@Past LocalDate value) {
+        // Only its signature matters.
+      }
 
-      public void sizeOfAnything(@Size(max = 1) Object value) {}
+      public void sizeOfAnything(@Size(max = 1) Object value) {
+        // Only its signature matters.
+      }
 
-      public void sizeOfABean(@Size(max = 1) Box<String> value) {}
+      public void sizeOfABean(@Size(max = 1) Box<String> value) {
+        // Only its signature matters.
+      }
 
-      public void minOfText(@Min(5) String value) {}
+      public void minOfText(@Min(5) String value) {
+        // Only its signature matters.
+      }
 
-      public void maxOfText(@Max(5) String value) {}
+      public void maxOfText(@Max(5) String value) {
+        // Only its signature matters.
+      }
 
-      public void digitsOfText(@Digits(integer = 1, fraction = 1) String value) {}
+      public void digitsOfText(@Digits(integer = 1, fraction = 1) String value) {
+        // Only its signature matters.
+      }
 
-      public void trueText(@AssertTrue String value) {}
+      public void trueText(@AssertTrue String value) {
+        // Only its signature matters.
+      }
 
-      public void patternOfANumber(@Pattern(regexp = "a") int value) {}
+      public void patternOfANumber(@Pattern(regexp = "a") int value) {
+        // Only its signature matters.
+      }
 
-      public void emailOfANumber(@Email int value) {}
+      public void emailOfANumber(@Email int value) {
+        // Only its signature matters.
+      }
 
-      public void blankList(@NotBlank List<String> value) {}
+      public void blankList(@NotBlank List<String> value) {
+        // Only its signature matters.
+      }
 
-      public void checked(@Checked String value) {}
+      public void checked(@Checked String value) {
+        // Only its signature matters.
+      }
 
-      public void atMost(@AtMost(2) String value) {}
+      public void atMost(@AtMost(2) String value) {
+        // Only its signature matters.
+      }
 
-      public void either(@Either String value) {}
+      public void either(@Either String value) {
+        // Only its signature matters.
+      }
 
-      public void brackets(String @Size(max = 1) [] value) {}
+      public void brackets(String @Size(max = 1) [] value) {
+        // Only its signature matters.
+      }
 
-      public void element(List<@Size(max = 1) String[]> value) {}
+      public void element(List<@Size(max = 1) String[]> value) {
+        // Only its signature matters.
+      }
 
-      public void repeated(List<@Size(max = 1) String @Size(max = 1) []> value) {}
+      public void repeated(List<@Size(max = 1) String @Size(max = 1) []> value) {
+        // Only its signature matters.
+      }
 
-      public void grid(@Size(max = 1) String @Size(max = 2) [][] value) {}
+      public void grid(@Size(max = 1) String @Size(max = 2) [][] value) {
+        // Only its signature matters.
+      }
 
-      public void wildcard(List<? extends @Size(max = 1) String> value) {}
+      public void wildcard(List<? extends @Size(max = 1) String> value) {
+        // Only its signature matters.
+      }
 
-      public void lower(List<? super @Size(max = 1) String> value) {}
+      public void lower(List<? super @Size(max = 1) String> value) {
+        // Only its signature matters.
+      }
 
-      public void key(Map<@Positive Integer, String> value) {}
+      public void key(Map<@Positive Integer, String> value) {
+        // Only its signature matters.
+      }
 
-      public void argument(Box<@Size(max = 1) String> value) {}
+      public void argument(Box<@Size(max = 1) String> value) {
+        // Only its signature matters.
+      }
 
-      public void deepArgument(List<Box<@Size(max = 1) String>> value) {}
+      public void deepArgument(List<Box<@Size(max = 1) String>> value) {
+        // Only its signature matters.
+      }
     }
 
     @ParameterizedTest
@@ -624,7 +669,7 @@ class UnenforcedConstraintsTest {
 
       @Size(max = 1)
       public String gettysburg() {
-        return text;
+        return "address";
       }
 
       @Size(max = 1)
@@ -644,10 +689,7 @@ class UnenforcedConstraintsTest {
   @Nested
   class On_a_type_written_as_one_value {
 
-    public record Code(@JsonValue @NotNull @Size(max = 3) String text) {
-      @Size(max = 9)
-      public static final String LONGEST = "abc";
-    }
+    public record Code(@JsonValue @NotNull @Size(max = 3) String text) {}
 
     public static class Unnamed {
       @JsonValue
