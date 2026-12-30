@@ -16,12 +16,12 @@
 package org.jwcarman.methodical.schema;
 
 import com.github.victools.jsonschema.generator.FieldScope;
+import com.github.victools.jsonschema.generator.MemberScope;
 import com.github.victools.jsonschema.generator.MethodScope;
 import java.lang.reflect.AnnotatedArrayType;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.AnnotatedParameterizedType;
 import java.lang.reflect.AnnotatedType;
-import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.lang.reflect.ParameterizedType;
@@ -116,17 +116,18 @@ final class TypeArguments {
   }
 
   /**
-   * Has {@code node}, which describes {@code field}, found by {@link #describeFields}.
+   * Has {@code node}, which describes {@code member}, a field or a getter without one, found by
+   * {@link #describeFields}.
    *
    * @param input the parameter the mapper gives the field's value to, or null
    */
-  static void mark(FieldScope field, Parameter input, ObjectNode node) {
-    if (!field.isFakeContainerItemScope()) {
-      node.putPOJO(FIELD, new Marked(field, input));
+  static void mark(MemberScope<?, ?> member, Parameter input, ObjectNode node) {
+    if (!member.isFakeContainerItemScope()) {
+      node.putPOJO(FIELD, new Marked(member, input));
     }
   }
 
-  private record Marked(FieldScope field, Parameter input) {}
+  private record Marked(MemberScope<?, ?> member, Parameter input) {}
 
   /**
    * Writes the keywords of each field {@linkplain #mark marked} in {@code schema}, of its getter
@@ -137,29 +138,36 @@ final class TypeArguments {
         node instanceof ObjectNode property;
         node = schema.findParent(FIELD)) {
       Marked marked = (Marked) ((POJONode) property.remove(FIELD)).getPojo();
-      FieldScope field = marked.field();
-      Field declared = field.getRawMember();
-      MethodScope getter = field.findGetter();
+      MemberScope<?, ?> member = marked.member();
       try {
-        describe(declared, getter, property);
+        describe(member, property);
         // Several may bound the same value, and the last one written could be the looser.
         TypeArguments completing =
             new TypeArguments(defs, libraries, undescribed, libraries::complete, copied);
-        completing.describe(declared, getter, property);
+        completing.describe(member, property);
         if (marked.input() != null) {
           completing.describe(marked.input(), property);
         }
       } catch (IllegalArgumentException e) {
         throw UndescribedAnnotations.cannotDescribe(
-            "field '%s' of %s"
-                .formatted(declared.getName(), declared.getDeclaringClass().getName()),
+            "%s '%s' of %s"
+                .formatted(
+                    member instanceof FieldScope ? "field" : "getter",
+                    member.getDeclaredName(),
+                    member.getRawMember().getDeclaringClass().getName()),
             e);
       }
     }
   }
 
-  private void describe(Field field, MethodScope getter, ObjectNode property) {
-    describe(field, field.getAnnotatedType(), property);
+  private void describe(MemberScope<?, ?> member, ObjectNode property) {
+    MethodScope getter;
+    if (member instanceof FieldScope field) {
+      describe(field.getRawMember(), field.getRawMember().getAnnotatedType(), property);
+      getter = field.findGetter();
+    } else {
+      getter = (MethodScope) member;
+    }
     if (getter != null) {
       describe(getter.getRawMember(), property);
     }

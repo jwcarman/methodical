@@ -20,10 +20,15 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.github.victools.jsonschema.generator.FieldScope;
+import com.github.victools.jsonschema.generator.MemberScope;
+import com.github.victools.jsonschema.generator.MethodScope;
 import java.lang.reflect.Executable;
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.lang.reflect.Parameter;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -35,6 +40,7 @@ import java.util.OptionalInt;
 import java.util.OptionalLong;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -54,14 +60,17 @@ import tools.jackson.databind.introspect.AnnotatedMethod;
 import tools.jackson.databind.introspect.AnnotatedParameter;
 import tools.jackson.databind.introspect.BeanPropertyDefinition;
 import tools.jackson.databind.introspect.ClassIntrospector;
+import tools.jackson.databind.jsonFormatVisitors.JsonFormatVisitorWrapper;
+import tools.jackson.databind.jsonFormatVisitors.JsonObjectFormatVisitor;
 
 /**
- * How the mapper reads, or writes, each field of a described type, as its own introspection gives
- * it: the name it uses for the field, so the mapper's naming strategy, {@code @JsonNaming},
- * {@code @JsonProperty} and mixins all agree with it; and whether it uses the field at all, so one
- * it drops ({@code @JsonIgnoreProperties}, {@code @JsonIncludeProperties}, a config override,
- * read-only or write-only access, or an accessor for the other direction alone) is left out; and
- * whether an object can be without it. Adapted from clew.
+ * How the mapper reads, or writes, each field of a described type, and each getter it writes a
+ * property without a field by, as its own introspection gives it: the name it uses for the field,
+ * so the mapper's naming strategy, {@code @JsonNaming}, {@code @JsonProperty} and mixins all agree
+ * with it; and whether it uses the field at all, so one it drops ({@code @JsonIgnoreProperties},
+ * {@code @JsonIncludeProperties}, a config override, read-only or write-only access, or an accessor
+ * for the other direction alone) is left out; and whether an object can be without it. Adapted from
+ * clew.
  */
 final class PropertyNames {
 
@@ -104,41 +113,42 @@ final class PropertyNames {
   }
 
   /**
-   * The name the mapper uses for {@code field}, or {@code null} when it drops the field. For an
-   * inherited field the subclass is introspected, so the subclass's own naming applies.
+   * The name the mapper uses for {@code member}, or {@code null} when it drops it, or describes it
+   * by its field. For an inherited one the subclass is introspected, so the subclass's own naming
+   * applies.
    */
-  String nameOf(FieldScope field) {
-    return viewOf(field).names().get(field.getDeclaredName());
+  String nameOf(MemberScope<?, ?> member) {
+    return viewOf(member).names().get(propertyOf(member));
   }
 
-  /** Whether the mapper reads, or writes, {@code field}. */
-  boolean used(FieldScope field) {
-    return nameOf(field) != null;
+  /** Whether {@code member} is one the mapper reads, or writes, a property by. */
+  boolean used(MemberScope<?, ?> member) {
+    return nameOf(member) != null;
   }
 
-  /** Whether the mapper refuses an object without {@code field}. */
-  boolean enforced(FieldScope field) {
-    return viewOf(field).enforced().contains(field.getDeclaredName());
+  /** Whether the mapper refuses an object without {@code member}. */
+  boolean enforced(MemberScope<?, ?> member) {
+    return viewOf(member).enforced().contains(propertyOf(member));
   }
 
   /**
-   * Whether an object should have {@code field}: the mapper reads it from the object, or always
+   * Whether an object should have {@code member}: the mapper reads it from the object, or always
    * writes it, and it is neither an {@code Optional} of any kind nor {@link #nullable}.
    */
-  boolean expected(FieldScope field) {
-    return viewOf(field).supplied().contains(field.getDeclaredName())
-        && !OPTIONALS.contains(field.getRawMember().getType())
-        && !nullable(field);
+  boolean expected(MemberScope<?, ?> member) {
+    return viewOf(member).supplied().contains(propertyOf(member))
+        && !OPTIONALS.contains(member.getDeclaredType().getErasedType())
+        && !nullable(member);
   }
 
   /**
-   * Whether the field, or anything the mapper reads or writes it by (a getter, a setter or a
+   * Whether the member, or anything the mapper reads or writes it by (a getter, a setter or a
    * creator parameter, mixins included), is marked {@code @Nullable}. A primitive is never null.
    */
-  boolean nullable(FieldScope field) {
-    return !field.getRawMember().getType().isPrimitive()
-        && (Nullables.isMarkedNullable(field.getRawMember())
-            || viewOf(field).nullable().contains(field.getDeclaredName()));
+  boolean nullable(MemberScope<?, ?> member) {
+    return !member.getDeclaredType().isPrimitive()
+        && (member instanceof FieldScope field && Nullables.isMarkedNullable(field.getRawMember())
+            || viewOf(member).nullable().contains(propertyOf(member)));
   }
 
   /**
@@ -151,23 +161,43 @@ final class PropertyNames {
 
   /** The parameters the mapper gives a property of {@code type} to that no field is named after. */
   List<Parameter> inputsWithoutField(Class<?> type) {
-    // The JDK's own annotate nothing, and Jackson can't introspect them all.
-    if (type.getClassLoader() == null) {
-      return List.of();
-    }
-    Set<String> fields =
-        Stream.<Class<?>>iterate(type, Objects::nonNull, Class::getSuperclass)
-            .flatMap(each -> Stream.of(each.getDeclaredFields()))
-            .map(Field::getName)
-            .collect(Collectors.toSet());
-    return views.computeIfAbsent(type, introspection).inputs().entrySet().stream()
+    Set<String> fields = fields(type).map(Field::getName).collect(Collectors.toSet());
+    return annotated(type).inputs().entrySet().stream()
         .filter(input -> !fields.contains(input.getKey()))
         .map(Map.Entry::getValue)
         .toList();
   }
 
-  private View viewOf(FieldScope field) {
-    Class<?> owner = field.getDeclaringTypeMembers().mainTypeAndOverrides().get(0).getErasedType();
+  /** The getters the mapper writes a property of {@code type} by that has no field. */
+  Collection<Method> getters(Class<?> type) {
+    return annotated(type).getters().values();
+  }
+
+  /** The JDK's own types annotate nothing, and Jackson can't introspect them all. */
+  private View annotated(Class<?> type) {
+    return type.getClassLoader() == null ? View.NONE : views.computeIfAbsent(type, introspection);
+  }
+
+  private static Stream<Field> fields(Class<?> type) {
+    return Stream.<Class<?>>iterate(type, Objects::nonNull, Class::getSuperclass)
+        .flatMap(each -> Stream.of(each.getDeclaredFields()));
+  }
+
+  /** What Jackson calls the property {@code member} is; null for a method that isn't one. */
+  private String propertyOf(MemberScope<?, ?> member) {
+    if (member instanceof MethodScope method) {
+      return viewOf(method).getters().entrySet().stream()
+          .filter(getter -> getter.getValue().getName().equals(method.getDeclaredName()))
+          .filter(_ -> method.getArgumentCount() == 0)
+          .map(Map.Entry::getKey)
+          .findFirst()
+          .orElse(null);
+    }
+    return member.getDeclaredName();
+  }
+
+  private View viewOf(MemberScope<?, ?> member) {
+    Class<?> owner = member.getDeclaringTypeMembers().mainTypeAndOverrides().get(0).getErasedType();
     return views.computeIfAbsent(owner, introspection);
   }
 
@@ -205,7 +235,7 @@ final class PropertyNames {
         inputs.put(field, input(property));
       }
     }
-    return new View(names, supplied, enforced, nullable(type), inputs);
+    return new View(names, supplied, enforced, nullable(type), inputs, Map.of());
   }
 
   private View write(Class<?> type) {
@@ -218,9 +248,12 @@ final class PropertyNames {
     Predicate<String> included = included(config, type, description);
     Map<String, String> names = new HashMap<>();
     Set<String> always = new HashSet<>();
+    Map<String, Method> getters = new HashMap<>();
+    Set<String> fields = describedFields(type);
     for (BeanPropertyDefinition property : description.findProperties()) {
       String name = property.getName();
       if (property.couldSerialize()
+          && !property.getAccessor().equals(description.findAnyGetter())
           && !ignored.contains(name)
           && included.test(name)
           && !isBackReference(property)) {
@@ -229,9 +262,45 @@ final class PropertyNames {
         if (alwaysWritten(property, description, config)) {
           always.add(field);
         }
+        if (property.hasGetter() && !fields.contains(field)) {
+          getters.put(field, property.getGetter().getAnnotated());
+        }
       }
     }
-    return new View(names, always, Set.of(), nullable(type), Map.of());
+    return new View(
+        names,
+        always,
+        Set.of(),
+        nullable(type),
+        Map.of(),
+        writtenAsObject(type) ? getters : Map.of());
+  }
+
+  /** The names of the fields the generator describes, unless your own settings leave one out. */
+  private static Set<String> describedFields(Class<?> type) {
+    return fields(type)
+        .filter(field -> (field.getModifiers() & (Modifier.STATIC | Modifier.TRANSIENT)) == 0)
+        .map(Field::getName)
+        .collect(Collectors.toSet());
+  }
+
+  /**
+   * Whether the mapper writes {@code type} property by property. It has getters for a {@code Map}
+   * and a type with a serializer of its own too, but doesn't use them.
+   */
+  private boolean writtenAsObject(Class<?> type) {
+    AtomicBoolean object = new AtomicBoolean();
+    mapper.acceptJsonFormatVisitor(
+        type,
+        new JsonFormatVisitorWrapper.Base() {
+          @Override
+          public JsonObjectFormatVisitor expectObjectFormat(JavaType described) {
+            // A reference such as AtomicReference reports the type it holds.
+            object.set(described.hasRawClass(type));
+            return null;
+          }
+        });
+    return object.get();
   }
 
   private BeanDescription reading(Class<?> type) {
@@ -364,13 +433,19 @@ final class PropertyNames {
    * @param nullable those with an accessor or creator parameter marked {@code @Nullable}
    * @param inputs the creator's or setter's parameter each is read to, null for one read straight
    *     to its field
+   * @param getters those the mapper writes the properties without a field by
    */
   private record View(
       Map<String, String> names,
       Set<String> supplied,
       Set<String> enforced,
       Set<String> nullable,
-      Map<String, Parameter> inputs) {}
+      Map<String, Parameter> inputs,
+      Map<String, Method> getters) {
+
+    private static final View NONE =
+        new View(Map.of(), Set.of(), Set.of(), Set.of(), Map.of(), Map.of());
+  }
 
   /** What {@link #refusesMissingPrimitive} tries to read. */
   private record Primitive(int value) {

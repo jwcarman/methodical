@@ -16,11 +16,14 @@
 package org.jwcarman.methodical.schema;
 
 import com.github.victools.jsonschema.generator.FieldScope;
+import com.github.victools.jsonschema.generator.MemberScope;
+import com.github.victools.jsonschema.generator.MethodScope;
 import com.github.victools.jsonschema.generator.Option;
 import com.github.victools.jsonschema.generator.OptionPreset;
 import com.github.victools.jsonschema.generator.SchemaBuilder;
 import com.github.victools.jsonschema.generator.SchemaGenerator;
 import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
+import com.github.victools.jsonschema.generator.SchemaGeneratorConfigPart;
 import com.github.victools.jsonschema.generator.SchemaVersion;
 import com.github.victools.jsonschema.module.jackson.JacksonSchemaModule;
 import java.lang.reflect.Parameter;
@@ -52,9 +55,6 @@ import tools.jackson.databind.node.ObjectNode;
  * {@code @JsonInclude} when it is empty. Jackson names access from the caller's side: a property
  * marked {@code WRITE_ONLY}, such as a password, is one the mapper only reads, so it is in {@link
  * #forReading} alone.
- *
- * <p>A type is described by its fields. A property that has only a getter is left out of what
- * {@link #forWriting} describes, though the mapper writes it. The schema still admits it.
  *
  * <p><b>Properties.</b> A property is {@code required} when the mapper refuses an object without
  * it, or when a registered {@link AnnotationLibrary} requires it. {@link
@@ -237,31 +237,28 @@ public final class JsonSchemas {
     config
         .forTypesInGeneral()
         .withCustomDefinitionProvider((type, _) -> {
-          undescribed.on(type.getErasedType());
+          undescribed.on(type.getErasedType(), names.getters(type.getErasedType()));
           undescribed.inputs(type.getErasedType(), names.inputsWithoutField(type.getErasedType()));
           return null;
         });
-    // Registered before the Jackson module so it wins: victools takes the first name it is given.
-    config.forFields().withPropertyNameOverrideResolver(names::nameOf);
-    // A field marked @Nullable admits null, as the mapper reads and writes it. Its items don't.
-    config
-        .forFields()
-        .withNullableCheck(field ->
-            !field.isFakeContainerItemScope() && names.nullable(field) ? Boolean.TRUE : null);
-    config.forFields().withRequiredCheck(names::enforced);
+    describeMembers(config.forFields(), builder, names);
+    // Getters without a field. Every other method is ignored below.
+    describeMembers(config.forMethods(), builder, names);
+    config.with(
+        Option.GETTER_METHODS,
+        Option.NONSTATIC_NONVOID_NONGETTER_METHODS,
+        Option.FIELDS_DERIVED_FROM_ARGUMENTFREE_METHODS);
     config
         .forFields()
         .withRequiredCheck(field -> {
           Parameter input = names.input(field);
           return input != null && annotations.requires(input);
-        });
-    if (builder.requireProperties) {
-      config.forFields().withRequiredCheck(names::expected);
-    }
-    config
-        .forFields()
+        })
         .withInstanceAttributeOverride(
             (node, field, _) -> TypeArguments.mark(field, names.input(field), node));
+    config
+        .forMethods()
+        .withInstanceAttributeOverride((node, getter, _) -> TypeArguments.mark(getter, null, node));
     config.with(Option.FLATTENED_OPTIONALS);
     config.with(Option.MAP_VALUES_AS_ADDITIONAL_PROPERTIES);
     annotations.libraries().forEach(library -> library.register(config));
@@ -274,6 +271,11 @@ public final class JsonSchemas {
           protected boolean shouldIgnoreField(FieldScope field) {
             return !names.used(field);
           }
+
+          @Override
+          protected boolean shouldIgnoreMethod(MethodScope method) {
+            return !names.used(method) || super.shouldIgnoreMethod(method);
+          }
         });
     builder.customizer.accept(config);
     // After your own definitions, so they win; still ahead of the generator's built-in ones.
@@ -281,6 +283,20 @@ public final class JsonSchemas {
         .forTypesInGeneral()
         .withCustomDefinitionProvider(new BindingDefinitions(mapper, undescribed));
     return config;
+  }
+
+  private static <M extends MemberScope<?, ?>> void describeMembers(
+      SchemaGeneratorConfigPart<M> members, Builder builder, PropertyNames names) {
+    members
+        // Registered before the Jackson module so it wins: victools takes the first name given.
+        .withPropertyNameOverrideResolver(names::nameOf)
+        // One marked @Nullable admits null, as the mapper reads and writes it. Its items don't.
+        .withNullableCheck(member ->
+            !member.isFakeContainerItemScope() && names.nullable(member) ? Boolean.TRUE : null)
+        .withRequiredCheck(names::enforced);
+    if (builder.requireProperties) {
+      members.withRequiredCheck(names::expected);
+    }
   }
 
   /** Builds {@link JsonSchemas}. */

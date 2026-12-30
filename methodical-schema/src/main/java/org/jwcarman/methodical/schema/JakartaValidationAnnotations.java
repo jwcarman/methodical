@@ -77,7 +77,9 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
     return new JakartaValidationAnnotations(false);
   }
 
-  /** Has a field be required as a parameter with the same annotations is. */
+  /**
+   * Has a field, or a getter without one, be required as a parameter with the same annotations is.
+   */
   @Override
   public void register(SchemaGeneratorConfigBuilder config) {
     config
@@ -87,6 +89,7 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
                 || Optional.ofNullable(field.findGetter())
                     .filter(getter -> needsValue(getter.getRawMember()))
                     .isPresent());
+    config.forMethods().withRequiredCheck(getter -> needsValue(getter.getRawMember()));
   }
 
   /**

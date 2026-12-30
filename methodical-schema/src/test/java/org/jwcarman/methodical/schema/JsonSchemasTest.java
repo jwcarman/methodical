@@ -21,6 +21,7 @@ import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
@@ -203,6 +204,16 @@ class JsonSchemasTest {
         .isThrownBy(() -> schemas.forReading(type))
         .withMessage("Cannot describe " + type.getTypeName() + ": it has no value");
     assertThatIllegalArgumentException().isThrownBy(() -> schemas.forWriting(type));
+  }
+
+  public record Titled(@NotNull String title, String subtitle) {}
+
+  @Test
+  void a_constraint_that_refuses_null_requires_a_property_that_is_written() {
+    JsonSchemas constrained =
+        JsonSchemas.builder(mapper).annotations(new JakartaValidationAnnotations()).build();
+
+    assertThat(constrained.forWriting(Titled.class).get("required")).hasToString("[\"title\"]");
   }
 
   @Test

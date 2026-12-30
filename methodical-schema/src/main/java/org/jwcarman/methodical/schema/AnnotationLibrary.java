@@ -35,8 +35,10 @@ public interface AnnotationLibrary {
 
   /**
    * Registers what the library adds for the fields of the types described, typically a victools
-   * module. Called twice when {@link JsonSchemas.Builder#build()} runs: for the settings that
-   * describe what the mapper reads, and for those that describe what it writes.
+   * module. A property that the mapper writes by a getter without a field is configured with {@code
+   * config.forMethods()}, any other with {@code config.forFields()}. Called twice when {@link
+   * JsonSchemas.Builder#build()} runs: for the settings that describe what the mapper reads, and
+   * for those that describe what it writes.
    *
    * @param config the victools generator settings
    */
