@@ -139,42 +139,48 @@ final class PropertyNames {
     for (BeanPropertyDefinition property : description.findProperties()) {
       if (property.couldDeserialize()) {
         String name = property.getName();
-        names.put(property.getInternalName(), name);
+        String field = property.getInternalName();
+        names.put(field, name);
         boolean keep = !ignored.contains(name) && (included == null || included.contains(name));
-        kept.merge(property.getInternalName(), keep, Boolean::logicalOr);
+        kept.merge(field, keep, Boolean::logicalOr);
         AnnotatedParameter creator = property.getConstructorParameter();
-        if (creator == null || !injected(creator, config)) {
-          supplied.add(property.getInternalName());
-          if (creator != null && enforced(property, config)) {
-            enforced.add(property.getInternalName());
-          }
+        if (!injected(creator, config)) {
+          supplied.add(field);
         }
-        if (creator != null && markedNullable(creator)) {
-          nullable.add(property.getInternalName());
+        if (enforced(property, config)) {
+          enforced.add(field);
+        }
+        if (markedNullable(creator)) {
+          nullable.add(field);
         }
       }
     }
     Set<String> dropped = new HashSet<>(description.getIgnoredPropertyNames());
-    kept.forEach((internalName, keep) -> {
-      if (!keep) {
-        dropped.add(internalName);
-      }
-    });
+    kept.entrySet().removeIf(Map.Entry::getValue);
+    dropped.addAll(kept.keySet());
     return new Reading(names, dropped, supplied, enforced, nullable);
   }
 
   /** Whether the application supplies the value ({@code @JacksonInject}) and not the caller. */
   private static boolean injected(AnnotatedParameter creator, DeserializationConfig config) {
-    return config.getAnnotationIntrospector().findInjectableValue(config, creator) != null;
+    return creator != null
+        && config.getAnnotationIntrospector().findInjectableValue(config, creator) != null;
   }
 
   private static boolean markedNullable(AnnotatedParameter creator) {
+    if (creator == null) {
+      return false;
+    }
     Executable executable = (Executable) creator.getOwner().getMember();
     return Nullables.isMarkedNullable(executable.getParameters()[creator.getIndex()]);
   }
 
-  /** Whether the mapper refuses an object without a value for this creator property. */
+  /** Whether the mapper refuses an object without this property: only ever a creator's. */
   private boolean enforced(BeanPropertyDefinition property, DeserializationConfig config) {
+    AnnotatedParameter creator = property.getConstructorParameter();
+    if (creator == null || injected(creator, config)) {
+      return false;
+    }
     if (property.isRequired()
         || config.isEnabled(DeserializationFeature.FAIL_ON_MISSING_CREATOR_PROPERTIES)
         || property.getMetadata().getValueNulls() == Nulls.FAIL) {

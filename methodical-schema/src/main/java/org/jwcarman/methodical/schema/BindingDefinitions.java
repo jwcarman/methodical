@@ -73,16 +73,14 @@ import tools.jackson.databind.node.ObjectNode;
 final class BindingDefinitions implements CustomDefinitionProviderV2 {
 
   private static final String TYPE = "type";
+  private static final String MINIMUM = "minimum";
 
   /**
    * A {@code byte} the mapper reads from -128 to 255, taking 128 to 255 as negative: only the range
    * it holds is let through. The generator alone describes it as a string.
    */
   private static final ObjectNode BYTE =
-      definition()
-          .put(TYPE, "integer")
-          .put("minimum", Byte.MIN_VALUE)
-          .put("maximum", Byte.MAX_VALUE);
+      definition().put(TYPE, "integer").put(MINIMUM, Byte.MIN_VALUE).put("maximum", Byte.MAX_VALUE);
 
   /**
    * A {@code long}: the mapper reads 2^63 written as a decimal as {@link Long#MAX_VALUE}. The bound
@@ -91,7 +89,7 @@ final class BindingDefinitions implements CustomDefinitionProviderV2 {
   private static final ObjectNode LONG =
       definition()
           .put(TYPE, "integer")
-          .put("minimum", Long.MIN_VALUE)
+          .put(MINIMUM, Long.MIN_VALUE)
           .put("exclusiveMaximum", BigInteger.TWO.pow(63));
 
   /**
@@ -102,7 +100,7 @@ final class BindingDefinitions implements CustomDefinitionProviderV2 {
   private static final ObjectNode FLOAT =
       definition()
           .put(TYPE, "number")
-          .put("minimum", new BigDecimal(Float.toString(-Float.MAX_VALUE)))
+          .put(MINIMUM, new BigDecimal(Float.toString(-Float.MAX_VALUE)))
           .put("maximum", new BigDecimal(Float.toString(Float.MAX_VALUE)));
 
   /** The types with a definition of their own. */

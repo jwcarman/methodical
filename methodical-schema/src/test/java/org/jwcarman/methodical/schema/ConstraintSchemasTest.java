@@ -94,7 +94,9 @@ class ConstraintSchemasTest {
     public record Refused(@Pattern(regexp = "a", flags = Pattern.Flag.COMMENTS) String text) {}
 
     public static class Methods {
-      public void refused(@Pattern(regexp = "a$", flags = Pattern.Flag.MULTILINE) String text) {}
+      public void refused(@Pattern(regexp = "a$", flags = Pattern.Flag.MULTILINE) String text) {
+        // Only its signature matters.
+      }
     }
 
     @Test
@@ -166,38 +168,52 @@ class ConstraintSchemasTest {
           Set<@Positive Integer> set,
           List<List<@NotBlank String>> nested,
           Optional<@Size(max = 2) List<@Size(max = 3) String>> optional,
-          List<Optional<@Size(max = 2) String>> optionals) {}
+          List<Optional<@Size(max = 2) String>> optionals) {
+        // Only its signature matters.
+      }
 
       public void maps(
           Map<@Size(max = 3) String, @Size(max = 2) String> both,
           Map<String, List<@Pattern(regexp = "[a-z]") String>> lists,
           ByValue<@Size(max = 2) String, @Size(max = 3) String> swapped,
           EnumMap<Color, @Max(5) Integer> byColor,
-          Map<@Min(1) Integer, String> byNumber) {}
+          Map<@Min(1) Integer, String> byNumber) {
+        // Only its signature matters.
+      }
 
       public void shared(
           @Size(max = 2) Map<String, String> sized,
           Map<String, @Size(max = 3) String> values,
           Map<String, String> plain,
-          List<Map<String, @Size(max = 4) String>> list) {}
+          List<Map<String, @Size(max = 4) String>> list) {
+        // Only its signature matters.
+      }
 
       public void allCopied(
-          Map<String, @Size(max = 3) String> first, Map<String, @Size(max = 4) String> second) {}
+          Map<String, @Size(max = 3) String> first, Map<String, @Size(max = 4) String> second) {
+        // Only its signature matters.
+      }
 
-      public void ownType(@Size(max = 2) Texts first, Texts second) {}
+      public void ownType(@Size(max = 2) Texts first, Texts second) {
+        // Only its signature matters.
+      }
 
       public void unread(
           @Size(max = 2) String[] array,
           List<? extends @Size(max = 2) String> wildcard,
           Tagged<@Size(max = 2) String> tagged,
-          List<@Size(max = 2) Object> anything) {}
+          List<@Size(max = 2) Object> anything) {
+        // Only its signature matters.
+      }
     }
 
     public record Box<T>(T value) {}
 
     /** The target binds {@code T} to a map, which the declared type doesn't say. */
     public abstract static class Base<T> {
-      public void generic(@Size(max = 2) T first, T second, Box<@Size(max = 2) String> box) {}
+      public void generic(@Size(max = 2) T first, T second, Box<@Size(max = 2) String> box) {
+        // Only its signature matters.
+      }
     }
 
     public static class Bound extends Base<Map<String, String>> {}
@@ -361,7 +377,9 @@ class ConstraintSchemasTest {
       public void bytes(
           @Size(min = 2, max = 4) byte[] some,
           @Size(min = 1) byte[] unlimited,
-          @Size(max = Integer.MAX_VALUE - 1) byte[] huge) {}
+          @Size(max = Integer.MAX_VALUE - 1) byte[] huge) {
+        // Only its signature matters.
+      }
     }
 
     @Test
@@ -395,7 +413,9 @@ class ConstraintSchemasTest {
     public record Fields(@Positive long id, @Max(5) Long few, @DecimalMax("1.5") float rate) {}
 
     public static class Methods {
-      public void plain(long l, Long boxed, float f, List<Long> list, Map<String, Float> map) {}
+      public void plain(long l, Long boxed, float f, List<Long> list, Map<String, Float> map) {
+        // Only its signature matters.
+      }
 
       public void declared(
           @Positive long positive,
@@ -403,7 +423,9 @@ class ConstraintSchemasTest {
           @DecimalMax(value = "9", inclusive = false) long below,
           @Schema(minimum = "1", maximum = "9") long openApi,
           @Schema(maximum = "7") byte small,
-          List<@Min(1) Long> elements) {}
+          List<@Min(1) Long> elements) {
+        // Only its signature matters.
+      }
     }
 
     @Test

@@ -1,0 +1,10 @@
+{
+  "reflection": [
+    {
+      "type": "org.jwcarman.methodical.schema.PropertyNames$Primitive",
+      "allDeclaredConstructors": true,
+      "allDeclaredMethods": true,
+      "allDeclaredFields": true
+    }
+  ]
+}
