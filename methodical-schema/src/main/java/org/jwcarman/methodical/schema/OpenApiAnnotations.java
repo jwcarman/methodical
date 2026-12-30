@@ -17,9 +17,10 @@ package org.jwcarman.methodical.schema;
 
 import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import com.github.victools.jsonschema.module.swagger2.Swagger2Module;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Schema;
-import java.lang.reflect.Parameter;
+import java.lang.reflect.AnnotatedElement;
 import java.math.BigDecimal;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
@@ -55,17 +56,16 @@ public final class OpenApiAnnotations implements AnnotationLibrary {
   }
 
   @Override
-  public void apply(Parameter parameter, ObjectNode schema, ObjectMapper mapper) {
-    Schema annotation = schemaOf(parameter);
+  public void apply(AnnotatedElement element, ObjectNode schema, ObjectMapper mapper) {
+    Schema annotation = schemaOf(element);
     if (annotation != null) {
       applySchema(annotation, schema, mapper);
     }
-    io.swagger.v3.oas.annotations.Parameter openApi =
-        parameter.getAnnotation(io.swagger.v3.oas.annotations.Parameter.class);
+    Parameter openApi = element.getAnnotation(Parameter.class);
     if (openApi != null && !openApi.description().isEmpty() && !schema.has(DESCRIPTION)) {
       schema.put(DESCRIPTION, openApi.description());
     }
-    ArraySchema array = parameter.getAnnotation(ArraySchema.class);
+    ArraySchema array = element.getAnnotation(ArraySchema.class);
     if (array != null) {
       if (array.minItems() != Integer.MAX_VALUE) {
         putIfAbsent(schema, "minItems", array.minItems());
@@ -80,12 +80,12 @@ public final class OpenApiAnnotations implements AnnotationLibrary {
   }
 
   /** The parameter's {@code @Schema}, else its {@code @ArraySchema(arraySchema)}, as victools. */
-  private static Schema schemaOf(Parameter parameter) {
-    Schema annotation = parameter.getAnnotation(Schema.class);
+  private static Schema schemaOf(AnnotatedElement element) {
+    Schema annotation = element.getAnnotation(Schema.class);
     if (annotation != null) {
       return annotation;
     }
-    ArraySchema array = parameter.getAnnotation(ArraySchema.class);
+    ArraySchema array = element.getAnnotation(ArraySchema.class);
     return array == null ? null : array.arraySchema();
   }
 

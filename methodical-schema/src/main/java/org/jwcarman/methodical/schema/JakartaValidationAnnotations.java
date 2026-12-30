@@ -15,6 +15,7 @@
  */
 package org.jwcarman.methodical.schema;
 
+import com.github.victools.jsonschema.generator.MemberScope;
 import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import com.github.victools.jsonschema.module.jakarta.validation.JakartaValidationModule;
 import com.github.victools.jsonschema.module.jakarta.validation.JakartaValidationOption;
@@ -33,6 +34,7 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 import java.lang.annotation.Annotation;
+import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Parameter;
 import java.math.BigDecimal;
 import tools.jackson.databind.ObjectMapper;
@@ -43,9 +45,16 @@ import tools.jackson.databind.node.ObjectNode;
  * NotBlank}, {@code @Min}, {@code @Max}, {@code @DecimalMin}, {@code @DecimalMax}, {@code
  * Positive}, {@code @PositiveOrZero}, {@code @Negative}, {@code @NegativeOrZero}, {@code @Pattern}
  * and {@code @Email}. On the fields of the types described, victools' own Jakarta module writes
- * them; on a method parameter, which victools never sees, this class writes the same ones. A
- * {@code @NotNull}, {@code @NotEmpty} or {@code @NotBlank} field or parameter is required, as
- * methodical-jakarta-validation enforces. Adapted from clew.
+ * them; on a method parameter and inside its type ({@code List<@Size(max = 4) String>}), which
+ * victools never sees, this class writes the same ones. A {@code @NotNull}, {@code @NotEmpty} or
+ * {@code @NotBlank} field or parameter is required, as methodical-jakarta-validation enforces.
+ * Adapted from clew.
+ *
+ * <p>Jakarta matches a regular expression against the whole value and JSON Schema finds one
+ * anywhere in it, so {@code [a-z]+} is written {@code ^[a-z]+$}. The flags {@code CASE_INSENSITIVE}
+ * and {@code DOTALL} are written into the expression; any other is refused with an {@link
+ * IllegalArgumentException}, since JSON Schema has no equivalent. {@code @Size} on a {@code byte[]}
+ * parameter counts bytes, so it is written as the length of their base64 text.
  *
  * <p>Needs {@code jakarta.validation:jakarta.validation-api} and {@code
  * com.github.victools:jsonschema-module-jakarta-validation} on the class path.
@@ -60,8 +69,9 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
   }
 
   /**
-   * victools' own module, for the fields of the types described; a {@code @NotNull}, {@code
-   * NotEmpty} or {@code @NotBlank} field is required there, as such a parameter is here.
+   * victools' own module, for the fields of the types described, with its patterns made to match
+   * the whole value; a {@code @NotNull}, {@code @NotEmpty} or {@code @NotBlank} field is required
+   * there, as such a parameter is here.
    */
   @Override
   public void register(SchemaGeneratorConfigBuilder config) {
@@ -69,7 +79,17 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
         new JakartaValidationModule(
             JakartaValidationOption.INCLUDE_PATTERN_EXPRESSIONS,
             JakartaValidationOption.NOT_NULLABLE_FIELD_IS_REQUIRED,
-            JakartaValidationOption.NOT_NULLABLE_METHOD_IS_REQUIRED));
+            JakartaValidationOption.NOT_NULLABLE_METHOD_IS_REQUIRED) {
+          @Override
+          protected String resolveStringPattern(MemberScope<?, ?> member) {
+            if (super.resolveStringPattern(member) == null) {
+              return null;
+            }
+            return JakartaPatterns.of(
+                getAnnotationFromFieldOrGetter(member, Pattern.class, Pattern::groups),
+                getAnnotationFromFieldOrGetter(member, Email.class, Email::groups));
+          }
+        });
   }
 
   /** Whether the parameter carries {@code @NotNull}, {@code @NotEmpty} or {@code @NotBlank}. */
@@ -80,16 +100,16 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
         || parameter.isAnnotationPresent(NotBlank.class);
   }
 
-  /** Writes the keywords of the parameter's constraints into {@code schema}. */
+  /** Writes the keywords of the element's constraints into {@code schema}. */
   @Override
-  public void apply(Parameter parameter, ObjectNode schema, ObjectMapper mapper) {
+  public void apply(AnnotatedElement element, ObjectNode schema, ObjectMapper mapper) {
     String type = SchemaNodes.typeOf(schema);
     int minimumSize = 0;
     int maximumSize = Integer.MAX_VALUE;
     boolean notEmpty = false;
     Pattern pattern = null;
     Email email = null;
-    for (Annotation annotation : parameter.getAnnotations()) {
+    for (Annotation annotation : element.getAnnotations()) {
       switch (annotation) {
         case NotBlank _ -> notEmpty = STRING.equals(type);
         case NotEmpty _ -> notEmpty = true;
@@ -120,10 +140,18 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
       }
     }
     if (STRING.equals(type)) {
-      putPattern(schema, pattern, email);
+      String regexp = JakartaPatterns.of(pattern, email);
+      if (regexp != null) {
+        schema.put("pattern", regexp);
+      }
     }
     if (type != null) {
-      putLength(schema, type, minimumLength(minimumSize, notEmpty), maximumSize);
+      int minimum = minimumLength(minimumSize, notEmpty);
+      if ("base64".equals(schema.path("contentEncoding").asString())) {
+        putLength(schema, type, fewestCharacters(minimum), mostCharacters(maximumSize));
+      } else {
+        putLength(schema, type, minimum, maximumSize);
+      }
     }
   }
 
@@ -135,13 +163,17 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
     return notEmpty ? 1 : 0;
   }
 
-  /** As victools' module: the {@code @Pattern}, else a non-default {@code @Email(regexp)}. */
-  private static void putPattern(ObjectNode schema, Pattern pattern, Email email) {
-    if (pattern != null) {
-      schema.put("pattern", pattern.regexp());
-    } else if (email != null && !".*".equals(email.regexp())) {
-      schema.put("pattern", email.regexp());
-    }
+  /** The fewest base64 characters {@code bytes} bytes take: those without padding. */
+  private static int fewestCharacters(int bytes) {
+    return Math.clamp(Math.ceilDiv(4L * bytes, 3), 0, Integer.MAX_VALUE);
+  }
+
+  /**
+   * The most base64 characters {@code bytes} bytes take: those with padding, which come in fours,
+   * so a byte or two more can pass. {@link Integer#MAX_VALUE} is no limit.
+   */
+  private static int mostCharacters(int bytes) {
+    return Math.clamp(4L * Math.ceilDiv(bytes, 3), 0, Integer.MAX_VALUE);
   }
 
   /** Writes the limits on the value's size: characters, items or properties, by its type. */

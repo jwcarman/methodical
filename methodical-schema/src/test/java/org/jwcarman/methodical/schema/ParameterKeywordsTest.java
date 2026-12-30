@@ -214,10 +214,10 @@ class ParameterKeywordsTest {
           properties(new Jakarta(), "patterns"),
           """
           {
-            "word": {"type": "string", "pattern": "[a-z]+"},
-            "flagged": {"type": "string", "pattern": "[a-z]+"},
+            "word": {"type": "string", "pattern": "^[a-z]+$"},
+            "flagged": {"type": "string", "pattern": "^(?i:[a-z]+)$"},
             "email": {"type": "string", "format": "email"},
-            "company": {"type": "string", "format": "email", "pattern": ".+@example\\\\.com"},
+            "company": {"type": "string", "format": "email", "pattern": "^.+@example\\\\.com$"},
             "notText": {"type": "integer"}
           }
           """);
@@ -321,7 +321,7 @@ class ParameterKeywordsTest {
           {
             "length": {"type": "string", "maxLength": 4},
             "bound": {"type": "integer", "minimum": 1},
-            "pattern": {"type": "string", "pattern": "x", "format": "f"}
+            "pattern": {"type": "string", "pattern": "^x$", "format": "f"}
           }
           """);
     }
@@ -338,7 +338,7 @@ class ParameterKeywordsTest {
 
           @Override
           public void apply(
-              java.lang.reflect.Parameter parameter, ObjectNode schema, ObjectMapper m) {
+              java.lang.reflect.AnnotatedElement element, ObjectNode schema, ObjectMapper m) {
             schema.put("x-internal", true);
           }
 

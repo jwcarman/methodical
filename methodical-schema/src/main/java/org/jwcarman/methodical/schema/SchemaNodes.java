@@ -15,7 +15,9 @@
  */
 package org.jwcarman.methodical.schema;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
@@ -25,6 +27,10 @@ final class SchemaNodes {
 
   private static final String TYPE = "type";
   private static final String NULL = "null";
+  private static final String MINIMUM = "minimum";
+  private static final String MAXIMUM = "maximum";
+  private static final String EXCLUSIVE_MINIMUM = "exclusiveMinimum";
+  private static final String EXCLUSIVE_MAXIMUM = "exclusiveMaximum";
 
   /** The keywords after which a schema's own {@code type} cannot simply be widened to null. */
   private static final List<String> CONSTRAINING =
@@ -35,10 +41,58 @@ final class SchemaNodes {
 
   private SchemaNodes() {}
 
-  /** The schema's single {@code type}, or {@code null} when it states none or several. */
+  /**
+   * The schema's {@code type} besides {@code "null"}, or {@code null} when it states none or
+   * several.
+   */
   static String typeOf(ObjectNode schema) {
-    JsonNode type = schema.get(TYPE);
-    return type != null && type.isString() ? type.asString() : null;
+    JsonNode type = schema.path(TYPE);
+    if (type.isString()) {
+      return type.asString();
+    }
+    List<String> types =
+        type.valueStream().map(JsonNode::asString).filter(t -> !NULL.equals(t)).toList();
+    return types.size() == 1 ? types.getFirst() : null;
+  }
+
+  /**
+   * Runs {@code change} on {@code schema} without the bounds its type gives it, then puts back each
+   * the change did not write. {@link #dropRedundantBounds} then leaves the tighter on each side.
+   */
+  static void replacingBounds(ObjectNode schema, Runnable change) {
+    Map<String, JsonNode> bounds = new LinkedHashMap<>();
+    for (String keyword : List.of(MINIMUM, EXCLUSIVE_MINIMUM, MAXIMUM, EXCLUSIVE_MAXIMUM)) {
+      JsonNode bound = schema.remove(keyword);
+      if (bound != null) {
+        bounds.put(keyword, bound);
+      }
+    }
+    change.run();
+    bounds.forEach(schema::putIfAbsent);
+  }
+
+  /**
+   * Removes the looser of an inclusive and an exclusive bound on the same side, everywhere in
+   * {@code schema}: a {@code @Positive long} needs no {@code minimum} of -2^63.
+   */
+  static void dropRedundantBounds(JsonNode schema) {
+    if (schema instanceof ObjectNode object) {
+      dropLooser(object, MINIMUM, EXCLUSIVE_MINIMUM, 1);
+      dropLooser(object, MAXIMUM, EXCLUSIVE_MAXIMUM, -1);
+    }
+    schema.forEach(SchemaNodes::dropRedundantBounds);
+  }
+
+  /** {@code tighter} is how a tighter bound compares with a looser one: 1 for a minimum. */
+  private static void dropLooser(
+      ObjectNode schema, String inclusive, String exclusive, int tighter) {
+    JsonNode included = schema.path(inclusive);
+    JsonNode excluded = schema.path(exclusive);
+    if (included.isNumber() && excluded.isNumber()) {
+      int comparison = Integer.signum(included.decimalValue().compareTo(excluded.decimalValue()));
+      // Excluding a number is tighter than including it.
+      schema.remove(comparison == tighter ? exclusive : inclusive);
+    }
   }
 
   /**

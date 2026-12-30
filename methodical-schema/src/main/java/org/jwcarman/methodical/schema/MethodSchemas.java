@@ -22,6 +22,7 @@ import com.github.victools.jsonschema.generator.SchemaGenerator;
 import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import com.github.victools.jsonschema.generator.SchemaVersion;
 import com.github.victools.jsonschema.module.jackson.JacksonSchemaModule;
+import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Parameter;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -33,7 +34,6 @@ import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import org.jwcarman.methodical.BoundParameter;
 import org.jwcarman.methodical.MethodInvoker;
-import org.jwcarman.methodical.Nullables;
 import org.jwcarman.methodical.ParameterResolver;
 import org.jwcarman.specular.TypeRef;
 import tools.jackson.databind.ObjectMapper;
@@ -71,9 +71,14 @@ import tools.jackson.databind.node.ObjectNode;
  * methodical-jakarta-validation enforces). An {@code Optional} parameter is described as the value
  * inside. A {@link BoundParameter#nullable() nullable} parameter also admits {@code null}.
  *
+ * <p><b>Properties.</b> A property of a type described is {@code required} when the mapper refuses
+ * an object without it, or when a registered {@link AnnotationLibrary} requires it. {@link
+ * Builder#requireProperties()} requires the rest, unless they are optional or nullable.
+ *
  * <p><b>Annotations.</b> Register an {@link AnnotationLibrary}, such as {@link
  * JakartaValidationAnnotations} or {@link OpenApiAnnotations}, with {@link Builder#annotations},
- * and its annotations add keywords on parameters and on the fields of the types described. None is
+ * and its annotations add keywords on parameters, on the types inside a parameter's type (as in
+ * {@code List<@Size(max = 4) String>}), and on the fields of the types described. None is
  * registered by default. Jackson's {@code @JsonProperty}, {@code @JsonIgnore}, {@code @JsonValue}
  * and the mapper's naming strategy decide the members of the types described. Anything else is
  * victools' to configure: see {@link Builder#configure}.
@@ -141,10 +146,11 @@ public final class MethodSchemas {
     config.forFields().withIgnoreCheck(names::droppedOnRead);
     // A field marked @Nullable admits null, as the mapper reads it. victools leaves its items
     // alone.
-    config
-        .forFields()
-        .withNullableCheck(
-            field -> Nullables.isMarkedNullable(field.getRawMember()) ? Boolean.TRUE : null);
+    config.forFields().withNullableCheck(field -> names.nullable(field) ? Boolean.TRUE : null);
+    config.forFields().withRequiredCheck(names::enforced);
+    if (builder.requireProperties) {
+      config.forFields().withRequiredCheck(names::expected);
+    }
     config.with(Option.FLATTENED_OPTIONALS);
     config.with(Option.MAP_VALUES_AS_ADDITIONAL_PROPERTIES);
     annotations.forEach(library -> library.register(config));
@@ -194,6 +200,7 @@ public final class MethodSchemas {
       }
     }
     ObjectNode defs = builder.collectDefinitions(DEFS);
+    TypeArguments annotated = new TypeArguments(defs, this::apply);
 
     ObjectNode schema = mapper.createObjectNode();
     schema.put("type", "object");
@@ -201,7 +208,7 @@ public final class MethodSchemas {
     ArrayNode required = mapper.createArrayNode();
     references.forEach((parameter, reference) -> {
       Parameter declared = parameter.info().parameter();
-      annotations.forEach(library -> library.apply(declared, reference, mapper));
+      describe(parameter, reference, annotated);
       ObjectNode property = parameter.nullable() ? SchemaNodes.orNull(reference) : reference;
       properties.set(parameter.info().name(), property);
       if (parameter.required() || annotations.stream().anyMatch(l -> l.requires(declared))) {
@@ -211,10 +218,28 @@ public final class MethodSchemas {
     if (!required.isEmpty()) {
       schema.set("required", required);
     }
+    annotated.removeUnshared(schema);
     if (!defs.isEmpty()) {
       schema.set(DEFS, defs);
     }
+    SchemaNodes.dropRedundantBounds(schema);
     return schema;
+  }
+
+  /** Adds the keywords of the annotations on a parameter, and on the types inside its type. */
+  private static void describe(
+      BoundParameter parameter, ObjectNode schema, TypeArguments annotated) {
+    try {
+      annotated.describe(parameter.info().parameter(), schema);
+    } catch (IllegalArgumentException e) {
+      throw new IllegalArgumentException(
+          "Cannot describe parameter '" + parameter.info().name() + "': " + e.getMessage(), e);
+    }
+  }
+
+  private void apply(AnnotatedElement element, ObjectNode schema) {
+    SchemaNodes.replacingBounds(
+        schema, () -> annotations.forEach(library -> library.apply(element, schema, mapper)));
   }
 
   /**
@@ -253,6 +278,7 @@ public final class MethodSchemas {
     if (!defs.isEmpty()) {
       schema.set(DEFS, defs);
     }
+    SchemaNodes.dropRedundantBounds(schema);
     return schema;
   }
 
@@ -276,6 +302,7 @@ public final class MethodSchemas {
     private UnaryOperator<TypeRef<?>> returnType = UnaryOperator.identity();
     private Consumer<SchemaGeneratorConfigBuilder> customizer = config -> {};
     private final List<AnnotationLibrary> annotations = new ArrayList<>();
+    private boolean requireProperties;
 
     private Builder(ObjectMapper mapper) {
       this.mapper = Objects.requireNonNull(mapper, "mapper");
@@ -317,6 +344,30 @@ public final class MethodSchemas {
      */
     public Builder annotations(AnnotationLibrary library) {
       annotations.add(Objects.requireNonNull(library, "library"));
+      return this;
+    }
+
+    /**
+     * Lists every property of the types described as {@code required}, at any depth, unless it is
+     * an {@code Optional} of any kind, or is marked with a {@code @Nullable} that {@link
+     * org.jwcarman.methodical.Nullables Nullables} knows on its field or creator parameter. A
+     * property the mapper doesn't read from the object is never listed. Without this, only a
+     * property the mapper refuses an object without, or one an {@link AnnotationLibrary} requires,
+     * is listed.
+     *
+     * <p>This is to the properties inside a parameter's type what {@link
+     * MethodInvoker.Builder#requireValues()} is to the parameters themselves, with one difference:
+     * the invoker enforces that, while this only describes. To refuse a call without such a
+     * property, validate its argument against the schema, as {@code SchemaValidation} in
+     * methodical-schema-validation does.
+     *
+     * <p>A property with a default of its own, such as {@code int count = 5} in a class with
+     * setters, is listed too; make it {@code @Nullable Integer} to leave it out.
+     *
+     * @return this builder
+     */
+    public Builder requireProperties() {
+      this.requireProperties = true;
       return this;
     }
 
