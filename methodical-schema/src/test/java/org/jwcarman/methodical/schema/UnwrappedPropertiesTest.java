@@ -28,6 +28,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import com.github.victools.jsonschema.generator.CustomDefinition;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
@@ -110,6 +111,40 @@ class UnwrappedPropertiesTest {
             "n_a_count_z": {"type": "integer"}
           },
           "required": ["n_z", "n_a_count_z", "n_a_name_z"]
+        }
+        """);
+  }
+
+  public record Branch(@JsonUnwrapped Leaf leaf, List<Branch> branches) {}
+
+  public record Leaf(String name, List<Leaf> leaves) {}
+
+  @Test
+  void can_be_in_a_type_that_has_itself_inside() {
+    assertSchema(
+        schemas.forReading(Branch.class),
+        """
+        {
+          "$ref": "#/$defs/Branch",
+          "$defs": {
+            "Branch": {
+              "type": "object",
+              "properties": {
+                "branches": {"type": "array", "items": {"$ref": "#/$defs/Branch"}},
+                "leaves": {"type": "array", "items": {"$ref": "#/$defs/Leaf"}},
+                "name": {"type": "string"}
+              },
+              "required": ["branches", "leaves", "name"]
+            },
+            "Leaf": {
+              "type": "object",
+              "properties": {
+                "leaves": {"type": "array", "items": {"$ref": "#/$defs/Leaf"}},
+                "name": {"type": "string"}
+              },
+              "required": ["leaves", "name"]
+            }
+          }
         }
         """);
   }
