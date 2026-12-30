@@ -1,66 +1,66 @@
 classPath:
-- {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest, hash: 2970159714,
-  hierarchicalHash: b1090a62}
+- {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest, hash: 3485993389,
+  hierarchicalHash: cfc809ad}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$1, hash: 3752061340,
-  hierarchicalHash: 22ec64371}
+  hierarchicalHash: 24d8542bc}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$2, hash: 44427649,
-  hierarchicalHash: 151c84356}
+  hierarchicalHash: 1708742a1}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$3, hash: 753594296,
-  hierarchicalHash: 17c0d498d}
+  hierarchicalHash: 19acc48d8}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Arrays, hash: 870575873,
-  hierarchicalHash: e4ecf963}
+  hierarchicalHash: 103abf8ae}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Color, hash: 2860869163,
-  hierarchicalHash: 15b8e708d}
+  hierarchicalHash: 17a4d6fd8}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Colors, hash: 1789545978,
-  hierarchicalHash: 11bb3585c}
+  hierarchicalHash: 13a7257a7}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Ints, hash: 3063341062,
-  hierarchicalHash: 1679fea68}
+  hierarchicalHash: 1865ee9b3}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Lists, hash: 1633708351,
-  hierarchicalHash: 1126973a1}
+  hierarchicalHash: 1312872ec}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Numbers, hash: 4086824324,
-  hierarchicalHash: 1a4a107e6}
+  hierarchicalHash: 1c3600731}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Point, hash: 85168952,
-  hierarchicalHash: b61c9d9a}
+  hierarchicalHash: d4db9ce5}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Points, hash: 4188491325,
-  hierarchicalHash: 1aab0589f}
+  hierarchicalHash: 1c96f57ea}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$PrimitiveArrays,
-  hash: 2357839865, hierarchicalHash: 13d92d25b}
+  hash: 2357839865, hierarchicalHash: 15c51d1a6}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Shared, hash: 4162939762,
-  hierarchicalHash: 1a92a75d4}
+  hierarchicalHash: 1c7e9751f}
 - {name: org.jwcarman.methodical.schema.validation.OptionalItemsTest$Tree, hash: 3320201336,
-  hierarchicalHash: 176ef4ada}
-- {name: org.jwcarman.methodical.schema.validation.RefusedValuesTest, hash: 2187113609,
-  hierarchicalHash: 825cb489}
+  hierarchicalHash: 195ae4a25}
+- {name: org.jwcarman.methodical.schema.validation.RefusedValuesTest, hash: 1090897364,
+  hierarchicalHash: 4105c5d4}
 - {name: org.jwcarman.methodical.schema.validation.RefusedValuesTest$Call, hash: 263033132,
-  hierarchicalHash: 920a45b5}
-- {name: org.jwcarman.methodical.schema.validation.RoundTripTest, hash: 3767685937,
-  hierarchicalHash: e0925331}
+  hierarchicalHash: 50b35700}
+- {name: org.jwcarman.methodical.schema.validation.RoundTripTest, hash: 3237302707,
+  hierarchicalHash: c0f551b3}
 - {name: org.jwcarman.methodical.schema.validation.RoundTripTest$1, hash: 3509130064,
-  hierarchicalHash: 24fd4b5f4}
+  hierarchicalHash: 23037b476}
 - {name: org.jwcarman.methodical.schema.validation.RoundTripTest$2, hash: 224726237,
-  hierarchicalHash: 18c10af81}
+  hierarchicalHash: 16c73ae03}
 - {name: org.jwcarman.methodical.schema.validation.RoundTripTest$Note, hash: 3469586230,
-  hierarchicalHash: 1af600267}
+  hierarchicalHash: 18fc300e9}
 - {name: org.jwcarman.methodical.schema.validation.RoundTripTest$Pick, hash: 792317257,
-  hierarchicalHash: 10fcc207a}
+  hierarchicalHash: f02f1efc}
 - {name: org.jwcarman.methodical.schema.validation.RoundTripTest$Shade, hash: 3487732872,
-  hierarchicalHash: 1b074e7b9}
+  hierarchicalHash: 190d7e63b}
 - {name: org.jwcarman.methodical.schema.validation.RoundTripTest$Split, hash: 2457580921,
-  hierarchicalHash: 1730e08aa}
+  hierarchicalHash: 15371072c}
 - {name: org.jwcarman.methodical.schema.validation.SchemaValidation, hash: 3690947928,
   hierarchicalHash: dbff6558}
 - {name: org.jwcarman.methodical.schema.validation.SchemaValidation$Validating, hash: 2529914872,
   hierarchicalHash: 172cad550}
-- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest, hash: 3386869251,
-  hierarchicalHash: c9df8603}
-- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$1, hash: 2029195729,
-  hierarchicalHash: 142d297d4}
-- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Bookings, hash: 3711732015,
-  hierarchicalHash: 1a71c0f32}
-- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Call, hash: 2448416756,
-  hierarchicalHash: 15bcf65f7}
-- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Guest, hash: 1714685183,
-  hierarchicalHash: 130138b02}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest, hash: 1320344400,
+  hierarchicalHash: 4eb2db50}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$1, hash: 2307592681,
+  hierarchicalHash: d83ded39}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Bookings, hash: 3850209589,
+  hierarchicalHash: '134306485'}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Call, hash: 2882265100,
+  hierarchicalHash: fa7ebb5c}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Guest, hash: 1855587589,
+  hierarchicalHash: bd4ce055}
 - {name: org.jwcarman.methodical.schema.validation.SchemaValidator, hash: 1015686470,
   hierarchicalHash: 3c8a2546}
 - {name: org.jwcarman.methodical.schema.validation.SchemaValidator$Bounded, hash: 3588190110,
