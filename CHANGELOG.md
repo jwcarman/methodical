@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-30
+
 The [upgrade guide](https://jwcarman.org/methodical/guides/upgrading/) says what to change when coming from 0.14.
 
 ### Breaking changes
@@ -384,7 +386,8 @@ public class HeaderResolver implements ParameterResolver<HttpRequest> {
 - Runtime exceptions from invoked methods unwrapped and rethrown.
 - Checked exceptions and reflection failures wrapped in `MethodInvocationException`.
 
-[Unreleased]: https://github.com/jwcarman/methodical/compare/0.14.0...HEAD
+[Unreleased]: https://github.com/jwcarman/methodical/compare/0.15.0...HEAD
+[0.15.0]: https://github.com/jwcarman/methodical/releases/tag/0.15.0
 [0.14.0]: https://github.com/jwcarman/methodical/releases/tag/0.14.0
 [0.13.0]: https://github.com/jwcarman/methodical/releases/tag/0.13.0
 [0.12.0]: https://github.com/jwcarman/methodical/releases/tag/0.12.0
