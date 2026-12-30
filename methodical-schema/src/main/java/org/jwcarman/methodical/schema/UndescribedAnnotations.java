@@ -127,6 +127,30 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
   }
 
   /**
+   * Those on {@code elements}, which the mapper reads or writes an unwrapped property of {@code
+   * type} by. The object it stands for isn't in the JSON, so they can say no more than that it is
+   * one.
+   */
+  void ofUnwrapped(Class<?> type, List<AnnotatedElement> elements) {
+    try {
+      elements.forEach(element -> {
+        libraries.complete(element, bean());
+        in(typeOf(element), List.of(element.getAnnotations()));
+      });
+    } catch (IllegalArgumentException e) {
+      throw cannotDescribe(type.getName(), e);
+    }
+  }
+
+  private static AnnotatedType typeOf(AnnotatedElement element) {
+    return switch (element) {
+      case Field field -> field.getAnnotatedType();
+      case Method getter -> getter.getAnnotatedReturnType();
+      default -> ((Parameter) element).getAnnotatedType();
+    };
+  }
+
+  /**
    * Those on the fields and getters of {@code type}, which the mapper writes as one {@code value}.
    * What it writes ({@code @JsonValue}) is that value, and so is the one parameter of a constructor
    * or a {@code @JsonCreator} method, so what those say is written into the schema.
@@ -159,6 +183,13 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
   /** A schema that no annotation about a value's content fits. */
   private static ObjectNode nothing() {
     return JsonNodeFactory.instance.objectNode().put("type", "null");
+  }
+
+  /** The schema of an object with properties of its own, which is no map. */
+  private static ObjectNode bean() {
+    ObjectNode bean = JsonNodeFactory.instance.objectNode().put("type", "object");
+    bean.putObject("properties");
+    return bean;
   }
 
   /** The field or method whose value the mapper writes {@code type} as; else null. */

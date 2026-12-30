@@ -158,6 +158,29 @@ class MappedPropertiesTest {
         """);
   }
 
+  /** The mapper itself doesn't look at the field: it is private and has no accessor. */
+  public static class Hidden {
+    private final @Nullable String value;
+
+    @JsonCreator
+    public Hidden(@JsonProperty("value") String value) {
+      this.value = value;
+    }
+
+    public String shown() {
+      return value;
+    }
+  }
+
+  @Test
+  void admit_null_when_only_their_field_says_so() {
+    assertSchema(
+        strict.forReading(Hidden.class),
+        """
+        {"type": "object", "properties": {"value": {"type": ["string", "null"]}}}
+        """);
+  }
+
   public static class Generic<T> {
     private String values = "";
 

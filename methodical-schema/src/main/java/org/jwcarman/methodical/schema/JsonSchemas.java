@@ -15,6 +15,8 @@
  */
 package org.jwcarman.methodical.schema;
 
+import com.fasterxml.classmate.AnnotationInclusion;
+import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import com.github.victools.jsonschema.generator.CustomPropertyDefinition;
 import com.github.victools.jsonschema.generator.FieldScope;
 import com.github.victools.jsonschema.generator.MemberScope;
@@ -276,7 +278,7 @@ public final class JsonSchemas {
 
           @Override
           protected boolean shouldIgnoreMethod(MethodScope method) {
-            return !names.used(method) || super.shouldIgnoreMethod(method);
+            return !names.used(method);
           }
         });
     builder.customizer.accept(config);
@@ -289,7 +291,10 @@ public final class JsonSchemas {
     config.forMethods().withCustomDefinitionProvider((getter, _) -> definition(getter, names));
     config
         .forTypesInGeneral()
-        .withCustomDefinitionProvider(new BindingDefinitions(mapper, undescribed));
+        .withCustomDefinitionProvider(new BindingDefinitions(mapper, undescribed))
+        .withCustomDefinitionProvider(new UnwrappedProperties(names, undescribed));
+    // Hides it from the Jackson module, which would describe such a property in its own way.
+    config.withAnnotationInclusionOverride(JsonUnwrapped.class, AnnotationInclusion.DONT_INCLUDE);
     return config;
   }
 
