@@ -150,8 +150,9 @@ final class TypeArguments {
         FIELD,
         new Marked(
             nameOf("property", input.name(), input.parameter().getDeclaringExecutable()),
-            // The parameter last, so that where both say something, such as a description, it wins.
-            Stream.of(input.getter(), input.parameter())
+            // The parameter first, so that where both say something, such as a description, it
+            // wins.
+            Stream.of(input.parameter(), input.getter())
                 .filter(Objects::nonNull)
                 .map(AnnotatedElement.class::cast)
                 .toList(),
@@ -194,11 +195,11 @@ final class TypeArguments {
         node = schema.findParent(FIELD)) {
       Marked marked = (Marked) ((POJONode) property.remove(FIELD)).getPojo();
       try {
-        TypeArguments writing =
-            marked.generated()
-                ? this
-                : new TypeArguments(defs, libraries, undescribed, libraries::write, copied);
-        marked.declared().forEach(element -> writing.describe(element, property));
+        if (marked.generated()) {
+          marked.declared().forEach(element -> describe(element, property));
+        } else {
+          write(marked.declared(), property);
+        }
         // Several may bound the same value, and the last one written could be the looser.
         TypeArguments completing =
             new TypeArguments(defs, libraries, undescribed, libraries::complete, copied);
@@ -214,6 +215,18 @@ final class TypeArguments {
         property.removeAll();
         property.setAll(SchemaNodes.orNull(value));
       }
+    }
+  }
+
+  /** Writes the keywords of each of {@code elements}, but for those an earlier one has written. */
+  private void write(List<AnnotatedElement> elements, ObjectNode schema) {
+    TypeArguments writing =
+        new TypeArguments(defs, libraries, undescribed, libraries::write, copied);
+    ObjectNode before = schema.deepCopy();
+    for (AnnotatedElement element : elements) {
+      ObjectNode after = before.deepCopy();
+      writing.describe(element, after);
+      SchemaNodes.addChanges(schema, before, after);
     }
   }
 

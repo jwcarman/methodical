@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotNull;
@@ -31,6 +32,7 @@ import jakarta.validation.constraints.Size;
 import java.lang.reflect.AnnotatedElement;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayNameGeneration;
@@ -292,6 +294,117 @@ class InputPropertiesTest {
             "code": {"type": "string"}
           },
           "required": ["code"]
+        }
+        """);
+  }
+
+  public static class Conflicting extends Holder {
+    public void setCode(
+        @Schema(maxLength = 3, pattern = "^a", format = "one", allowableValues = "abc")
+            String code) {
+      this.held = code;
+    }
+
+    @Schema(
+        minLength = 2,
+        maxLength = 9,
+        pattern = "^b",
+        format = "two",
+        allowableValues = {"abc", "b"})
+    public String getCode() {
+      return shown();
+    }
+
+    public void setCount(@Schema(maximum = "5") int count) {
+      this.held = count;
+    }
+
+    @Schema(minimum = "1", maximum = "9")
+    public int getCount() {
+      return 1;
+    }
+
+    public void setNick(@Schema(maxLength = 3) Optional<String> nick) {
+      this.held = nick;
+    }
+
+    @Schema(description = "Nick", maxLength = 9)
+    public Optional<String> getNick() {
+      return Optional.empty();
+    }
+
+    public void setSizes(@Schema(description = "Set") Map<String, Integer> sizes) {
+      this.held = sizes;
+    }
+
+    @Size(max = 2)
+    @Schema(description = "Got")
+    public Map<String, Integer> getSizes() {
+      return Map.of();
+    }
+
+    public void setTags(@ArraySchema(maxItems = 3) List<String> tags) {
+      this.held = tags;
+    }
+
+    @ArraySchema(minItems = 1, maxItems = 9)
+    @Size(max = 2)
+    public List<String> getTags() {
+      return List.of();
+    }
+  }
+
+  @Test
+  void have_what_their_parameter_says_and_then_their_getter_but_every_constraint() {
+    assertSchema(
+        constrained.forReading(Conflicting.class).path("properties"),
+        """
+        {
+          "code": {
+            "type": "string", "minLength": 2, "maxLength": 3, "pattern": "^a", "format": "one",
+            "enum": ["abc"]
+          },
+          "count": {"type": "integer", "minimum": 1, "maximum": 5},
+          "nick": {"type": ["string", "null"], "maxLength": 3, "description": "Nick"},
+          "sizes": {
+            "type": "object", "additionalProperties": {"type": "integer"},
+            "maxProperties": 2, "description": "Set"
+          },
+          "tags": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 2}
+        }
+        """);
+  }
+
+  public static class Sharing extends Holder {
+    public void setSizes(Map<String, Integer> sizes) {
+      this.held = sizes;
+    }
+
+    @Size(max = 2)
+    public Map<String, Integer> getSizes() {
+      return Map.of();
+    }
+
+    public void setCounts(Map<String, Integer> counts) {
+      this.held = counts;
+    }
+
+    public void setTotals(Map<String, Integer> totals) {
+      this.held = totals;
+    }
+  }
+
+  @Test
+  void have_their_getters_keywords_apart_from_a_definition_they_share() {
+    assertSchema(
+        constrained.forReading(Sharing.class).path("properties"),
+        """
+        {
+          "sizes": {
+            "type": "object", "additionalProperties": {"type": "integer"}, "maxProperties": 2
+          },
+          "counts": {"$ref": "#/$defs/Map(String,Integer)"},
+          "totals": {"$ref": "#/$defs/Map(String,Integer)"}
         }
         """);
   }

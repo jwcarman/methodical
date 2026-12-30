@@ -18,6 +18,7 @@ package org.jwcarman.methodical.schema;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ObjectNode;
 
@@ -111,6 +112,22 @@ final class SchemaNodes {
     ObjectNode schema = value.objectNode();
     schema.putArray(ANY_OF).add(value).addObject().put(TYPE, NULL);
     return schema;
+  }
+
+  /**
+   * Makes the changes from {@code before} to {@code after} in {@code schema} too, but for each
+   * keyword that {@code schema} has changed already.
+   */
+  static void addChanges(ObjectNode schema, ObjectNode before, ObjectNode after) {
+    ObjectNode value = besidesNull(schema);
+    ObjectNode original = besidesNull(before);
+    ObjectNode changed = besidesNull(after);
+    changed.forEachEntry((keyword, node) -> {
+      if (Objects.equals(value.get(keyword), original.get(keyword))) {
+        value.set(keyword, node);
+      }
+    });
+    original.propertyNames().stream().filter(name -> !changed.has(name)).forEach(value::remove);
   }
 
   /**
