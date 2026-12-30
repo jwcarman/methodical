@@ -118,10 +118,7 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
         libraries.describe(getter, value);
       }
       for (Class<?> each = type; each != null; each = each.getSuperclass()) {
-        Stream<? extends AnnotatedElement> fields =
-            Arrays.stream(each.getDeclaredFields())
-                .filter(declared -> !Modifier.isStatic(declared.getModifiers()));
-        Stream.concat(fields, getters(each))
+        Stream.concat(Stream.of(each.getDeclaredFields()), getters(each))
             .forEach(member -> {
               boolean written = member.equals(accessor) || member.equals(field);
               libraries.describe(member, written ? value : nothing());
