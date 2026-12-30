@@ -15,16 +15,19 @@
  */
 package org.jwcarman.methodical.schema;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedArrayType;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.AnnotatedParameterizedType;
 import java.lang.reflect.AnnotatedType;
 import java.lang.reflect.AnnotatedWildcardType;
+import java.lang.reflect.Executable;
 import java.lang.reflect.Field;
 import java.lang.reflect.Member;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.lang.reflect.Parameter;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
@@ -105,10 +108,24 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
         .forEach(this::on);
   }
 
+  /** Those on {@code inputs}, which the mapper reads properties of {@code type} to. */
+  void inputs(Class<?> type, List<Parameter> inputs) {
+    try {
+      inputs.forEach(this::in);
+    } catch (IllegalArgumentException e) {
+      throw cannotDescribe(type.getName(), e);
+    }
+  }
+
+  private void in(Parameter input) {
+    Arrays.stream(input.getAnnotations()).forEach(libraries::undescribed);
+    in(input.getAnnotatedType(), List.of(input.getAnnotations()));
+  }
+
   /**
    * Those on the fields and getters of {@code type}, which the mapper writes as one {@code value}.
-   * What it writes ({@code @JsonValue}) is that value, so what that says is written into the
-   * schema.
+   * What it writes ({@code @JsonValue}) is that value, and so is the one parameter of a constructor
+   * or a {@code @JsonCreator} method, so what those say is written into the schema.
    */
   void ofValue(Class<?> type, ObjectNode value) {
     Member accessor = writtenBy(type);
@@ -117,6 +134,7 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
       if (accessor instanceof Method getter) {
         libraries.describe(getter, value);
       }
+      creators(type).forEach(creator -> libraries.complete(creator.getParameters()[0], value));
       for (Class<?> each = type; each != null; each = each.getSuperclass()) {
         Stream.concat(Stream.of(each.getDeclaredFields()), getters(each))
             .forEach(member -> {
@@ -148,6 +166,14 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
             .introspectForSerialization(javaType, introspector.introspectClassAnnotations(javaType))
             .findJsonValueAccessor();
     return accessor == null ? null : accessor.getMember();
+  }
+
+  private static Stream<Executable> creators(Class<?> type) {
+    Stream<Method> annotated =
+        Arrays.stream(type.getDeclaredMethods())
+            .filter(method -> method.isAnnotationPresent(JsonCreator.class));
+    return Stream.<Executable>concat(Stream.of(type.getDeclaredConstructors()), annotated)
+        .filter(creator -> creator.getParameterCount() == 1);
   }
 
   private static Stream<Method> getters(Class<?> type) {

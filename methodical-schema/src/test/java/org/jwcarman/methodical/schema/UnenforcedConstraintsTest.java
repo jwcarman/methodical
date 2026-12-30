@@ -18,8 +18,11 @@ package org.jwcarman.methodical.schema;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import jakarta.validation.Constraint;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
@@ -44,6 +47,7 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
+import java.lang.reflect.AnnotatedElement;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -52,6 +56,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.UnaryOperator;
 import java.util.stream.IntStream;
+import java.util.zip.Inflater;
 import org.hibernate.validator.constraints.CompositionType;
 import org.hibernate.validator.constraints.ConstraintComposition;
 import org.jspecify.annotations.Nullable;
@@ -267,6 +272,105 @@ class UnenforcedConstraintsTest {
       assertThat(schemas.schemaOf(TypeRef.of(OnAGetter.class)).get("required"))
           .extracting(JsonNode::asString)
           .containsExactly("text");
+    }
+
+    public static class Setter {
+      private String text;
+
+      public String getText() {
+        return text;
+      }
+
+      public void setText(@NotNull @Size(max = 2) String text) {
+        this.text = text;
+      }
+    }
+
+    public static class Creator {
+      private final String text;
+      private final List<@Max(10) Integer> counts;
+      private final List<@Max(20) Integer> others;
+
+      @JsonCreator
+      Creator(
+          @JsonProperty("text") @NotNull @Size(max = 2) String text,
+          @JsonProperty("counts") List<@Max(20) Integer> counts,
+          @JsonProperty("others") List<@Max(10) Integer> others) {
+        this.text = text;
+        this.counts = counts;
+        this.others = others;
+      }
+
+      public String getText() {
+        return text;
+      }
+
+      public List<@Max(30) Integer> getCounts() {
+        return counts;
+      }
+
+      public List<Integer> getOthers() {
+        return others;
+      }
+    }
+
+    /** A constraint that can only be on a parameter, so the component's field lacks it. */
+    @Size(max = 2)
+    @Constraint(validatedBy = {})
+    @Target(ElementType.PARAMETER)
+    @Retention(RetentionPolicy.RUNTIME)
+    public @interface OnParameters {
+      String message() default "";
+
+      Class<?>[] groups() default {};
+
+      Class<? extends Payload>[] payload() default {};
+    }
+
+    public record Component(@OnParameters String text) {}
+
+    @Test
+    void on_the_parameter_a_property_is_read_to() {
+      assertSchema(
+          schemas.schemaOf(TypeRef.of(Setter.class)),
+          """
+          {
+            "type": "object",
+            "properties": {"text": {"type": "string", "maxLength": 2}},
+            "required": ["text"]
+          }
+          """);
+      assertSchema(
+          schemas.schemaOf(TypeRef.of(Creator.class)),
+          """
+          {
+            "type": "object",
+            "properties": {
+              "counts": {"type": "array", "items": {"type": "integer", "maximum": 10}},
+              "others": {"type": "array", "items": {"type": "integer", "maximum": 10}},
+              "text": {"type": "string", "maxLength": 2}
+            },
+            "required": ["text"]
+          }
+          """);
+      assertSchema(
+          schemas.schemaOf(TypeRef.of(Component.class)).at("/properties/text"),
+          "{\"type\": \"string\", \"maxLength\": 2}");
+    }
+
+    public static class Inputs {
+      public Setter read() {
+        return new Setter();
+      }
+    }
+
+    @Test
+    void but_not_on_a_result_which_is_not_read() {
+      assertThat(schemas.returns(invoker(new Inputs(), "read")))
+          .hasValueSatisfying(result ->
+              assertSchema(
+                  result,
+                  "{\"type\": \"object\", \"properties\": {\"text\": {\"type\": \"string\"}}}"));
     }
 
     public record Large(@Digits(integer = 308, fraction = 308) BigDecimal value) {}
@@ -601,7 +705,10 @@ class UnenforcedConstraintsTest {
       "Range, Range, AssertTrue",
       "HiddenGetter, HiddenGetter, Size",
       "InAGettersType, InAGettersType, Size",
-      "Gate, Gate, AssertTrue"
+      "Gate, Gate, AssertTrue",
+      "PastSetter, field 'date' of, Past",
+      "NoField, NoField, Size",
+      "NoFieldInside, NoFieldInside, Size"
     })
     void in_a_type_unless_enforced_elsewhere(String name, String where, String constraint)
         throws ClassNotFoundException {
@@ -631,6 +738,39 @@ class UnenforcedConstraintsTest {
       assertSchema(
           schemas.schemaOf(TypeRef.of(Door.class)).get("properties"),
           "{\"isOpen\": {\"type\": \"boolean\", \"const\": true}}");
+    }
+
+    public static class PastSetter {
+      private LocalDate date;
+
+      public void setDate(@Past LocalDate date) {
+        this.date = date;
+      }
+    }
+
+    /** No field is named after what the mapper reads. */
+    public static class NoField {
+      private String stored;
+
+      public void setText(@Size(max = 1) String text) {
+        this.stored = text;
+      }
+
+      public String stored() {
+        return stored;
+      }
+    }
+
+    public static class NoFieldInside {
+      private List<String> stored;
+
+      public void setTexts(List<@Size(max = 1) String> texts) {
+        this.stored = texts;
+      }
+
+      public List<String> stored() {
+        return stored;
+      }
     }
 
     /** The mapper reads {@code open}, which no field is named. */
@@ -691,6 +831,43 @@ class UnenforcedConstraintsTest {
 
     public record Code(@JsonValue @NotNull @Size(max = 3) String text) {}
 
+    public static class Constructed {
+      private final String text;
+
+      public Constructed(@Size(max = 7) String text) {
+        this.text = text;
+      }
+
+      Constructed(@Size(max = 1) String text, int times) {
+        this.text = text.repeat(times);
+      }
+
+      @JsonValue
+      public String text() {
+        return text;
+      }
+    }
+
+    public static class Made {
+      private String text;
+
+      @JsonCreator
+      static Made of(@Size(max = 8) String text) {
+        Made made = new Made();
+        made.text = text;
+        return made;
+      }
+
+      static Made other(@Size(max = 1) String text) {
+        return of(text);
+      }
+
+      @JsonValue
+      public String text() {
+        return text;
+      }
+    }
+
     public static class Unnamed {
       @JsonValue
       @Size(max = 6)
@@ -734,7 +911,9 @@ class UnenforcedConstraintsTest {
           "Code | {\"type\": \"string\", \"maxLength\": 3}",
           "Name | {\"type\": \"string\", \"maxLength\": 4, \"pattern\": \"^[a-z]+$\"}",
           "Computed | {\"type\": \"string\", \"maxLength\": 5}",
-          "Unnamed | {\"type\": \"string\", \"maxLength\": 6}"
+          "Unnamed | {\"type\": \"string\", \"maxLength\": 6}",
+          "Constructed | {\"type\": \"string\", \"maxLength\": 7}",
+          "Made | {\"type\": \"string\", \"maxLength\": 8}"
         })
     void the_values_own_are_written(String name, String expected) throws ClassNotFoundException {
       Class<?> type = Class.forName(On_a_type_written_as_one_value.class.getName() + "$" + name);
@@ -784,6 +963,36 @@ class UnenforcedConstraintsTest {
 
       assertSchema(node, expected);
     }
+  }
+
+  public record Items(List<@Size(max = 3) String> items) {}
+
+  @Test
+  void a_library_applies_what_it_has_inside_a_fields_type() {
+    AnnotationLibrary titles =
+        new AnnotationLibrary() {
+          @Override
+          public void register(SchemaGeneratorConfigBuilder config) {
+            // It adds nothing to fields themselves.
+          }
+
+          @Override
+          public void apply(AnnotatedElement element, ObjectNode schema, ObjectMapper mapper) {
+            schema.put("title", "Item");
+          }
+        };
+    MethodSchemas own = MethodSchemas.builder(mapper).annotations(titles).build();
+
+    assertSchema(
+        own.schemaOf(TypeRef.of(Items.class)).at("/properties/items"),
+        "{\"type\": \"array\", \"items\": {\"type\": \"string\", \"title\": \"Item\"}}");
+  }
+
+  @Test
+  void a_jdk_type_jackson_cannot_introspect_is_not_looked_at() {
+    PropertyNames names = PropertyNames.read(mapper);
+
+    assertThat(names.inputsWithoutField(Inflater.class)).isEmpty();
   }
 
   @Test

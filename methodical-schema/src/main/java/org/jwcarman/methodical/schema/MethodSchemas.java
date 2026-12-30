@@ -161,6 +161,7 @@ public final class MethodSchemas {
         .forTypesInGeneral()
         .withCustomDefinitionProvider((type, _) -> {
           undescribed.on(type.getErasedType());
+          undescribed.inputs(type.getErasedType(), names.inputsWithoutField(type.getErasedType()));
           return null;
         });
     // Registered before the Jackson module so it wins: victools takes the first name it is given.
@@ -171,12 +172,19 @@ public final class MethodSchemas {
         .withNullableCheck(field ->
             !field.isFakeContainerItemScope() && names.nullable(field) ? Boolean.TRUE : null);
     config.forFields().withRequiredCheck(names::enforced);
+    config
+        .forFields()
+        .withRequiredCheck(field -> {
+          Parameter input = names.input(field);
+          return input != null && annotations.requires(input);
+        });
     if (builder.requireProperties) {
       config.forFields().withRequiredCheck(names::expected);
     }
     config
         .forFields()
-        .withInstanceAttributeOverride((node, field, _) -> TypeArguments.mark(field, node));
+        .withInstanceAttributeOverride(
+            (node, field, _) -> TypeArguments.mark(field, names.input(field), node));
     config.with(Option.FLATTENED_OPTIONALS);
     config.with(Option.MAP_VALUES_AS_ADDITIONAL_PROPERTIES);
     annotations.libraries().forEach(library -> library.register(config));

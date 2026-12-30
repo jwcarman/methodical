@@ -202,7 +202,8 @@ MethodSchemas.builder(mapper)
 
 Each library adds keywords in three places:
 
-- **On the fields of the types described**, and their getters. OpenAPI's are written by victools'
+- **On the fields of the types described**, and their getters. Jakarta's are read on the setter's or
+  constructor's parameter too, where the mapper reads the property through it. OpenAPI's are written by victools'
   own Swagger module.
 - **On method parameters**, which victools never sees because it describes types. Jakarta's are read
   on a method's result too, unless a return type mapper describes another type in its place.
@@ -240,7 +241,7 @@ is a `MethodConfigurationException` when the invoker is built. It fails for a co
 - **without an equivalent keyword**: `@Past`, `@Future`, one with its own validator, or one composed
   with `@OverridesAttribute` or Hibernate Validator's `@ConstraintComposition`;
 - **that doesn't fit the type**: `@Min` on a `String`, or `@Size` on an `Object` or a class of yours;
-- **on a class**, or on a getter without a field, such as `@AssertTrue boolean isOrdered()`;
+- **on a class**, or on a getter or setter without a field, such as `@AssertTrue boolean isOrdered()`;
 - **inside a type where a schema has no place for it**: see [Inside a type](#inside-a-type).
 
 If something else enforces your constraints, such as
