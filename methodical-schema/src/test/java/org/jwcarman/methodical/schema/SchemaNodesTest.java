@@ -86,7 +86,8 @@ class SchemaNodesTest {
   @Test
   void the_type_of_a_schema() {
     assertThat(SchemaNodes.typeOf(node("{\"type\":\"string\"}"))).isEqualTo("string");
-    assertThat(SchemaNodes.typeOf(node("{\"type\":[\"string\",\"null\"]}"))).isNull();
+    assertThat(SchemaNodes.typeOf(node("{\"type\":[\"string\",\"null\"]}"))).isEqualTo("string");
+    assertThat(SchemaNodes.typeOf(node("{\"type\":[\"string\",\"integer\"]}"))).isNull();
     assertThat(SchemaNodes.typeOf(node("{}"))).isNull();
   }
 }

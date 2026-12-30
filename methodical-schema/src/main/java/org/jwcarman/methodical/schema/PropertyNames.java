@@ -15,16 +15,28 @@
  */
 package org.jwcarman.methodical.schema;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.github.victools.jsonschema.generator.FieldScope;
+import java.lang.reflect.Executable;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Optional;
+import java.util.OptionalDouble;
+import java.util.OptionalInt;
+import java.util.OptionalLong;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import org.jwcarman.methodical.Nullables;
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.BeanDescription;
 import tools.jackson.databind.DeserializationConfig;
+import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.introspect.AnnotatedParameter;
 import tools.jackson.databind.introspect.BeanPropertyDefinition;
 import tools.jackson.databind.introspect.ClassIntrospector;
 
@@ -33,15 +45,35 @@ import tools.jackson.databind.introspect.ClassIntrospector;
  * the name it reads the field by, so the mapper's naming strategy, {@code @JsonNaming},
  * {@code @JsonProperty} and mixins all agree with binding; and whether it reads the field at all,
  * so a field it drops ({@code @JsonIgnoreProperties}, {@code @JsonIncludeProperties}, a config
- * override, or a getter alone with a name the setter doesn't share) is left out. Adapted from clew.
+ * override, or a getter alone with a name the setter doesn't share) is left out; and whether the
+ * mapper refuses an object without it. Adapted from clew.
  */
 final class PropertyNames {
 
+  private static final Set<Class<?>> OPTIONALS =
+      Set.of(Optional.class, OptionalInt.class, OptionalLong.class, OptionalDouble.class);
+
   private final ObjectMapper mapper;
+  private final boolean refusesMissingPrimitive;
   private final Map<Class<?>, Reading> readings = new ConcurrentHashMap<>();
 
   PropertyNames(ObjectMapper mapper) {
     this.mapper = mapper;
+    this.refusesMissingPrimitive = refusesMissingPrimitive(mapper);
+  }
+
+  /**
+   * Whether {@code mapper} refuses an object without a value for a primitive creator property.
+   * Asked by trying, since {@code FAIL_ON_NULL_FOR_PRIMITIVES} decides it before Jackson 3.2 but
+   * not after.
+   */
+  private static boolean refusesMissingPrimitive(ObjectMapper mapper) {
+    try {
+      mapper.readValue("{}", Primitive.class);
+      return false;
+    } catch (JacksonException _) {
+      return true;
+    }
   }
 
   /**
@@ -55,6 +87,27 @@ final class PropertyNames {
   /** Whether the mapper drops {@code field} when it reads its type. */
   boolean droppedOnRead(FieldScope field) {
     return readingOf(field).dropped().contains(field.getDeclaredName());
+  }
+
+  /** Whether the mapper refuses an object without {@code field}. */
+  boolean enforced(FieldScope field) {
+    return readingOf(field).enforced().contains(field.getDeclaredName());
+  }
+
+  /**
+   * Whether an object should have {@code field}: the mapper reads it from the object, and it is
+   * neither an {@code Optional} of any kind nor {@link #nullable}.
+   */
+  boolean expected(FieldScope field) {
+    return readingOf(field).supplied().contains(field.getDeclaredName())
+        && !OPTIONALS.contains(field.getRawMember().getType())
+        && !nullable(field);
+  }
+
+  /** Whether the field, or the creator parameter it is set by, is marked {@code @Nullable}. */
+  boolean nullable(FieldScope field) {
+    return Nullables.isMarkedNullable(field.getRawMember())
+        || readingOf(field).nullable().contains(field.getDeclaredName());
   }
 
   private Reading readingOf(FieldScope field) {
@@ -80,12 +133,25 @@ final class PropertyNames {
     // A getter and a setter with different names are two properties with one internal name: the
     // field is read while one it can be read by survives.
     Map<String, Boolean> kept = new HashMap<>();
+    Set<String> supplied = new HashSet<>();
+    Set<String> enforced = new HashSet<>();
+    Set<String> nullable = new HashSet<>();
     for (BeanPropertyDefinition property : description.findProperties()) {
       if (property.couldDeserialize()) {
         String name = property.getName();
         names.put(property.getInternalName(), name);
         boolean keep = !ignored.contains(name) && (included == null || included.contains(name));
         kept.merge(property.getInternalName(), keep, Boolean::logicalOr);
+        AnnotatedParameter creator = property.getConstructorParameter();
+        if (creator == null || !injected(creator, config)) {
+          supplied.add(property.getInternalName());
+          if (creator != null && enforced(property, config)) {
+            enforced.add(property.getInternalName());
+          }
+        }
+        if (creator != null && markedNullable(creator)) {
+          nullable.add(property.getInternalName());
+        }
       }
     }
     Set<String> dropped = new HashSet<>(description.getIgnoredPropertyNames());
@@ -94,9 +160,57 @@ final class PropertyNames {
         dropped.add(internalName);
       }
     });
-    return new Reading(Map.copyOf(names), Set.copyOf(dropped));
+    return new Reading(names, dropped, supplied, enforced, nullable);
   }
 
-  /** The names a type's fields are read by, and the fields the mapper drops, by field name. */
-  private record Reading(Map<String, String> names, Set<String> dropped) {}
+  /** Whether the application supplies the value ({@code @JacksonInject}) and not the caller. */
+  private static boolean injected(AnnotatedParameter creator, DeserializationConfig config) {
+    return config.getAnnotationIntrospector().findInjectableValue(config, creator) != null;
+  }
+
+  private static boolean markedNullable(AnnotatedParameter creator) {
+    Executable executable = (Executable) creator.getOwner().getMember();
+    return Nullables.isMarkedNullable(executable.getParameters()[creator.getIndex()]);
+  }
+
+  /** Whether the mapper refuses an object without a value for this creator property. */
+  private boolean enforced(BeanPropertyDefinition property, DeserializationConfig config) {
+    if (property.isRequired()
+        || config.isEnabled(DeserializationFeature.FAIL_ON_MISSING_CREATOR_PROPERTIES)
+        || property.getMetadata().getValueNulls() == Nulls.FAIL) {
+      return true;
+    }
+    Class<?> type = property.getRawPrimaryType();
+    if (type.isPrimitive()) {
+      return refusesMissingPrimitive;
+    }
+    return config.isEnabled(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES)
+        && !OPTIONALS.contains(type);
+  }
+
+  /**
+   * How a type's fields are read, by field name.
+   *
+   * @param names the names they are read by
+   * @param dropped those the mapper drops
+   * @param supplied those read from the object, and not injected
+   * @param enforced those the mapper refuses an object without
+   * @param nullable those set by a creator parameter marked {@code @Nullable}
+   */
+  private record Reading(
+      Map<String, String> names,
+      Set<String> dropped,
+      Set<String> supplied,
+      Set<String> enforced,
+      Set<String> nullable) {}
+
+  /** What {@link #refusesMissingPrimitive} tries to read. */
+  private record Primitive(int value) {
+
+    /** Annotated so that a mapper that sees only annotated creators sees it. */
+    @JsonCreator
+    Primitive(@JsonProperty("value") int value) {
+      this.value = value;
+    }
+  }
 }

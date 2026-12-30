@@ -20,6 +20,8 @@ import com.github.victools.jsonschema.generator.CustomDefinition;
 import com.github.victools.jsonschema.generator.CustomDefinitionProviderV2;
 import com.github.victools.jsonschema.generator.SchemaGenerationContext;
 import com.github.victools.jsonschema.generator.SchemaKeyword;
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.net.URI;
 import java.time.Duration;
 import java.time.LocalTime;
@@ -53,7 +55,8 @@ import tools.jackson.databind.node.ObjectNode;
  *   <li>A few types the generator describes with a {@code format} the mapper's own text fails: a
  *       {@code LocalTime} or {@code OffsetTime} the mapper may write without an offset or seconds,
  *       a {@code Duration} or {@code Period} that may be negative, and a {@code URI} that may be
- *       relative. A {@code byte}, bounded to the range it holds; {@code byte[]} (base64) and {@code
+ *       relative. A {@code byte}, {@code long} or {@code float}, bounded to the range it holds,
+ *       since the mapper changes some numbers outside it; {@code byte[]} (base64) and {@code
  *       char[]}, which the mapper writes as one string, and {@code JsonNode}, which is any value.
  *   <li>An enum is described by the values the mapper writes for its constants, so a {@code
  *       toString()} override, {@code @JsonValue}, {@code @JsonProperty}, {@code @EnumNaming} and
@@ -81,19 +84,44 @@ final class BindingDefinitions implements CustomDefinitionProviderV2 {
           .put("minimum", Byte.MIN_VALUE)
           .put("maximum", Byte.MAX_VALUE);
 
+  /**
+   * A {@code long}: the mapper reads 2^63 written as a decimal as {@link Long#MAX_VALUE}. The bound
+   * is that number, excluded, since validators that compare as {@code long} round it the same way.
+   */
+  private static final ObjectNode LONG =
+      definition()
+          .put(TYPE, "integer")
+          .put("minimum", Long.MIN_VALUE)
+          .put("exclusiveMaximum", BigInteger.TWO.pow(63));
+
+  /**
+   * A {@code float}: the mapper reads a larger number as an infinity. It does so for a {@code
+   * double} too, but only past what a JSON number is commonly held in, which validators refuse
+   * themselves, so a {@code double} is spared the bounds.
+   */
+  private static final ObjectNode FLOAT =
+      definition()
+          .put(TYPE, "number")
+          .put("minimum", new BigDecimal(Float.toString(-Float.MAX_VALUE)))
+          .put("maximum", new BigDecimal(Float.toString(Float.MAX_VALUE)));
+
   /** The types with a definition of their own. */
   private static final Map<Class<?>, ObjectNode> FIXED =
-      Map.of(
-          byte.class, BYTE,
-          Byte.class, BYTE,
-          byte[].class, string().put("contentEncoding", "base64"),
-          char[].class, string(),
-          LocalTime.class, string(),
-          OffsetTime.class, string(),
-          Duration.class, string(),
-          Period.class, string(),
-          URI.class, string().put("format", "uri-reference"),
-          JsonNode.class, definition());
+      Map.ofEntries(
+          Map.entry(byte.class, BYTE),
+          Map.entry(Byte.class, BYTE),
+          Map.entry(long.class, LONG),
+          Map.entry(Long.class, LONG),
+          Map.entry(float.class, FLOAT),
+          Map.entry(Float.class, FLOAT),
+          Map.entry(byte[].class, string().put("contentEncoding", "base64")),
+          Map.entry(char[].class, string()),
+          Map.entry(LocalTime.class, string()),
+          Map.entry(OffsetTime.class, string()),
+          Map.entry(Duration.class, string()),
+          Map.entry(Period.class, string()),
+          Map.entry(URI.class, string().put("format", "uri-reference")),
+          Map.entry(JsonNode.class, definition()));
 
   /** The value inside each {@code Optional} that has no type argument. */
   private static final Map<Class<?>, Class<?>> OPTIONAL_PRIMITIVES =

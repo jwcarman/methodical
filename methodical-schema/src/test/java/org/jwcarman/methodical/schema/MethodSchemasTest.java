@@ -79,7 +79,8 @@ class MethodSchemasTest {
     assertThat(mapper.readTree(actual.toString())).isEqualTo(mapper.readTree(expected));
   }
 
-  public record Point(int x, int y) {}
+  // Not int: whether a mapper refuses an object without one depends on Jackson's version.
+  public record Point(Integer x, Integer y) {}
 
   public record Named2(String firstName, String lastName) {}
 
@@ -158,7 +159,7 @@ class MethodSchemasTest {
                   "country": {
                     "type": "string",
                     "description": "ISO 3166 country code",
-                    "pattern": "[A-Z]{2}"
+                    "pattern": "^[A-Z]{2}$"
                   }
                 },
                 "required": ["city"]
@@ -248,7 +249,11 @@ class MethodSchemasTest {
             "properties": {
               "text": {"type": ["string", "null"]},
               "i": {"type": ["integer", "null"]},
-              "l": {"type": ["integer", "null"]},
+              "l": {
+                "type": ["integer", "null"],
+                "minimum": -9223372036854775808,
+                "exclusiveMaximum": 9223372036854775808
+              },
               "d": {"type": ["number", "null"]}
             }
           }

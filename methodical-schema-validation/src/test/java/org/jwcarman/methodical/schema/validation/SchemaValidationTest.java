@@ -23,8 +23,8 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Method;
-import java.lang.reflect.Parameter;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -431,7 +431,7 @@ class SchemaValidationTest {
       }
 
       @Override
-      public void apply(Parameter parameter, ObjectNode schema, ObjectMapper mapper) {
+      public void apply(AnnotatedElement element, ObjectNode schema, ObjectMapper mapper) {
         applied.incrementAndGet();
         if (pattern != null) {
           schema.put("pattern", pattern);

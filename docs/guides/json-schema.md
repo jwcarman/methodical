@@ -79,7 +79,7 @@ Optional<ObjectNode> output = schemas.returns(invoker);
       "description": "Where to forecast",
       "properties": {
         "city": { "type": "string", "description": "City name", "minLength": 1 },
-        "country": { "type": "string", "description": "ISO 3166 country code", "pattern": "[A-Z]{2}" }
+        "country": { "type": "string", "description": "ISO 3166 country code", "pattern": "^[A-Z]{2}$" }
       },
       "required": ["city"]
     },
@@ -119,6 +119,38 @@ parameter yourself, read `invoker.parameters()`: each `BoundParameter` carries t
 `required` lists only what the invoker, or its validation, actually refuses. See
 [Required values](parameter-resolution.md#required-values) for `requireValues()`.
 
+## Which properties are required
+
+Inside a parameter's type, a property is `required` when the mapper refuses an object without it,
+so the schema agrees with binding whatever your mapper's settings are. With Jackson's defaults
+that is a constructor or record property marked `@JsonProperty(required = true)` or
+`@JsonSetter(nulls = Nulls.FAIL)`, and every one with `FAIL_ON_MISSING_CREATOR_PROPERTIES` on. A
+constraint such as `@NotNull` requires a property too, with its library registered.
+
+A record's primitive depends on Jackson's version: before 3.2 the mapper refuses `{}` for
+`record Order(int count, String sku)`, and from 3.2 it reads `count` as 0. The mapper reads a
+missing `sku` as `null` in both. To require them all, call `requireProperties()`:
+
+```java
+MethodSchemas schemas = MethodSchemas.builder(mapper).requireProperties().build();
+```
+
+| Property | By default | With `requireProperties()` |
+|---|---|---|
+| one the mapper refuses an object without | required | required |
+| `Optional<T>`, `OptionalInt`, `OptionalLong`, `OptionalDouble` | not required | not required |
+| marked with a known `@Nullable`, on the field or the constructor parameter | not required | not required |
+| one the mapper doesn't read from the object: a getter alone, or `@JacksonInject` | not required | not required |
+| any other | not required | required |
+
+- **It describes; it doesn't enforce.** [`requireValues()`](parameter-resolution.md#required-values)
+  makes the invoker refuse a missing parameter, but the invoker never looks inside one. To refuse a
+  missing property, [validate the argument](#validating-arguments) against the schema.
+- **A default of your own doesn't count.** `int count = 5` in a class with setters keeps 5 when
+  `count` is missing, but the schema can't see that, so it is required. Make it
+  `@Nullable Integer` to leave it out.
+- **It covers every type described**, return types included.
+
 ## Types the mapper reads as text or numbers
 
 Each type is described the way the mapper writes and reads it, so an argument the mapper reads
@@ -128,6 +160,8 @@ also fits the schema:
 |---|---|
 | a type the mapper writes as text, a number or a boolean: `Currency`, `Locale`, `Charset`, `YearMonth`, `Path`, `URL`, `Year`, `AtomicInteger`, or one of your own with `@JsonValue` or a scalar serializer | `string`, `integer`, `number` or `boolean`, not an object of its fields |
 | `byte`, `Byte` | `integer` from -128 to 127: the mapper reads 128 to 255 as negative |
+| `long`, `Long` | `integer` from -2^63 to below 2^63: the mapper reads `9223372036854775808.0` as one less |
+| `float`, `Float` | `number` within the range of a `float`: the mapper reads `1e39` as infinity |
 | `byte[]` | `string` with `contentEncoding: base64` |
 | `char[]` | `string` |
 | `LocalTime`, `OffsetTime` | `string`, without `format: time`, which requires an offset and seconds the mapper may leave out |
@@ -147,6 +181,9 @@ The fields of an object are described as the mapper reads them, too:
 - **A field marked with a known `@Nullable`** admits `null`. Others don't, though the mapper
   reads `null` for any object field: the annotation is the contract, as it is for parameters.
 
+A bound you declare, such as `@Max(10)`, replaces the type's own. A `double` has none in the schema:
+only a number past 1.8E308 is read as infinity, and `SchemaValidation` refuses that itself.
+
 Other types keep victools' description, including its `format` (`date` for `LocalDate`,
 `date-time` for `Instant`, `uuid` for `UUID`). A definition provider you register with
 `configure(...)` runs first, so it wins over all of these.
@@ -163,19 +200,21 @@ MethodSchemas.builder(mapper)
     .build();
 ```
 
-Each library adds keywords in two places:
+Each library adds keywords in three places:
 
 - **On the fields of the types described**, victools' own Jakarta and Swagger modules write
   them.
 - **On method parameters**, which victools never sees because it describes types, methodical
   writes the same keywords.
+- **Inside a method parameter's type**, as in `List<@Size(max = 20) String> tags`, methodical
+  writes them where that value is described: see [Inside a type](#inside-a-type).
 
 | Annotation | Keywords |
 |---|---|
 | `@Size` | `minLength`/`maxLength`, `minItems`/`maxItems` or `minProperties`/`maxProperties`, by type |
 | `@NotEmpty`, `@NotBlank` (on text) | a minimum size of 1 |
 | `@Min`, `@Max`, `@DecimalMin`, `@DecimalMax`, `@Positive`, `@PositiveOrZero`, `@Negative`, `@NegativeOrZero` | `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum` |
-| `@Pattern`, `@Email(regexp)` | `pattern` |
+| `@Pattern`, `@Email(regexp)` | `pattern`, [matching the whole value](#patterns) |
 | `@Email` | `format: email` |
 | `@Schema` | `title`, `description`, `examples`, bounds, `multipleOf`, lengths, `format`, `pattern`, `enum` (allowable values), `default` |
 | `@ArraySchema` | `minItems`, `maxItems`, `uniqueItems` |
@@ -184,9 +223,54 @@ Each library adds keywords in two places:
 When a Jakarta constraint and `@Schema` set the same keyword, the Jakarta value wins, as it
 does in victools.
 
+### Patterns
+
+Jakarta matches a regular expression against the whole value, where JSON Schema's `pattern` is
+found anywhere in it. So a Jakarta one is anchored:
+
+| `regexp` | `pattern` |
+|---|---|
+| `[a-z]+` | `^[a-z]+$` |
+| `a\|b` | `^(?:a\|b)$` |
+| `^\d{3}$` | `^\d{3}$` |
+| `[a-z]+` with `CASE_INSENSITIVE` | `^(?i:[a-z]+)$` |
+
+`CASE_INSENSITIVE` and `DOTALL` are the only flags with an equivalent. Any other fails with an
+`IllegalArgumentException` when the schema is generated, which with `SchemaValidation` is when the
+invoker is built. An OpenAPI `@Schema(pattern)` already means what JSON Schema does, so it is
+written as it is.
+
+Some validators, Python's among them, let `$` match before one final newline, so they accept
+`"abc\n"` for `^[a-z]+$`. `SchemaValidation` does not.
+
+### Inside a type
+
+Annotations inside a method parameter's type are read in the places Jakarta Validation validates:
+
+| Written on | Keywords go to |
+|---|---|
+| the elements of a `Collection`: `List<@Size(max = 20) String>` | `items` |
+| the values of a `Map`: `Map<String, @Positive Integer>` | `additionalProperties` |
+| the `String` keys of a `Map`: `Map<@Size(max = 8) String, Integer>` | `propertyNames` |
+| what an `Optional` holds: `Optional<@Email String>` | the value itself |
+
+These nest: `Map<String, List<@NotBlank String>>` works. Anywhere else, an annotation is **left out
+of the schema without an error**: after an array's element type (`String @Size(max = 3) []`; write
+`@Size(max = 3) String[]` to limit the array), inside an array (`List<@NotBlank String>[]`), a
+wildcard's bound (`List<? extends @NotBlank String>`), a map key that isn't a `String`, or the type argument of
+a superclass (`class Names extends ArrayList<@NotBlank String>`).
+
+On a field, victools reads one level: `List<@NotBlank String>`, but not
+`List<List<@NotBlank String>>` or a map's keys.
+
+`@Size` on a `byte[]` parameter counts bytes, and the value is base64 text, so
+`@Size(max = 4) byte[]` is `maxLength: 8`. A byte or two more can fit in the same length.
+
+### Your own annotations
+
 For annotations of your own, implement `AnnotationLibrary`: `register` adds what you need for
 the fields of the types described (usually a victools module), `apply` writes keywords for a
-method parameter, and `requires` says whether a parameter's annotations require a value. Claim
+method parameter or a type inside its type, and `requires` says whether a parameter's annotations require a value. Claim
 `requires` only for annotations something enforces.
 
 ## Return types
@@ -290,7 +374,7 @@ message, and the exception's message lists them, one per line:
 ```text
 Argument of WeatherService.forecast breaks its schema:
 /days: must have a maximum value of 14
-/location/country: does not match the regex pattern [A-Z]{2}
+/location/country: does not match the regex pattern ^[A-Z]{2}$
 ```
 
 So a caller hears what is wrong with its JSON, rather than how Jackson failed to bind it, and the
@@ -313,9 +397,8 @@ included.
   mapper accepts property names case-insensitively. Such a value reaches binding unchecked. To
   refuse names the schema does not list, forbid additional properties:
   `configure(config -> config.with(Option.FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT))`.
-- **It does not replace Bean Validation.** A JSON Schema `pattern` matches anywhere in the value,
-  where Jakarta's `@Pattern` must match all of it, and a schema cannot express cross-field or custom
-  constraints. Keep the [Jakarta Validation interceptor](jakarta-validation.md) for those.
+- **It does not replace Bean Validation.** A schema cannot express cross-field or custom
+  constraints, and leaves out those [it does not read](#inside-a-type). Keep the [Jakarta Validation interceptor](jakarta-validation.md) for those.
 
 ### Validating other JSON
 

@@ -16,6 +16,7 @@
 package org.jwcarman.methodical.schema;
 
 import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
+import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Parameter;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ObjectNode;
@@ -40,14 +41,20 @@ public interface AnnotationLibrary {
   void register(SchemaGeneratorConfigBuilder config);
 
   /**
-   * Writes the keywords of the parameter's own annotations into its schema.
+   * Writes the keywords of the element's own annotations into the schema of the value it declares.
+   * Called with each {@link Parameter}, and then with each {@link java.lang.reflect.AnnotatedType
+   * AnnotatedType} written inside its type: the elements of a collection, the keys and values of a
+   * map, and what an {@code Optional} holds. So for {@code List<@Size(max = 4) String> tags} it is
+   * called with {@code tags} and the list's schema, then with {@code @Size(max = 4) String} and the
+   * schema of an item.
    *
-   * @param parameter the method parameter
-   * @param schema the parameter's schema; its {@code type}, when it states one, tells which
-   *     keywords apply
+   * @param element the method parameter, or a type inside the parameter's type
+   * @param schema the value's schema; its {@code type}, when it states one, tells which keywords
+   *     apply
    * @param mapper the mapper the schemas are built with, for turning annotation text into values
+   * @throws IllegalArgumentException if an annotation says something a schema cannot
    */
-  void apply(Parameter parameter, ObjectNode schema, ObjectMapper mapper);
+  void apply(AnnotatedElement element, ObjectNode schema, ObjectMapper mapper);
 
   /**
    * Whether the parameter's own annotations require a value, which puts it in the schema's {@code
