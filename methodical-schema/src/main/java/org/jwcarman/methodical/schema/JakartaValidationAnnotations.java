@@ -39,8 +39,9 @@ import tools.jackson.databind.node.ObjectNode;
  *
  * <p>Any other constraint ({@code @Past}, or one with a validator of its own) is refused with an
  * {@link IllegalArgumentException}, and so is one where a schema has no place for it, such as a
- * wildcard's bound: nothing would enforce it. If something else does, use {@link
- * #enforcedElsewhere()}. A constraint on a field the mapper leaves out is not looked at.
+ * wildcard's bound: nothing would enforce it. The message says which constraint, where and why. To
+ * get past it, remove the constraint, or register {@link #enforcedElsewhere()} if something else
+ * enforces your constraints. A constraint on a field the mapper leaves out is not looked at.
  *
  * <p>Jakarta matches a regular expression against the whole value and JSON Schema finds one
  * anywhere in it, so {@code [a-z]+} is written {@code ^[a-z]+$}. The flags {@code CASE_INSENSITIVE}
@@ -173,9 +174,7 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
 
   private static IllegalArgumentException unenforced(Annotation constraint, String reason) {
     return new IllegalArgumentException(
-        ("@%s %s, so nothing would enforce it. Remove it, or register"
-                + " JakartaValidationAnnotations.enforcedElsewhere() if something else enforces"
-                + " your constraints")
+        "@%s %s, so nothing would enforce it"
             .formatted(constraint.annotationType().getSimpleName(), reason));
   }
 }

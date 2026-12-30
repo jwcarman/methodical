@@ -643,7 +643,7 @@ class UnenforcedConstraintsTest {
       assertThatIllegalArgumentException()
           .isThrownBy(() -> parameter(schemas, methods, method))
           .withMessageStartingWith("Cannot describe parameter 'value': @" + constraint + " " + why)
-          .withMessageContaining("enforcedElsewhere()");
+          .withMessageEndingWith(", so nothing would enforce it");
       assertThat(parameter(lenient, methods, method).isObject()).isTrue();
     }
 
