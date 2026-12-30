@@ -39,8 +39,8 @@ classPath:
 - {name: org.jwcarman.methodical.jackson3.JsonTypes$1, hash: 805427729, hierarchicalHash: 718a378a}
 - {name: org.jwcarman.methodical.jackson3.JsonTypes$Shape, hash: 944584734, hierarchicalHash: 16f7540a8}
 - {name: org.jwcarman.methodical.schema.AddedProperties, hash: 2354026129, hierarchicalHash: 8c4f9691}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraries, hash: 126383098, hierarchicalHash: 78873fa}
-- {name: org.jwcarman.methodical.schema.AnnotationLibrary, hash: 1080510733, hierarchicalHash: 4067490d}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraries, hash: 1083671387, hierarchicalHash: 4097835b}
+- {name: org.jwcarman.methodical.schema.AnnotationLibrary, hash: 1127106833, hierarchicalHash: '432e4911'}
 - {name: org.jwcarman.methodical.schema.BindingDefinitions, hash: 2031248485, hierarchicalHash: '79126465'}
 - {name: org.jwcarman.methodical.schema.BindingDefinitionsTest, hash: 485787737, hierarchicalHash: 1cf48859}
 - {name: org.jwcarman.methodical.schema.BindingDefinitionsTest$1, hash: 3318876699,
@@ -183,29 +183,42 @@ classPath:
   hierarchicalHash: 1dcb552ba}
 - {name: org.jwcarman.methodical.schema.GetterPropertiesTest$Wrapping, hash: 3701723921,
   hierarchicalHash: 1cb1d8b89}
-- {name: org.jwcarman.methodical.schema.InputPropertiesTest, hash: 2467475606, hierarchicalHash: 9312b096}
-- {name: org.jwcarman.methodical.schema.InputPropertiesTest$1, hash: 2183943090, hierarchicalHash: 1b35853bb}
-- {name: org.jwcarman.methodical.schema.InputPropertiesTest$ByCreator, hash: 4151898814,
-  hierarchicalHash: 1c03f4a4c}
-- {name: org.jwcarman.methodical.schema.InputPropertiesTest$ByCreatorAndGetter, hash: 1671824444,
-  hierarchicalHash: 1ee31a790}
-- {name: org.jwcarman.methodical.schema.InputPropertiesTest$BySetter, hash: 2057483558,
-  hierarchicalHash: 143690cb4}
-- {name: org.jwcarman.methodical.schema.InputPropertiesTest$BySetterAndGetter, hash: 4144933630,
-  hierarchicalHash: 204c410ba}
-- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Constrained, hash: 885925149,
-  hierarchicalHash: fd947cab}
-- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Holder, hash: 900966136,
-  hierarchicalHash: c8c6578e}
-- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Injected, hash: 1219799645,
-  hierarchicalHash: 1117b01eb}
-- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Point, hash: 3571417347,
-  hierarchicalHash: 167f23199}
-- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Refused, hash: 727638162,
-  hierarchicalHash: f4253820}
-- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Shapes, hash: 547148549,
-  hierarchicalHash: e9632a93}
-- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Tree, hash: 700068343, hierarchicalHash: f2808985}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest, hash: 1294697797, hierarchicalHash: 4d2b8545}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$1, hash: 2219332535, hierarchicalHash: 16f8d286f}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$ByCreator, hash: 4265931469,
+  hierarchicalHash: 184761f14}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$ByCreatorAndGetter, hash: 1806500939,
+  hierarchicalHash: 1b71d7c5d}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$BySetter, hash: 2161030453,
+  hierarchicalHash: 106ffe17c}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$BySetterAndGetter, hash: 4204899080,
+  hierarchicalHash: 1c89be582}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Completing, hash: 30398321,
+  hierarchicalHash: 4efb5cb6}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Conflicting, hash: 967558533,
+  hierarchicalHash: bfdcf1cc}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Constrained, hash: 1478042934,
+  hierarchicalHash: de4a517d}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Disagreeing, hash: 60281299,
+  hierarchicalHash: 50c35718}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Documented, hash: 1089095665,
+  hierarchicalHash: c71b7438}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Holder, hash: 956671746,
+  hierarchicalHash: 86312c47}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Injected, hash: 1398712940,
+  hierarchicalHash: d98fd6b3}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Point, hash: 3962994972,
+  hierarchicalHash: '139620661'}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Refused, hash: 4235386936,
+  hierarchicalHash: 182a40c7f}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Shapes, hash: 936432404,
+  hierarchicalHash: be01ff5b}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Sharing, hash: 2293125102,
+  hierarchicalHash: 10edf7c35}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Tool, hash: 3847337952,
+  hierarchicalHash: 1327d3d25}
+- {name: org.jwcarman.methodical.schema.InputPropertiesTest$Tree, hash: 1001533968,
+  hierarchicalHash: c1e35e57}
 - {name: org.jwcarman.methodical.schema.JakartaConstraints, hash: 178694168, hierarchicalHash: aa6a818}
 - {name: org.jwcarman.methodical.schema.JakartaPatterns, hash: 1148273866, hierarchicalHash: 447144ca}
 - {name: org.jwcarman.methodical.schema.JakartaPatterns$1, hash: 4031903050, hierarchicalHash: 134c33a14}
@@ -375,10 +388,10 @@ classPath:
 - {name: org.jwcarman.methodical.schema.ResultSchemasTest$Sparse, hash: 3385075316,
   hierarchicalHash: 1a3bb3159}
 - {name: org.jwcarman.methodical.schema.ScalarShape, hash: 2776755875, hierarchicalHash: 19b2199b4}
-- {name: org.jwcarman.methodical.schema.SchemaNodes, hash: 1438493424, hierarchicalHash: 55bdaaf0}
+- {name: org.jwcarman.methodical.schema.SchemaNodes, hash: 4120584176, hierarchicalHash: f59b1ff0}
 - {name: org.jwcarman.methodical.schema.SchemaNodesTest, hash: 2532899480, hierarchicalHash: 96f8fa98}
-- {name: org.jwcarman.methodical.schema.TypeArguments, hash: 2996772659, hierarchicalHash: b29f1f33}
-- {name: org.jwcarman.methodical.schema.TypeArguments$Marked, hash: 1023892773, hierarchicalHash: efa67c58}
+- {name: org.jwcarman.methodical.schema.TypeArguments, hash: 3689506295, hierarchicalHash: dbe965f7}
+- {name: org.jwcarman.methodical.schema.TypeArguments$Marked, hash: 3823070855, hierarchicalHash: 1bfc8d47e}
 - {name: org.jwcarman.methodical.schema.UndescribedAnnotations, hash: 2359258796, hierarchicalHash: 8c9f6eac}
 - {name: org.jwcarman.methodical.schema.UnenforcedConstraintsTest, hash: 181211805,
   hierarchicalHash: acd129d}
@@ -859,8 +872,8 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [8]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[method:a_library_of_ones_own_adds_its_keywords_and_requirements()]
-      killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
+      killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[method:differ_from_one_with_a_field_which_is_documented_by_that_first()]
+      killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.GetterPropertiesTest,
         org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
@@ -872,7 +885,38 @@ files:
       method: describe
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [16]
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.UnenforcedConstraintsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.UnenforcedConstraintsTest]/[nested-class:On_a_type_written_as_one_value]/[test-template:the_values_own_are_written(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
+        org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.GetterPropertiesTest,
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 38
+      method: describe
+      methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ltools/jackson/databind/node/ObjectNode;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JsonSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JsonSchemasTest]/[method:one_inside_a_type_written_out_that_no_schema_enforces_is_refused()]
+      killingTestClass: org.jwcarman.methodical.schema.JsonSchemasTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
+        org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.GetterPropertiesTest,
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
+        org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
+        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 44
+      method: write
+      methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ltools/jackson/databind/node/ObjectNode;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [8]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[method:a_library_of_ones_own_adds_its_keywords_and_requirements()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
@@ -883,8 +927,8 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 37
-      method: lambda$describe$0
+    - line: 45
+      method: lambda$write$0
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [9]
@@ -898,8 +942,8 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 37
-      method: lambda$describe$1
+    - line: 45
+      method: lambda$write$1
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ltools/jackson/databind/node/ObjectNode;Lorg/jwcarman/methodical/schema/AnnotationLibrary;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [8]
@@ -912,15 +956,14 @@ files:
         org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 39
-      method: describe
+    - line: 46
+      method: write
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [23]
+      indexes: [14]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.UnenforcedConstraintsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.UnenforcedConstraintsTest]/[nested-class:On_a_type_written_as_one_value]/[test-template:the_values_own_are_written(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#4]
-      killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
+      killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[method:are_completed_once_every_library_has_written_as_parameters_are()]
+      killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.GetterPropertiesTest,
         org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
@@ -928,7 +971,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 44
+    - line: 51
       method: complete
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -944,7 +987,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 44
+    - line: 51
       method: lambda$complete$0
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ltools/jackson/databind/node/ObjectNode;Lorg/jwcarman/methodical/schema/AnnotationLibrary;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -959,7 +1002,7 @@ files:
         org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 48
+    - line: 55
       method: lambda$undescribed$0
       methodDesc: (Ljava/lang/annotation/Annotation;Lorg/jwcarman/methodical/schema/AnnotationLibrary;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -974,7 +1017,7 @@ files:
         org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 48
+    - line: 55
       method: undescribed
       methodDesc: (Ljava/lang/annotation/Annotation;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -990,7 +1033,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 52
+    - line: 59
       method: lambda$refusesNull$0
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Lorg/jwcarman/methodical/schema/AnnotationLibrary;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1004,7 +1047,7 @@ files:
         org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 52
+    - line: 59
       method: lambda$refusesNull$0
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Lorg/jwcarman/methodical/schema/AnnotationLibrary;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1018,7 +1061,7 @@ files:
         org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 52
+    - line: 59
       method: refusesNull
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1033,7 +1076,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 52
+    - line: 59
       method: refusesNull
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1048,7 +1091,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 56
+    - line: 63
       method: lambda$requires$0
       methodDesc: (Ljava/lang/reflect/Parameter;Lorg/jwcarman/methodical/schema/AnnotationLibrary;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1061,7 +1104,7 @@ files:
         org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
         org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 56
+    - line: 63
       method: lambda$requires$0
       methodDesc: (Ljava/lang/reflect/Parameter;Lorg/jwcarman/methodical/schema/AnnotationLibrary;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1074,7 +1117,7 @@ files:
         org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
         org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 56
+    - line: 63
       method: requires
       methodDesc: (Ljava/lang/reflect/Parameter;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1089,7 +1132,7 @@ files:
         org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
         org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 56
+    - line: 63
       method: requires
       methodDesc: (Ljava/lang/reflect/Parameter;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1108,7 +1151,7 @@ files:
   classes:
   - name: org.jwcarman.methodical.schema.AnnotationLibrary
     mutants:
-    - line: 72
+    - line: 73
       method: requires
       methodDesc: (Ljava/lang/reflect/Parameter;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1120,7 +1163,7 @@ files:
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.InputPropertiesTest,
         org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 84
+    - line: 85
       method: refusesNull
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -3317,9 +3360,9 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Types]/[method:describes_a_type_as_a_standalone_document()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
-        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
-        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
     - line: 89
       method: lambda$register$0
       methodDesc: (Lcom/github/victools/jsonschema/generator/FieldScope;)Z
@@ -3329,9 +3372,9 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Types]/[method:describes_a_type_as_a_standalone_document()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
-        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
-        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
     - line: 91
       method: lambda$register$1
       methodDesc: (Lcom/github/victools/jsonschema/generator/MethodScope;)Z
@@ -3341,7 +3384,8 @@ files:
       killingTest: org.jwcarman.methodical.schema.UnenforcedConstraintsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.UnenforcedConstraintsTest]/[nested-class:Written]/[method:as_required_on_a_getter()]
       killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
     - line: 91
       method: lambda$register$1
       methodDesc: (Lcom/github/victools/jsonschema/generator/MethodScope;)Z
@@ -3351,7 +3395,8 @@ files:
       killingTest: org.jwcarman.methodical.schema.UnenforcedConstraintsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.UnenforcedConstraintsTest]/[nested-class:Written]/[method:but_not_on_a_result_which_is_not_read()]
       killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
     - line: 92
       method: lambda$register$0
       methodDesc: (Lcom/github/victools/jsonschema/generator/FieldScope;)Z
@@ -3361,9 +3406,9 @@ files:
       killingTest: org.jwcarman.methodical.schema.UnenforcedConstraintsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.UnenforcedConstraintsTest]/[nested-class:Written]/[method:as_required_on_a_getter()]
       killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
-        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
-        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
     - line: 92
       method: lambda$register$0
       methodDesc: (Lcom/github/victools/jsonschema/generator/FieldScope;)Z
@@ -3373,9 +3418,9 @@ files:
       killingTest: org.jwcarman.methodical.schema.MethodSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MethodSchemasTest]/[nested-class:Types]/[method:describes_a_type_as_a_standalone_document()]
       killingTestClass: org.jwcarman.methodical.schema.MethodSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
-        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
-        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
     - line: 93
       method: lambda$register$2
       methodDesc: (Lcom/github/victools/jsonschema/generator/MethodScope;)Z
@@ -4057,10 +4102,11 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.GetterPropertiesTest,
-        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
-        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.PropertyNamesTest,
-        org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
     - line: 257
       method: lambda$config$1
       methodDesc: (Lorg/jwcarman/methodical/schema/PropertyNames;Lcom/github/victools/jsonschema/generator/FieldScope;)Z
@@ -4071,10 +4117,11 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.JsonSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.GetterPropertiesTest,
-        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
-        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.PropertyNamesTest,
-        org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
     - line: 257
       method: lambda$config$1
       methodDesc: (Lorg/jwcarman/methodical/schema/PropertyNames;Lcom/github/victools/jsonschema/generator/FieldScope;)Z
@@ -4084,10 +4131,11 @@ files:
       killingTest: org.jwcarman.methodical.schema.UnenforcedConstraintsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.UnenforcedConstraintsTest]/[nested-class:Written]/[method:on_the_parameter_a_property_is_read_to()]
       killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
-        org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
-        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.PropertyNamesTest,
-        org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+        org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.InputPropertiesTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
     - line: 257
       method: lambda$config$1
       methodDesc: (Lorg/jwcarman/methodical/schema/PropertyNames;Lcom/github/victools/jsonschema/generator/FieldScope;)Z
@@ -4097,10 +4145,11 @@ files:
       killingTest: org.jwcarman.methodical.schema.RequiredPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.RequiredPropertiesTest]/[nested-class:By_default]/[method:a_mapper_that_sees_only_what_is_annotated_is_asked_too()]
       killingTestClass: org.jwcarman.methodical.schema.RequiredPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
-        org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
-        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.PropertyNamesTest,
-        org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+        org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.InputPropertiesTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
     - line: 257
       method: lambda$config$1
       methodDesc: (Lorg/jwcarman/methodical/schema/PropertyNames;Lcom/github/victools/jsonschema/generator/FieldScope;)Z
@@ -4111,10 +4160,11 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.JsonSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.GetterPropertiesTest,
-        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
-        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.PropertyNamesTest,
-        org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
     - line: 260
       method: lambda$config$2
       methodDesc: (Lorg/jwcarman/methodical/schema/PropertyNames;Ltools/jackson/databind/node/ObjectNode;Lcom/github/victools/jsonschema/generator/FieldScope;Lcom/github/victools/jsonschema/generator/SchemaGenerationContext;)V
@@ -5044,7 +5094,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:array_keywords()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 70
       method: apply
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/ObjectMapper;)V
@@ -5053,7 +5103,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:array_keywords()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 71
       method: apply
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/ObjectMapper;)V
@@ -5062,7 +5112,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:array_keywords()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 73
       method: apply
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/ObjectMapper;)V
@@ -5071,7 +5121,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:array_keywords()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 73
       method: apply
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/ObjectMapper;)V
@@ -5080,7 +5130,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:array_keywords()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 74
       method: apply
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/ObjectMapper;)V
@@ -5089,7 +5139,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:array_keywords()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 76
       method: apply
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/ObjectMapper;)V
@@ -5098,7 +5148,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:array_keywords()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 76
       method: apply
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/ObjectMapper;)V
@@ -5107,7 +5157,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:array_keywords()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 85
       method: schemaOf
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;)Lio/swagger/v3/oas/annotations/media/Schema;
@@ -5408,7 +5458,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:text_keywords()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 114
       method: applySchema
       methodDesc: (Lio/swagger/v3/oas/annotations/media/Schema;Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/ObjectMapper;)V
@@ -5439,7 +5489,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:text_keywords()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 117
       method: applySchema
       methodDesc: (Lio/swagger/v3/oas/annotations/media/Schema;Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/ObjectMapper;)V
@@ -5514,7 +5564,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:number_keywords_are_typed()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 136
       method: typed
       methodDesc: (ZLjava/lang/String;Ltools/jackson/databind/ObjectMapper;)Ltools/jackson/databind/JsonNode;
@@ -5523,7 +5573,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:number_keywords_are_typed()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 139
       method: typed
       methodDesc: (ZLjava/lang/String;Ltools/jackson/databind/ObjectMapper;)Ltools/jackson/databind/JsonNode;
@@ -5559,7 +5609,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:text_keywords()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 150
       method: putText
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/String;Ljava/lang/String;)V
@@ -5601,7 +5651,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:text_keywords()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 162
       method: putIfAbsent
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/String;I)V
@@ -5610,7 +5660,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:array_keywords()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 162
       method: putIfAbsent
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/String;I)V
@@ -5619,7 +5669,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.ParameterKeywordsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ParameterKeywordsTest]/[nested-class:OpenApi_annotations]/[method:a_jakarta_keyword_wins_over_the_same_openapi_keyword()]
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ParameterKeywordsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
     - line: 168
       method: putNumber
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/String;Ljava/lang/String;)V
@@ -5964,10 +6014,11 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.MappedPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.GetterPropertiesTest,
-        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
-        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.PropertyNamesTest,
-        org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
     - line: 162
       method: nullable
       methodDesc: (Lcom/github/victools/jsonschema/generator/MemberScope;)Z
@@ -5978,10 +6029,11 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.GetterPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.GetterPropertiesTest,
-        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
-        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.PropertyNamesTest,
-        org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
     - line: 162
       method: nullable
       methodDesc: (Lcom/github/victools/jsonschema/generator/MemberScope;)Z
@@ -6006,11 +6058,11 @@ files:
       killingTest: org.jwcarman.methodical.schema.PropertyNamesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.PropertyNamesTest]/[method:a_nullable_field_admits_null_but_its_items_do_not()]
       killingTestClass: org.jwcarman.methodical.schema.PropertyNamesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
-        org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.JsonSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
-        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
-        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+        org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.InputPropertiesTest,
+        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.PropertyNamesTest,
+        org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
+        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
     - line: 163
       method: nullable
       methodDesc: (Lcom/github/victools/jsonschema/generator/MemberScope;)Z
@@ -6020,11 +6072,11 @@ files:
       killingTest: org.jwcarman.methodical.schema.MappedPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MappedPropertiesTest]/[method:admit_null_when_only_their_field_says_so()]
       killingTestClass: org.jwcarman.methodical.schema.MappedPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
-        org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.JsonSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
-        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
-        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+        org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.InputPropertiesTest,
+        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.PropertyNamesTest,
+        org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
+        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
     - line: 164
       method: nullable
       methodDesc: (Lcom/github/victools/jsonschema/generator/MemberScope;)Z
@@ -6035,10 +6087,11 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.RequiredPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.GetterPropertiesTest,
-        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
-        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.PropertyNamesTest,
-        org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
     - line: 164
       method: nullable
       methodDesc: (Lcom/github/victools/jsonschema/generator/MemberScope;)Z
@@ -6049,10 +6102,11 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.PropertyNamesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.GetterPropertiesTest,
-        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
-        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.PropertyNamesTest,
-        org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
     - line: 172
       method: input
       methodDesc: (Lcom/github/victools/jsonschema/generator/FieldScope;)Ljava/lang/reflect/Parameter;
@@ -8546,24 +8600,10 @@ files:
   classes:
   - name: org.jwcarman.methodical.schema.SchemaNodes
     mutants:
-    - line: 55
+    - line: 56
       method: typeOf
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [11]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.SchemaNodesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.SchemaNodesTest]/[method:the_type_of_a_schema()]
-      killingTestClass: org.jwcarman.methodical.schema.SchemaNodesTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
-        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
-        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
-        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.SchemaNodesTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 55
-      method: typeOf
-      methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [11]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.SchemaNodesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.SchemaNodesTest]/[method:the_type_of_a_schema()]
@@ -8577,6 +8617,20 @@ files:
     - line: 56
       method: typeOf
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.SchemaNodesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.SchemaNodesTest]/[method:the_type_of_a_schema()]
+      killingTestClass: org.jwcarman.methodical.schema.SchemaNodesTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
+        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.SchemaNodesTest,
+        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 57
+      method: typeOf
+      methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [16]
       status: KILLED
@@ -8588,7 +8642,7 @@ files:
         org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
         org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.SchemaNodesTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 59
+    - line: 60
       method: lambda$typeOf$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8597,9 +8651,9 @@ files:
       killingTest: org.jwcarman.methodical.schema.SchemaNodesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.SchemaNodesTest]/[method:the_type_of_a_schema()]
       killingTestClass: org.jwcarman.methodical.schema.SchemaNodesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.SchemaNodesTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 59
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.SchemaNodesTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 60
       method: lambda$typeOf$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -8608,9 +8662,9 @@ files:
       killingTest: org.jwcarman.methodical.schema.SchemaNodesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.SchemaNodesTest]/[method:the_type_of_a_schema()]
       killingTestClass: org.jwcarman.methodical.schema.SchemaNodesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.SchemaNodesTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 60
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.SchemaNodesTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 61
       method: typeOf
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8619,9 +8673,9 @@ files:
       killingTest: org.jwcarman.methodical.schema.SchemaNodesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.SchemaNodesTest]/[method:the_type_of_a_schema()]
       killingTestClass: org.jwcarman.methodical.schema.SchemaNodesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.SchemaNodesTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 60
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.SchemaNodesTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 61
       method: typeOf
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -8630,9 +8684,9 @@ files:
       killingTest: org.jwcarman.methodical.schema.SchemaNodesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.SchemaNodesTest]/[method:the_type_of_a_schema()]
       killingTestClass: org.jwcarman.methodical.schema.SchemaNodesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.SchemaNodesTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 60
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.SchemaNodesTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 61
       method: typeOf
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -8641,9 +8695,9 @@ files:
       killingTest: org.jwcarman.methodical.schema.SchemaNodesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.SchemaNodesTest]/[method:the_type_of_a_schema()]
       killingTestClass: org.jwcarman.methodical.schema.SchemaNodesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.SchemaNodesTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 70
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.SchemaNodesTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 71
       method: lambda$besidesNull$0
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8655,7 +8709,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.SchemaNodesTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 70
+    - line: 71
       method: lambda$besidesNull$0
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -8667,7 +8721,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.SchemaNodesTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 71
+    - line: 72
       method: besidesNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8684,7 +8738,7 @@ files:
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.SchemaNodesTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 71
+    - line: 72
       method: besidesNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8696,7 +8750,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.SchemaNodesTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 72
+    - line: 73
       method: besidesNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8713,7 +8767,7 @@ files:
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.SchemaNodesTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 72
+    - line: 73
       method: besidesNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8725,7 +8779,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.SchemaNodesTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 72
+    - line: 73
       method: besidesNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -8742,7 +8796,7 @@ files:
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.SchemaNodesTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 81
+    - line: 82
       method: refuseNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8754,7 +8808,7 @@ files:
         org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
         org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 81
+    - line: 82
       method: refuseNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -8766,7 +8820,7 @@ files:
         org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
         org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 84
+    - line: 85
       method: refuseNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8778,7 +8832,7 @@ files:
         org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
         org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 84
+    - line: 85
       method: refuseNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -8790,7 +8844,7 @@ files:
         org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
         org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 86
+    - line: 87
       method: lambda$refuseNull$0
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8800,7 +8854,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 86
+    - line: 87
       method: lambda$refuseNull$0
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -8810,7 +8864,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 87
+    - line: 88
       method: refuseNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8820,7 +8874,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 87
+    - line: 88
       method: refuseNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -8830,7 +8884,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 88
+    - line: 89
       method: refuseNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8842,7 +8896,7 @@ files:
         org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
         org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 88
+    - line: 89
       method: refuseNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8851,7 +8905,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.UnenforcedConstraintsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.UnenforcedConstraintsTest]/[nested-class:Null]/[method:is_refused_in_each_way_a_schema_admits_it()]
       killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 98
+    - line: 99
       method: dropFormats
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8860,7 +8914,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MappedPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MappedPropertiesTest]/[method:with_only_a_getter_are_too()]
       killingTestClass: org.jwcarman.methodical.schema.MappedPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MappedPropertiesTest]
-    - line: 98
+    - line: 99
       method: dropFormats
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -8869,7 +8923,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MappedPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MappedPropertiesTest]/[method:with_only_a_getter_are_too()]
       killingTestClass: org.jwcarman.methodical.schema.MappedPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MappedPropertiesTest]
-    - line: 100
+    - line: 101
       method: dropFormats
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8878,20 +8932,11 @@ files:
       killingTest: org.jwcarman.methodical.schema.MappedPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MappedPropertiesTest]/[method:with_only_a_getter_are_too()]
       killingTestClass: org.jwcarman.methodical.schema.MappedPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MappedPropertiesTest]
-    - line: 100
+    - line: 101
       method: dropFormats
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [23]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.MappedPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MappedPropertiesTest]/[method:are_written_in_their_own_format()]
-      killingTestClass: org.jwcarman.methodical.schema.MappedPropertiesTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MappedPropertiesTest]
-    - line: 103
-      method: dropFormats
-      methodDesc: (Ltools/jackson/databind/JsonNode;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [37]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.MappedPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MappedPropertiesTest]/[method:are_written_in_their_own_format()]
       killingTestClass: org.jwcarman.methodical.schema.MappedPropertiesTest
@@ -8900,12 +8945,21 @@ files:
       method: dropFormats
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [37]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.MappedPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MappedPropertiesTest]/[method:are_written_in_their_own_format()]
+      killingTestClass: org.jwcarman.methodical.schema.MappedPropertiesTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MappedPropertiesTest]
+    - line: 105
+      method: dropFormats
+      methodDesc: (Ltools/jackson/databind/JsonNode;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [43]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.MappedPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MappedPropertiesTest]/[method:are_read_in_their_pattern_and_else_as_their_type()]
       killingTestClass: org.jwcarman.methodical.schema.MappedPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MappedPropertiesTest]
-    - line: 105
+    - line: 106
       method: dropFormats
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -8914,7 +8968,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MappedPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MappedPropertiesTest]/[method:are_written_in_their_own_format()]
       killingTestClass: org.jwcarman.methodical.schema.MappedPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MappedPropertiesTest]
-    - line: 113
+    - line: 114
       method: anyOfNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -8926,7 +8980,61 @@ files:
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.InputPropertiesTest,
         org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.SchemaNodesTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 124
+    - line: 125
+      method: addChanges
+      methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/node/ObjectNode;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[method:are_completed_once_every_library_has_written_as_parameters_are()]
+      killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 126
+      method: lambda$addChanges$0
+      methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/node/ObjectNode;Ljava/lang/String;Ltools/jackson/databind/JsonNode;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[method:are_completed_once_every_library_has_written_as_parameters_are()]
+      killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 126
+      method: lambda$addChanges$0
+      methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/node/ObjectNode;Ljava/lang/String;Ltools/jackson/databind/JsonNode;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[method:are_documented_by_their_getter_unless_their_parameter_says_otherwise()]
+      killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 130
+      method: addChanges
+      methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/node/ObjectNode;Ltools/jackson/databind/node/ObjectNode;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[method:have_their_getters_keywords_apart_from_a_definition_they_share()]
+      killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 130
+      method: lambda$addChanges$1
+      methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[method:have_their_getters_keywords_apart_from_a_definition_they_share()]
+      killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 130
+      method: lambda$addChanges$1
+      methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[test-template:are_described(java.lang.Class)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 141
       method: replacingBounds
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/Runnable;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -8941,7 +9049,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 124
+    - line: 141
       method: replacingBounds
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/Runnable;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -8956,7 +9064,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 128
+    - line: 145
       method: replacingBounds
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/Runnable;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -8971,7 +9079,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 129
+    - line: 146
       method: replacingBounds
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/Runnable;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -8986,7 +9094,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 137
+    - line: 154
       method: dropRedundantBounds
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9001,7 +9109,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 137
+    - line: 154
       method: dropRedundantBounds
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9016,7 +9124,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 138
+    - line: 155
       method: dropRedundantBounds
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -9031,7 +9139,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 139
+    - line: 156
       method: dropRedundantBounds
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -9046,7 +9154,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 141
+    - line: 158
       method: dropRedundantBounds
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -9061,7 +9169,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 149
+    - line: 166
       method: dropLooser
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/String;Ljava/lang/String;I)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9076,7 +9184,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 149
+    - line: 166
       method: dropLooser
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/String;Ljava/lang/String;I)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9089,7 +9197,7 @@ files:
         org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
         org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 152
+    - line: 169
       method: dropLooser
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/String;Ljava/lang/String;I)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9099,7 +9207,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 152
+    - line: 169
       method: dropLooser
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/String;Ljava/lang/String;I)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9109,7 +9217,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 166
+    - line: 183
       method: orNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9121,7 +9229,7 @@ files:
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.InputPropertiesTest,
         org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.SchemaNodesTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 166
+    - line: 183
       method: orNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9133,7 +9241,7 @@ files:
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.InputPropertiesTest,
         org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.SchemaNodesTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 167
+    - line: 184
       method: orNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9144,7 +9252,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.InputPropertiesTest,
         org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.SchemaNodesTest]
-    - line: 167
+    - line: 184
       method: orNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9155,7 +9263,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.InputPropertiesTest,
         org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.SchemaNodesTest]
-    - line: 168
+    - line: 185
       method: orNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -9164,7 +9272,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.SchemaNodesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.SchemaNodesTest]/[method:a_schema_saying_nothing_of_its_type_already_admits_null()]
       killingTestClass: org.jwcarman.methodical.schema.SchemaNodesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.SchemaNodesTest]
-    - line: 170
+    - line: 187
       method: orNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9175,7 +9283,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.InputPropertiesTest,
         org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.SchemaNodesTest]
-    - line: 170
+    - line: 187
       method: orNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9186,7 +9294,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.InputPropertiesTest,
         org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.SchemaNodesTest]
-    - line: 172
+    - line: 189
       method: orNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -9197,7 +9305,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.SchemaNodesTest]
-    - line: 174
+    - line: 191
       method: orNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9208,7 +9316,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.SchemaNodesTest]
-    - line: 174
+    - line: 191
       method: orNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9219,7 +9327,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.SchemaNodesTest]
-    - line: 175
+    - line: 192
       method: orNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -9230,7 +9338,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.SchemaNodesTest]
-    - line: 181
+    - line: 198
       method: orNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9240,7 +9348,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.SchemaNodesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.SchemaNodesTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 181
+    - line: 198
       method: orNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9250,7 +9358,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.SchemaNodesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.SchemaNodesTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 185
+    - line: 202
       method: orNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Ltools/jackson/databind/node/ObjectNode;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -9453,7 +9561,7 @@ files:
         org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
         org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 159
+    - line: 166
       method: nameOf
       methodDesc: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/reflect/Member;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -9468,7 +9576,7 @@ files:
         org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
         org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 183
+    - line: 192
       method: describeFields
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -9483,7 +9591,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 185
+    - line: 194
       method: describeFields
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9498,7 +9606,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 185
+    - line: 194
       method: describeFields
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9513,11 +9621,11 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 189
+    - line: 198
       method: describeFields
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [36]
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [33]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.UnenforcedConstraintsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.UnenforcedConstraintsTest]/[method:a_library_applies_what_it_has_inside_a_fields_type()]
       killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
@@ -9528,7 +9636,37 @@ files:
         org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
         org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 189
+    - line: 198
+      method: describeFields
+      methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[method:are_completed_once_every_library_has_written_as_parameters_are()]
+      killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
+        org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.GetterPropertiesTest,
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 199
+      method: describeFields
+      methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [41]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.UnenforcedConstraintsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.UnenforcedConstraintsTest]/[method:a_library_applies_what_it_has_inside_a_fields_type()]
+      killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
+        org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.GetterPropertiesTest,
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
+        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 199
       method: lambda$describeFields$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/reflect/AnnotatedElement;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -9543,14 +9681,23 @@ files:
         org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
         org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 193
+    - line: 201
       method: describeFields
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [66]
+      indexes: [50]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.UnenforcedConstraintsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.UnenforcedConstraintsTest]/[nested-class:Written]/[method:on_the_parameter_a_property_is_read_to()]
-      killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
+      killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[method:are_completed_once_every_library_has_written_as_parameters_are()]
+      killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 206
+      method: describeFields
+      methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [81]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[method:are_completed_once_every_library_has_written_as_parameters_are()]
+      killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.GetterPropertiesTest,
         org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
@@ -9558,7 +9705,7 @@ files:
         org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
         org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 193
+    - line: 206
       method: lambda$describeFields$1
       methodDesc: (Lorg/jwcarman/methodical/schema/TypeArguments;Ltools/jackson/databind/node/ObjectNode;Ljava/lang/reflect/AnnotatedElement;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -9573,11 +9720,11 @@ files:
         org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
         org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 194
+    - line: 207
       method: describeFields
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [71]
+      indexes: [86]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.UnenforcedConstraintsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.UnenforcedConstraintsTest]/[nested-class:Refused]/[test-template:in_a_type_unless_enforced_elsewhere(java.lang.String,
         java.lang.String, java.lang.String)]/[test-template-invocation:#11]
@@ -9589,13 +9736,13 @@ files:
         org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
         org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 194
+    - line: 207
       method: describeFields
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [71]
+      indexes: [86]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[test-template:are_described(java.lang.Class)]/[test-template-invocation:#1]
+      killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[test-template:are_described(java.lang.Class)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest, org.jwcarman.methodical.schema.GetterPropertiesTest,
@@ -9604,11 +9751,11 @@ files:
         org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
         org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 195
+    - line: 208
       method: describeFields
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [78]
+      indexes: [93]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.UnenforcedConstraintsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.UnenforcedConstraintsTest]/[nested-class:Refused]/[test-template:in_a_type_unless_enforced_elsewhere(java.lang.String,
         java.lang.String, java.lang.String)]/[test-template-invocation:#11]
@@ -9619,11 +9766,11 @@ files:
         org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 200
+    - line: 213
       method: describeFields
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [99]
+      indexes: [114]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[method:can_be_of_the_type_they_are_in()]
       killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
@@ -9634,16 +9781,34 @@ files:
         org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
         org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 200
+    - line: 213
       method: describeFields
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [110]
+      indexes: [125]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[method:can_be_of_the_type_they_are_in()]
       killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest]
-    - line: 210
+    - line: 228
+      method: write
+      methodDesc: (Ljava/util/List;Ltools/jackson/databind/node/ObjectNode;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [52]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[method:are_completed_once_every_library_has_written_as_parameters_are()]
+      killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 229
+      method: write
+      methodDesc: (Ljava/util/List;Ltools/jackson/databind/node/ObjectNode;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [58]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.InputPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.InputPropertiesTest]/[method:are_completed_once_every_library_has_written_as_parameters_are()]
+      killingTestClass: org.jwcarman.methodical.schema.InputPropertiesTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 235
       method: dropFormats
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9658,7 +9823,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 210
+    - line: 235
       method: dropFormats
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9673,7 +9838,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 211
+    - line: 236
       method: dropFormats
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9688,7 +9853,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 211
+    - line: 236
       method: dropFormats
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9703,7 +9868,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 212
+    - line: 237
       method: dropFormats
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -9712,7 +9877,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.MappedPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MappedPropertiesTest]/[method:with_only_a_getter_are_too()]
       killingTestClass: org.jwcarman.methodical.schema.MappedPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MappedPropertiesTest]
-    - line: 214
+    - line: 239
       method: dropFormats
       methodDesc: (Ltools/jackson/databind/JsonNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -9727,7 +9892,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 218
+    - line: 243
       method: reformatted
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9742,7 +9907,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 218
+    - line: 243
       method: reformatted
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9757,7 +9922,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 218
+    - line: 243
       method: reformatted
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9772,7 +9937,7 @@ files:
         org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
         org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 218
+    - line: 243
       method: reformatted
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9787,7 +9952,7 @@ files:
         org.jwcarman.methodical.schema.PropertyNamesTest, org.jwcarman.methodical.schema.RequiredPropertiesTest,
         org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 218
+    - line: 243
       method: reformatted
       methodDesc: (Ltools/jackson/databind/JsonNode;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -9802,7 +9967,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 225
+    - line: 250
       method: removeUnshared
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -9817,7 +9982,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 232
+    - line: 257
       method: describe
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9832,7 +9997,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 232
+    - line: 257
       method: describe
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9844,7 +10009,7 @@ files:
         org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
         org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 238
+    - line: 263
       method: describe
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -9853,8 +10018,8 @@ files:
       killingTest: org.jwcarman.methodical.schema.ConstraintSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ConstraintSchemasTest]/[nested-class:Inside_a_fields_type]/[method:a_type_that_contains_itself_is_described_once()]
       killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 239
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 264
       method: describe
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9863,8 +10028,8 @@ files:
       killingTest: org.jwcarman.methodical.schema.ConstraintSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ConstraintSchemasTest]/[nested-class:Inside_a_fields_type]/[method:a_type_that_contains_itself_is_described_once()]
       killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 239
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 264
       method: describe
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9873,8 +10038,8 @@ files:
       killingTest: org.jwcarman.methodical.schema.ConstraintSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ConstraintSchemasTest]/[nested-class:Inside_a_fields_type]/[method:each_use_of_a_shared_map_keeps_its_own()]
       killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 245
+        org.jwcarman.methodical.schema.InputPropertiesTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 270
       method: describe
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -9889,7 +10054,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 247
+    - line: 272
       method: describe
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9904,7 +10069,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 247
+    - line: 272
       method: describe
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9919,7 +10084,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 248
+    - line: 273
       method: describe
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -9931,7 +10096,7 @@ files:
         org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
         org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 253
+    - line: 278
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -9947,7 +10112,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 254
+    - line: 279
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9962,7 +10127,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 254
+    - line: 279
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9977,7 +10142,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 255
+    - line: 280
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -9987,7 +10152,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 255
+    - line: 280
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -9997,7 +10162,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 256
+    - line: 281
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -10006,7 +10171,7 @@ files:
       killingTest: org.jwcarman.methodical.schema.ConstraintSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ConstraintSchemasTest]/[nested-class:Inside_a_fields_type]/[method:an_empty_item_of_an_array_of_optionals_is_null()]
       killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest]
-    - line: 259
+    - line: 284
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -10021,7 +10186,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 259
+    - line: 284
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -10036,7 +10201,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 260
+    - line: 285
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -10051,7 +10216,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 262
+    - line: 287
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -10066,7 +10231,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 262
+    - line: 287
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -10081,7 +10246,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 262
+    - line: 287
       method: lambda$describeValue$0
       methodDesc: (Ljava/lang/reflect/AnnotatedType;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -10096,7 +10261,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 262
+    - line: 287
       method: lambda$describeValue$0
       methodDesc: (Ljava/lang/reflect/AnnotatedType;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -10111,7 +10276,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 262
+    - line: 287
       method: lambda$describeValue$0
       methodDesc: (Ljava/lang/reflect/AnnotatedType;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -10126,7 +10291,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 263
+    - line: 288
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -10136,7 +10301,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest]
-    - line: 265
+    - line: 290
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -10151,7 +10316,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 266
+    - line: 291
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -10166,7 +10331,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 267
+    - line: 292
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -10181,7 +10346,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 270
+    - line: 295
       method: describeValue
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;Ljava/lang/reflect/AnnotatedType;Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -10196,7 +10361,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 275
+    - line: 300
       method: admitNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -10206,7 +10371,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest]
-    - line: 275
+    - line: 300
       method: admitNull
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -10216,7 +10381,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.BindingDefinitionsTest,
         org.jwcarman.methodical.schema.ConstraintSchemasTest]
-    - line: 282
+    - line: 307
       method: describe
       methodDesc: (Ljava/util/Optional;Ltools/jackson/databind/JsonNode;Ljava/util/Set;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -10231,7 +10396,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 282
+    - line: 307
       method: describe
       methodDesc: (Ljava/util/Optional;Ltools/jackson/databind/JsonNode;Ljava/util/Set;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -10246,7 +10411,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 283
+    - line: 308
       method: describe
       methodDesc: (Ljava/util/Optional;Ltools/jackson/databind/JsonNode;Ljava/util/Set;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -10261,7 +10426,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 284
+    - line: 309
       method: lambda$describe$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/util/Set;Ljava/lang/reflect/AnnotatedType;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -10276,7 +10441,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 294
+    - line: 319
       method: lambda$describeKeys$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/reflect/AnnotatedType;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -10285,11 +10450,12 @@ files:
       killingTest: org.jwcarman.methodical.schema.JsonSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JsonSchemasTest]/[method:constraints_inside_a_type_written_out_are_described()]
       killingTestClass: org.jwcarman.methodical.schema.JsonSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 294
+        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
+        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 319
       method: lambda$describeKeys$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/reflect/AnnotatedType;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -10299,11 +10465,12 @@ files:
         java.lang.String, java.lang.String)]/[test-template-invocation:#20]
       killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 294
+        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
+        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 319
       method: lambda$describeKeys$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/reflect/AnnotatedType;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -10312,11 +10479,12 @@ files:
       killingTest: org.jwcarman.methodical.schema.JsonSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JsonSchemasTest]/[method:constraints_inside_a_type_written_out_are_described()]
       killingTestClass: org.jwcarman.methodical.schema.JsonSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 294
+        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
+        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 319
       method: lambda$describeKeys$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/reflect/AnnotatedType;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -10325,11 +10493,12 @@ files:
       killingTest: org.jwcarman.methodical.schema.MappedPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MappedPropertiesTest]/[test-template:with_a_constraint_that_does_not_fit_what_is_written_are_refused(java.lang.Class)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.methodical.schema.MappedPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 294
+        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
+        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 319
       method: lambda$describeKeys$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/lang/reflect/AnnotatedType;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -10338,11 +10507,12 @@ files:
       killingTest: org.jwcarman.methodical.schema.MappedPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.MappedPropertiesTest]/[test-template:with_a_constraint_that_does_not_fit_what_is_written_are_refused(java.lang.Class)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.methodical.schema.MappedPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 295
+        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
+        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 320
       method: describeKeys
       methodDesc: (Ljava/util/Optional;Ltools/jackson/databind/node/ObjectNode;Ljava/util/Set;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -10357,7 +10527,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 298
+    - line: 323
       method: lambda$describeKeys$1
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/util/Set;Ljava/lang/reflect/AnnotatedType;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -10366,11 +10536,12 @@ files:
       killingTest: org.jwcarman.methodical.schema.UnenforcedConstraintsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.UnenforcedConstraintsTest]/[nested-class:Written]/[method:on_a_maps_keys_wherever_each_is_written()]
       killingTestClass: org.jwcarman.methodical.schema.UnenforcedConstraintsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 298
+        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
+        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 323
       method: lambda$describeKeys$1
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/util/Set;Ljava/lang/reflect/AnnotatedType;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -10379,11 +10550,12 @@ files:
       killingTest: org.jwcarman.methodical.schema.ResultSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ResultSchemasTest]/[method:a_type_inside_the_result_is_as_written_too()]
       killingTestClass: org.jwcarman.methodical.schema.ResultSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 301
+        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
+        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 326
       method: lambda$describeKeys$1
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/util/Set;Ljava/lang/reflect/AnnotatedType;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -10392,11 +10564,12 @@ files:
       killingTest: org.jwcarman.methodical.schema.ConstraintSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ConstraintSchemasTest]/[nested-class:Inside_a_fields_type]/[method:a_type_that_contains_itself_is_described_once()]
       killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 304
+        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
+        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 329
       method: lambda$describeKeys$1
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/util/Set;Ljava/lang/reflect/AnnotatedType;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -10405,11 +10578,12 @@ files:
       killingTest: org.jwcarman.methodical.schema.ConstraintSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ConstraintSchemasTest]/[nested-class:Inside_a_fields_type]/[method:a_type_that_contains_itself_is_described_once()]
       killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 304
+        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
+        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 329
       method: lambda$describeKeys$1
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;Ljava/util/Set;Ljava/lang/reflect/AnnotatedType;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -10418,11 +10592,12 @@ files:
       killingTest: org.jwcarman.methodical.schema.ConstraintSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ConstraintSchemasTest]/[nested-class:Inside_a_fields_type]/[method:copying_a_shared_map_of_a_type_that_holds_that_map_ends()]
       killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.JsonSchemasTest,
-        org.jwcarman.methodical.schema.MappedPropertiesTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.ResultSchemasTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 319
+        org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.InputPropertiesTest,
+        org.jwcarman.methodical.schema.JsonSchemasTest, org.jwcarman.methodical.schema.MappedPropertiesTest,
+        org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
+        org.jwcarman.methodical.schema.ResultSchemasTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest,
+        org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
+    - line: 344
       method: lambda$argument$0
       methodDesc: (I)[Lorg/jwcarman/specular/TypeRef;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -10437,7 +10612,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 320
+    - line: 345
       method: argument
       methodDesc: (Ljava/lang/reflect/AnnotatedParameterizedType;Ljava/lang/Class;I)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -10452,7 +10627,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 322
+    - line: 347
       method: lambda$argument$1
       methodDesc: ([Ljava/lang/reflect/TypeVariable;Lorg/jwcarman/specular/TypeRef;)Ljava/lang/Integer;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -10467,7 +10642,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 323
+    - line: 348
       method: lambda$argument$2
       methodDesc: (Ljava/lang/Integer;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
@@ -10482,7 +10657,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 323
+    - line: 348
       method: lambda$argument$2
       methodDesc: (Ljava/lang/Integer;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
@@ -10497,7 +10672,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 323
+    - line: 348
       method: lambda$argument$2
       methodDesc: (Ljava/lang/Integer;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -10512,7 +10687,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 324
+    - line: 349
       method: lambda$argument$3
       methodDesc: (Ljava/lang/reflect/AnnotatedParameterizedType;Ljava/lang/Integer;)Ljava/lang/reflect/AnnotatedType;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -10527,7 +10702,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 329
+    - line: 354
       method: rawType
       methodDesc: (Ljava/lang/reflect/AnnotatedType;)Ljava/lang/Class;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -10542,7 +10717,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 329
+    - line: 354
       method: rawType
       methodDesc: (Ljava/lang/reflect/AnnotatedType;)Ljava/lang/Class;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -10557,7 +10732,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 330
+    - line: 355
       method: rawType
       methodDesc: (Ljava/lang/reflect/AnnotatedType;)Ljava/lang/Class;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -10572,7 +10747,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 330
+    - line: 355
       method: rawType
       methodDesc: (Ljava/lang/reflect/AnnotatedType;)Ljava/lang/Class;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -10587,7 +10762,7 @@ files:
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.PropertyNamesTest,
         org.jwcarman.methodical.schema.RequiredPropertiesTest, org.jwcarman.methodical.schema.ResultSchemasTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-    - line: 330
+    - line: 355
       method: rawType
       methodDesc: (Ljava/lang/reflect/AnnotatedType;)Ljava/lang/Class;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
