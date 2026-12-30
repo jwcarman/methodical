@@ -140,10 +140,7 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
       }
     }
     if (STRING.equals(type)) {
-      String regexp = JakartaPatterns.of(pattern, email);
-      if (regexp != null) {
-        schema.put("pattern", regexp);
-      }
+      putPattern(schema, JakartaPatterns.of(pattern, email));
     }
     if (type != null) {
       int minimum = minimumLength(minimumSize, notEmpty);
@@ -152,6 +149,12 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
       } else {
         putLength(schema, type, minimum, maximumSize);
       }
+    }
+  }
+
+  private static void putPattern(ObjectNode schema, String regexp) {
+    if (regexp != null) {
+      schema.put("pattern", regexp);
     }
   }
 

@@ -252,6 +252,19 @@ class RequiredPropertiesTest {
     }
 
     @Test
+    void nor_by_a_mapper_that_refuses_missing_creator_properties() {
+      ObjectMapper strict =
+          JsonMapper.builder()
+              .enable(DeserializationFeature.FAIL_ON_MISSING_CREATOR_PROPERTIES)
+              .injectableValues(new InjectableValues.Std().addValue("tenant", "acme"))
+              .build();
+
+      assertThat(strict.readValue("{\"name\": \"n\"}", Injected.class))
+          .isEqualTo(new Injected("acme", "n"));
+      assertThat(required(MethodSchemas.create(strict), Injected.class)).containsExactly("name");
+    }
+
+    @Test
     void a_required_check_of_your_own_adds_to_it() {
       MethodSchemas own =
           MethodSchemas.builder(mapper)

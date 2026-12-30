@@ -341,9 +341,9 @@ class SchemaValidationTest {
 
   @Test
   void another_from_of_the_same_resolver_fails_the_build() {
-    var other = json.from(Call::arguments);
+    var validation = SchemaValidation.of(schemas, json.from(Call::arguments));
 
-    assertThatThrownBy(() -> carried(arguments, SchemaValidation.of(schemas, other)))
+    assertThatThrownBy(() -> carried(arguments, validation))
         .isInstanceOf(MethodConfigurationException.class)
         .hasMessageStartingWith("Cannot validate arguments of Bookings.code: boundBy is not");
   }

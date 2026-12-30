@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonIncludeProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.io.InputStream;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
@@ -143,5 +144,21 @@ class PropertyNamesTest {
     assertThat(properties.path("tags").path("type").toString()).isEqualTo("[\"array\",\"null\"]");
     assertThat(properties.path("tags").path("items").path("type").asString()).isEqualTo("string");
     assertThat(properties.path("title").path("type").asString()).isEqualTo("string");
+  }
+
+  /** Without it, describing any type fails in a native image. */
+  @Test
+  void the_record_the_mapper_is_asked_to_read_is_registered_for_native_images() throws Exception {
+    String metadata =
+        "/META-INF/native-image/org.jwcarman.methodical/methodical-schema/reachability-metadata.json";
+    try (InputStream json = PropertyNames.class.getResourceAsStream(metadata)) {
+      JsonNode registered = mapper.readTree(json).at("/reflection/0");
+
+      Class<?> type = Class.forName(registered.path("type").asString());
+      assertThat(type.getNestHost()).isEqualTo(PropertyNames.class);
+      assertThat(type.isRecord()).isTrue();
+      assertThat(registered.path("allDeclaredConstructors").asBoolean()).isTrue();
+      assertThat(registered.path("allDeclaredMethods").asBoolean()).isTrue();
+    }
   }
 }
