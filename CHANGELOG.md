@@ -56,6 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A property is described by the type and format the mapper uses for it.** The type is the getter's when written and the setter's or constructor parameter's when read, where that differs from the field's: an `Optional<String> getNick()` over a `String` field admits `null`. A `@JsonFormat(pattern)` drops the type's `format`. In what is written, `@JsonFormat(shape)` and `@JsonSerialize` count too, and a property whose serializer doesn't tell what it writes is described as any value. A constraint that doesn't fit the value written, such as `@Max` on a number written as a string, is refused.
 - **A `List<Optional<...>>` or `Optional<...>[]` is described with its items.** For an enum or a record inside, on a parameter or nested, the items admitted anything; on a field, they refused the `null` the mapper reads.
 - **`@NotNull` on an `Optional` no longer makes it required**, since an empty one satisfies it. `@NotNull` beside `@Nullable` no longer admits `null`.
 - **`JsonSchemas.Builder.configure(...)` settings are not run on the private fields of a type described as text or a number**, such as `YearMonth`.

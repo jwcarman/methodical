@@ -120,20 +120,23 @@ final class TypeArguments {
    * {@link #describeFields}.
    *
    * @param input the parameter the mapper gives the field's value to, or null
+   * @param reformatted whether the mapper uses a format other than the type's own
    */
-  static void mark(MemberScope<?, ?> member, Parameter input, ObjectNode node) {
+  static void mark(
+      MemberScope<?, ?> member, Parameter input, boolean reformatted, ObjectNode node) {
     if (!member.isFakeContainerItemScope()) {
-      node.putPOJO(FIELD, new Marked(member, input));
+      node.putPOJO(FIELD, new Marked(member, input, reformatted));
     }
   }
 
-  private record Marked(MemberScope<?, ?> member, Parameter input) {}
+  private record Marked(MemberScope<?, ?> member, Parameter input, boolean reformatted) {}
 
   /**
    * Writes the keywords of each field {@linkplain #mark marked} in {@code schema}, of its getter
    * and the parameter it is read to, and of each type inside their types.
    */
   void describeFields(ObjectNode schema) {
+    dropFormats(schema);
     for (JsonNode node = schema.findParent(FIELD);
         node instanceof ObjectNode property;
         node = schema.findParent(FIELD)) {
@@ -158,6 +161,19 @@ final class TypeArguments {
             e);
       }
     }
+  }
+
+  /** A property's keywords can be in one part of an {@code allOf}, and its type's in another. */
+  private static void dropFormats(JsonNode schema) {
+    if (reformatted(schema)
+        || schema.path("allOf").valueStream().anyMatch(TypeArguments::reformatted)) {
+      SchemaNodes.dropFormats(schema);
+    }
+    schema.forEach(TypeArguments::dropFormats);
+  }
+
+  private static boolean reformatted(JsonNode schema) {
+    return schema.path(FIELD) instanceof POJONode node && ((Marked) node.getPojo()).reformatted();
   }
 
   private void describe(MemberScope<?, ?> member, ObjectNode property) {
@@ -242,11 +258,11 @@ final class TypeArguments {
     }
   }
 
-  /** A property name is always text, so only text keys can be described. */
+  /** A property name is always text, so only text keys can be described, of what is an object. */
   private void describeKeys(
       Optional<AnnotatedType> argument, ObjectNode schema, Set<AnnotatedType> described) {
     argument
-        .filter(key -> key.getType() == String.class)
+        .filter(key -> key.getType() == String.class && "object".equals(SchemaNodes.typeOf(schema)))
         .ifPresent(key -> {
           // A field, its getter and its input can each constrain the keys: all of them hold.
           ObjectNode names = schema.objectNode().put(TYPE, "string");
