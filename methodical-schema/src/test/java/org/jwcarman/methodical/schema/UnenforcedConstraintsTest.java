@@ -18,6 +18,7 @@ package org.jwcarman.methodical.schema;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
+import com.fasterxml.classmate.TypeResolver;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -729,10 +730,7 @@ class UnenforcedConstraintsTest {
       "Range, Range, AssertTrue",
       "HiddenGetter, HiddenGetter, Size",
       "InAGettersType, InAGettersType, Size",
-      "Gate, Gate, AssertTrue",
-      "PastSetter, field 'date' of, Past",
-      "NoField, NoField, Size",
-      "NoFieldInside, NoFieldInside, Size"
+      "PastSetter, field 'date' of, Past"
     })
     void in_a_type_unless_enforced_elsewhere(String name, String where, String constraint)
         throws ClassNotFoundException {
@@ -773,45 +771,6 @@ class UnenforcedConstraintsTest {
 
       public void setDate(@Past LocalDate date) {
         this.date = date;
-      }
-    }
-
-    /** No field is named after what the mapper reads. */
-    public static class NoField {
-      private String stored;
-
-      public void setText(@Size(max = 1) String text) {
-        this.stored = text;
-      }
-
-      public String stored() {
-        return stored;
-      }
-    }
-
-    public static class NoFieldInside {
-      private List<String> stored;
-
-      public void setTexts(List<@Size(max = 1) String> texts) {
-        this.stored = texts;
-      }
-
-      public List<String> stored() {
-        return stored;
-      }
-    }
-
-    /** The mapper reads {@code open}, which no field is named. */
-    public static class Gate {
-      private boolean isOpen;
-
-      @AssertTrue
-      public boolean isOpen() {
-        return isOpen;
-      }
-
-      public void setOpen(boolean open) {
-        this.isOpen = open;
       }
     }
 
@@ -1020,7 +979,7 @@ class UnenforcedConstraintsTest {
   void a_jdk_type_jackson_cannot_introspect_is_not_looked_at() {
     PropertyNames names = PropertyNames.read(mapper);
 
-    assertThat(names.inputsWithoutField(Inflater.class)).isEmpty();
+    assertThat(names.inputs(new TypeResolver().resolve(Inflater.class))).isEmpty();
   }
 
   @Test

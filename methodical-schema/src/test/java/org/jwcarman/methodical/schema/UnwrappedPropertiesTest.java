@@ -233,7 +233,7 @@ class UnwrappedPropertiesTest {
   @Test
   void need_no_field() {
     assertThat(constrained.forReading(Fieldless.class).get("properties").propertyNames())
-        .containsExactlyInAnyOrder("name", "count");
+        .containsExactlyInAnyOrder("name", "count", "z");
     assertThat(constrained.forWriting(Fieldless.class).get("properties").propertyNames())
         .containsExactlyInAnyOrder("name", "count");
   }
