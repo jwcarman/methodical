@@ -251,7 +251,6 @@ class MethodSchemasTest {
               "i": {"type": ["integer", "null"]},
               "l": {
                 "type": ["integer", "null"],
-                "minimum": -9223372036854775808,
                 "exclusiveMaximum": 9223372036854775808
               },
               "d": {"type": ["number", "null"]}

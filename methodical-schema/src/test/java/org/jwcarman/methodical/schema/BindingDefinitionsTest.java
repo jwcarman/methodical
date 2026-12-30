@@ -303,4 +303,20 @@ class BindingDefinitionsTest {
   void a_raw_optional_is_any_value() {
     assertThat(schemas.schemaOf(TypeRef.of(Optional.class)).has("type")).isFalse();
   }
+
+  @Test
+  void your_settings_are_not_run_on_the_fields_of_a_type_described_as_text() {
+    List<String> seen = new ArrayList<>();
+    MethodSchemas own =
+        MethodSchemas.builder(JsonMapper.builder().build())
+            .configure(config ->
+                config
+                    .forFields()
+                    .withInstanceAttributeOverride((_, field, _) -> seen.add(field.getName())))
+            .build();
+
+    assertThat(own.schemaOf(TypeRef.of(YearMonth.class)).path("type").asString())
+        .isEqualTo("string");
+    assertThat(seen).isEmpty();
+  }
 }

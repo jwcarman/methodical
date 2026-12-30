@@ -67,4 +67,16 @@ public interface AnnotationLibrary {
   default boolean requires(Parameter parameter) {
     return false;
   }
+
+  /**
+   * Whether an annotation of this library refuses {@code null} for a parameter or field, as
+   * Jakarta's {@code @NotNull} does. It then isn't described as admitting {@code null}, even when
+   * it is marked {@code @Nullable} too.
+   *
+   * @param element the parameter, the field, or the field's getter
+   * @return whether {@code null} is refused; {@code false} by default
+   */
+  default boolean refusesNull(AnnotatedElement element) {
+    return false;
+  }
 }

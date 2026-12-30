@@ -18,8 +18,13 @@ package org.jwcarman.methodical.schema;
 import com.fasterxml.classmate.ResolvedType;
 import com.github.victools.jsonschema.generator.CustomDefinition;
 import com.github.victools.jsonschema.generator.CustomDefinitionProviderV2;
+import com.github.victools.jsonschema.generator.OptionPreset;
 import com.github.victools.jsonschema.generator.SchemaGenerationContext;
+import com.github.victools.jsonschema.generator.SchemaGenerator;
+import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import com.github.victools.jsonschema.generator.SchemaKeyword;
+import com.github.victools.jsonschema.generator.SchemaVersion;
+import com.github.victools.jsonschema.module.jackson.JacksonSchemaModule;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.net.URI;
@@ -85,12 +90,11 @@ final class BindingDefinitions implements CustomDefinitionProviderV2 {
   /**
    * A {@code long}: the mapper reads 2^63 written as a decimal as {@link Long#MAX_VALUE}. The bound
    * is that number, excluded, since validators that compare as {@code long} round it the same way.
+   * It has no minimum: the mapper refuses a smaller number itself, and with one networknt's error
+   * for a number out of range names no argument.
    */
   private static final ObjectNode LONG =
-      definition()
-          .put(TYPE, "integer")
-          .put(MINIMUM, Long.MIN_VALUE)
-          .put("exclusiveMaximum", BigInteger.TWO.pow(63));
+      definition().put(TYPE, "integer").put("exclusiveMaximum", BigInteger.TWO.pow(63));
 
   /**
    * A {@code float}: the mapper reads a larger number as an infinity. It does so for a {@code
@@ -129,9 +133,16 @@ final class BindingDefinitions implements CustomDefinitionProviderV2 {
           OptionalDouble.class, Double.class);
 
   private final ObjectMapper mapper;
+  private final SchemaGenerator generator;
 
   BindingDefinitions(ObjectMapper mapper) {
     this.mapper = mapper;
+    this.generator =
+        new SchemaGenerator(
+            new SchemaGeneratorConfigBuilder(
+                    mapper, SchemaVersion.DRAFT_2020_12, OptionPreset.PLAIN_JSON)
+                .with(new JacksonSchemaModule())
+                .build());
   }
 
   @Override
@@ -144,13 +155,16 @@ final class BindingDefinitions implements CustomDefinitionProviderV2 {
     }
     ResolvedType value = optionalValue(type, context);
     if (value != null) {
-      return inline(context.makeNullable(context.createDefinitionReference(value)));
+      ObjectNode reference = context.createDefinitionReference(value);
+      // The generator fills in an empty reference later: as it is, it would admit anything.
+      return inline(
+          reference.isEmpty() ? SchemaNodes.anyOfNull(reference) : context.makeNullable(reference));
     }
     if (erased.isEnum()) {
       return enumDefinition(erased, context);
     }
     SchemaKeyword scalar = scalarOf(erased);
-    if (scalar == null || !describedAsStructure(type, context)) {
+    if (scalar == null || !describedAsStructure(type)) {
       return null;
     }
     ObjectNode definition = context.getGeneratorConfig().createObjectNode();
@@ -204,15 +218,14 @@ final class BindingDefinitions implements CustomDefinitionProviderV2 {
     return shape.scalar;
   }
 
-  /** Whether the generator's own definition of {@code type} is an object or an array. */
-  private boolean describedAsStructure(ResolvedType type, SchemaGenerationContext context) {
-    String standard =
-        context
-            .createStandardDefinition(type, this)
-            .path(context.getKeyword(SchemaKeyword.TAG_TYPE))
-            .asString();
-    return standard.equals(context.getKeyword(SchemaKeyword.TAG_TYPE_OBJECT))
-        || standard.equals(context.getKeyword(SchemaKeyword.TAG_TYPE_ARRAY));
+  /**
+   * Whether the generator's own definition of {@code type} is an object or an array. Asked of a
+   * generator without your settings, which would otherwise be run on the private fields of a type
+   * that is described as a scalar in the end.
+   */
+  private boolean describedAsStructure(ResolvedType type) {
+    String own = generator.generateSchema(type).path(TYPE).asString("");
+    return own.equals("object") || own.equals("array");
   }
 
   private static ObjectNode definition() {
