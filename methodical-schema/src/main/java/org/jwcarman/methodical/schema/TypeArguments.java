@@ -33,6 +33,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.BiConsumer;
 import org.jwcarman.specular.TypeRef;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ObjectNode;
@@ -59,7 +60,8 @@ final class TypeArguments {
   private final ObjectNode defs;
   private final AnnotationLibraries libraries;
   private final UndescribedAnnotations undescribed;
-  private final Set<String> copied = new HashSet<>();
+  private final BiConsumer<AnnotatedElement, ObjectNode> keywords;
+  private final Set<String> copied;
 
   /**
    * Creates a walk of the schemas that share {@code defs}.
@@ -70,9 +72,20 @@ final class TypeArguments {
    */
   TypeArguments(
       ObjectNode defs, AnnotationLibraries libraries, UndescribedAnnotations undescribed) {
+    this(defs, libraries, undescribed, libraries::describe, new HashSet<>());
+  }
+
+  private TypeArguments(
+      ObjectNode defs,
+      AnnotationLibraries libraries,
+      UndescribedAnnotations undescribed,
+      BiConsumer<AnnotatedElement, ObjectNode> keywords,
+      Set<String> copied) {
     this.defs = defs;
     this.libraries = libraries;
     this.undescribed = undescribed;
+    this.keywords = keywords;
+    this.copied = copied;
   }
 
   /** Writes the keywords of {@code parameter} and of each type inside its type. */
@@ -85,28 +98,39 @@ final class TypeArguments {
     describe(method, method.getAnnotatedReturnType(), schema);
   }
 
-  /** Has {@code node}, which describes {@code field}, found by {@link #describeFields}. */
-  static void mark(FieldScope field, ObjectNode node) {
+  /**
+   * Has {@code node}, which describes {@code field}, found by {@link #describeFields}.
+   *
+   * @param input the parameter the mapper gives the field's value to, or null
+   */
+  static void mark(FieldScope field, Parameter input, ObjectNode node) {
     if (!field.isFakeContainerItemScope()) {
-      node.putPOJO(FIELD, field);
+      node.putPOJO(FIELD, new Marked(field, input));
     }
   }
 
+  private record Marked(FieldScope field, Parameter input) {}
+
   /**
-   * Writes the keywords of each field {@linkplain #mark marked} in {@code schema}, of its getter,
-   * and of each type inside their types.
+   * Writes the keywords of each field {@linkplain #mark marked} in {@code schema}, of its getter
+   * and the parameter it is read to, and of each type inside their types.
    */
   void describeFields(ObjectNode schema) {
     for (JsonNode node = schema.findParent(FIELD);
         node instanceof ObjectNode property;
         node = schema.findParent(FIELD)) {
-      FieldScope field = (FieldScope) ((POJONode) property.remove(FIELD)).getPojo();
+      Marked marked = (Marked) ((POJONode) property.remove(FIELD)).getPojo();
+      FieldScope field = marked.field();
       Field declared = field.getRawMember();
       MethodScope getter = field.findGetter();
       try {
-        describe(declared, declared.getAnnotatedType(), property);
-        if (getter != null) {
-          describe(getter.getRawMember(), property);
+        describe(declared, getter, property);
+        // Several may bound the same value, and the last one written could be the looser.
+        TypeArguments completing =
+            new TypeArguments(defs, libraries, undescribed, libraries::complete, copied);
+        completing.describe(declared, getter, property);
+        if (marked.input() != null) {
+          completing.describe(marked.input(), property);
         }
       } catch (IllegalArgumentException e) {
         throw UndescribedAnnotations.cannotDescribe(
@@ -114,6 +138,13 @@ final class TypeArguments {
                 .formatted(declared.getName(), declared.getDeclaringClass().getName()),
             e);
       }
+    }
+  }
+
+  private void describe(Field field, MethodScope getter, ObjectNode property) {
+    describe(field, field.getAnnotatedType(), property);
+    if (getter != null) {
+      describe(getter.getRawMember(), property);
     }
   }
 
@@ -149,7 +180,7 @@ final class TypeArguments {
   }
 
   private void describeValue(AnnotatedElement element, AnnotatedType type, ObjectNode schema) {
-    libraries.describe(element, schema);
+    keywords.accept(element, schema);
     if (type instanceof AnnotatedArrayType array
         && rawType(array.getAnnotatedGenericComponentType()) == Optional.class) {
       admitNull(schema);
@@ -193,7 +224,7 @@ final class TypeArguments {
         .filter(key -> key.getType() == String.class)
         .ifPresent(key -> {
           ObjectNode names = schema.objectNode().put(TYPE, "string");
-          libraries.describe(key, names);
+          keywords.accept(key, names);
           described.add(key);
           names.remove(TYPE);
           if (!names.isEmpty()) {

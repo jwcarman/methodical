@@ -36,6 +36,11 @@ record AnnotationLibraries(List<AnnotationLibrary> libraries, ObjectMapper mappe
       SchemaNodes.replacingBounds(
           schema, () -> libraries.forEach(library -> library.apply(element, schema, mapper)));
     }
+    complete(element, schema);
+  }
+
+  /** Has each library add what is missing for {@code element}, and nothing else. */
+  void complete(AnnotatedElement element, ObjectNode schema) {
     libraries.forEach(library -> library.complete(element, schema));
   }
 

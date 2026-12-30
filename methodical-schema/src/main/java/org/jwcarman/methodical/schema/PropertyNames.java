@@ -21,6 +21,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.github.victools.jsonschema.generator.FieldScope;
 import java.lang.reflect.Executable;
+import java.lang.reflect.Field;
+import java.lang.reflect.Parameter;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -139,6 +141,31 @@ final class PropertyNames {
             || viewOf(field).nullable().contains(field.getDeclaredName()));
   }
 
+  /**
+   * The parameter the mapper gives {@code field}'s value to, a creator's or else a setter's; null
+   * when it sets the field itself, or when these are the properties it writes.
+   */
+  Parameter input(FieldScope field) {
+    return viewOf(field).inputs().get(field.getDeclaredName());
+  }
+
+  /** The parameters the mapper gives a property of {@code type} to that no field is named after. */
+  List<Parameter> inputsWithoutField(Class<?> type) {
+    // The JDK's own annotate nothing, and Jackson can't introspect them all.
+    if (type.getClassLoader() == null) {
+      return List.of();
+    }
+    Set<String> fields =
+        Stream.<Class<?>>iterate(type, Objects::nonNull, Class::getSuperclass)
+            .flatMap(each -> Stream.of(each.getDeclaredFields()))
+            .map(Field::getName)
+            .collect(Collectors.toSet());
+    return views.computeIfAbsent(type, introspection).inputs().entrySet().stream()
+        .filter(input -> !fields.contains(input.getKey()))
+        .map(Map.Entry::getValue)
+        .toList();
+  }
+
   private View viewOf(FieldScope field) {
     Class<?> owner = field.getDeclaringTypeMembers().mainTypeAndOverrides().get(0).getErasedType();
     return views.computeIfAbsent(owner, introspection);
@@ -155,6 +182,7 @@ final class PropertyNames {
     Map<String, String> names = new HashMap<>();
     Set<String> supplied = new HashSet<>();
     Set<String> enforced = new HashSet<>();
+    Map<String, Parameter> inputs = new HashMap<>();
     List<BeanPropertyDefinition> properties = description.findProperties();
     // Among the properties too when it is a record's component. Known once they are collected.
     Set<String> unread = description.getIgnoredPropertyNames();
@@ -174,9 +202,10 @@ final class PropertyNames {
         if (enforced(property, config)) {
           enforced.add(field);
         }
+        inputs.put(field, input(property));
       }
     }
-    return new View(names, supplied, enforced, nullable(type));
+    return new View(names, supplied, enforced, nullable(type), inputs);
   }
 
   private View write(Class<?> type) {
@@ -202,7 +231,7 @@ final class PropertyNames {
         }
       }
     }
-    return new View(names, always, Set.of(), nullable(type));
+    return new View(names, always, Set.of(), nullable(type), Map.of());
   }
 
   private BeanDescription reading(Class<?> type) {
@@ -242,16 +271,25 @@ final class PropertyNames {
   private static boolean markedNullable(AnnotatedMember member) {
     return member.annotations().anyMatch(Nullables::isNullable)
         || switch (member) {
-          case AnnotatedParameter creator ->
-              Nullables.isMarkedNullable(
-                  ((Executable) creator.getOwner().getMember())
-                      .getParameters()[creator.getIndex()]);
+          case AnnotatedParameter creator -> Nullables.isMarkedNullable(declared(creator));
           case AnnotatedMethod accessor ->
               Nullables.isMarkedNullable(accessor.getAnnotated())
                   || Arrays.stream(accessor.getAnnotated().getParameters())
                       .anyMatch(Nullables::isMarkedNullable);
           default -> false;
         };
+  }
+
+  private static Parameter declared(AnnotatedParameter creator) {
+    return ((Executable) creator.getOwner().getMember()).getParameters()[creator.getIndex()];
+  }
+
+  private static Parameter input(BeanPropertyDefinition property) {
+    if (property.getConstructorParameter() != null) {
+      return declared(property.getConstructorParameter());
+    }
+    AnnotatedMethod setter = property.getSetter();
+    return setter == null ? null : setter.getAnnotated().getParameters()[0];
   }
 
   /** A {@code @JsonBackReference}, which the mapper sets itself and doesn't write. */
@@ -324,12 +362,15 @@ final class PropertyNames {
    * @param supplied those read from the object, and not injected; or always written
    * @param enforced those the mapper refuses an object without
    * @param nullable those with an accessor or creator parameter marked {@code @Nullable}
+   * @param inputs the creator's or setter's parameter each is read to, null for one read straight
+   *     to its field
    */
   private record View(
       Map<String, String> names,
       Set<String> supplied,
       Set<String> enforced,
-      Set<String> nullable) {}
+      Set<String> nullable,
+      Map<String, Parameter> inputs) {}
 
   /** What {@link #refusesMissingPrimitive} tries to read. */
   private record Primitive(int value) {
