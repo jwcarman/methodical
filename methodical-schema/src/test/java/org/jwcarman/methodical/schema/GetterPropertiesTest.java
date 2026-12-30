@@ -77,7 +77,7 @@ class GetterPropertiesTest {
     private static final int COUNT = 1;
     private final int quantity = 2;
     private final transient int weight = 3;
-    private final int _price = 5;
+    private final int unitPrice = 5;
 
     public int getQuantity() {
       return quantity;
@@ -92,11 +92,11 @@ class GetterPropertiesTest {
     }
 
     public int getPrice() {
-      return _price;
+      return unitPrice;
     }
 
     public int getTotal() {
-      return quantity * _price;
+      return quantity * unitPrice;
     }
 
     public int getTotal(int discount) {
