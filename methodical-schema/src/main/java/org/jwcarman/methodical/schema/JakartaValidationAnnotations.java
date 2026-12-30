@@ -79,62 +79,7 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
    */
   @Override
   public void register(SchemaGeneratorConfigBuilder config) {
-    config.with(
-        new JakartaValidationModule(
-            JakartaValidationOption.INCLUDE_PATTERN_EXPRESSIONS,
-            JakartaValidationOption.NOT_NULLABLE_FIELD_IS_REQUIRED,
-            JakartaValidationOption.NOT_NULLABLE_METHOD_IS_REQUIRED) {
-          @Override
-          protected String resolveStringPattern(MemberScope<?, ?> member) {
-            if (super.resolveStringPattern(member) == null) {
-              return null;
-            }
-            return JakartaPatterns.of(
-                getAnnotationFromFieldOrGetter(member, Pattern.class, Pattern::groups),
-                getAnnotationFromFieldOrGetter(member, Email.class, Email::groups));
-          }
-
-          /**
-           * An Optional is only seen as what it holds, and the generator would give that the
-           * constraints of what it holds in turn. {@link TypeArguments} writes the right ones.
-           */
-          @Override
-          protected <A extends Annotation> A getAnnotationFromFieldOrGetter(
-              MemberScope<?, ?> member, Class<A> type, Function<A, Class<?>[]> groups) {
-            return member.getDeclaredType().getErasedType() == Optional.class
-                ? null
-                : super.getAnnotationFromFieldOrGetter(member, type, groups);
-          }
-
-          @Override
-          protected Integer resolveArrayMinItems(MemberScope<?, ?> member) {
-            return isText(member) ? null : super.resolveArrayMinItems(member);
-          }
-
-          @Override
-          protected Integer resolveArrayMaxItems(MemberScope<?, ?> member) {
-            return isText(member) ? null : super.resolveArrayMaxItems(member);
-          }
-
-          @Override
-          protected Integer resolveStringMinLength(MemberScope<?, ?> member) {
-            Integer items = isText(member) ? super.resolveArrayMinItems(member) : null;
-            if (items == null) {
-              return super.resolveStringMinLength(member);
-            }
-            return isBase64(member) ? Integer.valueOf(fewestCharacters(items)) : items;
-          }
-
-          @Override
-          protected Integer resolveStringMaxLength(MemberScope<?, ?> member) {
-            Integer items = isText(member) ? super.resolveArrayMaxItems(member) : null;
-            if (items == null) {
-              return super.resolveStringMaxLength(member);
-            }
-            int characters = isBase64(member) ? mostCharacters(items) : items;
-            return characters == Integer.MAX_VALUE ? null : characters;
-          }
-        });
+    config.with(new FieldConstraints());
   }
 
   /** An array the mapper reads from one string, and so is described as one. */
@@ -264,6 +209,68 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
     }
     if (maximum != Integer.MAX_VALUE) {
       schema.put("max" + unit, maximum);
+    }
+  }
+
+  /** victools' module, corrected where it disagrees with Jakarta Validation or the mapper. */
+  private static final class FieldConstraints extends JakartaValidationModule {
+
+    FieldConstraints() {
+      super(
+          JakartaValidationOption.INCLUDE_PATTERN_EXPRESSIONS,
+          JakartaValidationOption.NOT_NULLABLE_FIELD_IS_REQUIRED,
+          JakartaValidationOption.NOT_NULLABLE_METHOD_IS_REQUIRED);
+    }
+
+    @Override
+    protected String resolveStringPattern(MemberScope<?, ?> member) {
+      if (super.resolveStringPattern(member) == null) {
+        return null;
+      }
+      return JakartaPatterns.of(
+          getAnnotationFromFieldOrGetter(member, Pattern.class, Pattern::groups),
+          getAnnotationFromFieldOrGetter(member, Email.class, Email::groups));
+    }
+
+    /**
+     * An Optional is only seen as what it holds, and the generator would give that the constraints
+     * of what it holds in turn. {@link TypeArguments} writes the right ones.
+     */
+    @Override
+    protected <A extends Annotation> A getAnnotationFromFieldOrGetter(
+        MemberScope<?, ?> member, Class<A> type, Function<A, Class<?>[]> groups) {
+      return member.getDeclaredType().getErasedType() == Optional.class
+          ? null
+          : super.getAnnotationFromFieldOrGetter(member, type, groups);
+    }
+
+    @Override
+    protected Integer resolveArrayMinItems(MemberScope<?, ?> member) {
+      return isText(member) ? null : super.resolveArrayMinItems(member);
+    }
+
+    @Override
+    protected Integer resolveArrayMaxItems(MemberScope<?, ?> member) {
+      return isText(member) ? null : super.resolveArrayMaxItems(member);
+    }
+
+    @Override
+    protected Integer resolveStringMinLength(MemberScope<?, ?> member) {
+      Integer items = isText(member) ? super.resolveArrayMinItems(member) : null;
+      if (items == null) {
+        return super.resolveStringMinLength(member);
+      }
+      return isBase64(member) ? Integer.valueOf(fewestCharacters(items)) : items;
+    }
+
+    @Override
+    protected Integer resolveStringMaxLength(MemberScope<?, ?> member) {
+      Integer items = isText(member) ? super.resolveArrayMaxItems(member) : null;
+      if (items == null) {
+        return super.resolveStringMaxLength(member);
+      }
+      int characters = isBase64(member) ? mostCharacters(items) : items;
+      return characters == Integer.MAX_VALUE ? null : characters;
     }
   }
 }

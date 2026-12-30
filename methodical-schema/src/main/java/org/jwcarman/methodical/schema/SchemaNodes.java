@@ -34,7 +34,7 @@ final class SchemaNodes {
 
   /** The keywords after which a schema's own {@code type} cannot simply be widened to null. */
   private static final List<String> CONSTRAINING =
-      List.of("$ref", "allOf", "anyOf", "oneOf", "enum", "const");
+      List.of("$ref", "allOf", ANY_OF, "oneOf", "enum", "const");
 
   /** The keywords that describe a value rather than constrain it. */
   private static final List<String> ANNOTATIONS = List.of("title", "description");
