@@ -21,9 +21,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.github.victools.jsonschema.generator.FieldScope;
 import java.lang.reflect.Executable;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
@@ -32,6 +35,8 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.jwcarman.methodical.Nullables;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.AnnotationIntrospector;
@@ -42,6 +47,7 @@ import tools.jackson.databind.JavaType;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.SerializationConfig;
 import tools.jackson.databind.cfg.MapperConfig;
+import tools.jackson.databind.introspect.AnnotatedMember;
 import tools.jackson.databind.introspect.AnnotatedMethod;
 import tools.jackson.databind.introspect.AnnotatedParameter;
 import tools.jackson.databind.introspect.BeanPropertyDefinition;
@@ -124,12 +130,13 @@ final class PropertyNames {
   }
 
   /**
-   * Whether the field, the creator parameter it is set by, or, when written, the getter it is
-   * written from, is marked {@code @Nullable}.
+   * Whether the field, or anything the mapper reads or writes it by (a getter, a setter or a
+   * creator parameter, mixins included), is marked {@code @Nullable}. A primitive is never null.
    */
   boolean nullable(FieldScope field) {
-    return Nullables.isMarkedNullable(field.getRawMember())
-        || viewOf(field).nullable().contains(field.getDeclaredName());
+    return !field.getRawMember().getType().isPrimitive()
+        && (Nullables.isMarkedNullable(field.getRawMember())
+            || viewOf(field).nullable().contains(field.getDeclaredName()));
   }
 
   private View viewOf(FieldScope field) {
@@ -139,11 +146,7 @@ final class PropertyNames {
 
   private View read(Class<?> type) {
     DeserializationConfig config = mapper.deserializationConfig();
-    ClassIntrospector introspector = config.classIntrospectorInstance();
-    JavaType javaType = mapper.getTypeFactory().constructType(type);
-    BeanDescription description =
-        introspector.introspectForDeserialization(
-            javaType, introspector.introspectClassAnnotations(javaType));
+    BeanDescription description = reading(type);
     Set<String> ignored =
         config
             .getDefaultPropertyIgnorals(type, description.getClassInfo())
@@ -152,10 +155,13 @@ final class PropertyNames {
     Map<String, String> names = new HashMap<>();
     Set<String> supplied = new HashSet<>();
     Set<String> enforced = new HashSet<>();
-    Set<String> nullable = new HashSet<>();
-    for (BeanPropertyDefinition property : description.findProperties()) {
+    List<BeanPropertyDefinition> properties = description.findProperties();
+    // Among the properties too when it is a record's component. Known once they are collected.
+    Set<String> unread = description.getIgnoredPropertyNames();
+    for (BeanPropertyDefinition property : properties) {
       String name = property.getName();
       if (property.couldDeserialize()
+          && !unread.contains(property.getInternalName())
           && !ignored.contains(name)
           && included.test(name)
           && !isBackReference(property)) {
@@ -168,21 +174,14 @@ final class PropertyNames {
         if (enforced(property, config)) {
           enforced.add(field);
         }
-        if (markedNullable(creator)) {
-          nullable.add(field);
-        }
       }
     }
-    return new View(names, supplied, enforced, nullable);
+    return new View(names, supplied, enforced, nullable(type));
   }
 
   private View write(Class<?> type) {
     SerializationConfig config = mapper.serializationConfig();
-    ClassIntrospector introspector = config.classIntrospectorInstance();
-    JavaType javaType = mapper.getTypeFactory().constructType(type);
-    BeanDescription description =
-        introspector.introspectForSerialization(
-            javaType, introspector.introspectClassAnnotations(javaType));
+    BeanDescription description = writing(type);
     Set<String> ignored =
         config
             .getDefaultPropertyIgnorals(type, description.getClassInfo())
@@ -190,8 +189,6 @@ final class PropertyNames {
     Predicate<String> included = included(config, type, description);
     Map<String, String> names = new HashMap<>();
     Set<String> always = new HashSet<>();
-    // A creator parameter is only seen when reading.
-    Set<String> nullable = new HashSet<>(read(type).nullable());
     for (BeanPropertyDefinition property : description.findProperties()) {
       String name = property.getName();
       if (property.couldSerialize()
@@ -203,13 +200,58 @@ final class PropertyNames {
         if (alwaysWritten(property, description, config)) {
           always.add(field);
         }
-        AnnotatedMethod getter = property.getGetter();
-        if (getter != null && Nullables.isMarkedNullable(getter.getAnnotated())) {
-          nullable.add(field);
-        }
       }
     }
-    return new View(names, always, Set.of(), nullable);
+    return new View(names, always, Set.of(), nullable(type));
+  }
+
+  private BeanDescription reading(Class<?> type) {
+    ClassIntrospector introspector = mapper.deserializationConfig().classIntrospectorInstance();
+    JavaType javaType = mapper.getTypeFactory().constructType(type);
+    return introspector.introspectForDeserialization(
+        javaType, introspector.introspectClassAnnotations(javaType));
+  }
+
+  private BeanDescription writing(Class<?> type) {
+    ClassIntrospector introspector = mapper.serializationConfig().classIntrospectorInstance();
+    JavaType javaType = mapper.getTypeFactory().constructType(type);
+    return introspector.introspectForSerialization(
+        javaType, introspector.introspectClassAnnotations(javaType));
+  }
+
+  /** The fields marked {@code @Nullable} on a member of either direction. */
+  private Set<String> nullable(Class<?> type) {
+    return Stream.of(reading(type), writing(type))
+        .flatMap(description -> description.findProperties().stream())
+        .filter(PropertyNames::markedNullable)
+        .map(BeanPropertyDefinition::getInternalName)
+        .collect(Collectors.toSet());
+  }
+
+  private static boolean markedNullable(BeanPropertyDefinition property) {
+    return Stream.of(
+            property.getField(),
+            property.getGetter(),
+            property.getSetter(),
+            property.getConstructorParameter())
+        .filter(Objects::nonNull)
+        .anyMatch(PropertyNames::markedNullable);
+  }
+
+  /** Its annotations as the mapper has them, mixins included, and those on its type. */
+  private static boolean markedNullable(AnnotatedMember member) {
+    return member.annotations().anyMatch(Nullables::isNullable)
+        || switch (member) {
+          case AnnotatedParameter creator ->
+              Nullables.isMarkedNullable(
+                  ((Executable) creator.getOwner().getMember())
+                      .getParameters()[creator.getIndex()]);
+          case AnnotatedMethod accessor ->
+              Nullables.isMarkedNullable(accessor.getAnnotated())
+                  || Arrays.stream(accessor.getAnnotated().getParameters())
+                      .anyMatch(Nullables::isMarkedNullable);
+          default -> false;
+        };
   }
 
   /** A {@code @JsonBackReference}, which the mapper sets itself and doesn't write. */
@@ -256,14 +298,6 @@ final class PropertyNames {
         && config.getAnnotationIntrospector().findInjectableValue(config, creator) != null;
   }
 
-  private static boolean markedNullable(AnnotatedParameter creator) {
-    if (creator == null) {
-      return false;
-    }
-    Executable executable = (Executable) creator.getOwner().getMember();
-    return Nullables.isMarkedNullable(executable.getParameters()[creator.getIndex()]);
-  }
-
   /** Whether the mapper refuses an object without this property: only ever a creator's. */
   private boolean enforced(BeanPropertyDefinition property, DeserializationConfig config) {
     AnnotatedParameter creator = property.getConstructorParameter();
@@ -289,7 +323,7 @@ final class PropertyNames {
    * @param names the names the mapper uses for them; one it drops has none
    * @param supplied those read from the object, and not injected; or always written
    * @param enforced those the mapper refuses an object without
-   * @param nullable those with a creator parameter, or a getter, marked {@code @Nullable}
+   * @param nullable those with an accessor or creator parameter marked {@code @Nullable}
    */
   private record View(
       Map<String, String> names,

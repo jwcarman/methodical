@@ -139,7 +139,7 @@ MethodSchemas schemas = MethodSchemas.builder(mapper).requireProperties().build(
 |---|---|---|
 | one the mapper refuses an object without | required | required |
 | `Optional<T>`, `OptionalInt`, `OptionalLong`, `OptionalDouble` | not required | not required |
-| marked with a known `@Nullable`, on the field or the constructor parameter | not required | not required |
+| marked with a known `@Nullable`, on the field, getter, setter or constructor parameter, and not a primitive | not required | not required |
 | one the mapper doesn't read from the object: a getter alone, or `@JacksonInject` | not required | not required |
 | any other | not required | required |
 
