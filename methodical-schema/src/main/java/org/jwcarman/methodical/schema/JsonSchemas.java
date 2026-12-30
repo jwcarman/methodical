@@ -241,7 +241,6 @@ public final class JsonSchemas {
         .forTypesInGeneral()
         .withCustomDefinitionProvider((type, _) -> {
           undescribed.on(type.getErasedType(), names.getters(type.getErasedType()));
-          undescribed.inputs(type.getErasedType(), names.inputsWithoutField(type.getErasedType()));
           return null;
         });
     describeMembers(config.forFields(), builder, names);
@@ -281,7 +280,8 @@ public final class JsonSchemas {
             return !names.used(method);
           }
         });
-    AddedProperties added = new AddedProperties(names, undescribed);
+    AddedProperties added =
+        new AddedProperties(names, annotations, undescribed, builder.requireProperties);
     config.forTypesInGeneral().withTypeAttributeOverride(added);
     builder.customizer.accept(config);
     // After your own definitions, so they win; still ahead of the generator's built-in ones.

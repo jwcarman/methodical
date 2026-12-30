@@ -136,6 +136,10 @@ class MappedPropertiesTest {
       this.count = Integer.parseInt(count);
     }
 
+    public int getCount() {
+      return count;
+    }
+
     public String summary() {
       return tags + " " + nick + " " + count;
     }

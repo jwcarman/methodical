@@ -31,15 +31,22 @@ import tools.jackson.databind.node.JsonNodeFactory;
 import tools.jackson.databind.node.ObjectNode;
 
 /**
- * Describes a type that has properties the generator doesn't find by itself. For a
- * {@code @JsonUnwrapped} one, those are the properties of its type, by the names the mapper gives
- * them.
+ * Describes a type that has properties the generator doesn't find by itself, since it knows only
+ * fields and getters: those the mapper reads to a setter or a creator's parameter that no field is
+ * named after, and, for a {@code @JsonUnwrapped} one, the properties of its type, by the names the
+ * mapper gives them.
  *
  * <p>As the last definition provider, it only marks the schema of such a type. The schema is
  * written when its attributes are, since the generator knows the type by then: described any
  * earlier, a type that has itself in a property would never end.
+ *
+ * @param requireProperties whether to require each that isn't optional
  */
-record AddedProperties(PropertyNames names, UndescribedAnnotations undescribed)
+record AddedProperties(
+    PropertyNames names,
+    AnnotationLibraries annotations,
+    UndescribedAnnotations undescribed,
+    boolean requireProperties)
     implements CustomDefinitionProviderV2, TypeAttributeOverrideV2 {
 
   private static final String MARK = "org.jwcarman.methodical.schema.added";
@@ -49,7 +56,7 @@ record AddedProperties(PropertyNames names, UndescribedAnnotations undescribed)
   @Override
   public CustomDefinition provideCustomSchemaDefinition(
       ResolvedType type, SchemaGenerationContext context) {
-    return names.unwrapped(type).isEmpty()
+    return names.inputs(type).isEmpty() && names.unwrapped(type).isEmpty()
         ? null
         : new CustomDefinition(
             JsonNodeFactory.instance.objectNode().put(MARK, true),
@@ -65,6 +72,14 @@ record AddedProperties(PropertyNames names, UndescribedAnnotations undescribed)
       schema.setAll(context.createStandardDefinition(type, this));
       ObjectNode properties = schema.withObjectProperty(PROPERTIES);
       Set<String> required = new LinkedHashSet<>(namesIn(schema));
+      for (PropertyNames.Input input : names.inputs(type)) {
+        ObjectNode property = context.createStandardDefinitionReference(input.type(), null);
+        TypeArguments.mark(input, property);
+        properties.set(input.name(), property);
+        if (isRequired(input)) {
+          required.add(input.name());
+        }
+      }
       for (PropertyNames.Unwrapped property : names.unwrapped(type)) {
         undescribed.ofUnwrapped(type.getErasedType(), property.elements());
         ObjectNode inner = context.createStandardDefinition(property.type(), null);
@@ -79,6 +94,13 @@ record AddedProperties(PropertyNames names, UndescribedAnnotations undescribed)
         required.forEach(schema.putArray(REQUIRED)::add);
       }
     }
+  }
+
+  private boolean isRequired(PropertyNames.Input input) {
+    return input.enforced()
+        || annotations.requires(input.parameter())
+        || input.getter() != null && annotations.refusesNull(input.getter())
+        || requireProperties && input.expected();
   }
 
   private static List<String> namesIn(ObjectNode schema) {

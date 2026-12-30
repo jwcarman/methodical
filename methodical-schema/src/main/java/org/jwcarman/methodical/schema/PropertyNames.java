@@ -35,7 +35,7 @@ import java.lang.reflect.Parameter;
 import java.lang.reflect.Type;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -246,26 +246,43 @@ final class PropertyNames {
     return propertyOf(member).reformatted();
   }
 
-  /** The parameters the mapper gives a property of {@code type} to that no field is named after. */
-  List<Parameter> inputsWithoutField(Class<?> type) {
-    Set<String> fields = fields(type).map(Field::getName).collect(Collectors.toSet());
-    return annotated(type).entrySet().stream()
-        .filter(property -> !fields.contains(property.getKey()))
-        .filter(property -> property.getValue().unwrapping() == null)
-        .map(property -> property.getValue().input())
-        .filter(Objects::nonNull)
+  /** The properties the mapper reads to a parameter and that no field of {@code type} describes. */
+  List<Input> inputs(ResolvedType type) {
+    return annotated(type.getErasedType()).values().stream()
+        .filter(property -> property.fieldless() && property.input() != null)
+        .map(property -> input(type, property))
         .toList();
   }
 
+  private static Input input(ResolvedType owner, Property property) {
+    Parameter parameter = property.input();
+    ResolvedType type =
+        resolve(owner, parameter.getDeclaringExecutable(), parameter.getParameterizedType());
+    boolean nullable = property.nullable() && !type.isPrimitive();
+    boolean optional = nullable || OPTIONALS.contains(type.getErasedType());
+    return new Input(
+        property.name(),
+        type,
+        parameter,
+        property.getter(),
+        property.enforced(),
+        property.supplied() && !optional,
+        nullable,
+        property.reformatted());
+  }
+
   /**
-   * The getters the mapper writes a property of {@code type} by that has no field, and those of
-   * {@linkplain #unwrapped unwrapped} ones.
+   * The getters of the properties of {@code type} that have no field, and of {@linkplain #unwrapped
+   * unwrapped} ones.
    */
   Collection<Method> getters(Class<?> type) {
     return annotated(type).values().stream()
         .flatMap(property ->
             property.unwrapping() == null
-                ? Stream.of(property).filter(Property::fieldless).map(Property::getter)
+                ? Stream.of(property)
+                    .filter(Property::fieldless)
+                    .map(Property::getter)
+                    .filter(Objects::nonNull)
                 : property.unwrapping().getters())
         .toList();
   }
@@ -294,7 +311,7 @@ final class PropertyNames {
     Map<String, Property> properties = views.computeIfAbsent(owner, introspection);
     if (member instanceof MethodScope method) {
       return properties.values().stream()
-          .filter(Property::fieldless)
+          .filter(property -> property.fieldless() && property.input() == null)
           .filter(property -> property.getter().getName().equals(method.getDeclaredName()))
           .filter(_ -> method.getArgumentCount() == 0)
           .findFirst();
@@ -311,7 +328,8 @@ final class PropertyNames {
             .findIgnoredForDeserialization();
     Predicate<String> included = included(config, type, description);
     Set<String> nullable = nullable(type);
-    Map<String, Property> read = new HashMap<>();
+    Set<String> fields = describedFields(type);
+    Map<String, Property> read = new LinkedHashMap<>();
     List<BeanPropertyDefinition> properties = description.findProperties();
     // Among the properties too when it is a record's component. Known once they are collected.
     Set<String> unread = description.getIgnoredPropertyNames();
@@ -323,6 +341,8 @@ final class PropertyNames {
           && included.test(name)
           && !isBackReference(property)) {
         String field = property.getInternalName();
+        Unwrapping unwrapping = unwrapping(property, property.getPrimaryMember(), config);
+        boolean fieldless = !fields.contains(field) && unwrapping == null;
         read.put(
             field,
             new Property(
@@ -331,11 +351,11 @@ final class PropertyNames {
                 enforced(property, config),
                 nullable.contains(field),
                 input(property),
-                null,
-                false,
+                fieldless ? getter(property) : null,
+                fieldless,
                 null,
                 hasPattern(property.getPrimaryMember()),
-                unwrapping(property, property.getPrimaryMember(), config)));
+                unwrapping));
       }
     }
     return read;
@@ -352,7 +372,7 @@ final class PropertyNames {
     Set<String> nullable = nullable(type);
     Set<String> fields = describedFields(type);
     WrittenShapes shapes = WrittenShapes.of(type, mapper);
-    Map<String, Property> written = new HashMap<>();
+    Map<String, Property> written = new LinkedHashMap<>();
     for (BeanPropertyDefinition property : description.findProperties()) {
       String name = property.getName();
       if (property.couldSerialize()
@@ -361,7 +381,6 @@ final class PropertyNames {
           && included.test(name)
           && !isBackReference(property)) {
         String field = property.getInternalName();
-        Method getter = property.hasGetter() ? property.getGetter().getAnnotated() : null;
         boolean fieldless = !fields.contains(field) && shapes.isObject();
         written.put(
             field,
@@ -371,7 +390,7 @@ final class PropertyNames {
                 false,
                 nullable.contains(field),
                 null,
-                getter,
+                getter(property),
                 fieldless,
                 shapes.definition(property),
                 hasPattern(property.getAccessor())
@@ -417,6 +436,10 @@ final class PropertyNames {
       case Method getter -> getter.getGenericReturnType();
       default -> ((Field) element).getGenericType();
     };
+  }
+
+  private static Method getter(BeanPropertyDefinition property) {
+    return property.hasGetter() ? property.getGetter().getAnnotated() : null;
   }
 
   private static boolean hasPattern(AnnotatedMember member) {
@@ -564,8 +587,8 @@ final class PropertyNames {
    * @param enforced whether the mapper refuses an object without it
    * @param nullable whether an accessor or creator parameter is marked {@code @Nullable}
    * @param input the creator's or setter's parameter it is read to, or null
-   * @param getter the getter it is written by, or null
-   * @param fieldless whether only its getter can describe it
+   * @param getter the getter it is written by, or null; if read, only that of one without a field
+   * @param fieldless whether no field describes it
    * @param definition what is written for it when its type doesn't say, or null
    * @param reformatted whether it has a format other than its type's own
    * @param unwrapping how its type's properties take its place, or null
@@ -581,6 +604,28 @@ final class PropertyNames {
       ObjectNode definition,
       boolean reformatted,
       Unwrapping unwrapping) {}
+
+  /**
+   * A property that is read to a parameter, and that no field describes.
+   *
+   * @param name the mapper's name for it
+   * @param type the parameter's type
+   * @param parameter the creator's or setter's parameter
+   * @param getter its getter, or null
+   * @param enforced whether the mapper refuses an object without it
+   * @param expected whether an object should have it, being neither optional nor injected
+   * @param nullable whether it is marked {@code @Nullable}
+   * @param reformatted whether it has a format other than its type's own
+   */
+  record Input(
+      String name,
+      ResolvedType type,
+      Parameter parameter,
+      Method getter,
+      boolean enforced,
+      boolean expected,
+      boolean nullable,
+      boolean reformatted) {}
 
   /**
    * How a property marked {@code @JsonUnwrapped} is.

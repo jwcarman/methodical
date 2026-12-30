@@ -130,6 +130,10 @@ A property that has only a getter, such as `getTotal()` with no `total` field, i
 and in `MethodSchemas.returns(...)`, with the annotations on the getter, because the mapper writes
 it. It isn't in `forReading`, because the mapper can't set it.
 
+A property the mapper reads to a setter or a constructor parameter with no field of that name is in
+`forReading`, and is described as a method parameter is: by the parameter's type and annotations. A
+constraint on the property's getter counts too.
+
 A property is described by the type the mapper uses, which can differ from its field's:
 
 | Property | Described as |
@@ -301,8 +305,8 @@ is a `MethodConfigurationException` when the invoker is built. It fails for a co
 - **without an equivalent keyword**: `@Past`, `@Future`, one with its own validator, or one composed
   with `@OverridesAttribute` or Hibernate Validator's `@ConstraintComposition`;
 - **that doesn't fit the type**: `@Min` on a `String`, or `@Size` on an `Object` or a class of yours;
-- **on a class**, or on a getter or setter without a field, such as `@AssertTrue boolean isOrdered()`.
-  In what the mapper writes, such a getter is described like any other property;
+- **on a class**, or on a getter the mapper reads nothing by, such as `@AssertTrue boolean
+  isOrdered()`. In what the mapper writes, such a getter is described like any other property;
 - **inside a type where a schema has no place for it**: see [Inside a type](#inside-a-type).
 
 If something else enforces your constraints, such as

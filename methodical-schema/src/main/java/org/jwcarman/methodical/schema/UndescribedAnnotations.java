@@ -112,20 +112,6 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
         .forEach(supertype -> on(supertype, described));
   }
 
-  /** Those on {@code inputs}, which the mapper reads properties of {@code type} to. */
-  void inputs(Class<?> type, List<Parameter> inputs) {
-    try {
-      inputs.forEach(this::in);
-    } catch (IllegalArgumentException e) {
-      throw cannotDescribe(type.getName(), e);
-    }
-  }
-
-  private void in(Parameter input) {
-    Arrays.stream(input.getAnnotations()).forEach(libraries::undescribed);
-    in(input.getAnnotatedType(), List.of(input.getAnnotations()));
-  }
-
   /**
    * Those on {@code elements}, which the mapper reads or writes an unwrapped property of {@code
    * type} by. The object it stands for isn't in the JSON, so they can say no more than that it is
@@ -142,7 +128,8 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
     }
   }
 
-  private static AnnotatedType typeOf(AnnotatedElement element) {
+  /** The type of the value that a field, a getter or a parameter declares. */
+  static AnnotatedType typeOf(AnnotatedElement element) {
     return switch (element) {
       case Field field -> field.getAnnotatedType();
       case Method getter -> getter.getAnnotatedReturnType();

@@ -22,7 +22,7 @@ import java.lang.reflect.AnnotatedArrayType;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.AnnotatedParameterizedType;
 import java.lang.reflect.AnnotatedType;
-import java.lang.reflect.Method;
+import java.lang.reflect.Member;
 import java.lang.reflect.Parameter;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
@@ -32,9 +32,11 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.BiConsumer;
+import java.util.stream.Stream;
 import org.jwcarman.specular.TypeRef;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ObjectNode;
@@ -89,14 +91,12 @@ final class TypeArguments {
     this.copied = copied;
   }
 
-  /** Writes the keywords of {@code parameter} and of each type inside its type. */
-  void describe(Parameter parameter, ObjectNode schema) {
-    describe(parameter, parameter.getAnnotatedType(), schema);
-  }
-
-  /** Writes the keywords of {@code method}'s result and of each type inside its type. */
-  void describe(Method method, ObjectNode schema) {
-    describe(method, method.getAnnotatedReturnType(), schema);
+  /**
+   * Writes the keywords of {@code element}, a parameter, a field or a method with a result, and of
+   * each type inside its type.
+   */
+  void describe(AnnotatedElement element, ObjectNode schema) {
+    describe(element, UndescribedAnnotations.typeOf(element), schema);
   }
 
   /**
@@ -124,12 +124,56 @@ final class TypeArguments {
    */
   static void mark(
       MemberScope<?, ?> member, Parameter input, boolean reformatted, ObjectNode node) {
-    if (!member.isFakeContainerItemScope()) {
-      node.putPOJO(FIELD, new Marked(member, input, reformatted));
+    if (member.isFakeContainerItemScope()) {
+      return;
     }
+    Member declared = member.getRawMember();
+    MethodScope getter = member instanceof FieldScope field ? field.findGetter() : null;
+    String kind = member instanceof FieldScope ? "field" : "getter";
+    node.putPOJO(
+        FIELD,
+        new Marked(
+            nameOf(kind, member.getDeclaredName(), declared),
+            Stream.of(declared, getter == null ? null : getter.getRawMember())
+                .filter(Objects::nonNull)
+                .map(AnnotatedElement.class::cast)
+                .toList(),
+            input,
+            reformatted,
+            false));
   }
 
-  private record Marked(MemberScope<?, ?> member, Parameter input, boolean reformatted) {}
+  /** As {@link #mark(MemberScope, Parameter, boolean, ObjectNode)}, for one without a field. */
+  static void mark(PropertyNames.Input input, ObjectNode node) {
+    node.putPOJO(
+        FIELD,
+        new Marked(
+            nameOf("property", input.name(), input.parameter().getDeclaringExecutable()),
+            List.of(input.parameter()),
+            input.getter(),
+            input.reformatted(),
+            input.nullable()));
+  }
+
+  private static String nameOf(String kind, String name, Member declared) {
+    return "%s '%s' of %s".formatted(kind, name, declared.getDeclaringClass().getName());
+  }
+
+  /**
+   * What a schema describes.
+   *
+   * @param name what to call it in an error
+   * @param declared what declares it
+   * @param other what else constrains it, or null
+   * @param reformatted whether the mapper uses a format other than the type's own
+   * @param nullable whether to admit null, when the schema doesn't yet
+   */
+  private record Marked(
+      String name,
+      List<AnnotatedElement> declared,
+      AnnotatedElement other,
+      boolean reformatted,
+      boolean nullable) {}
 
   /**
    * Writes the keywords of each field {@linkplain #mark marked} in {@code schema}, of its getter
@@ -141,24 +185,22 @@ final class TypeArguments {
         node instanceof ObjectNode property;
         node = schema.findParent(FIELD)) {
       Marked marked = (Marked) ((POJONode) property.remove(FIELD)).getPojo();
-      MemberScope<?, ?> member = marked.member();
       try {
-        describe(member, property);
+        marked.declared().forEach(element -> describe(element, property));
         // Several may bound the same value, and the last one written could be the looser.
         TypeArguments completing =
             new TypeArguments(defs, libraries, undescribed, libraries::complete, copied);
-        completing.describe(member, property);
-        if (marked.input() != null) {
-          completing.describe(marked.input(), property);
+        marked.declared().forEach(element -> completing.describe(element, property));
+        if (marked.other() != null) {
+          completing.describe(marked.other(), property);
         }
       } catch (IllegalArgumentException e) {
-        throw UndescribedAnnotations.cannotDescribe(
-            "%s '%s' of %s"
-                .formatted(
-                    member instanceof FieldScope ? "field" : "getter",
-                    member.getDeclaredName(),
-                    member.getRawMember().getDeclaringClass().getName()),
-            e);
+        throw UndescribedAnnotations.cannotDescribe(marked.name(), e);
+      }
+      if (marked.nullable() && marked.declared().stream().noneMatch(libraries::refusesNull)) {
+        ObjectNode value = property.deepCopy();
+        property.removeAll();
+        property.setAll(SchemaNodes.orNull(value));
       }
     }
   }
@@ -174,19 +216,6 @@ final class TypeArguments {
 
   private static boolean reformatted(JsonNode schema) {
     return schema.path(FIELD) instanceof POJONode node && ((Marked) node.getPojo()).reformatted();
-  }
-
-  private void describe(MemberScope<?, ?> member, ObjectNode property) {
-    MethodScope getter;
-    if (member instanceof FieldScope field) {
-      describe(field.getRawMember(), field.getRawMember().getAnnotatedType(), property);
-      getter = field.findGetter();
-    } else {
-      getter = (MethodScope) member;
-    }
-    if (getter != null) {
-      describe(getter.getRawMember(), property);
-    }
   }
 
   /** Removes each shared definition that every use in {@code schema} now has a copy of. */
