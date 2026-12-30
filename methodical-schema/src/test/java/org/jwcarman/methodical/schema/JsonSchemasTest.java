@@ -20,13 +20,17 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.jwcarman.methodical.MethodInvoker;
 import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
 import org.jwcarman.specular.TypeRef;
@@ -137,6 +141,68 @@ class JsonSchemasTest {
     assertThatIllegalArgumentException()
         .isThrownBy(() -> schemas.forWriting(Dated.class))
         .withMessageContaining("@Past");
+  }
+
+  static class Codes<T> extends TypeRef<List<@Size(max = 2) T>> {}
+
+  @Test
+  void constraints_inside_a_type_written_out_are_described() {
+    assertSchema(
+        schemas.forReading(new TypeRef<List<@Size(max = 2) String>>() {}),
+        "{\"type\": \"array\", \"items\": {\"type\": \"string\", \"maxLength\": 2}}");
+    assertSchema(
+        schemas.forWriting(new TypeRef<@Size(max = 2) String>() {}),
+        "{\"type\": \"string\", \"maxLength\": 2}");
+    assertSchema(
+        schemas.forReading(new TypeRef<Map<@Size(max = 2) String, @Min(1) Integer>>() {}),
+        """
+        {
+          "type": "object",
+          "propertyNames": {"maxLength": 2},
+          "additionalProperties": {"type": "integer", "minimum": 1}
+        }
+        """);
+    assertSchema(
+        schemas.forReading(new Codes<String>() {}),
+        "{\"type\": \"array\", \"items\": {\"type\": \"string\", \"maxLength\": 2}}");
+  }
+
+  @Test
+  void one_inside_a_type_written_out_that_no_schema_enforces_is_refused() {
+    TypeRef<?> dates = new TypeRef<List<@Past LocalDate>>() {};
+    TypeRef<?> between = new Codes<@Size(min = 1) String>() {};
+
+    assertThatIllegalArgumentException()
+        .isThrownBy(() -> schemas.forReading(dates))
+        .withMessageStartingWith("Cannot describe java.util.List<java.time.LocalDate>")
+        .withMessageContaining("@Past");
+    assertThatIllegalArgumentException()
+        .isThrownBy(() -> schemas.forWriting(between))
+        .withMessageContaining("@Size");
+  }
+
+  @Test
+  void a_return_type_mapper_can_write_out_a_type_with_constraints() throws NoSuchMethodException {
+    MethodInvoker<JsonNode> invoker =
+        MethodInvoker.builder(
+                Service.class.getMethod("update", Account.class), new Service(), JsonNode.class)
+            .resolver(new Jackson3ParameterResolver(mapper))
+            .build();
+    MethodSchemas methods =
+        MethodSchemas.builder(schemas)
+            .returnType(_ -> new TypeRef<List<@Size(max = 2) String>>() {})
+            .build();
+
+    assertThat(methods.returns(invoker).orElseThrow().at("/items/maxLength").asInt()).isEqualTo(2);
+  }
+
+  @ParameterizedTest
+  @ValueSource(classes = {void.class, Void.class})
+  void nothing_is_not_a_type_to_describe(Class<?> type) {
+    assertThatIllegalArgumentException()
+        .isThrownBy(() -> schemas.forReading(type))
+        .withMessage("Cannot describe " + type.getTypeName() + ": it has no value");
+    assertThatIllegalArgumentException().isThrownBy(() -> schemas.forWriting(type));
   }
 
   @Test

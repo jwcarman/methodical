@@ -30,6 +30,7 @@ import java.lang.reflect.TypeVariable;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -96,6 +97,22 @@ final class TypeArguments {
   /** Writes the keywords of {@code method}'s result and of each type inside its type. */
   void describe(Method method, ObjectNode schema) {
     describe(method, method.getAnnotatedReturnType(), schema);
+  }
+
+  /**
+   * Writes the keywords of the annotations inside {@code type}, when it was written out as in
+   * {@code new TypeRef<List<@Size(max = 4) String>>() {}}. Only the class that makes has them.
+   */
+  void describe(TypeRef<?> type, ObjectNode schema) {
+    Class<?> written = type.getClass();
+    while (written.getSuperclass() != TypeRef.class) {
+      // The arguments of a class in between: which part of the type each one becomes is not known.
+      undescribed.in(written.getAnnotatedSuperclass(), List.of());
+      written = written.getSuperclass();
+    }
+    var captured = (AnnotatedParameterizedType) written.getAnnotatedSuperclass();
+    AnnotatedType argument = captured.getAnnotatedActualTypeArguments()[0];
+    describe(argument, argument, schema);
   }
 
   /**

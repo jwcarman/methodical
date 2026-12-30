@@ -53,6 +53,9 @@ import tools.jackson.databind.node.ObjectNode;
  * marked {@code WRITE_ONLY}, such as a password, is one the mapper only reads, so it is in {@link
  * #forReading} alone.
  *
+ * <p>A type is described by its fields. A property that has only a getter is left out of what
+ * {@link #forWriting} describes, though the mapper writes it. The schema still admits it.
+ *
  * <p><b>Properties.</b> A property is {@code required} when the mapper refuses an object without
  * it, or when a registered {@link AnnotationLibrary} requires it. {@link
  * Builder#requireProperties()} requires the rest, unless they are optional or nullable.
@@ -126,7 +129,8 @@ public final class JsonSchemas {
    *
    * @param type the type to describe
    * @return the schema
-   * @throws IllegalArgumentException if an annotation says something a schema cannot
+   * @throws IllegalArgumentException if an annotation says something a schema cannot, or {@code
+   *     type} is {@code void}
    */
   public ObjectNode forReading(Class<?> type) {
     return forReading(TypeRef.of(Objects.requireNonNull(type, TYPE)));
@@ -135,9 +139,12 @@ public final class JsonSchemas {
   /**
    * The schema of the JSON the mapper accepts for {@code type}, as a standalone document.
    *
-   * @param type the type to describe, such as {@code new TypeRef<List<Order>>() {}}
+   * @param type the type to describe, such as {@code new TypeRef<List<Order>>() {}}. Annotations
+   *     inside a type written out like that are read; a {@code TypeRef} made in another way has
+   *     none
    * @return the schema
-   * @throws IllegalArgumentException if an annotation says something a schema cannot
+   * @throws IllegalArgumentException if an annotation says something a schema cannot, or {@code
+   *     type} is {@code void}
    */
   public ObjectNode forReading(TypeRef<?> type) {
     return describe(Objects.requireNonNull(type, TYPE), reading, (_, _) -> {});
@@ -148,7 +155,8 @@ public final class JsonSchemas {
    *
    * @param type the type to describe
    * @return the schema
-   * @throws IllegalArgumentException if an annotation says something a schema cannot
+   * @throws IllegalArgumentException if an annotation says something a schema cannot, or {@code
+   *     type} is {@code void}
    */
   public ObjectNode forWriting(Class<?> type) {
     return forWriting(TypeRef.of(Objects.requireNonNull(type, TYPE)));
@@ -159,9 +167,12 @@ public final class JsonSchemas {
    * a method returns, use {@link MethodSchemas#returns}: annotations on the method and inside its
    * return type are the method's, and a type alone doesn't have them.
    *
-   * @param type the type to describe, such as {@code new TypeRef<List<Order>>() {}}
+   * @param type the type to describe, such as {@code new TypeRef<List<Order>>() {}}. Annotations
+   *     inside a type written out like that are read; a {@code TypeRef} made in another way has
+   *     none
    * @return the schema
-   * @throws IllegalArgumentException if an annotation says something a schema cannot
+   * @throws IllegalArgumentException if an annotation says something a schema cannot, or {@code
+   *     type} is {@code void}
    */
   public ObjectNode forWriting(TypeRef<?> type) {
     return forWriting(Objects.requireNonNull(type, TYPE), (_, _) -> {});
@@ -189,12 +200,21 @@ public final class JsonSchemas {
       TypeRef<?> type,
       SchemaGenerator generator,
       BiConsumer<TypeArguments, ObjectNode> annotations) {
+    if (type.wrap().erasure() == Void.class) {
+      throw new IllegalArgumentException(
+          "Cannot describe " + type.type().getTypeName() + ": it has no value");
+    }
     SchemaBuilder builder = generator.buildMultipleSchemaDefinitions();
     ObjectNode schema = builder.createSchemaReference(type.type());
     ObjectNode defs = builder.collectDefinitions(DEFS);
     TypeArguments annotated = new TypeArguments(defs, this.annotations, undescribed);
     annotated.describeFields(defs);
     annotated.describeFields(schema);
+    try {
+      annotated.describe(type, schema);
+    } catch (IllegalArgumentException e) {
+      throw UndescribedAnnotations.cannotDescribe(type.type().getTypeName(), e);
+    }
     annotations.accept(annotated, schema);
     return finish(schema, defs, annotated);
   }
