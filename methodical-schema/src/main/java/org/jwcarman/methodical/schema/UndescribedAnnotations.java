@@ -1,0 +1,174 @@
+/*
+ * Copyright © 2026 James Carman
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.jwcarman.methodical.schema;
+
+import java.lang.annotation.Annotation;
+import java.lang.reflect.AnnotatedArrayType;
+import java.lang.reflect.AnnotatedElement;
+import java.lang.reflect.AnnotatedParameterizedType;
+import java.lang.reflect.AnnotatedType;
+import java.lang.reflect.AnnotatedWildcardType;
+import java.lang.reflect.Field;
+import java.lang.reflect.Member;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Stream;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.introspect.AnnotatedMember;
+import tools.jackson.databind.introspect.ClassIntrospector;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
+
+/**
+ * Finds the annotations written where a schema has no place for what they say, and hands them to
+ * the {@linkplain AnnotationLibrary#undescribed libraries}, which may refuse them.
+ */
+record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper) {
+
+  /** Those anywhere in {@code type}, but for the ones {@code described} has. */
+  void in(AnnotatedType type, List<Annotation> described) {
+    if (type == null) {
+      return;
+    }
+    Arrays.stream(type.getAnnotations())
+        .filter(annotation -> !described.contains(annotation))
+        .forEach(libraries::undescribed);
+    parts(type).forEach(part -> in(part, described));
+  }
+
+  /**
+   * Those in {@code type}, the type of {@code element}, but for {@code element}'s own and the parts
+   * that are {@code described}. An annotation on {@code String[] names} is written on its element
+   * type too, where it means the array.
+   */
+  void besides(Set<AnnotatedType> described, AnnotatedElement element, AnnotatedType type) {
+    List<Annotation> own = List.of(element.getAnnotations());
+    Arrays.stream(type.getAnnotations())
+        .filter(annotation -> !own.contains(annotation))
+        .forEach(libraries::undescribed);
+    boolean arrays = element != type && type instanceof AnnotatedArrayType;
+    parts(type)
+        .filter(part -> !described.contains(part))
+        .forEach(part -> in(part, arrays ? own : List.of()));
+  }
+
+  private static Stream<AnnotatedType> parts(AnnotatedType type) {
+    return switch (type) {
+      case AnnotatedArrayType array -> Stream.of(array.getAnnotatedGenericComponentType());
+      case AnnotatedParameterizedType parameterized ->
+          Arrays.stream(parameterized.getAnnotatedActualTypeArguments());
+      case AnnotatedWildcardType wildcard ->
+          Stream.of(wildcard.getAnnotatedUpperBounds(), wildcard.getAnnotatedLowerBounds())
+              .flatMap(Arrays::stream);
+      default -> Stream.empty();
+    };
+  }
+
+  /**
+   * Those on {@code type} as a whole and inside the supertypes it names, as in {@code class Names
+   * extends ArrayList<@NotBlank String>}, and those on a getter of no field; its supertypes'
+   * included.
+   */
+  void on(Class<?> type) {
+    try {
+      Arrays.stream(type.getDeclaredAnnotations()).forEach(libraries::undescribed);
+      in(type.getAnnotatedSuperclass(), List.of());
+      Arrays.stream(type.getAnnotatedInterfaces()).forEach(each -> in(each, List.of()));
+      getters(type)
+          .filter(getter -> !Modifier.isPublic(getter.getModifiers()) || fieldOf(getter) == null)
+          .filter(getter -> !getter.equals(writtenBy(type)))
+          .forEach(getter -> {
+            Arrays.stream(getter.getAnnotations()).forEach(libraries::undescribed);
+            in(getter.getAnnotatedReturnType(), List.of(getter.getAnnotations()));
+          });
+    } catch (IllegalArgumentException e) {
+      throw cannotDescribe(type.getName(), e);
+    }
+    Stream.concat(Stream.of(type.getInterfaces()), Stream.ofNullable(type.getSuperclass()))
+        .forEach(this::on);
+  }
+
+  /**
+   * Those on the fields and getters of {@code type}, which the mapper writes as one {@code value}.
+   * What it writes ({@code @JsonValue}) is that value, so what that says is written into the
+   * schema.
+   */
+  void ofValue(Class<?> type, ObjectNode value) {
+    Member accessor = writtenBy(type);
+    Member field = accessor instanceof Method getter ? fieldOf(getter) : accessor;
+    try {
+      if (accessor instanceof Method getter) {
+        libraries.describe(getter, value);
+      }
+      for (Class<?> each = type; each != null; each = each.getSuperclass()) {
+        Stream<? extends AnnotatedElement> fields =
+            Arrays.stream(each.getDeclaredFields())
+                .filter(declared -> !Modifier.isStatic(declared.getModifiers()));
+        Stream.concat(fields, getters(each))
+            .forEach(member -> {
+              boolean written = member.equals(accessor) || member.equals(field);
+              libraries.describe(member, written ? value : nothing());
+            });
+      }
+    } catch (IllegalArgumentException e) {
+      throw cannotDescribe(type.getName(), e);
+    }
+  }
+
+  /** {@code e}, saying what could not be described. */
+  static IllegalArgumentException cannotDescribe(String what, IllegalArgumentException e) {
+    return new IllegalArgumentException("Cannot describe " + what + ": " + e.getMessage(), e);
+  }
+
+  /** A schema that no annotation about a value's content fits. */
+  private static ObjectNode nothing() {
+    return JsonNodeFactory.instance.objectNode().put("type", "null");
+  }
+
+  /** The field or method whose value the mapper writes {@code type} as; else null. */
+  private Member writtenBy(Class<?> type) {
+    ClassIntrospector introspector = mapper.serializationConfig().classIntrospectorInstance();
+    JavaType javaType = mapper.getTypeFactory().constructType(type);
+    AnnotatedMember accessor =
+        introspector
+            .introspectForSerialization(javaType, introspector.introspectClassAnnotations(javaType))
+            .findJsonValueAccessor();
+    return accessor == null ? null : accessor.getMember();
+  }
+
+  private static Stream<Method> getters(Class<?> type) {
+    return Arrays.stream(type.getDeclaredMethods())
+        .filter(method -> !Modifier.isStatic(method.getModifiers()))
+        .filter(method -> method.getParameterCount() == 0)
+        .filter(method -> method.getName().matches("(get|is)\\P{Ll}.*"));
+  }
+
+  /** The field a getter reads: {@code text} for {@code getText()} or {@code text()}; else null. */
+  private static Field fieldOf(Method getter) {
+    Class<?> type = getter.getDeclaringClass();
+    String name = getter.getName();
+    // A record's accessor has its component's name, so isOpen() reads isOpen and not open.
+    String property = type.isRecord() ? name : name.replaceFirst("^(get|is)(?=\\P{Ll})", "");
+    return Arrays.stream(type.getDeclaredFields())
+        .filter(field -> field.getName().equalsIgnoreCase(property))
+        .findFirst()
+        .orElse(null);
+  }
+}

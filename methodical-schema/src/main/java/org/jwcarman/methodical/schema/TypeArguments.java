@@ -21,6 +21,8 @@ import java.lang.reflect.AnnotatedArrayType;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.AnnotatedParameterizedType;
 import java.lang.reflect.AnnotatedType;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
@@ -31,19 +33,18 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.BiConsumer;
 import org.jwcarman.specular.TypeRef;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ObjectNode;
 import tools.jackson.databind.node.POJONode;
 
 /**
- * Finds the annotations on a parameter and inside its type, such as {@code List<@Size(max = 4)
- * String>}, and where in its schema each value is described: the elements of a collection in {@code
- * items}, the values of a map in {@code additionalProperties} and its text keys in {@code
- * propertyNames}, and what an {@code Optional} holds in the schema itself. These are the places
- * Jakarta Validation validates; an annotation anywhere else (an array's elements, a wildcard's
- * bound, a supertype's arguments) is not read.
+ * Finds the annotations on a parameter, a field or a result and inside its type, such as {@code
+ * List<@Size(max = 4) String>}, and where in its schema each value is described: the elements of a
+ * collection in {@code items}, the values of a map in {@code additionalProperties} and its text
+ * keys in {@code propertyNames}, and what an {@code Optional} holds in the schema itself. These are
+ * the places Jakarta Validation validates; one anywhere else (an array's elements, a wildcard's
+ * bound, any other type's arguments) is left to {@link UndescribedAnnotations}.
  */
 final class TypeArguments {
 
@@ -56,23 +57,32 @@ final class TypeArguments {
   private static final String DEFS_PREFIX = "#/$defs/";
 
   private final ObjectNode defs;
-  private final BiConsumer<AnnotatedElement, ObjectNode> keywords;
+  private final AnnotationLibraries libraries;
+  private final UndescribedAnnotations undescribed;
   private final Set<String> copied = new HashSet<>();
 
   /**
    * Creates a walk of the schemas that share {@code defs}.
    *
    * @param defs the shared definitions
-   * @param keywords writes an element's own keywords into the schema of the value it declares
+   * @param libraries write an element's own keywords into the schema of the value it declares
+   * @param undescribed is given the annotations that no value in the schema is described by
    */
-  TypeArguments(ObjectNode defs, BiConsumer<AnnotatedElement, ObjectNode> keywords) {
+  TypeArguments(
+      ObjectNode defs, AnnotationLibraries libraries, UndescribedAnnotations undescribed) {
     this.defs = defs;
-    this.keywords = keywords;
+    this.libraries = libraries;
+    this.undescribed = undescribed;
   }
 
   /** Writes the keywords of {@code parameter} and of each type inside its type. */
   void describe(Parameter parameter, ObjectNode schema) {
     describe(parameter, parameter.getAnnotatedType(), schema);
+  }
+
+  /** Writes the keywords of {@code method}'s result and of each type inside its type. */
+  void describe(Method method, ObjectNode schema) {
+    describe(method, method.getAnnotatedReturnType(), schema);
   }
 
   /** Has {@code node}, which describes {@code field}, found by {@link #describeFields}. */
@@ -83,18 +93,26 @@ final class TypeArguments {
   }
 
   /**
-   * Writes the keywords of each type inside the type of a field, or of its getter, for every field
-   * {@linkplain #mark marked} in {@code schema}. The field's own are written as it is generated.
+   * Writes the keywords of each field {@linkplain #mark marked} in {@code schema}, of its getter,
+   * and of each type inside their types.
    */
   void describeFields(ObjectNode schema) {
     for (JsonNode node = schema.findParent(FIELD);
         node instanceof ObjectNode property;
         node = schema.findParent(FIELD)) {
       FieldScope field = (FieldScope) ((POJONode) property.remove(FIELD)).getPojo();
-      describe(null, field.getRawMember().getAnnotatedType(), property);
+      Field declared = field.getRawMember();
       MethodScope getter = field.findGetter();
-      if (getter != null) {
-        describe(null, getter.getRawMember().getAnnotatedReturnType(), property);
+      try {
+        describe(declared, declared.getAnnotatedType(), property);
+        if (getter != null) {
+          describe(getter.getRawMember(), property);
+        }
+      } catch (IllegalArgumentException e) {
+        throw UndescribedAnnotations.cannotDescribe(
+            "field '%s' of %s"
+                .formatted(declared.getName(), declared.getDeclaringClass().getName()),
+            e);
       }
     }
   }
@@ -106,7 +124,6 @@ final class TypeArguments {
     copied.forEach(reference -> defs.remove(reference.replace(DEFS_PREFIX, "")));
   }
 
-  /** {@code element} is null for a value whose own keywords are already written. */
   private void describe(AnnotatedElement element, AnnotatedType type, ObjectNode schema) {
     ObjectNode value = SchemaNodes.besidesNull(schema);
     String reference = value.path(REF).asString("");
@@ -126,26 +143,30 @@ final class TypeArguments {
     } else {
       describeValue(element, type, value);
     }
+    if (libraries.refusesNull(element)) {
+      SchemaNodes.refuseNull(schema);
+    }
   }
 
   private void describeValue(AnnotatedElement element, AnnotatedType type, ObjectNode schema) {
-    if (element != null) {
-      keywords.accept(element, schema);
-    }
+    libraries.describe(element, schema);
     if (type instanceof AnnotatedArrayType array
         && rawType(array.getAnnotatedGenericComponentType()) == Optional.class) {
       admitNull(schema);
     }
+    Set<AnnotatedType> described = new HashSet<>();
     if (type instanceof AnnotatedParameterizedType parameterized) {
-      describe(argument(parameterized, Optional.class, 0), schema);
+      describe(argument(parameterized, Optional.class, 0), schema, described);
       Optional<AnnotatedType> item = argument(parameterized, Collection.class, 0);
       if (item.filter(of -> rawType(of) == Optional.class).isPresent()) {
         admitNull(schema);
       }
-      describe(item, schema.get(ITEMS));
-      describeKeys(argument(parameterized, Map.class, 0), schema);
-      describe(argument(parameterized, Map.class, 1), schema.get("additionalProperties"));
+      describe(item, schema.get(ITEMS), described);
+      describeKeys(argument(parameterized, Map.class, 0), schema, described);
+      describe(
+          argument(parameterized, Map.class, 1), schema.get("additionalProperties"), described);
     }
+    undescribed.besides(described, element, type);
   }
 
   /** An empty {@code Optional} item is null, which the generator leaves out for a field. */
@@ -155,19 +176,25 @@ final class TypeArguments {
     }
   }
 
-  private void describe(Optional<AnnotatedType> argument, JsonNode schema) {
+  private void describe(
+      Optional<AnnotatedType> argument, JsonNode schema, Set<AnnotatedType> described) {
     if (schema instanceof ObjectNode value) {
-      argument.ifPresent(type -> describe(type, type, value));
+      argument.ifPresent(type -> {
+        describe(type, type, value);
+        described.add(type);
+      });
     }
   }
 
   /** A property name is always text, so only text keys can be described. */
-  private void describeKeys(Optional<AnnotatedType> argument, ObjectNode schema) {
+  private void describeKeys(
+      Optional<AnnotatedType> argument, ObjectNode schema, Set<AnnotatedType> described) {
     argument
         .filter(key -> key.getType() == String.class)
         .ifPresent(key -> {
           ObjectNode names = schema.objectNode().put(TYPE, "string");
-          keywords.accept(key, names);
+          libraries.describe(key, names);
+          described.add(key);
           names.remove(TYPE);
           if (!names.isEmpty()) {
             schema.set("propertyNames", names);
@@ -192,7 +219,7 @@ final class TypeArguments {
         .map(position -> type.getAnnotatedActualTypeArguments()[position]);
   }
 
-  private static Class<?> rawType(AnnotatedType annotated) {
+  static Class<?> rawType(AnnotatedType annotated) {
     Type type = annotated.getType();
     Type raw = type instanceof ParameterizedType parameterized ? parameterized.getRawType() : type;
     return raw instanceof Class<?> declared ? declared : Object.class;

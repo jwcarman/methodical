@@ -16,10 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Binding failures have new messages**, safe to send to the caller: `No value for argument 'n'`, `Argument 'n' requires a value`, `Invalid value for argument 'n': expected integer`. They never quote the value sent; the JSON resolvers' `Unable to deserialize parameter "n": ...` text is now only in the cause.
 - **A `MethodicalException` thrown from a method's body is wrapped in `MethodInvocationException`.** A `ParameterResolutionException` from another invoker the method called, for example, used to pass through and look like this invoker's own binding failure. Other runtime exceptions still pass through unchanged.
 - **Schemas are stricter in three ways**, for invokers that use `SchemaValidation` or publish the schemas. Jakarta's `@Pattern` and `@Email(regexp)` match the whole value (`[a-z]+` is written `^[a-z]+$`), as Jakarta does; a flag that has an effect, other than `CASE_INSENSITIVE` and `DOTALL`, fails when the schema is generated. A `long` has an upper bound and a `float` both, because the mapper silently changes some numbers past them. A property of a described type is `required` when the mapper refuses an object without it.
+- **Describing a method or type fails for a Jakarta constraint the schema can't enforce**, with `JakartaValidationAnnotations` registered: `@Past`, a constraint with a validator of its own, `@Min` on a `String`, a constraint on a class, or one inside `Box<@Size(max = 3) String>` or a wildcard. They were left out without a word. The `IllegalArgumentException` (`MethodConfigurationException` from `SchemaValidation`) says which and where. If something else enforces them, such as `methodical-jakarta-validation`, register `JakartaValidationAnnotations.enforcedElsewhere()` instead.
 - **A method's result is described as the mapper writes it**, not as it reads it. `MethodSchemas.returns(...)` leaves out a write-only property such as a password, includes a read-only one, and uses the name a getter is written by. With `requireProperties()` it requires only what the mapper always writes, so a property under `@JsonInclude(NON_NULL)` is no longer required. To describe results, `MethodSchemas.Builder.configure(...)` settings and `AnnotationLibrary.register` now run twice.
 
 ### Added
 
+- **More Jakarta constraints reach the schema**: `@Digits`, `@AssertTrue`, `@AssertFalse`, a `pattern` for `@NotBlank` that refuses blank text, repeated constraints such as two `@Pattern`s, constraints composed of others on a parameter or inside a type, and those on a method's result. `@NotNull` on a value of any type refuses `null`.
+- **`AnnotationLibrary.complete` and `AnnotationLibrary.undescribed`** let a library of your own refuse an annotation the schema doesn't enforce.
 - **`Nullables.isMarkedNullable(Method)`** says whether what a method returns is marked `@Nullable`.
 - **Constraints inside the type of a parameter or a field reach its schema**: `List<@Size(max = 20) String> tags` gives `items` a `maxLength`. Read on the elements of a collection, the values and `String` keys of a map, and what an `Optional` holds, at any depth. `AnnotationLibrary.apply` takes an `AnnotatedElement`: the parameter, or a type inside its type or a field's. `AnnotationLibrary.refusesNull` says whether an annotation refuses `null`.
 - **`MethodSchemas.Builder.requireProperties()`** lists every property of the described types as `required`, unless it is an `Optional` or marked `@Nullable`. It describes only: use `SchemaValidation` to refuse an argument without them.
@@ -43,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `JakartaValidationAnnotations` no longer needs `com.github.victools:jsonschema-module-jakarta-validation`: remove it from your build.
 - `methodical-bom` is flattened: importing it manages Methodical's modules only. Before, it also
   brought in its parent's managed versions, which were all of Spring Boot's.
 - Methodical builds on `org.jwcarman:oss-parent` instead of `spring-boot-starter-parent`. The

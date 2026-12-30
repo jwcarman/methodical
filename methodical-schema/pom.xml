@@ -59,14 +59,9 @@
         </dependency>
         <!--
           JakartaValidationAnnotations and OpenApiAnnotations need these. They are optional: an
-          application that registers one of them adds the matching annotation API and victools
-          module to its own build.
+          application that registers one of them adds the matching annotation API to its own build,
+          and victools' Swagger module for OpenApiAnnotations.
         -->
-        <dependency>
-            <groupId>com.github.victools</groupId>
-            <artifactId>jsonschema-module-jakarta-validation</artifactId>
-            <optional>true</optional>
-        </dependency>
         <dependency>
             <groupId>jakarta.validation</groupId>
             <artifactId>jakarta.validation-api</artifactId>
@@ -100,6 +95,11 @@
         <dependency>
             <groupId>jakarta.annotation</groupId>
             <artifactId>jakarta.annotation-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.hibernate.validator</groupId>
+            <artifactId>hibernate-validator</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>

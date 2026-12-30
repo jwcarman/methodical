@@ -77,15 +77,13 @@ class ParameterKeywordsTest {
         @Size(max = 4) Map<String, String> entries,
         @NotEmpty List<String> nonEmpty,
         @NotBlank String nonBlank,
-        @NotBlank List<String> blankIsForText,
         @Size(min = 0) String unbounded) {}
 
     public void patterns(
         @Pattern(regexp = "[a-z]+") String word,
         @Pattern(regexp = "[a-z]+", flags = Pattern.Flag.CASE_INSENSITIVE) String flagged,
         @Email String email,
-        @Email(regexp = ".+@example\\.com") String company,
-        @Pattern(regexp = "[0-9]+") int notText) {}
+        @Email(regexp = ".+@example\\.com") String company) {}
 
     public void required(
         @NotNull String notNull,
@@ -140,7 +138,7 @@ class ParameterKeywordsTest {
         @Parameter String empty) {}
 
     public void jakartaFirst(
-        @Size(max = 4) @Schema(maxLength = 9) String length,
+        @Size(max = 4) @Schema(maxLength = 2) String length,
         @Min(1) @Schema(minimum = "7") int bound,
         @Pattern(regexp = "x") @Schema(pattern = "y", format = "f") String pattern) {}
   }
@@ -201,8 +199,7 @@ class ParameterKeywordsTest {
               "maxProperties": 4
             },
             "nonEmpty": {"type": "array", "items": {"type": "string"}, "minItems": 1},
-            "nonBlank": {"type": "string", "minLength": 1},
-            "blankIsForText": {"type": "array", "items": {"type": "string"}},
+            "nonBlank": {"type": "string", "minLength": 1, "pattern": "[^\\\\t-\\\\r\\\\x1c-\\\\x20\\\\u1680\\\\u2000-\\\\u2006\\\\u2008-\\\\u200a\\\\u2028\\\\u2029\\\\u205f\\\\u3000]"},
             "unbounded": {"type": "string"}
           }
           """);
@@ -217,8 +214,7 @@ class ParameterKeywordsTest {
             "word": {"type": "string", "pattern": "^[a-z]+$"},
             "flagged": {"type": "string", "pattern": "^(?i:[a-z]+)$"},
             "email": {"type": "string", "format": "email"},
-            "company": {"type": "string", "format": "email", "pattern": "^.+@example\\\\.com$"},
-            "notText": {"type": "integer"}
+            "company": {"type": "string", "format": "email", "pattern": "^.+@example\\\\.com$"}
           }
           """);
     }

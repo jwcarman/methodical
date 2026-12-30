@@ -35,6 +35,8 @@ change between minor versions. The rules an agent needs:
 - `MethodSchemas.create(mapper)` or `MethodSchemas.builder(mapper)` describes an invoker:
   `parameters(invoker, resolver)` returns the object schema of the parameters that resolver
   binds; `returns(invoker)` the return type's schema, empty for `void`.
+- `new JakartaValidationAnnotations()` fails for a constraint a schema can't enforce (`@Past`);
+  `JakartaValidationAnnotations.enforcedElsewhere()` leaves it out, for when `JakartaValidation` runs.
 - Errors: Methodical's own are unchecked and extend `MethodicalException`:
   `MethodConfigurationException` (thrown by `build()`: the code is wrong),
   `ParameterResolutionException` (thrown by `invoke`: `reason()` is `MISSING`, `NULL` or

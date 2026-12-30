@@ -73,7 +73,18 @@ class ConstraintSchemasTest {
           .annotations(new OpenApiAnnotations())
           .build();
 
+  /** For what the schemas leave out. */
+  private final MethodSchemas lenient =
+      MethodSchemas.builder(mapper)
+          .annotations(JakartaValidationAnnotations.enforcedElsewhere())
+          .annotations(new OpenApiAnnotations())
+          .build();
+
   private ObjectNode parameters(Object target, String name) {
+    return parameters(target, name, schemas);
+  }
+
+  private ObjectNode parameters(Object target, String name, MethodSchemas schemas) {
     MethodInvoker<JsonNode> invoker =
         MethodInvoker.builder(
                 MethodSchemasTest.method(target.getClass(), name), target, JsonNode.class)
@@ -100,7 +111,6 @@ class ConstraintSchemasTest {
                 regexp = "a.b",
                 flags = {Pattern.Flag.CASE_INSENSITIVE, Pattern.Flag.DOTALL})
             String flagged,
-        @Pattern(regexp = "a") JsonNode notText,
         @Email String email,
         @Email(regexp = ".+@x", flags = Pattern.Flag.CASE_INSENSITIVE) String company) {}
 
@@ -125,7 +135,6 @@ class ConstraintSchemasTest {
             "startOnly": {"type": "string", "pattern": "^^a$"},
             "endOnly": {"type": "string", "pattern": "^a$$"},
             "flagged": {"type": "string", "pattern": "^(?is:a.b)$"},
-            "notText": {},
             "email": {"type": "string", "format": "email"},
             "company": {"type": "string", "format": "email", "pattern": "^(?i:.+@x)$"}
           }
@@ -217,8 +226,7 @@ class ConstraintSchemasTest {
           Map<@Size(max = 3) String, @Size(max = 2) String> both,
           Map<String, List<@Pattern(regexp = "[a-z]") String>> lists,
           ByValue<@Size(max = 2) String, @Size(max = 3) String> swapped,
-          EnumMap<Color, @Max(5) Integer> byColor,
-          Map<@Min(1) Integer, String> byNumber) {
+          EnumMap<Color, @Max(5) Integer> byColor) {
         // Only its signature matters.
       }
 
@@ -240,7 +248,7 @@ class ConstraintSchemasTest {
       }
 
       public void unread(
-          @Size(max = 2) String[] array,
+          Map<@Min(1) Integer, String> byNumber,
           List<? extends @Size(max = 2) String> wildcard,
           Tagged<@Size(max = 2) String> tagged,
           List<@Size(max = 2) Object> anything) {
@@ -273,7 +281,10 @@ class ConstraintSchemasTest {
             "set": {"type": "array", "items": {"type": "integer", "exclusiveMinimum": 0}},
             "nested": {
               "type": "array",
-              "items": {"type": "array", "items": {"type": "string", "minLength": 1}}
+              "items": {
+                "type": "array",
+                "items": {"type": "string", "minLength": 1, "pattern": "[^\\\\t-\\\\r\\\\x1c-\\\\x20\\\\u1680\\\\u2000-\\\\u2006\\\\u2008-\\\\u200a\\\\u2028\\\\u2029\\\\u205f\\\\u3000]"}
+              }
             },
             "optional": {
               "type": ["array", "null"],
@@ -312,8 +323,7 @@ class ConstraintSchemasTest {
             },
             "byColor": {
               "type": "object", "additionalProperties": {"type": "integer", "maximum": 5}
-            },
-            "byNumber": {"type": "object", "additionalProperties": {"type": "string"}}
+            }
           }
           """);
     }
@@ -364,7 +374,7 @@ class ConstraintSchemasTest {
 
     @Test
     void a_type_variable_or_another_generic_type_is_left_as_it_is() {
-      JsonNode properties = parameters(new Bound(), "generic").get("properties");
+      JsonNode properties = parameters(new Bound(), "generic", lenient).get("properties");
 
       assertThat(properties.get("first")).isEqualTo(properties.get("second"));
       assertThat(properties.at("/box/properties/value/type").asString()).isEqualTo("string");
@@ -375,7 +385,7 @@ class ConstraintSchemasTest {
     void a_collection_you_describe_without_items_is_left_as_you_describe_it() {
       MethodSchemas own =
           MethodSchemas.builder(mapper)
-              .annotations(new JakartaValidationAnnotations())
+              .annotations(JakartaValidationAnnotations.enforcedElsewhere())
               .configure(config ->
                   config
                       .forTypesInGeneral()
@@ -397,12 +407,12 @@ class ConstraintSchemasTest {
     }
 
     @Test
-    void what_jakarta_validation_does_not_validate_is_not_read() {
+    void what_no_keyword_enforces_is_left_out_when_enforced_elsewhere() {
       assertSchema(
-          properties("unread"),
+          parameters(new Methods(), "unread", lenient).get("properties"),
           """
           {
-            "array": {"type": "array", "items": {"type": "string"}, "maxItems": 2},
+            "byNumber": {"type": "object", "additionalProperties": {"type": "string"}},
             "wildcard": {"type": "array", "items": {"type": "string"}},
             "tagged": {"type": "array", "items": {"type": "string"}},
             "anything": {"type": "array", "items": {}}
@@ -484,7 +494,7 @@ class ConstraintSchemasTest {
             "type": "object",
             "propertyNames": {"maxLength": 3},
             "additionalProperties": {
-              "type": "array", "items": {"type": "string", "minLength": 1}
+              "type": "array", "items": {"type": "string", "minLength": 1, "pattern": "[^\\\\t-\\\\r\\\\x1c-\\\\x20\\\\u1680\\\\u2000-\\\\u2006\\\\u2008-\\\\u200a\\\\u2028\\\\u2029\\\\u205f\\\\u3000]"}
             }
           }
           """);
@@ -564,7 +574,7 @@ class ConstraintSchemasTest {
                 "additionalProperties": {"type": "string"}
               },
               "values": {
-                "$ref": "#/$defs/Map(String,String)",
+                "type": "object",
                 "additionalProperties": {"type": "string", "maxLength": 4}
               },
               "plain": {"$ref": "#/$defs/Map(String,String)"}

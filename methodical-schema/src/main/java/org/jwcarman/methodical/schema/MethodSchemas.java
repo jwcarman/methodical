@@ -16,7 +16,6 @@
 package org.jwcarman.methodical.schema;
 
 import com.github.victools.jsonschema.generator.FieldScope;
-import com.github.victools.jsonschema.generator.MethodScope;
 import com.github.victools.jsonschema.generator.Option;
 import com.github.victools.jsonschema.generator.OptionPreset;
 import com.github.victools.jsonschema.generator.SchemaBuilder;
@@ -24,7 +23,7 @@ import com.github.victools.jsonschema.generator.SchemaGenerator;
 import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import com.github.victools.jsonschema.generator.SchemaVersion;
 import com.github.victools.jsonschema.module.jackson.JacksonSchemaModule;
-import java.lang.reflect.AnnotatedElement;
+import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -32,6 +31,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import org.jwcarman.methodical.BoundParameter;
@@ -108,12 +108,14 @@ public final class MethodSchemas {
   /** Describes what the mapper writes. */
   private final SchemaGenerator resultGenerator;
 
-  private final List<AnnotationLibrary> annotations;
+  private final AnnotationLibraries annotations;
+  private final UndescribedAnnotations undescribed;
   private final UnaryOperator<TypeRef<?>> returnType;
 
   private MethodSchemas(Builder builder) {
     this.mapper = builder.mapper;
-    this.annotations = List.copyOf(builder.annotations);
+    this.annotations = new AnnotationLibraries(List.copyOf(builder.annotations), mapper);
+    this.undescribed = new UndescribedAnnotations(annotations, mapper);
     this.returnType = builder.returnType;
     this.generator = new SchemaGenerator(config(builder, PropertyNames.read(mapper)).build());
     this.resultGenerator =
@@ -154,10 +156,20 @@ public final class MethodSchemas {
     SchemaGeneratorConfigBuilder config =
         new SchemaGeneratorConfigBuilder(
             mapper, SchemaVersion.DRAFT_2020_12, OptionPreset.PLAIN_JSON);
+    // It defines nothing. Registered first, so it is shown the types your definitions describe too.
+    config
+        .forTypesInGeneral()
+        .withCustomDefinitionProvider((type, _) -> {
+          undescribed.on(type.getErasedType());
+          return null;
+        });
     // Registered before the Jackson module so it wins: victools takes the first name it is given.
     config.forFields().withPropertyNameOverrideResolver(names::nameOf);
     // A field marked @Nullable admits null, as the mapper reads and writes it. Its items don't.
-    config.forFields().withNullableCheck(field -> admitsNull(names, field) ? Boolean.TRUE : null);
+    config
+        .forFields()
+        .withNullableCheck(field ->
+            !field.isFakeContainerItemScope() && names.nullable(field) ? Boolean.TRUE : null);
     config.forFields().withRequiredCheck(names::enforced);
     if (builder.requireProperties) {
       config.forFields().withRequiredCheck(names::expected);
@@ -167,7 +179,7 @@ public final class MethodSchemas {
         .withInstanceAttributeOverride((node, field, _) -> TypeArguments.mark(field, node));
     config.with(Option.FLATTENED_OPTIONALS);
     config.with(Option.MAP_VALUES_AS_ADDITIONAL_PROPERTIES);
-    annotations.forEach(library -> library.register(config));
+    annotations.libraries().forEach(library -> library.register(config));
     // No enum options: BindingDefinitions asks the mapper for every enum's values, where the
     // module's own enum definitions always say "string", even for an int @JsonValue.
     config.with(
@@ -180,20 +192,10 @@ public final class MethodSchemas {
         });
     builder.customizer.accept(config);
     // After your own definitions, so they win; still ahead of the generator's built-in ones.
-    config.forTypesInGeneral().withCustomDefinitionProvider(new BindingDefinitions(mapper));
+    config
+        .forTypesInGeneral()
+        .withCustomDefinitionProvider(new BindingDefinitions(mapper, undescribed));
     return config;
-  }
-
-  private boolean admitsNull(PropertyNames names, FieldScope field) {
-    MethodScope getter = field.findGetter();
-    return !field.isFakeContainerItemScope()
-        && names.nullable(field)
-        && !refusesNull(field.getRawMember())
-        && (getter == null || !refusesNull(getter.getRawMember()));
-  }
-
-  private boolean refusesNull(AnnotatedElement element) {
-    return annotations.stream().anyMatch(library -> library.refusesNull(element));
   }
 
   /**
@@ -233,7 +235,7 @@ public final class MethodSchemas {
       }
     }
     ObjectNode defs = builder.collectDefinitions(DEFS);
-    TypeArguments annotated = new TypeArguments(defs, this::apply);
+    TypeArguments annotated = new TypeArguments(defs, annotations, undescribed);
     annotated.describeFields(defs);
 
     ObjectNode schema = mapper.createObjectNode();
@@ -244,10 +246,10 @@ public final class MethodSchemas {
       Parameter declared = parameter.info().parameter();
       annotated.describeFields(reference);
       describe(parameter, reference, annotated);
-      boolean nullable = parameter.nullable() && !refusesNull(declared);
+      boolean nullable = parameter.nullable() && !annotations.refusesNull(declared);
       ObjectNode property = nullable ? SchemaNodes.orNull(reference) : reference;
       properties.set(parameter.info().name(), property);
-      if (parameter.required() || annotations.stream().anyMatch(l -> l.requires(declared))) {
+      if (parameter.required() || annotations.requires(declared)) {
         required.add(parameter.info().name());
       }
     });
@@ -268,14 +270,8 @@ public final class MethodSchemas {
     try {
       annotated.describe(parameter.info().parameter(), schema);
     } catch (IllegalArgumentException e) {
-      throw new IllegalArgumentException(
-          "Cannot describe parameter '" + parameter.info().name() + "': " + e.getMessage(), e);
+      throw UndescribedAnnotations.cannotDescribe("parameter '" + parameter.info().name() + "'", e);
     }
-  }
-
-  private void apply(AnnotatedElement element, ObjectNode schema) {
-    SchemaNodes.replacingBounds(
-        schema, () -> annotations.forEach(library -> library.apply(element, schema, mapper)));
   }
 
   /**
@@ -298,7 +294,12 @@ public final class MethodSchemas {
     if (erasure == void.class || erasure == Void.class) {
       return Optional.empty();
     }
-    return Optional.of(schemaOf(described, resultGenerator));
+    return Optional.of(
+        schemaOf(
+            described,
+            resultGenerator,
+            (annotated, schema) ->
+                describeResult(invoker.method(), described.equals(declared), annotated, schema)));
   }
 
   /**
@@ -310,16 +311,35 @@ public final class MethodSchemas {
    */
   public ObjectNode schemaOf(TypeRef<?> type) {
     Objects.requireNonNull(type, "type");
-    return schemaOf(type, generator);
+    return schemaOf(type, generator, (_, _) -> {});
   }
 
-  private ObjectNode schemaOf(TypeRef<?> type, SchemaGenerator generator) {
+  /** Adds the keywords of the annotations on a method and inside its return type. */
+  private void describeResult(
+      Method method, boolean asDeclared, TypeArguments annotated, ObjectNode schema) {
+    try {
+      if (asDeclared) {
+        annotated.describe(method, schema);
+      } else {
+        // The mapper has put another type in its place, so where they belong is not known.
+        undescribed.in(method.getAnnotatedReturnType(), List.of(method.getAnnotations()));
+      }
+    } catch (IllegalArgumentException e) {
+      throw UndescribedAnnotations.cannotDescribe("the result of " + method, e);
+    }
+  }
+
+  private ObjectNode schemaOf(
+      TypeRef<?> type,
+      SchemaGenerator generator,
+      BiConsumer<TypeArguments, ObjectNode> annotations) {
     SchemaBuilder builder = generator.buildMultipleSchemaDefinitions();
     ObjectNode schema = builder.createSchemaReference(type.type());
     ObjectNode defs = builder.collectDefinitions(DEFS);
-    TypeArguments annotated = new TypeArguments(defs, this::apply);
+    TypeArguments annotated = new TypeArguments(defs, this.annotations, undescribed);
     annotated.describeFields(defs);
     annotated.describeFields(schema);
+    annotations.accept(annotated, schema);
     annotated.removeUnshared(schema);
     if (!defs.isEmpty()) {
       schema.set(DEFS, defs);

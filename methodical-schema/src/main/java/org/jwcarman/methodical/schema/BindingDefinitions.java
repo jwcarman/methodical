@@ -133,10 +133,12 @@ final class BindingDefinitions implements CustomDefinitionProviderV2 {
           OptionalDouble.class, Double.class);
 
   private final ObjectMapper mapper;
+  private final UndescribedAnnotations undescribed;
   private final SchemaGenerator generator;
 
-  BindingDefinitions(ObjectMapper mapper) {
+  BindingDefinitions(ObjectMapper mapper, UndescribedAnnotations undescribed) {
     this.mapper = mapper;
+    this.undescribed = undescribed;
     this.generator =
         new SchemaGenerator(
             new SchemaGeneratorConfigBuilder(
@@ -169,6 +171,7 @@ final class BindingDefinitions implements CustomDefinitionProviderV2 {
     }
     ObjectNode definition = context.getGeneratorConfig().createObjectNode();
     definition.put(context.getKeyword(SchemaKeyword.TAG_TYPE), context.getKeyword(scalar));
+    undescribed.ofValue(erased, definition);
     return inline(definition);
   }
 
