@@ -82,15 +82,6 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
     config.with(new FieldConstraints());
   }
 
-  /** An array the mapper reads from one string, and so is described as one. */
-  private static boolean isText(MemberScope<?, ?> member) {
-    return isBase64(member) || member.getType().getErasedType() == char[].class;
-  }
-
-  private static boolean isBase64(MemberScope<?, ?> member) {
-    return member.getType().getErasedType() == byte[].class;
-  }
-
   /**
    * Whether the parameter carries {@code @NotNull}, {@code @NotEmpty} or {@code @NotBlank}. One of
    * type {@code Optional} is never required: it is empty without a value, which {@code @NotNull}
@@ -271,6 +262,15 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
       }
       int characters = isBase64(member) ? mostCharacters(items) : items;
       return characters == Integer.MAX_VALUE ? null : characters;
+    }
+
+    /** An array the mapper reads from one string, and so is described as one. */
+    private static boolean isText(MemberScope<?, ?> member) {
+      return isBase64(member) || member.getType().getErasedType() == char[].class;
+    }
+
+    private static boolean isBase64(MemberScope<?, ?> member) {
+      return member.getType().getErasedType() == byte[].class;
     }
   }
 }
