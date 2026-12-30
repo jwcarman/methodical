@@ -130,6 +130,9 @@ A property that has only a getter, such as `getTotal()` with no `total` field, i
 and in `MethodSchemas.returns(...)`, with the annotations on the getter, because the mapper writes
 it. It isn't in `forReading`, because the mapper can't set it.
 
+A getter that can return `null` needs a `@Nullable`, as a field does. Without one the schema says
+`"type": "string"`, say, and a result with `null` there doesn't fit it.
+
 For what a method returns, use `MethodSchemas.returns(invoker)` rather than `forWriting` with its
 return type. Annotations on the method and inside its return type, as in
 `List<@Size(max = 20) String> tags()`, belong to the method, so `forWriting` can't see them.
