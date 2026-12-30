@@ -67,6 +67,24 @@ final class SchemaNodes {
     return orNull && values.getFirst() instanceof ObjectNode value ? value : schema;
   }
 
+  /**
+   * Has {@code schema} refuse {@code null}: the reverse of {@link #orNull}, in place. One that says
+   * nothing of its type is given {@code "not": {"type": "null"}}.
+   */
+  static void refuseNull(ObjectNode schema) {
+    ObjectNode value = besidesNull(schema);
+    if (value != schema) {
+      schema.remove(ANY_OF);
+      schema.setAll(value);
+    } else if (schema.path(TYPE).isArray()) {
+      List<JsonNode> types =
+          schema.path(TYPE).valueStream().filter(type -> !NULL.equals(type.asString())).toList();
+      schema.set(TYPE, types.size() == 1 ? types.getFirst() : schema.arrayNode().addAll(types));
+    } else if (!schema.has(TYPE) && CONSTRAINING.stream().noneMatch(schema::has)) {
+      schema.putObject("not").put(TYPE, NULL);
+    }
+  }
+
   /** {@code anyOf} {@code value} and {@code null}, whatever {@code value} is yet to hold. */
   static ObjectNode anyOfNull(ObjectNode value) {
     ObjectNode schema = value.objectNode();

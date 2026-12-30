@@ -29,7 +29,7 @@ To have Jakarta Validation or OpenAPI annotations add keywords, register their l
 
 | Library | Dependencies |
 |---|---|
-| `JakartaValidationAnnotations` | `jakarta.validation:jakarta.validation-api`, `com.github.victools:jsonschema-module-jakarta-validation` |
+| `JakartaValidationAnnotations` | `jakarta.validation:jakarta.validation-api` |
 | `OpenApiAnnotations` | `io.swagger.core.v3:swagger-annotations`, `com.github.victools:jsonschema-module-swagger-2` |
 
 ## Describe an invoker
@@ -202,26 +202,58 @@ MethodSchemas.builder(mapper)
 
 Each library adds keywords in three places:
 
-- **On the fields of the types described**, victools' own Jakarta and Swagger modules write
-  them.
-- **On method parameters**, which victools never sees because it describes types, methodical
-  writes the same keywords.
-- **Inside the type of a method parameter or a field**, as in `List<@Size(max = 20) String> tags`,
+- **On the fields of the types described**, and their getters. OpenAPI's are written by victools'
+  own Swagger module.
+- **On method parameters**, which victools never sees because it describes types. Jakarta's are read
+  on a method's result too, unless a return type mapper describes another type in its place.
+- **Inside the type of any of these**, as in `List<@Size(max = 20) String> tags`,
   methodical writes them where that value is described: see [Inside a type](#inside-a-type).
 
 | Annotation | Keywords |
 |---|---|
 | `@Size` | `minLength`/`maxLength`, `minItems`/`maxItems` or `minProperties`/`maxProperties`, by type |
-| `@NotEmpty`, `@NotBlank` (on text) | a minimum size of 1 |
+| `@NotEmpty` | a minimum size of 1 |
+| `@NotBlank` | `minLength: 1`, and a `pattern` for a character that isn't whitespace |
+| `@NotNull` | `required`, and no `null` |
 | `@Min`, `@Max`, `@DecimalMin`, `@DecimalMax`, `@Positive`, `@PositiveOrZero`, `@Negative`, `@NegativeOrZero` | `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum` |
-| `@Pattern`, `@Email(regexp)` | `pattern`, [matching the whole value](#patterns) |
+| `@Digits` | `exclusiveMinimum`, `exclusiveMaximum` and `multipleOf` |
+| `@AssertTrue`, `@AssertFalse` | `const` |
+| `@Pattern`, `@Email(regexp)` | `pattern`, [matching the whole value](#patterns); a second one goes under `allOf` |
 | `@Email` | `format: email` |
 | `@Schema` | `title`, `description`, `examples`, bounds, `multipleOf`, lengths, `format`, `pattern`, `enum` (allowable values), `default` |
 | `@ArraySchema` | `minItems`, `maxItems`, `uniqueItems` |
 | `@Parameter` (OpenAPI) | `description`, when `@Schema` gives none |
 
-When a Jakarta constraint and `@Schema` set the same keyword, the Jakarta value wins, as it
-does in victools.
+A constraint composed of others is written as those.
+
+When a Jakarta constraint and `@Schema` set the same keyword, the Jakarta value wins on a
+parameter, with `JakartaValidationAnnotations` registered first. On a field both hold: the tighter
+bound is written, and a second pattern goes under `allOf`.
+
+### Constraints a schema can't enforce
+
+JSON Schema has no equivalent of `@Past`, or of a constraint with a validator of your own. Leaving
+one out would look as if it were enforced, so describing the method or type **fails** with an
+`IllegalArgumentException` that names the constraint and where it is. With `SchemaValidation`, that
+is a `MethodConfigurationException` when the invoker is built. It fails for a constraint:
+
+- **without an equivalent keyword**: `@Past`, `@Future`, one with its own validator, or one composed
+  with `@OverridesAttribute` or Hibernate Validator's `@ConstraintComposition`;
+- **that doesn't fit the type**: `@Min` on a `String`, or `@Size` on an `Object` or a class of yours;
+- **on a class**, or on a getter without a field, such as `@AssertTrue boolean isOrdered()`;
+- **inside a type where a schema has no place for it**: see [Inside a type](#inside-a-type).
+
+If something else enforces your constraints, such as
+[`methodical-jakarta-validation`](jakarta-validation.md), say so, and the schema leaves those out:
+
+```java
+MethodSchemas.builder(mapper)
+    .annotations(JakartaValidationAnnotations.enforcedElsewhere())
+    .build();
+```
+
+A constraint on a field the mapper leaves out, as with `@JsonIgnore`, is not looked at. Validation
+groups are not either: a constraint counts whichever group it is in.
 
 ### Patterns
 
@@ -237,9 +269,9 @@ found anywhere in it. So a Jakarta one is anchored:
 
 `CASE_INSENSITIVE` and `DOTALL` are the only flags with an equivalent. `MULTILINE` is left out when
 the regular expression has no `^` or `$`, and `UNICODE_CASE` when `CASE_INSENSITIVE` isn't set too,
-since they change nothing then. Any other flag fails with an `IllegalArgumentException` when the
-schema is generated, which with `SchemaValidation` is when the invoker is built. An OpenAPI `@Schema(pattern)` already means what JSON Schema does, so it is
-written as it is.
+since they change nothing then. Any other flag is
+[refused](#constraints-a-schema-cant-enforce). An OpenAPI `@Schema(pattern)` already means what JSON
+Schema does, so it is written as it is.
 
 For a schema you build yourself, `JakartaPatterns.wholeValue(regexp, flags)` does the same
 conversion.
@@ -259,11 +291,11 @@ Validation validates:
 | the `String` keys of a `Map`: `Map<@Size(max = 8) String, Integer>` | `propertyNames` |
 | what an `Optional` holds: `Optional<@Email String>` | the value itself |
 
-These nest: `Map<String, List<@NotBlank String>>` works. Anywhere else, an annotation is **left out
-of the schema without an error**: after an array's element type (`String @Size(max = 3) []`; write
+These nest: `Map<String, List<@NotBlank String>>` works. Anywhere else, a constraint is
+[refused](#constraints-a-schema-cant-enforce), and any other annotation is left out: after an array's element type (`String @Size(max = 3) []`; write
 `@Size(max = 3) String[]` to limit the array), inside an array (`List<@NotBlank String>[]`), a
-wildcard's bound (`List<? extends @NotBlank String>`), a map key that isn't a `String`, or the type argument of
-a superclass (`class Names extends ArrayList<@NotBlank String>`).
+wildcard's bound (`List<? extends @NotBlank String>`), a map key that isn't a `String`, the type argument of any
+other class (`Box<@NotBlank String>`), or that of a superclass (`class Names extends ArrayList<@NotBlank String>`).
 
 `@Size` on a `byte[]` counts bytes, and the value is base64 text, so
 `@Size(max = 4) byte[]` is `maxLength: 8`. A byte or two more can fit in the same length.
@@ -275,6 +307,10 @@ the fields of the types described (usually a victools module), `apply` writes ke
 method parameter or a type inside a type, and `requires` says whether a parameter's annotations
 require a value. `refusesNull` says whether a parameter's or a field's refuse `null`, even beside
 `@Nullable`. Claim either only for annotations something enforces.
+
+To refuse annotations a schema can't express, implement `complete`, called with each parameter,
+result, field and type inside a type once every library has written its keywords, and `undescribed`,
+called with each annotation where the schema has no place for it.
 
 ## Return types
 

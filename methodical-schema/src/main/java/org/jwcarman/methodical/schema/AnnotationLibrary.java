@@ -16,6 +16,7 @@
 package org.jwcarman.methodical.schema;
 
 import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
+import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Parameter;
 import tools.jackson.databind.ObjectMapper;
@@ -74,10 +75,38 @@ public interface AnnotationLibrary {
    * Jakarta's {@code @NotNull} does. It then isn't described as admitting {@code null}, even when
    * it is marked {@code @Nullable} too.
    *
-   * @param element the parameter, the field, or the field's getter
+   * @param element the parameter, the field, the field's getter, or a type inside the type of one
    * @return whether {@code null} is refused; {@code false} by default
    */
   default boolean refusesNull(AnnotatedElement element) {
     return false;
+  }
+
+  /**
+   * Called with each element once every library has written its keywords, to add what this library
+   * still finds missing, or to refuse an annotation the schema doesn't enforce. Unlike {@link
+   * #apply}, it is also called with each field described, and its getter. It does nothing by
+   * default.
+   *
+   * @param element the method parameter, the field, the field's getter, or a type inside the type
+   *     of one of these
+   * @param schema the value's schema
+   * @throws IllegalArgumentException to refuse an annotation, saying which and why
+   */
+  default void complete(AnnotatedElement element, ObjectNode schema) {
+    // Nothing is missing unless a library says so.
+  }
+
+  /**
+   * Called with each annotation written where the schema has no place for what it says: on a class
+   * as a whole, an array's elements, a wildcard's bound, or a type argument of anything but a
+   * collection, a map or an {@code Optional}. A library can refuse one of its own, so that nobody
+   * takes it to be enforced. It does nothing by default.
+   *
+   * @param annotation the annotation, of any library
+   * @throws IllegalArgumentException to refuse the annotation, saying which and why
+   */
+  default void undescribed(Annotation annotation) {
+    // An annotation is no concern of the schema unless a library says so.
   }
 }

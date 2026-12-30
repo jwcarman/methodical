@@ -137,7 +137,8 @@ class SchemaValidationTest {
   void bounds_and_field_constraints_are_enforced() throws Exception {
     assertThat(
             pointers(
-                book(), tree("{\"guest\": {\"name\": \"\", \"email\": \"nope\"}, \"nights\": 20}")))
+                book(),
+                tree("{\"guest\": {\"name\": \" \", \"email\": \"nope\"}, \"nights\": 20}")))
         .containsExactlyInAnyOrder("/guest/name", "/guest/email", "/nights");
   }
 
@@ -184,7 +185,7 @@ class SchemaValidationTest {
 
     assertThat(invoker.invoke(tree("[{\"name\": \"Ann\"}, 3, \"hi\"]")))
         .isEqualTo("Ann for 3 (hi, req-1)");
-    assertThat(pointers(invoker, tree("[{\"name\": \"\"}, 20]")))
+    assertThat(pointers(invoker, tree("[{\"name\": \" \"}, 20]")))
         .containsExactlyInAnyOrder("/0/name", "/1");
     assertThat(pointers(invoker, tree("[]"))).containsExactlyInAnyOrder("/0", "/1");
     assertThatThrownBy(() -> invoker.invoke(tree("[{\"name\": \"Ann\"}]")))

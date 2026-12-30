@@ -155,7 +155,12 @@ class MethodSchemasTest {
                 "type": "object",
                 "description": "Where to forecast",
                 "properties": {
-                  "city": {"type": "string", "description": "City name", "minLength": 1},
+                  "city": {
+                    "type": "string",
+                    "description": "City name",
+                    "minLength": 1,
+                    "pattern": "[^\\\\t-\\\\r\\\\x1c-\\\\x20\\\\u1680\\\\u2000-\\\\u2006\\\\u2008-\\\\u200a\\\\u2028\\\\u2029\\\\u205f\\\\u3000]"
+                  },
                   "country": {
                     "type": "string",
                     "description": "ISO 3166 country code",
