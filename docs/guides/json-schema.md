@@ -121,6 +121,15 @@ Reading and writing are the mapper's, as in `readValue` and `writeValue`. Jackso
 property's access from the caller's side instead: a password marked `Access.WRITE_ONLY` is one the
 caller sends, so it is in `forReading` and not in `forWriting`, and `READ_ONLY` is the reverse.
 
+Constraints written inside a `TypeRef` count too: `new TypeRef<List<@Size(max = 20) String>>() {}`
+gives the items a `maxLength`. A `TypeRef` made in another way, such as `TypeRef.of(type)` or
+`TypeRef.listOf(...)`, doesn't carry annotations, so any in the original are neither written nor
+refused.
+
+A type is described by its fields. A property that has only a getter, such as `getTotal()` with no
+`total` field, is missing from `forWriting` and from `MethodSchemas.returns(...)`, though the mapper
+writes it. The schema still admits it, unless you forbid additional properties.
+
 For what a method returns, use `MethodSchemas.returns(invoker)` rather than `forWriting` with its
 return type. Annotations on the method and inside its return type, as in
 `List<@Size(max = 20) String> tags()`, belong to the method, so `forWriting` can't see them.
