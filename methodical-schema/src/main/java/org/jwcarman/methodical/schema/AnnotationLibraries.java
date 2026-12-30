@@ -32,10 +32,17 @@ record AnnotationLibraries(List<AnnotationLibrary> libraries, ObjectMapper mappe
    * written as it was generated, so only what is missing is added to them.
    */
   void describe(AnnotatedElement element, ObjectNode schema) {
-    if (!(element instanceof Field || element instanceof Method)) {
-      SchemaNodes.replacingBounds(
-          schema, () -> libraries.forEach(library -> library.apply(element, schema, mapper)));
+    if (element instanceof Field || element instanceof Method) {
+      complete(element, schema);
+    } else {
+      write(element, schema);
     }
+  }
+
+  /** Has each library write the keywords of {@code element}, whatever it is. */
+  void write(AnnotatedElement element, ObjectNode schema) {
+    SchemaNodes.replacingBounds(
+        schema, () -> libraries.forEach(library -> library.apply(element, schema, mapper)));
     complete(element, schema);
   }
 

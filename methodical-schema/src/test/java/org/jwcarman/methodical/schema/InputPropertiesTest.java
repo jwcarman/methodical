@@ -22,11 +22,13 @@ import com.fasterxml.jackson.annotation.JacksonInject;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
+import java.lang.reflect.AnnotatedElement;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -40,6 +42,7 @@ import org.jwcarman.specular.TypeRef;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 /** Properties the mapper reads to a setter or a creator, and that no field is named after. */
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
@@ -245,6 +248,115 @@ class InputPropertiesTest {
           "required": ["name", "nick", "count"]
         }
         """);
+  }
+
+  public static class Documented extends Holder {
+    public void setName(String name) {
+      this.held = name;
+    }
+
+    @Schema(description = "Who", example = "Ann")
+    public String getName() {
+      return shown();
+    }
+
+    public void setNick(@Schema(description = "Set") String nick) {
+      this.held = nick;
+    }
+
+    @Schema(description = "Got", example = "Al")
+    public String getNick() {
+      return shown();
+    }
+
+    public void setCode(@Nullable String code) {
+      this.held = code;
+    }
+
+    @NotNull
+    public String getCode() {
+      return shown();
+    }
+  }
+
+  @Test
+  void are_documented_by_their_getter_unless_their_parameter_says_otherwise() {
+    assertSchema(
+        constrained.forReading(Documented.class),
+        """
+        {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string", "description": "Who", "examples": ["Ann"]},
+            "nick": {"type": "string", "description": "Set", "examples": ["Al"]},
+            "code": {"type": "string"}
+          },
+          "required": ["code"]
+        }
+        """);
+  }
+
+  /** Says so in the schema of what it is given last, once every library has written. */
+  private static final class Completing implements AnnotationLibrary {
+
+    @Override
+    public void register(SchemaGeneratorConfigBuilder config) {
+      // Nothing for the generator.
+    }
+
+    @Override
+    public void apply(AnnotatedElement element, ObjectNode schema, ObjectMapper mapper) {
+      schema.put("applied", !schema.has("description"));
+    }
+
+    @Override
+    public void complete(AnnotatedElement element, ObjectNode schema) {
+      schema.put("completed", schema.has("description"));
+    }
+  }
+
+  public static class Tool {
+    public void call(@Schema(description = "Who") String name) {
+      // Only its parameter matters.
+    }
+  }
+
+  @Test
+  void are_completed_once_every_library_has_written_as_parameters_are() throws Exception {
+    JsonSchemas completing =
+        JsonSchemas.builder(mapper)
+            .annotations(new Completing())
+            .annotations(new OpenApiAnnotations())
+            .build();
+    ObjectNode schema = mapper.createObjectNode();
+
+    new AnnotationLibraries(List.of(new Completing(), new OpenApiAnnotations()), mapper)
+        .describe(Tool.class.getMethod("call", String.class).getParameters()[0], schema);
+
+    assertSchema(schema, "{\"applied\": true, \"description\": \"Who\", \"completed\": true}");
+    assertThat(completing.forReading(Documented.class).at("/properties/name/completed").asBoolean())
+        .isTrue();
+  }
+
+  public static class Disagreeing {
+    @Schema(description = "Field")
+    private String name;
+
+    @Schema(description = "Getter")
+    public String getName() {
+      return name;
+    }
+
+    public void setName(String name) {
+      this.name = name;
+    }
+  }
+
+  @Test
+  void differ_from_one_with_a_field_which_is_documented_by_that_first() {
+    assertThat(
+            constrained.forReading(Disagreeing.class).at("/properties/name/description").asString())
+        .isEqualTo("Field");
   }
 
   public static class Refused extends Holder {

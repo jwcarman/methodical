@@ -139,6 +139,7 @@ final class TypeArguments {
                 .map(AnnotatedElement.class::cast)
                 .toList(),
             input,
+            true,
             reformatted,
             false));
   }
@@ -149,8 +150,13 @@ final class TypeArguments {
         FIELD,
         new Marked(
             nameOf("property", input.name(), input.parameter().getDeclaringExecutable()),
-            List.of(input.parameter()),
-            input.getter(),
+            // The parameter last, so that where both say something, such as a description, it wins.
+            Stream.of(input.getter(), input.parameter())
+                .filter(Objects::nonNull)
+                .map(AnnotatedElement.class::cast)
+                .toList(),
+            null,
+            false,
             input.reformatted(),
             input.nullable()));
   }
@@ -165,6 +171,7 @@ final class TypeArguments {
    * @param name what to call it in an error
    * @param declared what declares it
    * @param other what else constrains it, or null
+   * @param generated whether the generator wrote what the annotations of a field or getter say
    * @param reformatted whether the mapper uses a format other than the type's own
    * @param nullable whether to admit null, when the schema doesn't yet
    */
@@ -172,6 +179,7 @@ final class TypeArguments {
       String name,
       List<AnnotatedElement> declared,
       AnnotatedElement other,
+      boolean generated,
       boolean reformatted,
       boolean nullable) {}
 
@@ -186,7 +194,11 @@ final class TypeArguments {
         node = schema.findParent(FIELD)) {
       Marked marked = (Marked) ((POJONode) property.remove(FIELD)).getPojo();
       try {
-        marked.declared().forEach(element -> describe(element, property));
+        TypeArguments writing =
+            marked.generated()
+                ? this
+                : new TypeArguments(defs, libraries, undescribed, libraries::write, copied);
+        marked.declared().forEach(element -> writing.describe(element, property));
         // Several may bound the same value, and the last one written could be the looser.
         TypeArguments completing =
             new TypeArguments(defs, libraries, undescribed, libraries::complete, copied);

@@ -131,8 +131,9 @@ and in `MethodSchemas.returns(...)`, with the annotations on the getter, because
 it. It isn't in `forReading`, because the mapper can't set it.
 
 A property the mapper reads to a setter or a constructor parameter with no field of that name is in
-`forReading`, and is described as a method parameter is: by the parameter's type and annotations. A
-constraint on the property's getter counts too.
+`forReading`, and is described as a method parameter is: by the parameter's type and annotations.
+Those on the property's getter count too. Where both say something, such as a description, the
+parameter's is used.
 
 A property is described by the type the mapper uses, which can differ from its field's:
 
