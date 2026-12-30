@@ -67,15 +67,15 @@ class ConstraintSchemasTest {
 
   private final ObjectMapper mapper = JsonMapper.builder().build();
   private final Jackson3ParameterResolver json = new Jackson3ParameterResolver(mapper);
-  private final MethodSchemas schemas =
-      MethodSchemas.builder(mapper)
+  private final JsonSchemas schemas =
+      JsonSchemas.builder(mapper)
           .annotations(new JakartaValidationAnnotations())
           .annotations(new OpenApiAnnotations())
           .build();
 
   /** For what the schemas leave out. */
-  private final MethodSchemas lenient =
-      MethodSchemas.builder(mapper)
+  private final JsonSchemas lenient =
+      JsonSchemas.builder(mapper)
           .annotations(JakartaValidationAnnotations.enforcedElsewhere())
           .annotations(new OpenApiAnnotations())
           .build();
@@ -84,13 +84,13 @@ class ConstraintSchemasTest {
     return parameters(target, name, schemas);
   }
 
-  private ObjectNode parameters(Object target, String name, MethodSchemas schemas) {
+  private ObjectNode parameters(Object target, String name, JsonSchemas schemas) {
     MethodInvoker<JsonNode> invoker =
         MethodInvoker.builder(
                 MethodSchemasTest.method(target.getClass(), name), target, JsonNode.class)
             .resolver(json)
             .build();
-    return schemas.parameters(invoker, json);
+    return MethodSchemas.create(schemas).parameters(invoker, json);
   }
 
   private void assertSchema(JsonNode actual, String expected) {
@@ -125,7 +125,7 @@ class ConstraintSchemasTest {
     @Test
     void match_the_whole_value_in_their_plainest_form() {
       assertSchema(
-          schemas.schemaOf(TypeRef.of(Fields.class)).get("properties"),
+          schemas.forReading(Fields.class).get("properties"),
           """
           {
             "word": {"type": "string", "pattern": "^[a-z]+$"},
@@ -185,7 +185,7 @@ class ConstraintSchemasTest {
       TypeRef<Refused> type = TypeRef.of(Refused.class);
 
       assertThatIllegalArgumentException()
-          .isThrownBy(() -> schemas.schemaOf(type))
+          .isThrownBy(() -> schemas.forReading(type))
           .withMessageContaining("COMMENTS");
     }
   }
@@ -383,8 +383,8 @@ class ConstraintSchemasTest {
 
     @Test
     void a_collection_you_describe_without_items_is_left_as_you_describe_it() {
-      MethodSchemas own =
-          MethodSchemas.builder(mapper)
+      JsonSchemas own =
+          JsonSchemas.builder(mapper)
               .annotations(JakartaValidationAnnotations.enforcedElsewhere())
               .configure(config ->
                   config
@@ -403,7 +403,9 @@ class ConstraintSchemasTest {
               .resolver(json)
               .build();
 
-      assertSchema(own.parameters(invoker, json).at("/properties/list"), "{\"type\": \"string\"}");
+      assertSchema(
+          MethodSchemas.create(own).parameters(invoker, json).at("/properties/list"),
+          "{\"type\": \"string\"}");
     }
 
     @Test
@@ -484,7 +486,7 @@ class ConstraintSchemasTest {
 
     @Test
     void a_record_and_a_methods_parameters_are_described_alike() {
-      JsonNode fields = schemas.schemaOf(TypeRef.of(Fields.class)).get("properties");
+      JsonNode fields = schemas.forReading(Fields.class).get("properties");
 
       assertSchema(fields, parameters(new Methods(), "same").get("properties").toString());
       assertSchema(
@@ -503,7 +505,7 @@ class ConstraintSchemasTest {
     @Test
     void those_of_an_optional_item_are_on_its_value_and_not_on_null() {
       assertSchema(
-          schemas.schemaOf(TypeRef.of(Maps.class)).at("/properties/maps/items"),
+          schemas.forReading(Maps.class).at("/properties/maps/items"),
           """
           {
             "type": ["object", "null"],
@@ -532,7 +534,7 @@ class ConstraintSchemasTest {
     @Test
     void an_empty_item_of_an_array_of_optionals_is_null() {
       assertSchema(
-          schemas.schemaOf(TypeRef.of(Arrays.class)).get("properties"),
+          schemas.forReading(Arrays.class).get("properties"),
           """
           {
             "optional": {"type": "array", "items": {"type": ["string", "null"]}},
@@ -546,13 +548,13 @@ class ConstraintSchemasTest {
 
     @Test
     void a_nullable_list_has_no_nullable_items_even_when_items_may_be() {
-      MethodSchemas own =
-          MethodSchemas.builder(mapper)
+      JsonSchemas own =
+          JsonSchemas.builder(mapper)
               .configure(config -> config.with(Option.NULLABLE_ARRAY_ITEMS_ALLOWED))
               .build();
 
       assertSchema(
-          own.schemaOf(TypeRef.of(Tags.class)).at("/properties/tags"),
+          own.forReading(Tags.class).at("/properties/tags"),
           """
           {"type": ["array", "null"], "items": {"type": "string"}}
           """);
@@ -563,7 +565,7 @@ class ConstraintSchemasTest {
     @Test
     void each_use_of_a_shared_map_keeps_its_own() {
       assertSchema(
-          schemas.schemaOf(TypeRef.of(Shared.class)),
+          schemas.forReading(Shared.class),
           """
           {
             "type": "object",
@@ -606,7 +608,7 @@ class ConstraintSchemasTest {
 
     @Test
     void a_shared_map_every_field_copied_is_removed() {
-      ObjectNode schema = schemas.schemaOf(TypeRef.of(AllCopied.class));
+      ObjectNode schema = schemas.forReading(AllCopied.class);
 
       assertThat(schema.has("$defs")).isFalse();
       assertThat(schema.at("/properties/third/propertyNames/maxLength").asInt()).isEqualTo(5);
@@ -641,7 +643,7 @@ class ConstraintSchemasTest {
 
     @Test
     void copying_a_shared_map_of_a_type_that_holds_that_map_ends() {
-      ObjectNode schema = schemas.schemaOf(TypeRef.of(Root.class));
+      ObjectNode schema = schemas.forReading(Root.class);
 
       assertThat(schema.toString()).doesNotContain("methodical-field");
       assertThat(schema.findValues("propertyNames"))
@@ -665,27 +667,20 @@ class ConstraintSchemasTest {
 
     @Test
     void a_constraint_composed_of_others_counts_on_a_lists_items() {
-      assertThat(
-              schemas
-                  .schemaOf(TypeRef.of(Composed.class))
-                  .at("/properties/codes/items/maxLength")
-                  .asInt())
+      assertThat(schemas.forReading(Composed.class).at("/properties/codes/items/maxLength").asInt())
           .isEqualTo(2);
     }
 
     @Test
     void those_of_a_getters_type_count() {
       assertThat(
-              schemas
-                  .schemaOf(TypeRef.of(Bean.class))
-                  .at("/properties/names/items/items/maxLength")
-                  .asInt())
+              schemas.forReading(Bean.class).at("/properties/names/items/items/maxLength").asInt())
           .isEqualTo(3);
     }
 
     @Test
     void a_type_that_contains_itself_is_described_once() {
-      ObjectNode schema = schemas.schemaOf(TypeRef.of(Node.class));
+      ObjectNode schema = schemas.forReading(Node.class);
 
       assertThat(schema.findValues("propertyNames")).isNotEmpty();
       assertThat(schema.toString()).doesNotContain("methodical-field");
@@ -695,7 +690,7 @@ class ConstraintSchemasTest {
 
     @Test
     void a_copy_of_a_shared_map_has_the_constraints_inside_it() {
-      ObjectNode schema = schemas.schemaOf(TypeRef.of(Holder.class));
+      ObjectNode schema = schemas.forReading(Holder.class);
 
       assertThat(schema.at("/properties/keyed/propertyNames/maxLength").asInt()).isEqualTo(5);
       assertThat(schema.findValues("names"))
@@ -746,7 +741,7 @@ class ConstraintSchemasTest {
 
     @Test
     void a_field_does_as_a_parameter() {
-      ObjectNode fields = schemas.schemaOf(TypeRef.of(Fields.class));
+      ObjectNode fields = schemas.forReading(Fields.class);
 
       assertThat(fields.get("required"))
           .extracting(JsonNode::asString)
@@ -760,8 +755,7 @@ class ConstraintSchemasTest {
 
     @Test
     void a_getters_not_null_overrules_the_fields_nullable() {
-      assertSchema(
-          schemas.schemaOf(TypeRef.of(Bean.class)).at("/properties/text/type"), "\"string\"");
+      assertSchema(schemas.forReading(Bean.class).at("/properties/text/type"), "\"string\"");
     }
 
     @Test
@@ -793,7 +787,7 @@ class ConstraintSchemasTest {
     @Test
     void a_fields_do_too() {
       assertSchema(
-          schemas.schemaOf(TypeRef.of(Fields.class)).get("properties"),
+          schemas.forReading(Fields.class).get("properties"),
           """
           {
             "some": {
@@ -893,7 +887,7 @@ class ConstraintSchemasTest {
     @Test
     void a_declared_bound_on_a_field_does_too() {
       assertSchema(
-          schemas.schemaOf(TypeRef.of(Fields.class)).get("properties"),
+          schemas.forReading(Fields.class).get("properties"),
           """
           {
             "id": {"type": "integer", "exclusiveMinimum": 0, "exclusiveMaximum": 9223372036854775808},

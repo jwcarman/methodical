@@ -38,6 +38,7 @@ import org.jwcarman.methodical.ParameterResolver;
 import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
 import org.jwcarman.methodical.schema.AnnotationLibrary;
 import org.jwcarman.methodical.schema.JakartaValidationAnnotations;
+import org.jwcarman.methodical.schema.JsonSchemas;
 import org.jwcarman.methodical.schema.MethodSchemas;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -73,7 +74,8 @@ class SchemaValidationTest {
   private final ParameterResolver<JsonNode> requestIds =
       info -> "requestId".equals(info.name()) ? Optional.of(argument -> "req-1") : Optional.empty();
   private final MethodSchemas schemas =
-      MethodSchemas.builder(mapper).annotations(new JakartaValidationAnnotations()).build();
+      MethodSchemas.create(
+          JsonSchemas.builder(mapper).annotations(new JakartaValidationAnnotations()).build());
   private final Bookings bookings = new Bookings();
 
   private MethodInvoker<JsonNode> invoker(
@@ -230,7 +232,8 @@ class SchemaValidationTest {
   void the_schema_is_generated_once_per_invoker_when_it_is_built() throws Exception {
     AtomicInteger applied = new AtomicInteger();
     MethodSchemas counting =
-        MethodSchemas.builder(mapper).annotations(counting(applied, null)).build();
+        MethodSchemas.create(
+            JsonSchemas.builder(mapper).annotations(counting(applied, null)).build());
     SchemaValidation<JsonNode> interceptor = SchemaValidation.of(counting, json);
     MethodInvoker<JsonNode> booking = book(interceptor);
     MethodInvoker<JsonNode> code = invoker("code", new Class<?>[] {String.class}, interceptor);
@@ -248,7 +251,8 @@ class SchemaValidationTest {
   @Test
   void a_schema_the_validator_rejects_fails_the_build_naming_the_method() {
     MethodSchemas broken =
-        MethodSchemas.builder(mapper).annotations(counting(new AtomicInteger(), "[a-")).build();
+        MethodSchemas.create(
+            JsonSchemas.builder(mapper).annotations(counting(new AtomicInteger(), "[a-")).build());
     SchemaValidation<JsonNode> validation = SchemaValidation.of(broken, json);
     Class<?>[] types = {String.class};
 

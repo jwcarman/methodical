@@ -54,8 +54,8 @@ class ParameterKeywordsTest {
 
   private final ObjectMapper mapper = JsonMapper.builder().build();
   private final Jackson3ParameterResolver json = new Jackson3ParameterResolver(mapper);
-  private final MethodSchemas schemas =
-      MethodSchemas.builder(mapper)
+  private final JsonSchemas schemas =
+      JsonSchemas.builder(mapper)
           .annotations(new JakartaValidationAnnotations())
           .annotations(new OpenApiAnnotations())
           .build();
@@ -149,7 +149,7 @@ class ParameterKeywordsTest {
                 MethodSchemasTest.method(target.getClass(), name), target, JsonNode.class)
             .resolver(json)
             .build();
-    return (ObjectNode) schemas.parameters(invoker, json).get("properties");
+    return (ObjectNode) MethodSchemas.create(schemas).parameters(invoker, json).get("properties");
   }
 
   private ObjectNode parameters(Object target, String name) {
@@ -158,7 +158,7 @@ class ParameterKeywordsTest {
                 MethodSchemasTest.method(target.getClass(), name), target, JsonNode.class)
             .resolver(json)
             .build();
-    return schemas.parameters(invoker, json);
+    return MethodSchemas.create(schemas).parameters(invoker, json);
   }
 
   private void assertSchema(JsonNode actual, String expected) {
@@ -343,14 +343,14 @@ class ParameterKeywordsTest {
             return parameter.getName().equals("plain");
           }
         };
-    MethodSchemas custom = MethodSchemas.builder(mapper).annotations(internal).build();
+    JsonSchemas custom = JsonSchemas.builder(mapper).annotations(internal).build();
     MethodInvoker<JsonNode> invoker =
         MethodInvoker.builder(
                 MethodSchemasTest.method(Jakarta.class, "required"), new Jakarta(), JsonNode.class)
             .resolver(json)
             .build();
 
-    ObjectNode schema = custom.parameters(invoker, json);
+    ObjectNode schema = MethodSchemas.create(custom).parameters(invoker, json);
 
     assertThat(schema.at("/properties/notNull/x-internal").asBoolean()).isTrue();
     assertThat(schema.get("required")).extracting(JsonNode::asString).containsExactly("plain");

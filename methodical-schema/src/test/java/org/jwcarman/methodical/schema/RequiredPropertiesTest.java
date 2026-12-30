@@ -49,9 +49,9 @@ import tools.jackson.databind.node.ObjectNode;
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class RequiredPropertiesTest {
 
-  private static List<String> required(MethodSchemas schemas, Class<?> type) {
+  private static List<String> required(JsonSchemas schemas, Class<?> type) {
     return schemas
-        .schemaOf(TypeRef.of(type))
+        .forReading(TypeRef.of(type))
         .path("required")
         .valueStream()
         .map(JsonNode::asString)
@@ -132,7 +132,7 @@ class RequiredPropertiesTest {
               .filter(name -> refuses(mapper, order.deepCopy().without(name)))
               .toList();
 
-      assertThat(required(MethodSchemas.create(mapper), Order.class))
+      assertThat(required(JsonSchemas.create(mapper), Order.class))
           .as(description)
           .containsExactlyInAnyOrderElementsOf(refused)
           .contains("buyer", "seller");
@@ -149,8 +149,7 @@ class RequiredPropertiesTest {
 
     @Test
     void a_beans_properties_are_not_required() {
-      assertThat(required(MethodSchemas.create(JsonMapper.builder().build()), Bean.class))
-          .isEmpty();
+      assertThat(required(JsonSchemas.create(JsonMapper.builder().build()), Bean.class)).isEmpty();
     }
 
     /** The only kind of creator a mapper that sees no others reads. */
@@ -177,7 +176,7 @@ class RequiredPropertiesTest {
                   visibility.withVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.NONE))
               .build();
 
-      assertThat(required(MethodSchemas.create(mapper), Annotated.class)).isEmpty();
+      assertThat(required(JsonSchemas.create(mapper), Annotated.class)).isEmpty();
     }
   }
 
@@ -188,7 +187,7 @@ class RequiredPropertiesTest {
         JsonMapper.builder()
             .injectableValues(new InjectableValues.Std().addValue("tenant", "acme"))
             .build();
-    private final MethodSchemas schemas = MethodSchemas.builder(mapper).requireProperties().build();
+    private final JsonSchemas schemas = JsonSchemas.builder(mapper).requireProperties().build();
 
     public record Injected(@JacksonInject("tenant") String tenant, String name) {}
 
@@ -231,7 +230,7 @@ class RequiredPropertiesTest {
 
     @Test
     void properties_at_any_depth_are_required() {
-      JsonNode schema = schemas.schemaOf(TypeRef.of(Nesting.class));
+      JsonNode schema = schemas.forReading(Nesting.class);
 
       assertThat(schema.at("/properties/inners/items/required"))
           .extracting(JsonNode::asString)
@@ -241,7 +240,7 @@ class RequiredPropertiesTest {
     @Test
     void nullable_counts_on_a_creator_parameter() {
       assertThat(required(schemas, Created.class)).containsExactly("plain");
-      assertThat(schemas.schemaOf(TypeRef.of(Created.class)).at("/properties/text/type"))
+      assertThat(schemas.forReading(Created.class).at("/properties/text/type"))
           .extracting(JsonNode::asString)
           .containsExactly("string", "null");
     }
@@ -261,13 +260,13 @@ class RequiredPropertiesTest {
 
       assertThat(strict.readValue("{\"name\": \"n\"}", Injected.class))
           .isEqualTo(new Injected("acme", "n"));
-      assertThat(required(MethodSchemas.create(strict), Injected.class)).containsExactly("name");
+      assertThat(required(JsonSchemas.create(strict), Injected.class)).containsExactly("name");
     }
 
     @Test
     void a_required_check_of_your_own_adds_to_it() {
-      MethodSchemas own =
-          MethodSchemas.builder(mapper)
+      JsonSchemas own =
+          JsonSchemas.builder(mapper)
               .requireProperties()
               .configure(config ->
                   config

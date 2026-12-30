@@ -106,7 +106,7 @@ interceptors; none is on by default.
 | `methodical-jackson2` | `Jackson2ParameterResolver`, binding parameters from a Jackson 2 (`com.fasterxml.jackson`) `JsonNode` |
 | `methodical-gson` | `GsonParameterResolver`, binding parameters from a Gson `JsonElement` |
 | `methodical-jakarta-validation` | `JakartaValidation` and `@ValidationGroups` |
-| `methodical-schema` | `MethodSchemas`, JSON Schemas of an invoker's parameters and return type (victools) |
+| `methodical-schema` | `MethodSchemas`, JSON Schemas of an invoker's parameters and return type, and `JsonSchemas`, of any Java type (victools) |
 | `methodical-schema-validation` | `SchemaValidation`, an interceptor factory that validates a JSON argument against that schema before binding (networknt) |
 | `methodical-bom` | Bill of materials that keeps the module versions aligned |
 

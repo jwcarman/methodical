@@ -61,11 +61,11 @@ import tools.jackson.databind.json.JsonMapper;
 class BindingDefinitionsTest {
 
   private final ObjectMapper mapper = JsonMapper.builder().build();
-  private final MethodSchemas schemas =
-      MethodSchemas.builder(mapper).annotations(new OpenApiAnnotations()).build();
+  private final JsonSchemas schemas =
+      JsonSchemas.builder(mapper).annotations(new OpenApiAnnotations()).build();
 
   private JsonNode schemaOf(Class<?> type) {
-    return schemas.schemaOf(TypeRef.of(type));
+    return schemas.forReading(TypeRef.of(type));
   }
 
   private void assertSchema(JsonNode actual, String expected) {
@@ -213,8 +213,8 @@ class BindingDefinitionsTest {
 
   @Test
   void a_definition_of_your_own_wins() {
-    MethodSchemas custom =
-        MethodSchemas.builder(mapper)
+    JsonSchemas custom =
+        JsonSchemas.builder(mapper)
             .configure(config ->
                 config
                     .forTypesInGeneral()
@@ -229,8 +229,7 @@ class BindingDefinitionsTest {
                             : null))
             .build();
 
-    assertSchema(
-        custom.schemaOf(TypeRef.of(Currency.class)), "{\"type\":\"string\",\"minLength\":3}");
+    assertSchema(custom.forReading(Currency.class), "{\"type\":\"string\",\"minLength\":3}");
   }
 
   public enum Nothing {}
@@ -288,35 +287,34 @@ class BindingDefinitionsTest {
   @Test
   void an_optional_item_is_its_value_or_null() {
     assertSchema(
-        schemas.schemaOf(new TypeRef<List<Optional<String>>>() {}),
+        schemas.forReading(new TypeRef<List<Optional<String>>>() {}),
         "{\"type\":\"array\",\"items\":{\"type\":[\"string\",\"null\"]}}");
   }
 
   @Test
   void an_optional_int_item_is_an_integer_or_null() {
     assertSchema(
-        schemas.schemaOf(new TypeRef<List<OptionalInt>>() {}),
+        schemas.forReading(new TypeRef<List<OptionalInt>>() {}),
         "{\"type\":\"array\",\"items\":{\"type\":[\"integer\",\"null\"]}}");
   }
 
   @Test
   void a_raw_optional_is_any_value() {
-    assertThat(schemas.schemaOf(TypeRef.of(Optional.class)).has("type")).isFalse();
+    assertThat(schemas.forReading(Optional.class).has("type")).isFalse();
   }
 
   @Test
   void your_settings_are_not_run_on_the_fields_of_a_type_described_as_text() {
     List<String> seen = new ArrayList<>();
-    MethodSchemas own =
-        MethodSchemas.builder(JsonMapper.builder().build())
+    JsonSchemas own =
+        JsonSchemas.builder(JsonMapper.builder().build())
             .configure(config ->
                 config
                     .forFields()
                     .withInstanceAttributeOverride((_, field, _) -> seen.add(field.getName())))
             .build();
 
-    assertThat(own.schemaOf(TypeRef.of(YearMonth.class)).path("type").asString())
-        .isEqualTo("string");
+    assertThat(own.forReading(YearMonth.class).path("type").asString()).isEqualTo("string");
     assertThat(seen).isEmpty();
   }
 }

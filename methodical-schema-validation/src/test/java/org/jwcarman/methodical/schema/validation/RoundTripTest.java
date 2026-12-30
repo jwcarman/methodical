@@ -30,7 +30,7 @@ import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
-import org.jwcarman.methodical.schema.MethodSchemas;
+import org.jwcarman.methodical.schema.JsonSchemas;
 import org.jwcarman.specular.TypeRef;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -44,10 +44,10 @@ import tools.jackson.databind.json.JsonMapper;
 class RoundTripTest {
 
   private final ObjectMapper mapper = JsonMapper.builder().build();
-  private final MethodSchemas schemas = MethodSchemas.create(mapper);
+  private final JsonSchemas schemas = JsonSchemas.create(mapper);
 
   private <T> void roundTrips(TypeRef<T> type, T value) {
-    JsonNode schema = schemas.schemaOf(type);
+    JsonNode schema = schemas.forReading(type);
     JsonNode written = mapper.valueToTree(value);
     assertThat(SchemaValidator.compile(schema).validate(written))
         .as("%s against %s", written, schema)
@@ -58,7 +58,7 @@ class RoundTripTest {
 
   private Set<String> properties(Class<?> type) {
     Set<String> names = new java.util.TreeSet<>();
-    schemas.schemaOf(TypeRef.of(type)).path("properties").propertyNames().forEach(names::add);
+    schemas.forReading(TypeRef.of(type)).path("properties").propertyNames().forEach(names::add);
     return names;
   }
 
