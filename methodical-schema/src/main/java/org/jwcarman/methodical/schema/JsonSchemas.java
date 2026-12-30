@@ -281,6 +281,8 @@ public final class JsonSchemas {
             return !names.used(method);
           }
         });
+    AddedProperties added = new AddedProperties(names, undescribed);
+    config.forTypesInGeneral().withTypeAttributeOverride(added);
     builder.customizer.accept(config);
     // After your own definitions, so they win; still ahead of the generator's built-in ones.
     config
@@ -292,7 +294,7 @@ public final class JsonSchemas {
     config
         .forTypesInGeneral()
         .withCustomDefinitionProvider(new BindingDefinitions(mapper, undescribed))
-        .withCustomDefinitionProvider(new UnwrappedProperties(names, undescribed));
+        .withCustomDefinitionProvider(added);
     // Hides it from the Jackson module, which would describe such a property in its own way.
     config.withAnnotationInclusionOverride(JsonUnwrapped.class, AnnotationInclusion.DONT_INCLUDE);
     return config;

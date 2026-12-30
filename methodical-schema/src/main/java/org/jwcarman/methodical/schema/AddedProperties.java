@@ -1,0 +1,87 @@
+/*
+ * Copyright © 2026 James Carman
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.jwcarman.methodical.schema;
+
+import com.fasterxml.classmate.ResolvedType;
+import com.github.victools.jsonschema.generator.CustomDefinition;
+import com.github.victools.jsonschema.generator.CustomDefinition.AttributeInclusion;
+import com.github.victools.jsonschema.generator.CustomDefinition.DefinitionType;
+import com.github.victools.jsonschema.generator.CustomDefinitionProviderV2;
+import com.github.victools.jsonschema.generator.SchemaGenerationContext;
+import com.github.victools.jsonschema.generator.TypeAttributeOverrideV2;
+import com.github.victools.jsonschema.generator.TypeScope;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
+
+/**
+ * Describes a type that has properties the generator doesn't find by itself. For a
+ * {@code @JsonUnwrapped} one, those are the properties of its type, by the names the mapper gives
+ * them.
+ *
+ * <p>As the last definition provider, it only marks the schema of such a type. The schema is
+ * written when its attributes are, since the generator knows the type by then: described any
+ * earlier, a type that has itself in a property would never end.
+ */
+record AddedProperties(PropertyNames names, UndescribedAnnotations undescribed)
+    implements CustomDefinitionProviderV2, TypeAttributeOverrideV2 {
+
+  private static final String MARK = "org.jwcarman.methodical.schema.added";
+  private static final String PROPERTIES = "properties";
+  private static final String REQUIRED = "required";
+
+  @Override
+  public CustomDefinition provideCustomSchemaDefinition(
+      ResolvedType type, SchemaGenerationContext context) {
+    return names.unwrapped(type).isEmpty()
+        ? null
+        : new CustomDefinition(
+            JsonNodeFactory.instance.objectNode().put(MARK, true),
+            DefinitionType.STANDARD,
+            AttributeInclusion.NO);
+  }
+
+  @Override
+  public void overrideTypeAttributes(
+      ObjectNode schema, TypeScope scope, SchemaGenerationContext context) {
+    if (schema.remove(MARK) != null) {
+      ResolvedType type = scope.getType();
+      schema.setAll(context.createStandardDefinition(type, this));
+      ObjectNode properties = schema.withObjectProperty(PROPERTIES);
+      Set<String> required = new LinkedHashSet<>(namesIn(schema));
+      for (PropertyNames.Unwrapped property : names.unwrapped(type)) {
+        undescribed.ofUnwrapped(type.getErasedType(), property.elements());
+        ObjectNode inner = context.createStandardDefinition(property.type(), null);
+        inner
+            .path(PROPERTIES)
+            .forEachEntry((name, value) -> properties.set(property.nameOf(name), value));
+        if (!property.optional()) {
+          namesIn(inner).stream().map(property::nameOf).forEach(required::add);
+        }
+      }
+      if (!required.isEmpty()) {
+        required.forEach(schema.putArray(REQUIRED)::add);
+      }
+    }
+  }
+
+  private static List<String> namesIn(ObjectNode schema) {
+    return schema.path(REQUIRED).valueStream().map(JsonNode::asString).toList();
+  }
+}
