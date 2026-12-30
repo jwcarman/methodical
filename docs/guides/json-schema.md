@@ -126,9 +126,9 @@ gives the items a `maxLength`. A `TypeRef` made in another way, such as `TypeRef
 `TypeRef.listOf(...)`, doesn't carry annotations, so any in the original are neither written nor
 refused.
 
-A type is described by its fields. A property that has only a getter, such as `getTotal()` with no
-`total` field, is missing from `forWriting` and from `MethodSchemas.returns(...)`, though the mapper
-writes it. The schema still admits it, unless you forbid additional properties.
+A property that has only a getter, such as `getTotal()` with no `total` field, is in `forWriting`
+and in `MethodSchemas.returns(...)`, with the annotations on the getter, because the mapper writes
+it. It isn't in `forReading`, because the mapper can't set it.
 
 For what a method returns, use `MethodSchemas.returns(invoker)` rather than `forWriting` with its
 return type. Annotations on the method and inside its return type, as in
@@ -277,7 +277,8 @@ is a `MethodConfigurationException` when the invoker is built. It fails for a co
 - **without an equivalent keyword**: `@Past`, `@Future`, one with its own validator, or one composed
   with `@OverridesAttribute` or Hibernate Validator's `@ConstraintComposition`;
 - **that doesn't fit the type**: `@Min` on a `String`, or `@Size` on an `Object` or a class of yours;
-- **on a class**, or on a getter or setter without a field, such as `@AssertTrue boolean isOrdered()`;
+- **on a class**, or on a getter or setter without a field, such as `@AssertTrue boolean isOrdered()`.
+  In what the mapper writes, such a getter is described like any other property;
 - **inside a type where a schema has no place for it**: see [Inside a type](#inside-a-type).
 
 If something else enforces your constraints, such as
@@ -357,7 +358,7 @@ one type can have two different schemas:
 | Property | In a parameter | In a result |
 |---|---|---|
 | `@JsonProperty(access = WRITE_ONLY)`, or only a setter | described | left out |
-| `@JsonProperty(access = READ_ONLY)`, or only a getter for a field | left out | described |
+| `@JsonProperty(access = READ_ONLY)`, or only a getter, with or without a field | left out | described |
 | a getter and a setter with different names | the setter's name | the getter's name |
 
 With `requireProperties()`, a property of a result is required when the mapper always writes it.

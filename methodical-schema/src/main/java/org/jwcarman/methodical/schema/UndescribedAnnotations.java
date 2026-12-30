@@ -29,6 +29,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.Parameter;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Stream;
@@ -88,14 +89,17 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
    * Those on {@code type} as a whole and inside the supertypes it names, as in {@code class Names
    * extends ArrayList<@NotBlank String>}, and those on a getter of no field; its supertypes'
    * included.
+   *
+   * @param described the getters of no field that are described
    */
-  void on(Class<?> type) {
+  void on(Class<?> type, Collection<Method> described) {
     try {
       Arrays.stream(type.getDeclaredAnnotations()).forEach(libraries::undescribed);
       in(type.getAnnotatedSuperclass(), List.of());
       Arrays.stream(type.getAnnotatedInterfaces()).forEach(each -> in(each, List.of()));
       getters(type)
           .filter(getter -> !Modifier.isPublic(getter.getModifiers()) || fieldOf(getter) == null)
+          .filter(getter -> !described.contains(getter))
           .filter(getter -> !getter.equals(writtenBy(type)))
           .forEach(getter -> {
             Arrays.stream(getter.getAnnotations()).forEach(libraries::undescribed);
@@ -105,7 +109,7 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
       throw cannotDescribe(type.getName(), e);
     }
     Stream.concat(Stream.of(type.getInterfaces()), Stream.ofNullable(type.getSuperclass()))
-        .forEach(this::on);
+        .forEach(supertype -> on(supertype, described));
   }
 
   /** Those on {@code inputs}, which the mapper reads properties of {@code type} to. */
@@ -178,7 +182,7 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
 
   private static Stream<Method> getters(Class<?> type) {
     return Arrays.stream(type.getDeclaredMethods())
-        .filter(method -> !Modifier.isStatic(method.getModifiers()))
+        .filter(method -> !Modifier.isStatic(method.getModifiers()) && !method.isBridge())
         .filter(method -> method.getParameterCount() == 0)
         .filter(method -> method.getName().matches("(get|is)\\P{Ll}.*"));
   }
