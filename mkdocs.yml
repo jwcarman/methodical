@@ -92,6 +92,7 @@ nav:
       - Writing a Custom Resolver: guides/custom-resolvers.md
       - Exception Handling: guides/exceptions.md
       - Native Image: guides/native-image.md
+      - Upgrading: guides/upgrading.md
   - Reference:
       - API (Javadoc): https://javadoc.io/doc/org.jwcarman.methodical/methodical-core
       - Changelog: https://github.com/jwcarman/methodical/blob/main/CHANGELOG.md
