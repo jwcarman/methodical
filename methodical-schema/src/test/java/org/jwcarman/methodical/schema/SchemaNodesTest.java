@@ -106,7 +106,6 @@ class SchemaNodesTest {
         "{\"type\": \"string\"} |"
       })
   void the_value_besides_null_is_the_only_other_option(String schema, String value) {
-    ObjectMapper mapper = JsonMapper.builder().build();
     ObjectNode node = (ObjectNode) mapper.readTree(schema);
 
     assertThat(SchemaNodes.besidesNull(node))
