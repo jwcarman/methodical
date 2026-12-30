@@ -66,5 +66,6 @@ change between minor versions. The rules an agent needs:
 
 ## Optional
 
+- [Upgrading](https://jwcarman.org/methodical/guides/upgrading/index.md): what to change when coming from an earlier version
 - [Changelog](https://github.com/jwcarman/methodical/blob/main/CHANGELOG.md): what each version changed, with migration steps
 - [API (Javadoc)](https://jwcarman.org/methodical/api/latest/)
