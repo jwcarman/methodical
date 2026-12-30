@@ -223,7 +223,11 @@ final class TypeArguments {
     argument
         .filter(key -> key.getType() == String.class)
         .ifPresent(key -> {
+          // A field, its getter and its input can each constrain the keys: all of them hold.
           ObjectNode names = schema.objectNode().put(TYPE, "string");
+          if (schema.get("propertyNames") instanceof ObjectNode existing) {
+            names.setAll(existing);
+          }
           keywords.accept(key, names);
           described.add(key);
           names.remove(TYPE);

@@ -358,6 +358,37 @@ class UnenforcedConstraintsTest {
           "{\"type\": \"string\", \"maxLength\": 2}");
     }
 
+    public static class Keys {
+      private final Map<@Size(max = 3) String, Integer> tight;
+      private final Map<@Size(max = 5) String, Integer> loose;
+
+      @JsonCreator
+      Keys(
+          @JsonProperty("tight") Map<@Size(min = 1, max = 5) String, Integer> tight,
+          @JsonProperty("loose") Map<@Size(max = 3) String, Integer> loose) {
+        this.tight = tight;
+        this.loose = loose;
+      }
+
+      public Map<@Pattern(regexp = "[a-z]*") String, Integer> getTight() {
+        return tight;
+      }
+
+      public Map<String, Integer> getLoose() {
+        return loose;
+      }
+    }
+
+    @Test
+    void on_a_maps_keys_wherever_each_is_written() {
+      JsonNode properties = schemas.schemaOf(TypeRef.of(Keys.class)).get("properties");
+
+      assertSchema(
+          properties.at("/tight/propertyNames"),
+          "{\"minLength\": 1, \"maxLength\": 3, \"pattern\": \"^[a-z]*$\"}");
+      assertSchema(properties.at("/loose/propertyNames"), "{\"maxLength\": 3}");
+    }
+
     public static class Inputs {
       public Setter read() {
         return new Setter();
@@ -742,6 +773,10 @@ class UnenforcedConstraintsTest {
 
     public static class PastSetter {
       private LocalDate date;
+
+      public LocalDate getDate() {
+        return date;
+      }
 
       public void setDate(@Past LocalDate date) {
         this.date = date;
