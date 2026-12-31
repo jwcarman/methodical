@@ -162,11 +162,14 @@ final class BindingDefinitions implements CustomDefinitionProviderV2 {
       return inline(
           reference.isEmpty() ? SchemaNodes.anyOfNull(reference) : context.makeNullable(reference));
     }
+    if (onlyReadAsObject.test(erased)) {
+      return null;
+    }
     if (erased.isEnum()) {
       return enumDefinition(erased, context);
     }
     SchemaKeyword scalar = ScalarShape.of(erased, mapper);
-    if (scalar == null || onlyReadAsObject.test(erased) || !describedAsStructure(type)) {
+    if (scalar == null || !describedAsStructure(type)) {
       return null;
     }
     ObjectNode definition = context.getGeneratorConfig().createObjectNode();

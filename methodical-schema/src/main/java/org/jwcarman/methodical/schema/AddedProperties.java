@@ -51,14 +51,21 @@ record AddedProperties(
 
   private static final String MARK = "org.jwcarman.methodical.schema.added";
   private static final String PROPERTIES = "properties";
+  private static final String ADDITIONAL_PROPERTIES = "additionalProperties";
   private static final String REQUIRED = "required";
 
   @Override
   public CustomDefinition provideCustomSchemaDefinition(
       ResolvedType type, SchemaGenerationContext context) {
-    return names.inputs(type).isEmpty()
-            && names.unwrapped(type).isEmpty()
-            && !names.onlyReadAsObject(type.getErasedType())
+    if (names.onlyReadAsObject(type.getErasedType())) {
+      // With what its annotations and your settings say of it, but nothing of what it is written
+      // as.
+      return new CustomDefinition(
+          JsonNodeFactory.instance.objectNode().put("type", "object").put(MARK, true),
+          DefinitionType.STANDARD,
+          AttributeInclusion.YES);
+    }
+    return names.inputs(type).isEmpty() && names.unwrapped(type).isEmpty()
         ? null
         : new CustomDefinition(
             JsonNodeFactory.instance.objectNode().put(MARK, true),
@@ -71,10 +78,11 @@ record AddedProperties(
       ObjectNode schema, TypeScope scope, SchemaGenerationContext context) {
     if (schema.remove(MARK) != null) {
       ResolvedType type = scope.getType();
-      schema.setAll(
-          names.onlyReadAsObject(type.getErasedType())
-              ? object()
-              : context.createStandardDefinition(type, this));
+      if (names.onlyReadAsObject(type.getErasedType())) {
+        dropMapValues(schema);
+      } else {
+        schema.setAll(context.createStandardDefinition(type, this));
+      }
       ObjectNode properties = schema.withObjectProperty(PROPERTIES);
       Set<String> required = new LinkedHashSet<>(namesIn(schema));
       for (PropertyNames.Input input : names.inputs(type)) {
@@ -101,8 +109,11 @@ record AddedProperties(
     }
   }
 
-  private static ObjectNode object() {
-    return JsonNodeFactory.instance.objectNode().put("type", "object");
+  /** Removes what {@code schema} says of the values of a map; that there can be none stays. */
+  static void dropMapValues(ObjectNode schema) {
+    if (schema.path(ADDITIONAL_PROPERTIES).isObject()) {
+      schema.remove(ADDITIONAL_PROPERTIES);
+    }
   }
 
   private boolean isRequired(PropertyNames.Input input) {

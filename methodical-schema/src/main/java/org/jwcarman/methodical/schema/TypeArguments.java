@@ -62,6 +62,7 @@ final class TypeArguments {
   private final ObjectNode defs;
   private final AnnotationLibraries libraries;
   private final UndescribedAnnotations undescribed;
+  private final PropertyNames names;
   private final BiConsumer<AnnotatedElement, ObjectNode> keywords;
   private final Set<String> copied;
 
@@ -71,21 +72,27 @@ final class TypeArguments {
    * @param defs the shared definitions
    * @param libraries write an element's own keywords into the schema of the value it declares
    * @param undescribed is given the annotations that no value in the schema is described by
+   * @param names the properties of the types the schemas describe
    */
   TypeArguments(
-      ObjectNode defs, AnnotationLibraries libraries, UndescribedAnnotations undescribed) {
-    this(defs, libraries, undescribed, libraries::describe, new HashSet<>());
+      ObjectNode defs,
+      AnnotationLibraries libraries,
+      UndescribedAnnotations undescribed,
+      PropertyNames names) {
+    this(defs, libraries, undescribed, names, libraries::describe, new HashSet<>());
   }
 
   private TypeArguments(
       ObjectNode defs,
       AnnotationLibraries libraries,
       UndescribedAnnotations undescribed,
+      PropertyNames names,
       BiConsumer<AnnotatedElement, ObjectNode> keywords,
       Set<String> copied) {
     this.defs = defs;
     this.libraries = libraries;
     this.undescribed = undescribed;
+    this.names = names;
     this.keywords = keywords;
     this.copied = copied;
   }
@@ -201,7 +208,7 @@ final class TypeArguments {
         }
         // Several may bound the same value, and the last one written could be the looser.
         TypeArguments completing =
-            new TypeArguments(defs, libraries, undescribed, libraries::complete, copied);
+            new TypeArguments(defs, libraries, undescribed, names, libraries::complete, copied);
         marked.declared().forEach(element -> completing.describe(element, property));
         marked.others().forEach(element -> completing.describe(element, property));
       } catch (IllegalArgumentException e) {
@@ -218,7 +225,7 @@ final class TypeArguments {
   /** Writes the keywords of each of {@code elements}, but for those an earlier one has written. */
   private void write(List<AnnotatedElement> elements, ObjectNode schema) {
     TypeArguments writing =
-        new TypeArguments(defs, libraries, undescribed, libraries::write, copied);
+        new TypeArguments(defs, libraries, undescribed, names, libraries::write, copied);
     ObjectNode before = schema.deepCopy();
     for (AnnotatedElement element : elements) {
       ObjectNode after = before.deepCopy();
@@ -278,7 +285,8 @@ final class TypeArguments {
       admitNull(schema);
     }
     Set<AnnotatedType> described = new HashSet<>();
-    if (type instanceof AnnotatedParameterizedType parameterized) {
+    if (type instanceof AnnotatedParameterizedType parameterized
+        && !names.onlyReadAsObject(rawType(type))) {
       describe(argument(parameterized, Optional.class, 0), schema, described);
       Optional<AnnotatedType> item = argument(parameterized, Collection.class, 0);
       if (item.filter(of -> rawType(of) == Optional.class).isPresent()) {
