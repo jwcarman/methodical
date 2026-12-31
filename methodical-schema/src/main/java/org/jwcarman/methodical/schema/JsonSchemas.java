@@ -90,13 +90,17 @@ public final class JsonSchemas {
 
   private final AnnotationLibraries annotations;
   private final UndescribedAnnotations undescribed;
+  private final PropertyNames read;
+  private final PropertyNames written;
 
   private JsonSchemas(Builder builder) {
     this.mapper = builder.mapper;
     this.annotations = new AnnotationLibraries(List.copyOf(builder.annotations), mapper);
     this.undescribed = new UndescribedAnnotations(annotations, mapper);
-    this.reading = new SchemaGenerator(config(builder, PropertyNames.read(mapper)).build());
-    this.writing = new SchemaGenerator(config(builder, PropertyNames.written(mapper)).build());
+    this.read = PropertyNames.read(mapper);
+    this.written = PropertyNames.written(mapper);
+    this.reading = new SchemaGenerator(config(builder, read).build());
+    this.writing = new SchemaGenerator(config(builder, written).build());
   }
 
   /**
@@ -151,7 +155,7 @@ public final class JsonSchemas {
    *     type} is {@code void}
    */
   public ObjectNode forReading(TypeRef<?> type) {
-    return describe(Objects.requireNonNull(type, TYPE), reading, (_, _) -> {});
+    return describe(Objects.requireNonNull(type, TYPE), reading, read, (_, _) -> {});
   }
 
   /**
@@ -184,12 +188,17 @@ public final class JsonSchemas {
 
   /** As {@link #forWriting(TypeRef)}, with {@code annotations} adding keywords to the schema. */
   ObjectNode forWriting(TypeRef<?> type, BiConsumer<TypeArguments, ObjectNode> annotations) {
-    return describe(type, writing, annotations);
+    return describe(type, writing, written, annotations);
   }
 
   /** A builder of several schemas of what the mapper reads that share their definitions. */
   SchemaBuilder readingBuilder() {
     return reading.buildMultipleSchemaDefinitions();
+  }
+
+  /** To write keywords of the annotations of what the mapper reads into {@code defs}. */
+  TypeArguments readingArguments(ObjectNode defs) {
+    return new TypeArguments(defs, annotations, undescribed, read);
   }
 
   AnnotationLibraries annotations() {
@@ -203,6 +212,7 @@ public final class JsonSchemas {
   private ObjectNode describe(
       TypeRef<?> type,
       SchemaGenerator generator,
+      PropertyNames names,
       BiConsumer<TypeArguments, ObjectNode> annotations) {
     if (type.wrap().erasure() == Void.class) {
       throw new IllegalArgumentException(
@@ -211,7 +221,7 @@ public final class JsonSchemas {
     SchemaBuilder builder = generator.buildMultipleSchemaDefinitions();
     ObjectNode schema = builder.createSchemaReference(type.type());
     ObjectNode defs = builder.collectDefinitions(DEFS);
-    TypeArguments annotated = new TypeArguments(defs, this.annotations, undescribed);
+    TypeArguments annotated = new TypeArguments(defs, this.annotations, undescribed, names);
     annotated.describeFields(defs);
     annotated.describeFields(schema);
     try {
@@ -247,6 +257,9 @@ public final class JsonSchemas {
           if (names.builder(erased) != null) {
             undescribed.on(names.builder(erased), described);
           }
+          if (names.onlyReadAsObject(erased)) {
+            undescribed.onWriting(erased, described);
+          }
           return null;
         });
     describeMembers(config.forFields(), builder, names);
@@ -259,8 +272,10 @@ public final class JsonSchemas {
     config
         .forFields()
         .withRequiredCheck(field -> names.inputs(field).stream().anyMatch(annotations::requires))
-        .withInstanceAttributeOverride((node, field, _) ->
-            TypeArguments.mark(field, names.inputs(field), names.reformatted(field), node));
+        .withInstanceAttributeOverride((node, field, _) -> {
+          dropMapValues(node, field, names);
+          TypeArguments.mark(field, names.inputs(field), names.reformatted(field), node);
+        });
     config
         .forMethods()
         .withInstanceAttributeOverride((node, getter, _) ->
@@ -310,6 +325,13 @@ public final class JsonSchemas {
     // Hides it from the Jackson module, which would describe such a property in its own way.
     config.withAnnotationInclusionOverride(JsonUnwrapped.class, AnnotationInclusion.DONT_INCLUDE);
     return config;
+  }
+
+  /** The generator describes the values of any map, even one that isn't read as a map. */
+  private static void dropMapValues(ObjectNode node, FieldScope field, PropertyNames names) {
+    if (names.onlyReadAsObject(field.getType().getErasedType())) {
+      AddedProperties.dropMapValues(node);
+    }
   }
 
   private static CustomPropertyDefinition definition(

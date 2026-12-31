@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.github.victools.jsonschema.generator.Option;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
@@ -35,7 +36,9 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
@@ -733,7 +736,16 @@ class BuilderPropertiesTest {
   }
 
   @ParameterizedTest
-  @ValueSource(classes = {Unread.class, Whole.class, Wrapped.class})
+  @ValueSource(
+      classes = {
+        Unread.class,
+        Whole.class,
+        Wrapped.class,
+        Issued.class,
+        Spoken.class,
+        KeyHolder.class,
+        ValueHolder.class
+      })
   void with_a_constraint_of_the_builder_or_type_no_property_has_are_refused(Class<?> type) {
     assertThatIllegalArgumentException()
         .isThrownBy(() -> constrained.forReading(type))
@@ -1131,32 +1143,346 @@ class BuilderPropertiesTest {
   }
 
   @JsonDeserialize(builder = Counted.Builder.class)
-  public record Counted(int total) {
+  public record Counted(Integer total) {
 
     public static class Builder {
-      @Max(3)
-      private static int count;
+      private static @Nullable Integer count;
 
-      private int given;
+      private Integer given;
 
-      public Builder withCount(int count) {
+      public Builder withCount(Integer count) {
         this.given = count;
         return this;
       }
 
       public Counted build() {
-        return new Counted(given + count);
+        return new Counted(count == null ? given : count);
       }
     }
   }
 
   @Test
-  void are_not_constrained_by_a_static_field() {
+  void are_not_described_by_a_static_field() {
     assertThat(mapper.readValue("{\"count\": 4}", Counted.class)).isEqualTo(new Counted(4));
     assertSchema(
         constrained.forReading(Counted.class),
         """
         {"type": "object", "properties": {"count": {"type": "integer"}}}
+        """);
+  }
+
+  @JsonDeserialize(builder = Coded.Builder.class)
+  public static class Coded {
+    private final String coded;
+
+    private Coded(String coded) {
+      this.coded = coded;
+    }
+
+    @JsonValue
+    @NotNull
+    @Size(max = 2)
+    public String getCode() {
+      return coded;
+    }
+
+    public static class Builder {
+      private String given;
+
+      public Builder withCode(String code) {
+        this.given = code;
+        return this;
+      }
+
+      public Coded build() {
+        return new Coded(given);
+      }
+    }
+  }
+
+  @JsonDeserialize(builder = Issued.Builder.class)
+  public static class Issued {
+    private final LocalDate coded;
+
+    private Issued(LocalDate coded) {
+      this.coded = coded;
+    }
+
+    @JsonValue
+    @Past
+    public LocalDate getCode() {
+      return coded;
+    }
+
+    public static class Builder {
+      private LocalDate given;
+
+      public Builder withCode(LocalDate code) {
+        this.given = code;
+        return this;
+      }
+
+      public Issued build() {
+        return new Issued(given);
+      }
+    }
+  }
+
+  @JsonDeserialize(builder = Spoken.Builder.class)
+  public static class Spoken {
+
+    @JsonValue
+    @Size(max = 2)
+    public String asText() {
+      return "";
+    }
+
+    public static class Builder {
+      public Spoken build() {
+        return new Spoken();
+      }
+    }
+  }
+
+  @Test
+  void are_constrained_by_the_getter_the_type_is_written_as() {
+    assertThat(mapper.readValue("{\"code\": \"a\"}", Coded.class).getCode()).isEqualTo("a");
+    assertSchema(
+        constrained.forReading(Coded.class),
+        """
+        {"type": "object",
+         "properties": {"code": {"type": "string", "maxLength": 2}},
+         "required": ["code"]}
+        """);
+  }
+
+  @JsonDeserialize(builder = Entries.Builder.class)
+  public static class Entries<K, V> extends HashMap<K, V> {
+    private static final long serialVersionUID = 1L;
+
+    public static class Builder<K, V> {
+      private final Entries<K, V> entries = new Entries<>();
+      private K given;
+
+      public Builder<K, V> withKey(K key) {
+        this.given = key;
+        return this;
+      }
+
+      public Builder<K, V> withValue(V value) {
+        entries.put(given, value);
+        return this;
+      }
+
+      public Entries<K, V> build() {
+        return entries;
+      }
+    }
+  }
+
+  public record Holder(Entries<String, Integer> entries, List<Entries<String, Integer>> all) {}
+
+  public record KeyHolder(Entries<@Size(max = 2) String, Integer> entries) {}
+
+  public record ValueHolder(Entries<String, @Max(2) Integer> entries) {}
+
+  @Test
+  void are_all_that_a_map_has_as_a_member() {
+    String json = "{\"entries\": {\"key\": \"a\", \"value\": 1}, \"all\": [{}]}";
+    assertThat(mapper.readValue(json, Holder.class).entries()).isEqualTo(Map.of("a", 1));
+    JsonNode properties = constrained.forReading(Holder.class);
+    assertThat(properties.findValues("additionalProperties")).isEmpty();
+    assertThat(properties.findValues("propertyNames")).isEmpty();
+    assertSchema(
+        constrained.forReading(new TypeRef<Entries<String, Integer>>() {}),
+        """
+        {"type": "object",
+         "properties": {"key": {"type": "string"}, "value": {"type": "integer"}}}
+        """);
+  }
+
+  @JsonDeserialize(builder = Captioned.Builder.class)
+  @Schema(title = "A title", description = "A text")
+  public record Captioned(@JsonValue String text) {
+
+    public static class Builder {
+      private String given;
+
+      public Builder withText(String text) {
+        this.given = text;
+        return this;
+      }
+
+      public Captioned build() {
+        return new Captioned(given);
+      }
+    }
+  }
+
+  @Test
+  void go_with_what_is_said_of_a_type_that_is_written_as_a_value() {
+    JsonSchemas closed =
+        JsonSchemas.builder(mapper)
+            .annotations(new OpenApiAnnotations())
+            .configure(config -> config.with(Option.FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT))
+            .build();
+    assertSchema(
+        closed.forReading(Captioned.class),
+        """
+        {"type": "object",
+         "title": "A title",
+         "description": "A text",
+         "properties": {"text": {"type": "string"}},
+         "additionalProperties": false}
+        """);
+  }
+
+  @JsonDeserialize(builder = Level.Builder.class)
+  public enum Level {
+    LOW,
+    HIGH;
+
+    public static class Builder {
+      private int given;
+
+      public Builder withRank(int rank) {
+        this.given = rank;
+        return this;
+      }
+
+      public Level build() {
+        return values()[given];
+      }
+    }
+  }
+
+  @Test
+  void are_of_an_object_for_an_enum() {
+    assertThat(mapper.readValue("{\"rank\": 1}", Level.class)).isEqualTo(Level.HIGH);
+    assertSchema(
+        schemas.forReading(Level.class),
+        """
+        {"type": "object", "properties": {"rank": {"type": "integer"}}}
+        """);
+  }
+
+  @JsonDeserialize(builder = Sealed.Builder.class)
+  public static class Sealed {
+    @NotNull
+    @Size(max = 3)
+    private final String fullName;
+
+    private Sealed(String fullName) {
+      this.fullName = fullName;
+    }
+
+    public String shown() {
+      return fullName;
+    }
+
+    public static class Builder {
+      private String given;
+
+      @JsonProperty("fullName")
+      public Builder withName(String name) {
+        this.given = name;
+        return this;
+      }
+
+      public Sealed build() {
+        return new Sealed(given);
+      }
+    }
+  }
+
+  @Test
+  void are_the_types_own_by_the_name_of_a_field_only_the_type_uses() {
+    assertThat(mapper.readValue("{\"fullName\": \"a\"}", Sealed.class).shown()).isEqualTo("a");
+    assertSchema(
+        constrained.forReading(Sealed.class),
+        """
+        {"type": "object",
+         "properties": {"fullName": {"type": "string", "maxLength": 3}},
+         "required": ["fullName"]}
+        """);
+  }
+
+  @JsonDeserialize(builder = Marked.Builder.class)
+  public record Marked(@JsonProperty("full_name") @Size(max = 3) String label) {
+
+    public static class Builder {
+      private String given;
+
+      @JsonProperty("full_name")
+      public Builder withName(String name) {
+        this.given = name;
+        return this;
+      }
+
+      public Marked build() {
+        return new Marked(given);
+      }
+    }
+  }
+
+  @Test
+  void are_the_types_own_ones_both_name_for_the_mapper() {
+    assertThat(mapper.readValue("{\"full_name\": \"a\"}", Marked.class)).isEqualTo(new Marked("a"));
+    assertSchema(
+        constrained.forReading(Marked.class),
+        """
+        {"type": "object", "properties": {"full_name": {"type": "string", "maxLength": 3}}}
+        """);
+  }
+
+  public record Counts(Map<String, Integer> counts) {}
+
+  @Test
+  void leave_your_own_settings_for_the_values_of_a_map_alone() {
+    JsonSchemas own =
+        JsonSchemas.builder(mapper)
+            .configure(
+                config -> config.forFields().withAdditionalPropertiesResolver(_ -> String.class))
+            .build();
+    assertSchema(
+        own.forReading(Counts.class),
+        """
+        {"type": "object",
+         "properties": {
+           "counts": {
+             "allOf": [
+               {"type": "object", "additionalProperties": {"type": "integer"}},
+               {"additionalProperties": {"type": "string"}}]}}}
+        """);
+  }
+
+  @JsonDeserialize(builder = Fluent.Builder.class)
+  public interface Fluent {
+    @JsonProperty
+    @Size(max = 2)
+    String text();
+
+    class Builder {
+      private String given;
+
+      public Builder withText(String text) {
+        this.given = text;
+        return this;
+      }
+
+      public Fluent build() {
+        return () -> given;
+      }
+    }
+  }
+
+  @Test
+  void are_constrained_by_a_getter_only_the_mapper_knows() {
+    assertThat(mapper.readValue("{\"text\": \"a\"}", Fluent.class).text()).isEqualTo("a");
+    assertSchema(
+        constrained.forReading(Fluent.class),
+        """
+        {"type": "object", "properties": {"text": {"type": "string", "maxLength": 2}}}
         """);
   }
 

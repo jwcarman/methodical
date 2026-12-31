@@ -173,7 +173,7 @@ public final class MethodSchemas {
       }
     }
     ObjectNode defs = builder.collectDefinitions(JsonSchemas.DEFS);
-    TypeArguments annotated = new TypeArguments(defs, annotations, schemas.undescribed());
+    TypeArguments annotated = schemas.readingArguments(defs);
     annotated.describeFields(defs);
 
     ObjectNode schema = mapper().createObjectNode();

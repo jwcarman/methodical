@@ -101,15 +101,33 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
           .filter(getter -> !Modifier.isPublic(getter.getModifiers()) || fieldOf(getter) == null)
           .filter(getter -> !described.contains(getter))
           .filter(getter -> !getter.equals(writtenBy(type)))
-          .forEach(getter -> {
-            Arrays.stream(getter.getAnnotations()).forEach(libraries::undescribed);
-            in(getter.getAnnotatedReturnType(), List.of(getter.getAnnotations()));
-          });
+          .forEach(this::on);
     } catch (IllegalArgumentException e) {
       throw cannotDescribe(type.getName(), e);
     }
     Stream.concat(Stream.of(type.getInterfaces()), Stream.ofNullable(type.getSuperclass()))
         .forEach(supertype -> on(supertype, described));
+  }
+
+  /**
+   * Those on the method whose value the mapper writes {@code type} as, when it reads something
+   * else.
+   *
+   * @param described the getters that are described
+   */
+  void onWriting(Class<?> type, Collection<Method> described) {
+    try {
+      if (writtenBy(type) instanceof Method method && !described.contains(method)) {
+        on(method);
+      }
+    } catch (IllegalArgumentException e) {
+      throw cannotDescribe(type.getName(), e);
+    }
+  }
+
+  private void on(Method getter) {
+    Arrays.stream(getter.getAnnotations()).forEach(libraries::undescribed);
+    in(getter.getAnnotatedReturnType(), List.of(getter.getAnnotations()));
   }
 
   /**
