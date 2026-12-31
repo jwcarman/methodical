@@ -1,5 +1,18 @@
 # Upgrading
 
+## From 0.15 to 0.16
+
+Only an `AnnotationLibrary` of your own stops compiling. `describe(element, schema)` replaces
+`register`, `apply` and `complete`:
+
+- Move what `apply` and `complete` do to `describe`. It is called for fields and getters too, and with
+  each element that declares a property, so replace a text and keep the tighter of two limits.
+- Drop what `register` did for fields, or move it to `configure` if only the generator can do it.
+- `requires` takes an `AnnotatedElement`, and is asked about properties too.
+
+[Your own annotations](json-schema.md#your-own-annotations) shows one. A few schemas say more than in 0.15; the
+[changelog](https://github.com/jwcarman/methodical/blob/main/CHANGELOG.md) lists what changed.
+
 ## From 0.14 to 0.15
 
 Most code needs one or two small edits. `methodical-schema` and `methodical-schema-validation`

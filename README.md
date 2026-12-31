@@ -44,7 +44,7 @@ All modules are plain Java libraries with no Spring or other DI-framework depend
 <dependency>
     <groupId>org.jwcarman.methodical</groupId>
     <artifactId>methodical-jackson3</artifactId>
-    <version>0.15.1</version>
+    <version>0.16.0</version>
 </dependency>
 ```
 
