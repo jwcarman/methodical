@@ -333,12 +333,13 @@ found anywhere in it. So a Jakarta one is anchored:
 | `a\|b` | `^(?:a\|b)$` |
 | `^\d{3}$` | `^\d{3}$` |
 | `[a-z]+` with `CASE_INSENSITIVE` | `^(?i:[a-z]+)$` |
+| `\Qa.b\E` | `^a\.b$` |
 
 `CASE_INSENSITIVE` and `DOTALL` are the only flags with an equivalent. `MULTILINE` is left out when
-the regular expression has no `^` or `$`, and `UNICODE_CASE` when `CASE_INSENSITIVE` isn't set too,
-since they change nothing then. Any other flag is
-[refused](#constraints-a-schema-cant-enforce), and so is a regular expression that turns comments on
-itself, with `(?x)`. An OpenAPI `@Schema(pattern)` already means what JSON
+the regular expression has no anchor (`^` or `$`), and `UNICODE_CASE` when it is case-sensitive, since they change
+nothing then. Any other flag is [refused](#constraints-a-schema-cant-enforce), and so is a regular
+expression that turns on comments itself, with `(?x)`, or `MULTILINE` before a `^` or `$`, with
+`(?m)`. An OpenAPI `@Schema(pattern)` already means what JSON
 Schema does, so it is written as it is.
 
 For a schema you build yourself, `JakartaPatterns.wholeValue(regexp, flags)` does the same
