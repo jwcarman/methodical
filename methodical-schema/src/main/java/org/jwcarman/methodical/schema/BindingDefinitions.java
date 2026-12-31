@@ -37,6 +37,7 @@ import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
 import java.util.OptionalLong;
+import java.util.function.Predicate;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ArrayNode;
@@ -128,11 +129,16 @@ final class BindingDefinitions implements CustomDefinitionProviderV2 {
 
   private final ObjectMapper mapper;
   private final UndescribedAnnotations undescribed;
+  private final Predicate<Class<?>> onlyReadAsObject;
   private final SchemaGenerator generator;
 
-  BindingDefinitions(ObjectMapper mapper, UndescribedAnnotations undescribed) {
+  BindingDefinitions(
+      ObjectMapper mapper,
+      UndescribedAnnotations undescribed,
+      Predicate<Class<?>> onlyReadAsObject) {
     this.mapper = mapper;
     this.undescribed = undescribed;
+    this.onlyReadAsObject = onlyReadAsObject;
     this.generator =
         new SchemaGenerator(
             new SchemaGeneratorConfigBuilder(
@@ -159,8 +165,8 @@ final class BindingDefinitions implements CustomDefinitionProviderV2 {
     if (erased.isEnum()) {
       return enumDefinition(erased, context);
     }
-    SchemaKeyword scalar = scalarOf(erased);
-    if (scalar == null || !describedAsStructure(type)) {
+    SchemaKeyword scalar = ScalarShape.of(erased, mapper);
+    if (scalar == null || onlyReadAsObject.test(erased) || !describedAsStructure(type)) {
       return null;
     }
     ObjectNode definition = context.getGeneratorConfig().createObjectNode();
@@ -206,13 +212,6 @@ final class BindingDefinitions implements CustomDefinitionProviderV2 {
       definition.set(context.getKeyword(SchemaKeyword.TAG_ENUM), values);
     }
     return new CustomDefinition(definition);
-  }
-
-  /** The scalar type the mapper writes {@code type} as, or null when it writes something else. */
-  private SchemaKeyword scalarOf(Class<?> type) {
-    ScalarShape shape = new ScalarShape(null);
-    mapper.acceptJsonFormatVisitor(type, shape);
-    return shape.scalar();
   }
 
   /**

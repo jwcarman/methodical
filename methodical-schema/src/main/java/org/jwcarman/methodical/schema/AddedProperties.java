@@ -56,7 +56,9 @@ record AddedProperties(
   @Override
   public CustomDefinition provideCustomSchemaDefinition(
       ResolvedType type, SchemaGenerationContext context) {
-    return names.inputs(type).isEmpty() && names.unwrapped(type).isEmpty()
+    return names.inputs(type).isEmpty()
+            && names.unwrapped(type).isEmpty()
+            && !names.onlyReadAsObject(type.getErasedType())
         ? null
         : new CustomDefinition(
             JsonNodeFactory.instance.objectNode().put(MARK, true),
@@ -69,7 +71,10 @@ record AddedProperties(
       ObjectNode schema, TypeScope scope, SchemaGenerationContext context) {
     if (schema.remove(MARK) != null) {
       ResolvedType type = scope.getType();
-      schema.setAll(context.createStandardDefinition(type, this));
+      schema.setAll(
+          names.onlyReadAsObject(type.getErasedType())
+              ? object()
+              : context.createStandardDefinition(type, this));
       ObjectNode properties = schema.withObjectProperty(PROPERTIES);
       Set<String> required = new LinkedHashSet<>(namesIn(schema));
       for (PropertyNames.Input input : names.inputs(type)) {
@@ -96,10 +101,13 @@ record AddedProperties(
     }
   }
 
+  private static ObjectNode object() {
+    return JsonNodeFactory.instance.objectNode().put("type", "object");
+  }
+
   private boolean isRequired(PropertyNames.Input input) {
     return input.enforced()
-        || annotations.requires(input.element())
-        || input.getter() != null && annotations.refusesNull(input.getter())
+        || input.elements().stream().anyMatch(annotations::requires)
         || requireProperties && input.expected();
   }
 

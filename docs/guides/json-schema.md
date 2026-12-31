@@ -137,7 +137,9 @@ parameter's is used.
 
 A type the mapper reads with a builder (`@JsonDeserialize(builder = ...)`) has the builder's
 properties in `forReading`, by the names and types the builder takes them. The annotations on the
-type's own field or getter of that name count, and Jakarta's on the builder's too.
+type's own field or getter of that name count, and so do Jakarta's on the builder's parameter, field
+and getters. The builder's type parameters are the type's of the same name, as Jackson has them, so a
+`Builder<T>` of a `Page<T>` knows its items and a `Builder<X>` doesn't.
 
 A property is described by the type the mapper uses, which can differ from its field's:
 
