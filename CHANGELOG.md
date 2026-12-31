@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-31
+
+An annotation library of your own for `methodical-schema` now has one method to write, and it works wherever its annotations are. If you have written one, it needs the changes below. If you only register the ones Methodical ships, nothing stops compiling, but a few schemas say more than before.
+
 ### Breaking changes
 
 - **`AnnotationLibrary` has one method to implement, `describe(element, schema)`**, called alike for a parameter, a result, a field, a getter, and a type inside a type. It replaces `register`, `apply` and `complete`, which each saw only some of these, so a library of your own can now be a lambda. To upgrade one:
@@ -427,7 +431,8 @@ public class HeaderResolver implements ParameterResolver<HttpRequest> {
 - Runtime exceptions from invoked methods unwrapped and rethrown.
 - Checked exceptions and reflection failures wrapped in `MethodInvocationException`.
 
-[Unreleased]: https://github.com/jwcarman/methodical/compare/0.15.1...HEAD
+[Unreleased]: https://github.com/jwcarman/methodical/compare/0.16.0...HEAD
+[0.16.0]: https://github.com/jwcarman/methodical/releases/tag/0.16.0
 [0.15.1]: https://github.com/jwcarman/methodical/releases/tag/0.15.1
 [0.15.0]: https://github.com/jwcarman/methodical/releases/tag/0.15.0
 [0.14.0]: https://github.com/jwcarman/methodical/releases/tag/0.14.0
