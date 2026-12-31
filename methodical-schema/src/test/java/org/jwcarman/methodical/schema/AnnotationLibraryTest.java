@@ -38,6 +38,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
@@ -334,6 +336,46 @@ class AnnotationLibraryTest {
 
     assertThat(properties.at("/isOpen/const").asBoolean()).isTrue();
     assertThat(properties.path("open").has("const")).isFalse();
+  }
+
+  public enum Sky {
+    CLEAR,
+    CLOUDY
+  }
+
+  @Schema(description = "A place")
+  public record Place(String name) {}
+
+  public record Nullables(
+      @Schema(description = "raw", title = "raw", example = "CLEAR") @Nullable Sky sky,
+      @Schema(description = "raw") Optional<Place> place,
+      @Nullable Place bare) {}
+
+  @Test
+  void a_text_of_a_nullable_value_is_in_one_place() {
+    AnnotationLibrary resolving =
+        (_, schema) -> {
+          for (String keyword : List.of("title", "description")) {
+            if (schema.path(keyword).asString("").equals("raw")) {
+              schema.put(keyword, "resolved");
+            }
+          }
+        };
+    JsonNode properties =
+        JsonSchemas.builder(mapper)
+            .annotations(new OpenApiAnnotations())
+            .annotations(resolving)
+            .build()
+            .forReading(Nullables.class)
+            .path("properties");
+
+    assertThat(properties.path("sky").findValuesAsString("description"))
+        .containsExactly("resolved");
+    assertThat(properties.path("sky").findValuesAsString("title")).containsExactly("resolved");
+    assertThat(properties.at("/sky/description").asString()).isEqualTo("resolved");
+    assertThat(properties.path("sky").findValues("examples")).hasSize(1);
+    assertThat(properties.at("/place/description").asString()).isEqualTo("resolved");
+    assertThat(properties.at("/bare/description").isMissingNode()).isTrue();
   }
 
   @Test

@@ -200,6 +200,17 @@ final class TypeArguments {
 
   private void describe(AnnotatedElement element, AnnotatedType type, ObjectNode schema) {
     ObjectNode value = SchemaNodes.besidesNull(schema);
+    if (value == schema) {
+      describeShared(element, type, value);
+    } else {
+      SchemaNodes.describeBesidesNull(schema, value, () -> describeShared(element, type, value));
+    }
+    if (libraries.refusesNull(element)) {
+      SchemaNodes.refuseNull(schema);
+    }
+  }
+
+  private void describeShared(AnnotatedElement element, AnnotatedType type, ObjectNode value) {
     String reference = value.path(REF).asString("");
     JsonNode shared = defs.path(reference.replace(DEFS_PREFIX, ""));
     if (shared instanceof ObjectNode definition && Map.class.isAssignableFrom(rawType(type))) {
@@ -216,9 +227,6 @@ final class TypeArguments {
       }
     } else {
       describeValue(element, type, value);
-    }
-    if (libraries.refusesNull(element)) {
-      SchemaNodes.refuseNull(schema);
     }
   }
 

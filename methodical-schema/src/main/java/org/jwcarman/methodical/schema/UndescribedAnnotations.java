@@ -37,7 +37,6 @@ import tools.jackson.databind.JavaType;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.introspect.AnnotatedMember;
 import tools.jackson.databind.introspect.ClassIntrospector;
-import tools.jackson.databind.node.JsonNodeFactory;
 import tools.jackson.databind.node.ObjectNode;
 
 /**
@@ -45,6 +44,9 @@ import tools.jackson.databind.node.ObjectNode;
  * the {@linkplain AnnotationLibrary#undescribed libraries}, which may refuse them.
  */
 record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper) {
+
+  /** Known by name, as {@link org.jwcarman.methodical.Nullables} knows its own. */
+  private static final Set<String> NOT_NULL = Set.of("NotNull", "NonNull", "Nonnull");
 
   /** Those anywhere in {@code type}, but for the ones {@code described} has. */
   void in(AnnotatedType type, List<Annotation> described) {
@@ -156,7 +158,7 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
   void ofUnwrapped(Class<?> type, List<AnnotatedElement> elements) {
     try {
       elements.forEach(element -> {
-        libraries.describe(element, bean());
+        notInJson(element);
         in(typeOf(element), List.of(element.getAnnotations()));
       });
     } catch (IllegalArgumentException e) {
@@ -184,10 +186,14 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
     try {
       creators(type).forEach(creator -> libraries.describe(creator.getParameters()[0], value));
       for (Class<?> each = type; each != null; each = each.getSuperclass()) {
-        Stream.concat(Stream.of(each.getDeclaredFields()), getters(each))
+        Stream.<AnnotatedElement>concat(Stream.of(each.getDeclaredFields()), getters(each))
             .forEach(member -> {
               boolean written = member.equals(accessor) || member.equals(field);
-              libraries.describe(member, written ? value : nothing());
+              if (written) {
+                libraries.describe(member, value);
+              } else {
+                notInJson(member);
+              }
             });
       }
       // Last, since it counts most. It needn't be named as a getter.
@@ -199,21 +205,19 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
     }
   }
 
+  /**
+   * Those on {@code element}, whose own value isn't in the JSON. One that only refuses null says
+   * nothing about the JSON then, and is left alone.
+   */
+  private void notInJson(AnnotatedElement element) {
+    Arrays.stream(element.getAnnotations())
+        .filter(annotation -> !NOT_NULL.contains(annotation.annotationType().getSimpleName()))
+        .forEach(libraries::undescribed);
+  }
+
   /** {@code e}, saying what could not be described. */
   static IllegalArgumentException cannotDescribe(String what, IllegalArgumentException e) {
     return new IllegalArgumentException("Cannot describe " + what + ": " + e.getMessage(), e);
-  }
-
-  /** A schema that no annotation about a value's content fits. */
-  private static ObjectNode nothing() {
-    return JsonNodeFactory.instance.objectNode().put("type", "null");
-  }
-
-  /** The schema of an object with properties of its own, which is no map. */
-  private static ObjectNode bean() {
-    ObjectNode bean = JsonNodeFactory.instance.objectNode().put("type", "object");
-    bean.putObject("properties");
-    return bean;
   }
 
   /** The field or method whose value the mapper writes {@code type} as; else null. */

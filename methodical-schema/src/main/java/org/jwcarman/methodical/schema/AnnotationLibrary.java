@@ -53,11 +53,15 @@ public interface AnnotationLibrary {
    *       tags} and the list's schema, and with {@code @Size(max = 4) String} and that of an item.
    * </ul>
    *
-   * <p>Several elements can declare one property, and share its schema. The one that counts most
-   * comes last: the field, then its getter, then the parameter; for a property without a field, the
-   * parameter first. So replace a keyword that says something, such as {@code title}, and keep the
-   * tighter of two that limit the value, whose elements all hold. The schema can have keywords of
-   * the value's type and of other libraries too.
+   * <p>When several elements declare one property, this is called with each of them and the same
+   * schema: with the parameter first, then the getter, then the field. For a property without a
+   * field, the getter is first and the parameter last. So replace a keyword that says something,
+   * such as {@code title}, and what the last one says is what stays. Of two that limit the value,
+   * keep the tighter: every limit holds. The schema can have keywords of the value's type and of
+   * the libraries registered before this one too.
+   *
+   * <p>It isn't called for a value that is not in the JSON, such as a property marked {@code
+   * JsonUnwrapped}, whose annotations go to {@link #undescribed}.
    *
    * @param element the parameter, method or field, or a type inside the type of one
    * @param schema the value's schema; its {@code type}, when it states one, tells which keywords
@@ -91,9 +95,9 @@ public interface AnnotationLibrary {
 
   /**
    * Called with each annotation written where the schema has no place for what it says: on a class
-   * as a whole, an array's elements, a wildcard's bound, or a type argument of anything but a
-   * collection, a map or an {@code Optional}. A library can refuse one of its own, so that nobody
-   * takes it to be enforced. It does nothing by default.
+   * as a whole, a field or getter whose value isn't in the JSON, an array's elements, a wildcard's
+   * bound, or a type argument of anything but a collection, a map or an {@code Optional}. A library
+   * can refuse one of its own, so that nobody takes it to be enforced. It does nothing by default.
    *
    * @param annotation the annotation, of any library
    * @throws IllegalArgumentException to refuse the annotation, saying which and why
@@ -104,9 +108,10 @@ public interface AnnotationLibrary {
 
   /**
    * Changes the settings of the generator, for what {@link #describe} can't do, such as leaving a
-   * property out. Called twice when {@link JsonSchemas.Builder#build()} runs: for the settings that
-   * describe what the mapper reads, and for those that describe what it writes. It does nothing by
-   * default.
+   * property out. The generator is done before {@link #describe} is called, so what is set here
+   * doesn't see what that writes. Called twice when {@link JsonSchemas.Builder#build()} runs: for
+   * the settings that describe what the mapper reads, and for those that describe what it writes.
+   * It does nothing by default.
    *
    * @param config the victools generator settings
    */
