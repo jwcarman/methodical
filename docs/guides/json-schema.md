@@ -361,6 +361,10 @@ expression that turns on comments itself, with `(?x)`, or `MULTILINE` before a `
 `(?m)`. An OpenAPI `@Schema(pattern)` already means what JSON
 Schema does, so it is written as it is.
 
+Write an OpenAPI pattern to match the whole value too: `^[\s\S]*cat[\s\S]*$` rather than `cat`. Both
+mean the same in JSON Schema, but some models that fill in arguments from a schema, such as xAI's,
+take a pattern to be the whole value, and would send only `cat`.
+
 For a schema you build yourself, `JakartaPatterns.wholeValue(regexp, flags)` does the same
 conversion.
 

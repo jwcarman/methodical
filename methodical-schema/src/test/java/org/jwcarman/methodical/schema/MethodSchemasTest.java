@@ -160,7 +160,7 @@ class MethodSchemasTest {
                     "type": "string",
                     "description": "City name",
                     "minLength": 1,
-                    "pattern": "[^\\\\t-\\\\r\\\\x1c-\\\\x20\\\\u1680\\\\u2000-\\\\u2006\\\\u2008-\\\\u200a\\\\u2028\\\\u2029\\\\u205f\\\\u3000]"
+                    "pattern": "^[\\\\s\\\\S]*[^\\\\t-\\\\r\\\\x1c-\\\\x20\\\\u1680\\\\u2000-\\\\u2006\\\\u2008-\\\\u200a\\\\u2028\\\\u2029\\\\u205f\\\\u3000][\\\\s\\\\S]*$"
                   },
                   "country": {
                     "type": "string",

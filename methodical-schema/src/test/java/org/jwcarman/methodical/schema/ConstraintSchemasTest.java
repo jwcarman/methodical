@@ -283,7 +283,7 @@ class ConstraintSchemasTest {
               "type": "array",
               "items": {
                 "type": "array",
-                "items": {"type": "string", "minLength": 1, "pattern": "[^\\\\t-\\\\r\\\\x1c-\\\\x20\\\\u1680\\\\u2000-\\\\u2006\\\\u2008-\\\\u200a\\\\u2028\\\\u2029\\\\u205f\\\\u3000]"}
+                "items": {"type": "string", "minLength": 1, "pattern": "^[\\\\s\\\\S]*[^\\\\t-\\\\r\\\\x1c-\\\\x20\\\\u1680\\\\u2000-\\\\u2006\\\\u2008-\\\\u200a\\\\u2028\\\\u2029\\\\u205f\\\\u3000][\\\\s\\\\S]*$"}
               }
             },
             "optional": {
@@ -496,7 +496,7 @@ class ConstraintSchemasTest {
             "type": "object",
             "propertyNames": {"maxLength": 3},
             "additionalProperties": {
-              "type": "array", "items": {"type": "string", "minLength": 1, "pattern": "[^\\\\t-\\\\r\\\\x1c-\\\\x20\\\\u1680\\\\u2000-\\\\u2006\\\\u2008-\\\\u200a\\\\u2028\\\\u2029\\\\u205f\\\\u3000]"}
+              "type": "array", "items": {"type": "string", "minLength": 1, "pattern": "^[\\\\s\\\\S]*[^\\\\t-\\\\r\\\\x1c-\\\\x20\\\\u1680\\\\u2000-\\\\u2006\\\\u2008-\\\\u200a\\\\u2028\\\\u2029\\\\u205f\\\\u3000][\\\\s\\\\S]*$"}
             }
           }
           """);

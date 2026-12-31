@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import java.util.regex.PatternSyntaxException;
 import org.junit.jupiter.api.DisplayNameGeneration;
@@ -28,6 +29,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import tools.jackson.databind.json.JsonMapper;
 
 /** The conversion as a caller building its own schema uses it. */
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
@@ -271,5 +273,26 @@ class JakartaPatternsTest {
         .isEqualTo("^(?i:a)$");
     assertThat(JakartaPatterns.wholeValue("{0}", Pattern.Flag.CASE_INSENSITIVE))
         .isEqualTo("^(?i:{0})$");
+  }
+
+  public record Named(@NotBlank String name) {}
+
+  /** Some that make up values for a schema take a pattern to match the whole value. */
+  @ParameterizedTest
+  @ValueSource(
+      strings = {"c", "chairs", " chairs\n", "two words", "\n\nc", "", " ", "\t\n", "\u3000"})
+  void not_blank_means_the_same_found_anywhere_or_matching_the_whole_value(String text) {
+    String pattern =
+        JsonSchemas.builder(JsonMapper.builder().build())
+            .annotations(new JakartaValidationAnnotations())
+            .build()
+            .forReading(Named.class)
+            .at("/properties/name/pattern")
+            .asString();
+
+    boolean found = !text.replaceFirst(pattern, "").equals(text);
+
+    assertThat(found).isEqualTo(!text.isBlank());
+    assertThat(text.matches(pattern)).isEqualTo(!text.isBlank());
   }
 }

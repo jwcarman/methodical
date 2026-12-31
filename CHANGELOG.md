@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **The `pattern` of `@NotBlank` matches the whole value.** It was one character that isn't whitespace, to be found anywhere, as JSON Schema says. A model that takes a pattern to be the whole value, as xAI's docs ask for, could send a single character: `"c"` for `"chairs"`. The same values are valid as before.
+
 ## [0.16.0] - 2026-12-31
 
 An annotation library of your own for `methodical-schema` now has one method to write, and it works wherever its annotations are. If you have written one, it needs the changes below. If you only register the ones Methodical ships, nothing stops compiling, but a few schemas say more than before.
