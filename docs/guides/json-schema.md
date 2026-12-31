@@ -314,7 +314,12 @@ is a `MethodConfigurationException` when the invoker is built. It fails for a co
 - **that doesn't fit the type**: `@Min` on a `String`, or `@Size` on an `Object` or a class of yours;
 - **on a class**, or on a getter the mapper reads nothing by, such as `@AssertTrue boolean
   isOrdered()`. In what the mapper writes, such a getter is described like any other property;
-- **inside a type where a schema has no place for it**: see [Inside a type](#inside-a-type).
+- **inside a type where a schema has no place for it**: see [Inside a type](#inside-a-type);
+- **on a field the mapper can't tell the property of**: `@Size(max = 3) private String n`, set by
+  `setName` or by a builder's `withName`. Give the field the property's name, by `@JsonProperty` if
+  need be, or put the constraint on the parameter;
+- **on what holds the properties without a name of their own**, by `@JsonAnySetter` or
+  `@JsonAnyGetter`.
 
 If something else enforces your constraints, such as
 [`methodical-jakarta-validation`](jakarta-validation.md), say so, and the schema leaves those out:
@@ -325,8 +330,11 @@ JsonSchemas.builder(mapper)
     .build();
 ```
 
-A constraint on a field the mapper leaves out, as with `@JsonIgnore`, is not looked at. Validation
-groups are not either: a constraint counts whichever group it is in.
+A constraint on a field left out on purpose is not looked at: one that is `@JsonIgnore`,
+`@JacksonInject`, `transient` or `static`, or in `@JsonIgnoreProperties`, or whose property the mapper
+only reads, or only writes. For a private field that has nothing to do with the JSON, add
+`@JsonIgnore`. A constraint on a setter method itself, rather than its parameter, is not looked at
+either. Validation groups are not: a constraint counts whichever group it is in.
 
 ### Patterns
 

@@ -37,6 +37,7 @@ import java.lang.reflect.Type;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -51,6 +52,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 import org.jwcarman.methodical.Nullables;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.AnnotationIntrospector;
@@ -329,6 +331,100 @@ final class PropertyNames {
         .toList();
   }
 
+  /**
+   * What declares something of {@code type}, or of the builder it is read with, that the mapper has
+   * no property for: a field it can't tell the property of, such as {@code n} that {@code setName}
+   * sets, one that another of its name hides, and what holds the properties it has no name for
+   * ({@code @JsonAnySetter}). Not what is left out on purpose, or is only read, or only written.
+   */
+  List<AnnotatedElement> unlinked(Class<?> type) {
+    if (ScalarShape.of(type, mapper) != null && !onlyReadAsObject(type)) {
+      return List.of();
+    }
+    List<BeanDescription> itself = List.of(readingItself(type), writing(type));
+    return Stream.concat(
+            unlinked(type, itself, annotated(type).keySet()),
+            Stream.ofNullable(builder(type))
+                .flatMap(builder -> unlinked(builder, List.of(reading(type)), Set.of())))
+        .toList();
+  }
+
+  private Stream<AnnotatedElement> unlinked(
+      Class<?> type, List<BeanDescription> descriptions, Set<String> described) {
+    List<AnnotatedElement> unnamed = descriptions.stream().flatMap(this::ofUnnamed).toList();
+    Set<String> linked =
+        descriptions.stream()
+            .flatMap(description -> known(type, description))
+            .filter(name -> unnamed.stream().noneMatch(element -> isNamed(element, name)))
+            .collect(Collectors.toCollection(HashSet::new));
+    linked.addAll(described);
+    Stream<Field> fields =
+        fields(type)
+            .filter(field -> (field.getModifiers() & (Modifier.STATIC | Modifier.TRANSIENT)) == 0)
+            // Once only: a field of a supertype by the same name is hidden.
+            .filter(field -> !linked.remove(field.getName()));
+    return Stream.concat(unnamed.stream(), fields).distinct();
+  }
+
+  /**
+   * What declares the values without a property: a field, a getter, or, when they are read, the
+   * parameters of a setter or that of a creator.
+   */
+  private Stream<AnnotatedElement> ofUnnamed(BeanDescription description) {
+    Stream<AnnotatedElement> creators =
+        description.findProperties().stream()
+            .filter(this::holdsUnnamed)
+            .map(property -> declared(property.getConstructorParameter()));
+    Stream<AnnotatedElement> members =
+        Stream.of(description.findAnySetterAccessor(), description.findAnyGetter())
+            .filter(Objects::nonNull)
+            .map(AnnotatedMember::getMember)
+            .flatMap(member ->
+                member instanceof Method method && method.getParameterCount() > 0
+                    ? Stream.of(method.getParameters())
+                    : Stream.of((AnnotatedElement) member));
+    return Stream.concat(creators, members)
+        .filter(element -> !writing || !(element instanceof Parameter));
+  }
+
+  private static boolean isNamed(AnnotatedElement unnamed, String property) {
+    return switch (unnamed) {
+      case Field field -> field.getName().equals(property);
+      case Method getter -> UndescribedAnnotations.propertyOf(getter).equalsIgnoreCase(property);
+      default -> false;
+    };
+  }
+
+  /** The names of the properties the mapper has, and of the fields it leaves out on purpose. */
+  private Stream<String> known(Class<?> type, BeanDescription description) {
+    MapperConfig<?> config = mapper.deserializationConfig();
+    AnnotationIntrospector annotations = config.getAnnotationIntrospector();
+    Stream<String> left =
+        StreamSupport.stream(description.getClassInfo().fields().spliterator(), false)
+            .filter(field ->
+                annotations.hasIgnoreMarker(config, field)
+                    || annotations.findInjectableValue(config, field) != null)
+            .map(AnnotatedField::getName);
+    return Stream.of(
+            description.findProperties().stream().map(BeanPropertyDefinition::getInternalName),
+            renamed(type, description).values().stream(),
+            description.getIgnoredPropertyNames().stream(),
+            config
+                .getDefaultPropertyIgnorals(description.getBeanClass(), description.getClassInfo())
+                .getIgnored()
+                .stream(),
+            left)
+        .flatMap(Function.identity());
+  }
+
+  /** Whether {@code property} is a creator's parameter for what the mapper has no property for. */
+  private boolean holdsUnnamed(BeanPropertyDefinition property) {
+    DeserializationConfig config = mapper.deserializationConfig();
+    AnnotatedParameter creator = property.getConstructorParameter();
+    return creator != null
+        && Boolean.TRUE.equals(config.getAnnotationIntrospector().hasAnySetter(config, creator));
+  }
+
   /** The JDK's own types annotate nothing, and Jackson can't introspect them all. */
   private Map<String, Property> annotated(Class<?> type) {
     return type.getClassLoader() == null ? Map.of() : views.computeIfAbsent(type, introspection);
@@ -373,6 +469,7 @@ final class PropertyNames {
     Set<String> nullable = nullable(type);
     Set<String> fields = onlyReadAsObject(type) ? Set.of() : describedFields(type);
     Map<String, String> renamed = renamed(type, description);
+    Map<String, String> ofBuilders = builder == null ? Map.of() : renamed(builder, description);
     Map<String, Property> read = new LinkedHashMap<>();
     List<BeanPropertyDefinition> properties = description.findProperties();
     // Among the properties too when it is a record's component. Known once they are collected.
@@ -383,11 +480,14 @@ final class PropertyNames {
           && !unread.contains(property.getInternalName())
           && !ignored.contains(name)
           && included.test(name)
-          && !isBackReference(property)) {
-        String field = renamed.getOrDefault(property.getInternalName(), property.getInternalName());
-        List<AnnotatedElement> own = withGetters(type, field);
+          && !isBackReference(property)
+          && !holdsUnnamed(property)) {
+        String field = fieldOf(property, renamed);
+        List<AnnotatedElement> own = declaring(type, field, property);
         List<AnnotatedElement> ofBuilder =
-            builder == null ? List.of() : withGetters(builder, property.getInternalName());
+            builder == null
+                ? List.of()
+                : declaring(builder, fieldOf(property, ofBuilders), property);
         Unwrapping unwrapping =
             unwrapping(
                 property,
@@ -398,7 +498,7 @@ final class PropertyNames {
         List<AnnotatedElement> inputs =
             Stream.of(
                     List.of(declared(property.getPrimaryMember())),
-                    fieldless ? own : List.<AnnotatedElement>of(),
+                    fieldless ? own : otherGetters(type, field, property),
                     ofBuilder)
                 .flatMap(List::stream)
                 .distinct()
@@ -433,6 +533,7 @@ final class PropertyNames {
     Predicate<String> included = included(config, description);
     Set<String> nullable = nullable(type);
     Set<String> fields = describedFields(type);
+    Map<String, String> renamed = renamed(type, description);
     WrittenShapes shapes = WrittenShapes.of(type, mapper);
     Map<String, Property> written = new LinkedHashMap<>();
     for (BeanPropertyDefinition property : description.findProperties()) {
@@ -442,7 +543,7 @@ final class PropertyNames {
           && !ignored.contains(name)
           && included.test(name)
           && !isBackReference(property)) {
-        String field = property.getInternalName();
+        String field = fieldOf(property, renamed);
         boolean fieldless = !fields.contains(field) && shapes.isObject();
         written.put(
             field,
@@ -450,8 +551,8 @@ final class PropertyNames {
                 name,
                 alwaysWritten(property, description, config),
                 false,
-                nullable.contains(field),
-                List.of(),
+                nullable.contains(property.getInternalName()),
+                fieldless ? List.of() : otherGetters(type, field, property),
                 getter(property),
                 fieldless,
                 shapes.definition(property),
@@ -545,34 +646,62 @@ final class PropertyNames {
         .map(Method.class::cast);
   }
 
+  /** What declares {@code property} in {@code type}, which may call it as its field, or not. */
+  private List<AnnotatedElement> declaring(
+      Class<?> type, String field, BeanPropertyDefinition property) {
+    return Stream.of(field, property.getInternalName())
+        .flatMap(name -> withGetters(type, name).stream())
+        .distinct()
+        .toList();
+  }
+
+  /** The getters named after the property, when {@code field}, whose own are found, is not. */
+  private List<AnnotatedElement> otherGetters(
+      Class<?> type, String field, BeanPropertyDefinition property) {
+    String internal = property.getInternalName();
+    return field.equals(internal) ? List.of() : withGetters(type, internal);
+  }
+
+  private static String fieldOf(BeanPropertyDefinition property, Map<String, String> renamed) {
+    return renamed.getOrDefault(property.getInternalName(), property.getInternalName());
+  }
+
   /**
-   * The properties of a builder that {@code type} has by another name of its own: those the mapper
-   * calls the same in both, or whose field has that name. By the builder's name, the type's.
+   * The properties of {@code description} that {@code type} has by another name of its own: those
+   * whose field the mapper knows, by {@code @JsonProperty}, those it calls the same in both, and
+   * those whose field has the mapper's name. By the name in {@code description}, that of the type.
    *
-   * @param description that of the builder, or of {@code type} when it has none
+   * @param description how the mapper reads or writes {@code type}, or reads its builder
    */
   private Map<String, String> renamed(Class<?> type, BeanDescription description) {
-    Set<String> own =
-        Stream.concat(
-                fields(type).map(Field::getName),
-                properties(type).map(BeanPropertyDefinition::getInternalName))
-            .collect(Collectors.toSet());
-    Set<String> built =
+    Set<String> fields = fields(type).map(Field::getName).collect(Collectors.toSet());
+    Set<String> taken =
         description.findProperties().stream()
             .map(BeanPropertyDefinition::getInternalName)
             .collect(Collectors.toSet());
     Map<String, String> renamed = new HashMap<>();
     for (BeanPropertyDefinition property : description.findProperties()) {
-      if (!own.contains(property.getInternalName())) {
+      String internal = property.getInternalName();
+      if (!fields.contains(internal)) {
+        List<BeanPropertyDefinition> same =
+            Stream.concat(Stream.of(property), properties(type))
+                .filter(each ->
+                    each.getInternalName().equals(internal)
+                        || each.getName().equals(property.getName()))
+                .toList();
+        Stream<String> linked =
+            same.stream()
+                .map(BeanPropertyDefinition::getField)
+                .filter(Objects::nonNull)
+                .map(AnnotatedField::getName);
         // The mapper has no property for a private field that nothing reads or sets.
+        Stream<String> named = Stream.concat(linked, Stream.of(property.getName()));
         Stream.concat(
-                properties(type)
-                    .filter(each -> each.getName().equals(property.getName()))
-                    .map(BeanPropertyDefinition::getInternalName),
-                fields(type).map(Field::getName).filter(property.getName()::equals))
-            .filter(name -> !built.contains(name))
+                named.filter(fields::contains),
+                same.stream().map(BeanPropertyDefinition::getInternalName))
+            .filter(name -> !taken.contains(name))
             .findFirst()
-            .ifPresent(name -> renamed.put(property.getInternalName(), name));
+            .ifPresent(name -> renamed.put(internal, name));
       }
     }
     return renamed;

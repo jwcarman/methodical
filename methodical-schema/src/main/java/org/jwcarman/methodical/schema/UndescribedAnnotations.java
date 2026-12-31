@@ -125,9 +125,27 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
     }
   }
 
-  private void on(Method getter) {
-    Arrays.stream(getter.getAnnotations()).forEach(libraries::undescribed);
-    in(getter.getAnnotatedReturnType(), List.of(getter.getAnnotations()));
+  /** Those on {@code elements}, which declare something the mapper has no property for. */
+  void ofNoProperty(List<AnnotatedElement> elements) {
+    for (AnnotatedElement element : elements) {
+      try {
+        on(element);
+      } catch (IllegalArgumentException e) {
+        String name =
+            element instanceof Parameter parameter
+                ? parameter.getName()
+                : ((Member) element).getName();
+        throw cannotDescribe(
+            "'%s' of %s, which the mapper has no property for"
+                .formatted(name, PropertyNames.memberOf(element).getDeclaringClass().getName()),
+            e);
+      }
+    }
+  }
+
+  private void on(AnnotatedElement element) {
+    Arrays.stream(element.getAnnotations()).forEach(libraries::undescribed);
+    in(typeOf(element), List.of(element.getAnnotations()));
   }
 
   /**
