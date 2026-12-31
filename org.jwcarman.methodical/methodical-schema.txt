@@ -41,56 +41,68 @@ classPath:
 - {name: org.jwcarman.methodical.schema.AddedProperties, hash: 357484835, hierarchicalHash: 154ec923}
 - {name: org.jwcarman.methodical.schema.AnnotationLibraries, hash: 2036725102, hierarchicalHash: 7965f56e}
 - {name: org.jwcarman.methodical.schema.AnnotationLibrary, hash: 136585270, hierarchicalHash: '8242036'}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest, hash: 4005393815, hierarchicalHash: eebd7597}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$1, hash: 562466513, hierarchicalHash: '110440468'}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Bag, hash: 2439513039,
-  hierarchicalHash: '180257966'}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Bags, hash: 1242431737,
-  hierarchicalHash: 138cb7690}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Both, hash: 232944449,
-  hierarchicalHash: fc9fe8d8}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$BothTool, hash: 2184358202,
-  hierarchicalHash: 170f01ed1}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Component, hash: 3748520179,
-  hierarchicalHash: 1ce2b568a}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Dated, hash: 3864383545,
-  hierarchicalHash: 1d51345d0}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Disagreeing, hash: 338111733,
-  hierarchicalHash: 102e4a28c}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Doors, hash: 1417399681,
-  hierarchicalHash: '143394318'}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Example, hash: 1985862000,
-  hierarchicalHash: 1651b4f07}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Forest, hash: 3083710803,
-  hierarchicalHash: 1a68b26ea}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Leaf, hash: 3078474776,
-  hierarchicalHash: 1a63b41af}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest, hash: 3268281764, hierarchicalHash: c2ce05a4}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$1, hash: 3103952803, hierarchicalHash: 17bd09547}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Bag, hash: 1076822592,
+  hierarchicalHash: 102fd07e4}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Bags, hash: 3574988236,
+  hierarchicalHash: '197e40370'}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Both, hash: 1951689365,
+  hierarchicalHash: '137227039'}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$BothTool, hash: 2101913799,
+  hierarchicalHash: 14016ae6b}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Built, hash: 329508600,
+  hierarchicalHash: d671ec9c}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Built$Builder, hash: 2516003448,
+  hierarchicalHash: a99b1170}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Component, hash: 4028293378,
+  hierarchicalHash: 1b2e8e6a6}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Dated, hash: 1231016343,
+  hierarchicalHash: 10c2dd73b}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$DescribedByField, hash: 1268913860,
+  hierarchicalHash: 10e701c68}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$DescribedByField$Builder,
+  hash: 3301179893, hierarchicalHash: 1106618b9}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Disagreeing, hash: 163063227,
+  hierarchicalHash: cc862b5f}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Doors, hash: 1541132069,
+  hierarchicalHash: 11ea9d4c9}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Example, hash: 1981143828,
+  hierarchicalHash: 138e3e0b8}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Forest, hash: 3295588159,
+  hierarchicalHash: 1873cb4e3}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Home, hash: 873779343,
+  hierarchicalHash: f6e2d633}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Homes, hash: 1662900541,
+  hierarchicalHash: 125ebdee1}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Leaf, hash: 2253573754,
+  hierarchicalHash: 14920d41e}
 - {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Leaves, hash: 2944965141,
-  hierarchicalHash: 19e460fac}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Nullables, hash: 1006860417,
-  hierarchicalHash: 12ac0ee18}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$OnCreator, hash: 2656567199,
-  hierarchicalHash: 18d157536}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$OnGetter, hash: 2197607544,
-  hierarchicalHash: 171ba4a0f}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$OnSetter, hash: 3098335353,
-  hierarchicalHash: 1a76a4e10}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Place, hash: 1710339604,
-  hierarchicalHash: 154af2bab}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$PublicField, hash: 1039057601,
-  hierarchicalHash: 12cac3858}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Sky, hash: 1264996782,
-  hierarchicalHash: 13a23c745}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Tool, hash: 1178522968,
-  hierarchicalHash: 134fc4aef}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Tree, hash: 2707957360,
-  hierarchicalHash: 190259c07}
+  hierarchicalHash: 172569fb9}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Nullables, hash: 12680151,
+  hierarchicalHash: c38f817b}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$OnCreator, hash: 2704932773,
+  hierarchicalHash: '164080549'}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$OnGetter, hash: 2307511428,
+  hierarchicalHash: 14c57da28}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$OnSetter, hash: 3215710341,
+  hierarchicalHash: 18279de29}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Place, hash: 3288381298,
+  hierarchicalHash: 186cebd16}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$PublicField, hash: 1051050692,
+  hierarchicalHash: 10173c868}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Sky, hash: 2076922776,
+  hierarchicalHash: 13e99593c}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Tool, hash: 2518078948,
+  hierarchicalHash: 158e4db88}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Tree, hash: 2265459142,
+  hierarchicalHash: 149d62f6a}
 - {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Trees, hash: 1768593825,
-  hierarchicalHash: 158280f38}
-- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Twig, hash: 1718958034,
-  hierarchicalHash: 15532ad69}
+  hierarchicalHash: 12c389f45}
+- {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Twig, hash: 829635246,
+  hierarchicalHash: f4414052}
 - {name: org.jwcarman.methodical.schema.AnnotationLibraryTest$Unit, hash: 4272458761,
-  hierarchicalHash: 1ed6601a0}
+  hierarchicalHash: 1c17691ad}
 - {name: org.jwcarman.methodical.schema.BindingDefinitions, hash: 94525163, hierarchicalHash: 5a256eb}
 - {name: org.jwcarman.methodical.schema.BindingDefinitionsTest, hash: 485787737, hierarchicalHash: 1cf48859}
 - {name: org.jwcarman.methodical.schema.BindingDefinitionsTest$1, hash: 3318876699,
@@ -4619,8 +4631,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.BuilderPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.BuilderPropertiesTest]/[test-template:with_a_constraint_of_the_builder_or_type_no_property_has_are_refused(java.lang.Class)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.methodical.schema.BuilderPropertiesTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.BuilderPropertiesTest,
-        org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.AnnotationLibraryTest,
+        org.jwcarman.methodical.schema.BuilderPropertiesTest, org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
     - line: 260
       method: lambda$config$0
       methodDesc: (Lorg/jwcarman/methodical/schema/PropertyNames;Lcom/fasterxml/classmate/ResolvedType;Lcom/github/victools/jsonschema/generator/SchemaGenerationContext;)Lcom/github/victools/jsonschema/generator/CustomDefinition;
@@ -7541,8 +7553,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.BuilderPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.BuilderPropertiesTest]/[method:have_no_type_arguments_when_the_mapper_does_not_pass_them_on()]
       killingTestClass: org.jwcarman.methodical.schema.BuilderPropertiesTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.BuilderPropertiesTest,
-        org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.AnnotationLibraryTest,
+        org.jwcarman.methodical.schema.BuilderPropertiesTest, org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
     - line: 255
       method: bound
       methodDesc: (Ljava/lang/Class;Lcom/fasterxml/classmate/TypeBindings;)Lcom/fasterxml/classmate/ResolvedType;
@@ -7551,8 +7563,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.BuilderPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.BuilderPropertiesTest]/[method:have_the_type_arguments_when_the_builder_has_more_type_parameters()]
       killingTestClass: org.jwcarman.methodical.schema.BuilderPropertiesTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.BuilderPropertiesTest,
-        org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.AnnotationLibraryTest,
+        org.jwcarman.methodical.schema.BuilderPropertiesTest, org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
     - line: 256
       method: bound
       methodDesc: (Ljava/lang/Class;Lcom/fasterxml/classmate/TypeBindings;)Lcom/fasterxml/classmate/ResolvedType;
@@ -7588,8 +7600,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.BuilderPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.BuilderPropertiesTest]/[test-template:with_a_constraint_of_the_builder_or_type_no_property_has_are_refused(java.lang.Class)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.methodical.schema.BuilderPropertiesTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.BuilderPropertiesTest,
-        org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.AnnotationLibraryTest,
+        org.jwcarman.methodical.schema.BuilderPropertiesTest, org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
     - line: 264
       method: bound
       methodDesc: (Ljava/lang/Class;Lcom/fasterxml/classmate/TypeBindings;)Lcom/fasterxml/classmate/ResolvedType;
@@ -7598,8 +7610,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.BuilderPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.BuilderPropertiesTest]/[test-template:with_a_constraint_of_the_builder_or_type_no_property_has_are_refused(java.lang.Class)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.methodical.schema.BuilderPropertiesTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.BuilderPropertiesTest,
-        org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.AnnotationLibraryTest,
+        org.jwcarman.methodical.schema.BuilderPropertiesTest, org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
     - line: 269
       method: builder
       methodDesc: (Ljava/lang/Class;)Ljava/lang/Class;
@@ -7727,8 +7739,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.BuilderPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.BuilderPropertiesTest]/[method:are_described_by_the_types_own_field_first()]
       killingTestClass: org.jwcarman.methodical.schema.BuilderPropertiesTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.BuilderPropertiesTest,
-        org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.AnnotationLibraryTest,
+        org.jwcarman.methodical.schema.BuilderPropertiesTest, org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
     - line: 283
       method: onlyReadAsObject
       methodDesc: (Ljava/lang/Class;)Z
@@ -7737,8 +7749,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.BuilderPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.BuilderPropertiesTest]/[test-template:with_a_constraint_of_the_builder_or_type_no_property_has_are_refused(java.lang.Class)]/[test-template-invocation:#6]
       killingTestClass: org.jwcarman.methodical.schema.BuilderPropertiesTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.BuilderPropertiesTest,
-        org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.AnnotationLibraryTest,
+        org.jwcarman.methodical.schema.BuilderPropertiesTest, org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
     - line: 284
       method: onlyReadAsObject
       methodDesc: (Ljava/lang/Class;)Z
@@ -7747,8 +7759,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.BuilderPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.BuilderPropertiesTest]/[test-template:with_a_constraint_of_the_builder_or_type_no_property_has_are_refused(java.lang.Class)]/[test-template-invocation:#5]
       killingTestClass: org.jwcarman.methodical.schema.BuilderPropertiesTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.BuilderPropertiesTest,
-        org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.AnnotationLibraryTest,
+        org.jwcarman.methodical.schema.BuilderPropertiesTest, org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
     - line: 284
       method: onlyReadAsObject
       methodDesc: (Ljava/lang/Class;)Z
@@ -7757,8 +7769,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.BuilderPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.BuilderPropertiesTest]/[method:are_described_by_the_types_own_field_first()]
       killingTestClass: org.jwcarman.methodical.schema.BuilderPropertiesTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.BuilderPropertiesTest,
-        org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.AnnotationLibraryTest,
+        org.jwcarman.methodical.schema.BuilderPropertiesTest, org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
     - line: 289
       method: definition
       methodDesc: (Lcom/github/victools/jsonschema/generator/MemberScope;)Ltools/jackson/databind/node/ObjectNode;
@@ -8080,8 +8092,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.UnlinkedConstraintsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.UnlinkedConstraintsTest]/[test-template:of_a_builder_or_what_it_builds_are_refused(java.lang.Class)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.methodical.schema.UnlinkedConstraintsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.BuilderPropertiesTest,
-        org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.AnnotationLibraryTest,
+        org.jwcarman.methodical.schema.BuilderPropertiesTest, org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
     - line: 353
       method: lambda$unlinked$2
       methodDesc: (Ljava/util/List;Ljava/lang/String;)Z
@@ -10644,8 +10656,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.BuilderPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.BuilderPropertiesTest]/[method:are_found_when_a_mixin_names_the_builder()]
       killingTestClass: org.jwcarman.methodical.schema.BuilderPropertiesTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.BuilderPropertiesTest,
-        org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.AnnotationLibraryTest,
+        org.jwcarman.methodical.schema.BuilderPropertiesTest, org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
     - line: 794
       method: markedNullable
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;)Z
@@ -10654,8 +10666,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.BuilderPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.BuilderPropertiesTest]/[method:can_be_null_when_the_builders_field_can_and_are_never_read_only()]
       killingTestClass: org.jwcarman.methodical.schema.BuilderPropertiesTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.BuilderPropertiesTest,
-        org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.AnnotationLibraryTest,
+        org.jwcarman.methodical.schema.BuilderPropertiesTest, org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
     - line: 794
       method: markedNullable
       methodDesc: (Ljava/lang/reflect/AnnotatedElement;)Z
@@ -10664,8 +10676,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.BuilderPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.BuilderPropertiesTest]/[method:are_found_when_a_mixin_names_the_builder()]
       killingTestClass: org.jwcarman.methodical.schema.BuilderPropertiesTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.BuilderPropertiesTest,
-        org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
+      coveringTestClasses: [org.jwcarman.methodical.schema.AnnotationLibraryTest,
+        org.jwcarman.methodical.schema.BuilderPropertiesTest, org.jwcarman.methodical.schema.UnlinkedConstraintsTest]
     - line: 800
       method: markedNullable
       methodDesc: (Ljava/lang/reflect/Method;)Z
