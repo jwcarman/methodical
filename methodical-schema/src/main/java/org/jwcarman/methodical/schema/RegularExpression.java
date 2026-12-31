@@ -31,30 +31,29 @@ final class RegularExpression {
 
   /** A quotation, which ends at {@code \E} or with the expression, or another escape. */
   private static final Pattern QUOTATION =
-      Pattern.compile("\\\\Q(?<quoted>.*?)(?:\\\\E|\\z)|\\\\.", Pattern.DOTALL);
+      Pattern.compile("\\\\Q(?<quoted>(?:(?!\\\\E).)*+)(?:\\\\E)?|\\\\.", Pattern.DOTALL);
 
   /** The two halves of a character, which are two characters to Java if a quotation is between. */
   private static final Pattern SPLIT_CHARACTER =
       Pattern.compile("[\\x{D800}-\\x{DBFF}](?:\\\\[QE])+[\\x{DC00}-\\x{DFFF}]");
 
+  /** What starts with a {@code ^} that isn't repeated and ends with what may be an anchor. */
+  private static final Pattern ANCHORED = Pattern.compile("\\^(?![*+?{]).*\\$", Pattern.DOTALL);
+
   private static final Pattern PUNCTUATION = Pattern.compile("[\\p{ASCII}&&[^a-zA-Z0-9]]");
 
   private static final Pattern SYNTAX = Pattern.compile("[\\^$\\\\.*+?()\\[\\]{}|]");
 
-  private static final Pattern LEADING_DIGIT = Pattern.compile("^(?=[0-9])");
+  private static final Pattern LEADING_DIGIT = Pattern.compile("^(?=\\d)");
 
   /**
    * In an expression without quotations, what decides how the text after it is read, or is an
    * anchor: an escape, {@code \c} taking any character after it; either end of a character class, a
    * {@code ]} right after its start being an ordinary character; either end of a group, with the
-   * flags it turns on and off; flags for the rest of the group.
+   * flags it starts with; flags for the rest of the group.
    */
   private static final Pattern TOKEN =
-      Pattern.compile(
-          "\\\\c.|\\\\.|(?<open>\\[\\^?]?)|(?<close>])"
-              + "|(?<group>\\((?:\\?(?<on>[a-zA-Z]*)(?:-(?<off>[a-zA-Z]*))?(?<rest>\\))?)?)"
-              + "|(?<end>\\))|(?<anchor>\\^[*+?{]?|\\$)",
-          Pattern.DOTALL);
+      Pattern.compile("\\\\c?.|\\[\\^?]?|\\((?:\\?[a-zA-Z-]*\\)?)?|[])^$]", Pattern.DOTALL);
 
   private final String text;
   private final List<Anchor> anchors = new ArrayList<>();
@@ -74,37 +73,44 @@ final class RegularExpression {
     this.text = withoutQuotations(regexp);
     Matcher token = TOKEN.matcher(text);
     while (!hasComments && token.find()) {
-      if (token.group("open") != null) {
-        classes++;
-      } else if (token.group("close") != null) {
-        classes = Math.max(0, classes - 1);
-      } else if (classes == 0) {
-        read(token);
+      switch (text.charAt(token.start())) {
+        case '[' -> classes++;
+        case ']' -> classes = Math.max(0, classes - 1);
+        case '\\' -> {
+          // Whatever it escapes is an ordinary character.
+        }
+        default -> {
+          if (classes == 0) {
+            read(token);
+          }
+        }
       }
     }
   }
 
+  /** Reads an end of a group, flags or an anchor. */
   private void read(Matcher token) {
-    if (token.group("anchor") != null) {
-      anchors.add(new Anchor(token.group(), token.start(), token.end(), multiline));
-    } else if (token.group("end") != null) {
-      multiline = multilineOutside.pop();
-    } else if (token.group("group") != null) {
-      if (token.group("rest") == null) {
-        multilineOutside.push(multiline);
+    switch (text.charAt(token.start())) {
+      case '(' -> {
+        if (!token.group().endsWith(")")) {
+          multilineOutside.push(multiline);
+        }
+        readFlags(token.group().split("-", 2));
       }
-      readFlags(orEmpty(token.group("on")), orEmpty(token.group("off")));
+      case ')' -> multiline = multilineOutside.pop();
+      default -> anchors.add(new Anchor(token.start(), multiline));
     }
   }
 
-  private void readFlags(String on, String off) {
-    hasComments = on.contains("x");
-    ignoresCase |= on.contains("i");
-    multiline = (multiline || on.contains("m")) && !off.contains("m");
-  }
-
-  private static String orEmpty(String flags) {
-    return flags == null ? "" : flags;
+  /** Reads the flags turned on and, if there are any, those turned off. */
+  private void readFlags(String[] flags) {
+    hasComments = flags[0].contains("x");
+    ignoresCase |= flags[0].contains("i");
+    if (flags.length > 1 && flags[1].contains("m")) {
+      multiline = false;
+    } else if (flags[0].contains("m")) {
+      multiline = true;
+    }
   }
 
   /** Whether a quotation in {@code regexp} is between the two halves of a character. */
@@ -143,8 +149,8 @@ final class RegularExpression {
 
   /** Whether it starts with a {@code ^} that isn't repeated and ends with a {@code $}. */
   boolean isAnchored() {
-    return anchors.stream().anyMatch(anchor -> anchor.start() == 0 && anchor.is("^"))
-        && anchors.stream().anyMatch(anchor -> anchor.end() == text.length() && anchor.is("$"));
+    return ANCHORED.matcher(text).matches()
+        && anchors.stream().anyMatch(anchor -> anchor.at() == text.length() - 1);
   }
 
   private static String withoutQuotations(String regexp) {
@@ -185,14 +191,10 @@ final class RegularExpression {
   }
 
   /**
-   * A {@code ^}, with the quantifier after it if any, or a {@code $}.
+   * A {@code ^} or a {@code $}.
    *
+   * @param at where it is
    * @param ofLine whether it is one of each line
    */
-  private record Anchor(String text, int start, int end, boolean ofLine) {
-
-    boolean is(String plain) {
-      return text.equals(plain);
-    }
-  }
+  private record Anchor(int at, boolean ofLine) {}
 }

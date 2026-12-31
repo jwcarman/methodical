@@ -168,6 +168,7 @@ class JakartaPatternsTest {
         "a(?m)|$",
         "(?m)(a)^",
         "(?m)(?i:^a)",
+        "(?m)(?-i)^a",
         "(?m)(?:a|^b)"
       })
   void lines_turned_on_inside_a_regexp_with_an_anchor_are_refused(String regexp) {
