@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Fixed
+## [0.16.1] - 2026-12-31
 
-- **The `pattern` of `@NotBlank` matches the whole value.** It was one character that isn't whitespace, to be found anywhere, as JSON Schema says. A model that takes a pattern to be the whole value, as xAI's docs ask for, could send a single character: `"c"` for `"chairs"`. The same values are valid as before.
+### Changed
+
+- **The `pattern` of `@NotBlank` matches the whole value**, for models that take a pattern that way. The one in 0.16.0 was correct: JSON Schema finds a pattern anywhere, so one character that isn't whitespace was enough. But xAI's models read it as all there is, and could send `"c"` for `"chairs"`. The same values are valid as before.
 
 ## [0.16.0] - 2026-12-31
 
@@ -435,7 +437,8 @@ public class HeaderResolver implements ParameterResolver<HttpRequest> {
 - Runtime exceptions from invoked methods unwrapped and rethrown.
 - Checked exceptions and reflection failures wrapped in `MethodInvocationException`.
 
-[Unreleased]: https://github.com/jwcarman/methodical/compare/0.16.0...HEAD
+[Unreleased]: https://github.com/jwcarman/methodical/compare/0.16.1...HEAD
+[0.16.1]: https://github.com/jwcarman/methodical/releases/tag/0.16.1
 [0.16.0]: https://github.com/jwcarman/methodical/releases/tag/0.16.0
 [0.15.1]: https://github.com/jwcarman/methodical/releases/tag/0.15.1
 [0.15.0]: https://github.com/jwcarman/methodical/releases/tag/0.15.0
