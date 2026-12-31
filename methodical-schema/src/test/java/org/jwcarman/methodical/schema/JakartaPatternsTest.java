@@ -25,6 +25,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 /** The conversion as a caller building its own schema uses it. */
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
@@ -63,5 +64,77 @@ class JakartaPatternsTest {
         .isThrownBy(() -> JakartaPatterns.wholeValue("a", flag))
         .withMessage(
             "The flag %s on the regular expression \"a\" has no equivalent in JSON Schema", flag);
+  }
+
+  @ParameterizedTest
+  @ValueSource(
+      strings = {
+        "(?x)a #c",
+        "(?ix)a b",
+        "(?xi)a",
+        "a(?x) #c",
+        "(?x-i)a",
+        "(?x:a b)",
+        "[a](?x)b",
+        "[]a](?x)b",
+        "[^]a](?x)b",
+        "[a[b]c](?x)d",
+        "\\[(?x)b",
+        "\\Q[\\E(?x)b",
+        "(?x )a #c",
+        "(?x\n)a",
+        "(\\Q\\E?x)a",
+        "(?\\Qx\\E)a",
+        "\\c[(?x)a",
+        "[\\c\\](?x)a"
+      })
+  void comments_turned_on_inside_the_regexp_are_refused(String regexp) {
+    assertThatIllegalArgumentException()
+        .isThrownBy(() -> JakartaPatterns.wholeValue(regexp))
+        .withMessage(
+            "The flag COMMENTS, turned on inside the regular expression \"%s\","
+                + " has no equivalent in JSON Schema",
+            regexp);
+  }
+
+  @ParameterizedTest
+  @ValueSource(
+      strings = {
+        "[(?x)]",
+        "[]a(?x)]",
+        "[a[b](?x)]",
+        "\\(?x\\)",
+        "\\Q(?x)\\E",
+        "[\\c](?x)]",
+        "[\\Q]\\E(?x)]",
+        "(\\c(?x)",
+        "(?<x>a)",
+        "(?i-x)a",
+        "(?i)x",
+        "(?:x)"
+      })
+  void what_only_looks_like_turning_comments_on_is_kept(String regexp) {
+    assertThat(JakartaPatterns.wholeValue(regexp)).isEqualTo("^" + regexp + "$");
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "\\Qa, ^\\Qa\\E$",
+    "\\Qa|b, ^(?:\\Qa|b\\E)$",
+    "^\\Qa$, ^^\\Qa$\\E$",
+    "\\Qa\\E\\Qb, ^\\Qa\\E\\Qb\\E$",
+    "\\Qa\\, ^\\Qa\\\\E$",
+    "\\Q, ^\\Q\\E$",
+    "\\Qa\\E, ^\\Qa\\E$",
+    "\\\\Qa, ^\\\\Qa$"
+  })
+  void a_quotation_left_open_ends_with_the_regexp(String regexp, String pattern) {
+    assertThat(JakartaPatterns.wholeValue(regexp)).isEqualTo(pattern);
+  }
+
+  @Test
+  void a_quotation_left_open_ends_inside_the_flags() {
+    assertThat(JakartaPatterns.wholeValue("\\Qa", Pattern.Flag.CASE_INSENSITIVE))
+        .isEqualTo("^(?i:\\Qa\\E)$");
   }
 }

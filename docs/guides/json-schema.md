@@ -337,7 +337,8 @@ found anywhere in it. So a Jakarta one is anchored:
 `CASE_INSENSITIVE` and `DOTALL` are the only flags with an equivalent. `MULTILINE` is left out when
 the regular expression has no `^` or `$`, and `UNICODE_CASE` when `CASE_INSENSITIVE` isn't set too,
 since they change nothing then. Any other flag is
-[refused](#constraints-a-schema-cant-enforce). An OpenAPI `@Schema(pattern)` already means what JSON
+[refused](#constraints-a-schema-cant-enforce), and so is a regular expression that turns comments on
+itself, with `(?x)`. An OpenAPI `@Schema(pattern)` already means what JSON
 Schema does, so it is written as it is.
 
 For a schema you build yourself, `JakartaPatterns.wholeValue(regexp, flags)` does the same

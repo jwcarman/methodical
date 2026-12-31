@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **A `@Pattern` whose comment or quotation runs to its end is no longer described wrongly.** `(?x)a #c` hid the end of the schema's `pattern`, so the schema accepted `abc`; describing a regular expression that turns comments on with `(?x)` now fails, as the `COMMENTS` flag does. One that leaves a `\Q` open is now ended with `\E`; `\Qa` used to accept `a$` and refuse `a`.
+
 ## [0.15.0] - 2026-12-30
 
 The [upgrade guide](https://jwcarman.org/methodical/guides/upgrading/) says what to change when coming from 0.14.
