@@ -257,6 +257,7 @@ public final class JsonSchemas {
           if (names.builder(erased) != null) {
             undescribed.on(names.builder(erased), described);
           }
+          undescribed.ofNoProperty(names.unlinked(erased));
           if (names.onlyReadAsObject(erased)) {
             undescribed.onWriting(erased, described);
           }

@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A flag given twice is written once**, and `MULTILINE` is refused only when the regular expression has an anchor, not for `[^a]` or `\$`.
 - **A type read with a builder has the builder's properties in `forReading`.** One with `@JsonDeserialize(builder = ...)` was described as an object with no properties, or, when it is a record, by its own components, whatever the builder takes. Constraints on the type's own fields and getters still count, and so do those on the builder's.
 - **A constraint on a `transient` field that a setter sets, or on the private field of a `@JsonUnwrapped` property, is no longer dropped** in silence. It is described, or refused if a schema can't express it.
+- **A Jakarta constraint on a field the mapper can't tell the property of is refused**, rather than dropped in silence: `@Size(max = 3) private String n`, set by `setName`. So is one on what holds the properties of a `@JsonAnySetter` or `@JsonAnyGetter`. Give the field its property's name, put the constraint on the parameter, or mark a field that has nothing to do with the JSON `@JsonIgnore`.
+- **A constraint on a private field with another name than its property's counts** when `@JsonProperty` links the two, or the JSON has the field's name. It was dropped in silence.
+- **A creator parameter or record component with `@JsonAnySetter` is no property in `forReading`.** The mapper never read one by its name.
 
 ## [0.15.0] - 2026-12-30
 
