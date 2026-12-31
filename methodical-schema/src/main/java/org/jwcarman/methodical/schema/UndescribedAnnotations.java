@@ -198,6 +198,14 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
         .filter(creator -> creator.getParameterCount() == 1);
   }
 
+  /** The getters of {@code type} and its supertypes, one that is overridden included. */
+  static Stream<Method> allGetters(Class<?> type) {
+    return Stream.concat(
+        getters(type),
+        Stream.concat(Stream.of(type.getInterfaces()), Stream.ofNullable(type.getSuperclass()))
+            .flatMap(UndescribedAnnotations::allGetters));
+  }
+
   private static Stream<Method> getters(Class<?> type) {
     return Arrays.stream(type.getDeclaredMethods())
         .filter(method -> !Modifier.isStatic(method.getModifiers()) && !method.isBridge())
@@ -205,12 +213,19 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
         .filter(method -> method.getName().matches("(get|is)\\P{Ll}.*"));
   }
 
+  /** The name of the property a getter reads, but for the case of its first letters. */
+  static String propertyOf(Method getter) {
+    String name = getter.getName();
+    // A record's accessor has its component's name, so isOpen() reads isOpen and not open.
+    return getter.getDeclaringClass().isRecord()
+        ? name
+        : name.replaceFirst("^(get|is)(?=\\P{Ll})", "");
+  }
+
   /** The field a getter reads: {@code text} for {@code getText()} or {@code text()}; else null. */
   private static Field fieldOf(Method getter) {
     Class<?> type = getter.getDeclaringClass();
-    String name = getter.getName();
-    // A record's accessor has its component's name, so isOpen() reads isOpen and not open.
-    String property = type.isRecord() ? name : name.replaceFirst("^(get|is)(?=\\P{Ll})", "");
+    String property = propertyOf(getter);
     return Arrays.stream(type.getDeclaredFields())
         .filter(field -> field.getName().equalsIgnoreCase(property))
         .findFirst()

@@ -59,7 +59,7 @@ record AnnotationLibraries(List<AnnotationLibrary> libraries, ObjectMapper mappe
     return libraries.stream().anyMatch(library -> library.refusesNull(element));
   }
 
-  /** Whether {@code input}, which the mapper gives a value to, has to be given one. */
+  /** Whether {@code input}, which declares a property that is read, has it need a value. */
   boolean requires(AnnotatedElement input) {
     return input instanceof Parameter parameter
         ? libraries.stream().anyMatch(library -> library.requires(parameter))

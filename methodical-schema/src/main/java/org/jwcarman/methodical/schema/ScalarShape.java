@@ -17,6 +17,7 @@ package org.jwcarman.methodical.schema;
 
 import com.github.victools.jsonschema.generator.SchemaKeyword;
 import tools.jackson.databind.JavaType;
+import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.SerializationContext;
 import tools.jackson.databind.jsonFormatVisitors.JsonBooleanFormatVisitor;
 import tools.jackson.databind.jsonFormatVisitors.JsonFormatVisitorWrapper;
@@ -36,6 +37,13 @@ final class ScalarShape extends JsonFormatVisitorWrapper.Base {
    */
   ScalarShape(SerializationContext context) {
     super(context);
+  }
+
+  /** The scalar type {@code mapper} writes {@code type} as, or null when it writes another. */
+  static SchemaKeyword of(Class<?> type, ObjectMapper mapper) {
+    ScalarShape shape = new ScalarShape(null);
+    mapper.acceptJsonFormatVisitor(type, shape);
+    return shape.scalar();
   }
 
   SchemaKeyword scalar() {

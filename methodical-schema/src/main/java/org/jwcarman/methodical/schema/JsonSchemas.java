@@ -29,8 +29,9 @@ import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import com.github.victools.jsonschema.generator.SchemaGeneratorConfigPart;
 import com.github.victools.jsonschema.generator.SchemaVersion;
 import com.github.victools.jsonschema.module.jackson.JacksonSchemaModule;
-import java.lang.reflect.AnnotatedElement;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.BiConsumer;
@@ -240,7 +241,12 @@ public final class JsonSchemas {
     config
         .forTypesInGeneral()
         .withCustomDefinitionProvider((type, _) -> {
-          undescribed.on(type.getErasedType(), names.getters(type.getErasedType()));
+          Class<?> erased = type.getErasedType();
+          Collection<Method> described = names.getters(erased);
+          undescribed.on(erased, described);
+          if (names.builder(erased) != null) {
+            undescribed.on(names.builder(erased), described);
+          }
           return null;
         });
     describeMembers(config.forFields(), builder, names);
@@ -252,16 +258,13 @@ public final class JsonSchemas {
         Option.FIELDS_DERIVED_FROM_ARGUMENTFREE_METHODS);
     config
         .forFields()
-        .withRequiredCheck(field -> {
-          AnnotatedElement input = names.input(field);
-          return input != null && annotations.requires(input);
-        })
+        .withRequiredCheck(field -> names.inputs(field).stream().anyMatch(annotations::requires))
         .withInstanceAttributeOverride((node, field, _) ->
-            TypeArguments.mark(field, names.input(field), names.reformatted(field), node));
+            TypeArguments.mark(field, names.inputs(field), names.reformatted(field), node));
     config
         .forMethods()
-        .withInstanceAttributeOverride(
-            (node, getter, _) -> TypeArguments.mark(getter, null, names.reformatted(getter), node));
+        .withInstanceAttributeOverride((node, getter, _) ->
+            TypeArguments.mark(getter, List.of(), names.reformatted(getter), node));
     config.with(Option.FLATTENED_OPTIONALS);
     config.with(Option.MAP_VALUES_AS_ADDITIONAL_PROPERTIES);
     annotations.libraries().forEach(library -> library.register(config));
@@ -273,6 +276,14 @@ public final class JsonSchemas {
           @Override
           protected boolean shouldIgnoreField(FieldScope field) {
             return !names.used(field);
+          }
+
+          /**
+           * What is read is never read-only, though a builder may read what its type only writes.
+           */
+          @Override
+          protected boolean getReadOnlyCheck(MemberScope<?, ?> member) {
+            return names.areWritten() && super.getReadOnlyCheck(member);
           }
 
           @Override
@@ -293,7 +304,8 @@ public final class JsonSchemas {
     config.forMethods().withCustomDefinitionProvider((getter, _) -> definition(getter, names));
     config
         .forTypesInGeneral()
-        .withCustomDefinitionProvider(new BindingDefinitions(mapper, undescribed))
+        .withCustomDefinitionProvider(
+            new BindingDefinitions(mapper, undescribed, names::onlyReadAsObject))
         .withCustomDefinitionProvider(added);
     // Hides it from the Jackson module, which would describe such a property in its own way.
     config.withAnnotationInclusionOverride(JsonUnwrapped.class, AnnotationInclusion.DONT_INCLUDE);

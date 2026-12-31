@@ -118,12 +118,14 @@ final class TypeArguments {
    * Has {@code node}, which describes {@code member}, a field or a getter without one, found by
    * {@link #describeFields}.
    *
-   * @param input the parameter, or field of a builder, the mapper gives the field's value to, or
-   *     null
+   * @param inputs what else declares the property, such as the parameter it is read to
    * @param reformatted whether the mapper uses a format other than the type's own
    */
   static void mark(
-      MemberScope<?, ?> member, AnnotatedElement input, boolean reformatted, ObjectNode node) {
+      MemberScope<?, ?> member,
+      List<AnnotatedElement> inputs,
+      boolean reformatted,
+      ObjectNode node) {
     if (member.isFakeContainerItemScope()) {
       return;
     }
@@ -138,27 +140,22 @@ final class TypeArguments {
                 .filter(Objects::nonNull)
                 .map(AnnotatedElement.class::cast)
                 .toList(),
-            input,
+            inputs,
             true,
             reformatted,
             false));
   }
 
-  /**
-   * As {@link #mark(MemberScope, AnnotatedElement, boolean, ObjectNode)}, for one without a field.
-   */
+  /** As {@link #mark(MemberScope, List, boolean, ObjectNode)}, for one without a field. */
   static void mark(PropertyNames.Input input, ObjectNode node) {
     node.putPOJO(
         FIELD,
         new Marked(
-            nameOf("property", input.name(), PropertyNames.memberOf(input.element())),
+            nameOf("property", input.name(), PropertyNames.memberOf(input.elements().getFirst())),
             // What it is read to first, so that where both say something, such as a description, it
             // wins.
-            Stream.of(input.element(), input.getter())
-                .filter(Objects::nonNull)
-                .map(AnnotatedElement.class::cast)
-                .toList(),
-            null,
+            input.elements(),
+            List.of(),
             false,
             input.reformatted(),
             input.nullable()));
@@ -173,7 +170,7 @@ final class TypeArguments {
    *
    * @param name what to call it in an error
    * @param declared what declares it
-   * @param other what else constrains it, or null
+   * @param others what else constrains it
    * @param generated whether the generator wrote what the annotations of a field or getter say
    * @param reformatted whether the mapper uses a format other than the type's own
    * @param nullable whether to admit null, when the schema doesn't yet
@@ -181,7 +178,7 @@ final class TypeArguments {
   private record Marked(
       String name,
       List<AnnotatedElement> declared,
-      AnnotatedElement other,
+      List<AnnotatedElement> others,
       boolean generated,
       boolean reformatted,
       boolean nullable) {}
@@ -206,9 +203,7 @@ final class TypeArguments {
         TypeArguments completing =
             new TypeArguments(defs, libraries, undescribed, libraries::complete, copied);
         marked.declared().forEach(element -> completing.describe(element, property));
-        if (marked.other() != null) {
-          completing.describe(marked.other(), property);
-        }
+        marked.others().forEach(element -> completing.describe(element, property));
       } catch (IllegalArgumentException e) {
         throw UndescribedAnnotations.cannotDescribe(marked.name(), e);
       }
