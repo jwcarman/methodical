@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-31
+
+Fixes to the schemas of `methodical-schema`, which can be stricter than in 0.15.0. With `JakartaValidationAnnotations`, a type whose constraints were dropped in silence may now be refused when its schema is built: the error names the constraint, and the [guide](https://jwcarman.org/methodical/guides/json-schema/#constraints-a-schema-cant-enforce) says what to do.
+
 ### Fixed
 
 - **A `@Pattern` or `@Email(regexp)` always applies to the whole value.** Some regular expressions kept the schema's `pattern` from being anchored, so it accepted values Jakarta refuses, or the reverse:
@@ -402,7 +406,8 @@ public class HeaderResolver implements ParameterResolver<HttpRequest> {
 - Runtime exceptions from invoked methods unwrapped and rethrown.
 - Checked exceptions and reflection failures wrapped in `MethodInvocationException`.
 
-[Unreleased]: https://github.com/jwcarman/methodical/compare/0.15.0...HEAD
+[Unreleased]: https://github.com/jwcarman/methodical/compare/0.15.1...HEAD
+[0.15.1]: https://github.com/jwcarman/methodical/releases/tag/0.15.1
 [0.15.0]: https://github.com/jwcarman/methodical/releases/tag/0.15.0
 [0.14.0]: https://github.com/jwcarman/methodical/releases/tag/0.14.0
 [0.13.0]: https://github.com/jwcarman/methodical/releases/tag/0.13.0
