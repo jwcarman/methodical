@@ -49,11 +49,15 @@ import tools.jackson.databind.node.ObjectNode;
 final class JakartaConstraints {
 
   /**
-   * A character that isn't whitespace to {@link Character#isWhitespace}, which is what {@code
-   * NotBlank} goes by. {@code \S} means something else to each regular expression engine.
+   * Text with a character that isn't whitespace to {@link Character#isWhitespace}, which is what
+   * {@code NotBlank} goes by. {@code \S} means something else to each regular expression engine. It
+   * matches the whole text, though JSON Schema finds a pattern anywhere: some that generate values
+   * from a schema don't, and would take the one character to be all there is.
    */
   private static final String NOT_BLANK =
-      "[^\\t-\\r\\x1c-\\x20\\u1680\\u2000-\\u2006\\u2008-\\u200a\\u2028\\u2029\\u205f\\u3000]";
+      "^[\\s\\S]*"
+          + "[^\\t-\\r\\x1c-\\x20\\u1680\\u2000-\\u2006\\u2008-\\u200a\\u2028\\u2029\\u205f\\u3000]"
+          + "[\\s\\S]*$";
 
   /** The most digits a JSON number is commonly held with: a longer one is refused as it is. */
   private static final int MOST_DIGITS = 308;
