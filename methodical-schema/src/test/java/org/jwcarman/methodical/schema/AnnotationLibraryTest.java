@@ -38,6 +38,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayNameGeneration;
@@ -376,6 +377,61 @@ class AnnotationLibraryTest {
     assertThat(properties.path("sky").findValues("examples")).hasSize(1);
     assertThat(properties.at("/place/description").asString()).isEqualTo("resolved");
     assertThat(properties.at("/bare/description").isMissingNode()).isTrue();
+  }
+
+  public record Leaf(@Size(max = 4) String name) {}
+
+  public record Twig(@Size(max = 4) String name, Leaf leaf) {}
+
+  /** Its schema is shared, and copied for a use that says more of it, with what is inside. */
+  public interface Trees extends Map<String, Tree> {}
+
+  public record Tree(
+      @Size(max = 2) Trees first, @Size(max = 3) Trees second, Optional<Twig> twig) {}
+
+  public static class Forest {
+    public void setTrees(@Size(max = 3) Trees trees) {
+      // Only its parameter matters.
+    }
+
+    public void setMore(Optional<Trees> trees) {
+      // Only its parameter matters.
+    }
+
+    public void setTwig(Twig twig) {
+      // Only its parameter matters.
+    }
+  }
+
+  public interface Leaves extends Map<String, Leaf> {}
+
+  public static class Bag {
+    public void setFew(@Size(max = 2) Leaves leaves) {
+      // Only its parameter matters.
+    }
+
+    public void setSome(@Size(max = 3) Leaves leaves) {
+      // Only its parameter matters.
+    }
+  }
+
+  /** The schema of a bag is described before that of the leaves it has a copy of. */
+  public record Bags(Bag one, Bag two) {}
+
+  @ParameterizedTest
+  @ValueSource(classes = {Twig.class, Tree.class, Forest.class, Bags.class})
+  void is_given_schemas_that_can_be_printed(Class<?> type) {
+    List<String> printed = new ArrayList<>();
+    JsonSchemas schemas =
+        JsonSchemas.builder(mapper)
+            .annotations((_, schema) -> printed.add(schema.toString()))
+            .annotations(new JakartaValidationAnnotations())
+            .build();
+
+    JsonNode schema = schemas.forReading(type);
+
+    assertThat(printed).isNotEmpty().noneMatch(text -> text.contains("methodical"));
+    assertThat(schema.findValues("maxLength")).isNotEmpty();
   }
 
   @Test

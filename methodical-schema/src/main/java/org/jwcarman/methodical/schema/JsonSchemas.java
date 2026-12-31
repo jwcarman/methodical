@@ -421,12 +421,13 @@ public final class JsonSchemas {
      * Adjusts the victools generator settings after methodical's own: add a module, set an option,
      * or register a definition provider of your own. Called twice when {@link #build()} runs: for
      * the settings that describe what the mapper reads, and for those that describe what it writes.
+     * Each call adds to the ones before, and is given the settings after them.
      *
      * @param customizer receives the settings
      * @return this builder
      */
     public Builder configure(Consumer<SchemaGeneratorConfigBuilder> customizer) {
-      this.customizer = Objects.requireNonNull(customizer, "customizer");
+      this.customizer = this.customizer.andThen(Objects.requireNonNull(customizer, "customizer"));
       return this;
     }
 

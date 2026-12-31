@@ -345,6 +345,29 @@ class MethodSchemasTest {
       assertThat(schema.at("/properties/person/additionalProperties").asBoolean(true)).isFalse();
     }
 
+    record Adjusted(String name) {}
+
+    @Test
+    void every_adjustment_of_the_generator_settings_counts_the_last_one_most() {
+      JsonSchemas adjusted =
+          JsonSchemas.builder(mapper)
+              .configure(config -> config.with(Option.FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT))
+              .configure(config -> config.forTypesInGeneral().withTitleResolver(_ -> "Kept"))
+              .build();
+      JsonSchemas undone =
+          JsonSchemas.builder(mapper)
+              .configure(config -> config.with(Option.FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT))
+              .configure(
+                  config -> config.without(Option.FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT))
+              .build();
+
+      JsonNode schema = adjusted.forReading(Adjusted.class);
+
+      assertThat(schema.path("additionalProperties").asBoolean(true)).isFalse();
+      assertThat(schema.path("title").asString()).isEqualTo("Kept");
+      assertThat(undone.forReading(Adjusted.class).has("additionalProperties")).isFalse();
+    }
+
     @Test
     void requires_an_invoker_and_a_resolver() {
       MethodInvoker<JsonNode> invoker = invoker(new Service(), "none");

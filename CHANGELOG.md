@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **`@JsonPropertyDescription` on a method parameter is its `description`**, as it is on a field, with no annotation library registered. So is one on the parameter of a setter or constructor whose property has no field. It was ignored. One from `@Schema` or `@Parameter` still wins.
 - **An annotation on a record's component `isOpen` no longer counts for one named `open` too.**
+- **`JsonSchemas.Builder.configure` can be called more than once.** Each call adds to the ones before. All but the last used to be dropped in silence.
+- **An `AnnotationLibrary` can print the schema it is given.** One of a type with properties of its own could hold internal markers, which failed when printed.
 - **A `@Parameter(description)` wins over the description of the parameter's type**, as one from `@Schema` does.
 
 ## [0.15.1] - 2026-12-31
