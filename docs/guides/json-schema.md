@@ -459,7 +459,8 @@ type, see [Describe a type](#describe-a-type).
 
 `configure(...)` hands you victools' `SchemaGeneratorConfigBuilder` after methodical's own
 settings, to add a module, an option or a definition provider. It is called twice, for the settings
-that describe what the mapper reads and for those that describe what it writes:
+that describe what the mapper reads and for those that describe what it writes. Each `configure`
+adds to the ones before:
 
 ```java
 JsonSchemas types =

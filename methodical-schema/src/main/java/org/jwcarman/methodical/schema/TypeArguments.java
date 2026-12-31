@@ -161,20 +161,29 @@ final class TypeArguments {
    */
   void describeFields(ObjectNode schema) {
     dropFormats(schema);
-    for (JsonNode node = schema.findParent(FIELD);
-        node instanceof ObjectNode property;
-        node = schema.findParent(FIELD)) {
-      Marked marked = (Marked) ((POJONode) property.remove(FIELD)).getPojo();
-      try {
-        marked.elements().reversed().forEach(element -> describe(element, property));
-      } catch (IllegalArgumentException e) {
-        throw UndescribedAnnotations.cannotDescribe(marked.name(), e);
-      }
-      if (marked.nullable() && marked.elements().stream().noneMatch(libraries::refusesNull)) {
-        ObjectNode value = property.deepCopy();
-        property.removeAll();
-        property.setAll(SchemaNodes.orNull(value));
-      }
+    describeMarked(schema);
+  }
+
+  /** What is inside {@code schema} first, so that a library is never given a mark. */
+  private void describeMarked(JsonNode schema) {
+    // A copy, since describing one can change a schema around it, when a type contains itself.
+    schema.valueStream().toList().forEach(this::describeMarked);
+    if (schema instanceof ObjectNode property && property.remove(FIELD) instanceof POJONode mark) {
+      describeMarked(property, (Marked) mark.getPojo());
+    }
+  }
+
+  private void describeMarked(ObjectNode property, Marked marked) {
+    try {
+      marked.elements().reversed().forEach(element -> describe(element, property));
+    } catch (IllegalArgumentException e) {
+      throw UndescribedAnnotations.cannotDescribe(marked.name(), e);
+    }
+    if (marked.nullable() && marked.elements().stream().noneMatch(libraries::refusesNull)) {
+      // Not a deep copy: what is inside may be being described, when a type contains itself.
+      ObjectNode value = property.objectNode().setAll(property);
+      property.removeAll();
+      property.setAll(SchemaNodes.orNull(value));
     }
   }
 
@@ -215,6 +224,7 @@ final class TypeArguments {
     JsonNode shared = defs.path(reference.replace(DEFS_PREFIX, ""));
     if (shared instanceof ObjectNode definition && Map.class.isAssignableFrom(rawType(type))) {
       // Keywords for this use alone can't go in the shared definition, so it gets a copy.
+      describeFields(definition);
       ObjectNode shape = definition.deepCopy();
       shape.setAll(value);
       shape.remove(REF);
