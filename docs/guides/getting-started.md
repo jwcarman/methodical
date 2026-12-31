@@ -18,7 +18,7 @@ you use. This example binds parameters from Jackson 3 JSON, so it takes
     <dependency>
       <groupId>org.jwcarman.methodical</groupId>
       <artifactId>methodical-bom</artifactId>
-      <version>0.16.0</version>
+      <version>0.16.1</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
