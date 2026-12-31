@@ -156,7 +156,7 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
   void ofUnwrapped(Class<?> type, List<AnnotatedElement> elements) {
     try {
       elements.forEach(element -> {
-        libraries.complete(element, bean());
+        libraries.describe(element, bean());
         in(typeOf(element), List.of(element.getAnnotations()));
       });
     } catch (IllegalArgumentException e) {
@@ -182,16 +182,17 @@ record UndescribedAnnotations(AnnotationLibraries libraries, ObjectMapper mapper
     Member accessor = writtenBy(type);
     Member field = accessor instanceof Method getter ? fieldOf(getter) : accessor;
     try {
-      if (accessor instanceof Method getter) {
-        libraries.describe(getter, value);
-      }
-      creators(type).forEach(creator -> libraries.complete(creator.getParameters()[0], value));
+      creators(type).forEach(creator -> libraries.describe(creator.getParameters()[0], value));
       for (Class<?> each = type; each != null; each = each.getSuperclass()) {
         Stream.concat(Stream.of(each.getDeclaredFields()), getters(each))
             .forEach(member -> {
               boolean written = member.equals(accessor) || member.equals(field);
               libraries.describe(member, written ? value : nothing());
             });
+      }
+      // Last, since it counts most. It needn't be named as a getter.
+      if (accessor instanceof Method getter) {
+        libraries.describe(getter, value);
       }
     } catch (IllegalArgumentException e) {
       throw cannotDescribe(type.getName(), e);

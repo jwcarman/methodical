@@ -43,8 +43,6 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
 
 /** Finds Jakarta constraints, and writes each as the schema keywords that enforce it. */
@@ -176,7 +174,7 @@ final class JakartaConstraints {
   private static boolean lower(ObjectNode schema, String keyword, BigDecimal value) {
     boolean number = isNumber(schema);
     if (number) {
-      atLeast(schema, keyword, value);
+      SchemaNodes.atLeast(schema, keyword, value);
     }
     return number;
   }
@@ -184,21 +182,9 @@ final class JakartaConstraints {
   private static boolean upper(ObjectNode schema, String keyword, BigDecimal value) {
     boolean number = isNumber(schema);
     if (number) {
-      atMost(schema, keyword, value);
+      SchemaNodes.atMost(schema, keyword, value);
     }
     return number;
-  }
-
-  /** Writes a lower bound, or keeps the tighter one the schema has. */
-  private static void atLeast(ObjectNode schema, String keyword, BigDecimal value) {
-    JsonNode existing = schema.path(keyword);
-    schema.put(keyword, existing.isNumber() ? existing.decimalValue().max(value) : value);
-  }
-
-  /** Writes an upper bound, or keeps the tighter one the schema has. */
-  private static void atMost(ObjectNode schema, String keyword, BigDecimal value) {
-    JsonNode existing = schema.path(keyword);
-    schema.put(keyword, existing.isNumber() ? existing.decimalValue().min(value) : value);
   }
 
   /** The number of characters, items or properties; of bytes, where the text is their base64. */
@@ -218,10 +204,10 @@ final class JakartaConstraints {
     int fewest = base64 ? fewestCharacters(min) : min;
     int most = base64 ? mostCharacters(max) : max;
     if (fewest > 0) {
-      atLeast(schema, "min" + things, BigDecimal.valueOf(fewest));
+      SchemaNodes.atLeast(schema, "min" + things, BigDecimal.valueOf(fewest));
     }
     if (most < Integer.MAX_VALUE) {
-      atMost(schema, "max" + things, BigDecimal.valueOf(most));
+      SchemaNodes.atMost(schema, "max" + things, BigDecimal.valueOf(most));
     }
     return true;
   }
@@ -242,11 +228,12 @@ final class JakartaConstraints {
     }
     if (integer <= MOST_DIGITS) {
       BigDecimal limit = new BigDecimal(BigInteger.TEN.pow(integer));
-      atLeast(schema, EXCLUSIVE_MINIMUM, limit.negate());
-      atMost(schema, EXCLUSIVE_MAXIMUM, limit);
+      SchemaNodes.atLeast(schema, EXCLUSIVE_MINIMUM, limit.negate());
+      SchemaNodes.atMost(schema, EXCLUSIVE_MAXIMUM, limit);
     }
     if (fraction <= MOST_DIGITS && !"integer".equals(SchemaNodes.typeOf(schema))) {
-      require(schema, "multipleOf", schema.numberNode(BigDecimal.ONE.movePointLeft(fraction)));
+      SchemaNodes.require(
+          schema, "multipleOf", schema.numberNode(BigDecimal.ONE.movePointLeft(fraction)));
     }
     return true;
   }
@@ -285,22 +272,8 @@ final class JakartaConstraints {
   private static boolean pattern(ObjectNode schema, String regexp) {
     boolean string = isString(schema);
     if (string) {
-      require(schema, "pattern", schema.stringNode(regexp));
+      SchemaNodes.require(schema, "pattern", schema.stringNode(regexp));
     }
     return string;
-  }
-
-  /** Adds a keyword a schema has once: under {@code allOf} when it has another value of it. */
-  private static void require(ObjectNode schema, String keyword, JsonNode value) {
-    if (!schema.has(keyword)) {
-      schema.set(keyword, value);
-    }
-    boolean required =
-        schema.get(keyword).equals(value)
-            || schema.path("allOf").valueStream().anyMatch(all -> value.equals(all.get(keyword)));
-    if (!required) {
-      ArrayNode all = schema.withArray("allOf");
-      all.addObject().set(keyword, value);
-    }
   }
 }

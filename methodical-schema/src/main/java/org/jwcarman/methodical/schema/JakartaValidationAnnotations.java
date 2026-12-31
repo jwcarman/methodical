@@ -15,7 +15,6 @@
  */
 package org.jwcarman.methodical.schema;
 
-import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.AnnotatedType;
@@ -24,7 +23,6 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.util.Optional;
 import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ObjectNode;
 
 /**
@@ -79,28 +77,13 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
   }
 
   /**
-   * Has a field, or a getter without one, be required as a parameter with the same annotations is.
-   */
-  @Override
-  public void register(SchemaGeneratorConfigBuilder config) {
-    config
-        .forFields()
-        .withRequiredCheck(field ->
-            needsValue(field.getRawMember())
-                || Optional.ofNullable(field.findGetter())
-                    .filter(getter -> needsValue(getter.getRawMember()))
-                    .isPresent());
-    config.forMethods().withRequiredCheck(getter -> needsValue(getter.getRawMember()));
-  }
-
-  /**
-   * Whether the parameter carries {@code @NotNull}, {@code @NotEmpty} or {@code @NotBlank}. One of
+   * Whether the element carries {@code @NotNull}, {@code @NotEmpty} or {@code @NotBlank}. One of
    * type {@code Optional} is never required: it is empty without a value, which {@code @NotNull}
    * allows.
    */
   @Override
-  public boolean requires(Parameter parameter) {
-    return needsValue(parameter);
+  public boolean requires(AnnotatedElement element) {
+    return needsValue(element);
   }
 
   /**
@@ -135,13 +118,7 @@ public final class JakartaValidationAnnotations implements AnnotationLibrary {
    *     of this type, unless this library is {@link #enforcedElsewhere()}
    */
   @Override
-  public void apply(AnnotatedElement element, ObjectNode schema, ObjectMapper mapper) {
-    complete(element, schema);
-  }
-
-  /** Writes the keywords that are still missing, as {@link #apply} does. */
-  @Override
-  public void complete(AnnotatedElement element, ObjectNode schema) {
+  public void describe(AnnotatedElement element, ObjectNode schema) {
     for (Annotation constraint : JakartaConstraints.of(element.getAnnotations())) {
       try {
         if (!JakartaConstraints.write(constraint, schema)) {

@@ -22,20 +22,22 @@ import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.lang.reflect.AnnotatedElement;
 import java.math.BigDecimal;
+import java.util.Optional;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.JsonNodeFactory;
 import tools.jackson.databind.node.ObjectNode;
 
 /**
- * OpenAPI annotations as schema keywords. On the fields of the types described, victools' own
- * Swagger module writes them; on a method parameter, which victools never sees, this class writes
- * the same ones: from {@code @Schema} (or {@code @ArraySchema(arraySchema)}) the title,
- * description, example, bounds, {@code multipleOf}, lengths, format, pattern, allowable values and
- * default; from {@code @ArraySchema} the item counts; and from {@code @Parameter} the description,
- * when {@code @Schema} gives none. A bound, length, format or pattern already written (by {@link
- * JakartaValidationAnnotations}, say) is kept. Adapted from clew.
+ * OpenAPI annotations as schema keywords: from {@code @Schema} (or
+ * {@code @ArraySchema(arraySchema)}) the title, description, example, bounds, {@code multipleOf},
+ * lengths, format, pattern, allowable values and default; from {@code @ArraySchema} the item
+ * counts; and from {@code @Parameter} the description, when {@code @Schema} gives none. A limit the
+ * schema has already (from {@link JakartaValidationAnnotations}, say) holds too. victools' own
+ * Swagger module does what only the generator can, such as leaving out what is hidden. Adapted from
+ * clew.
  *
  * <p>Needs {@code io.swagger.core.v3:swagger-annotations} and {@code
  * com.github.victools:jsonschema-module-swagger-2} on the class path.
@@ -49,17 +51,17 @@ public final class OpenApiAnnotations implements AnnotationLibrary {
     // Nothing to set up.
   }
 
-  /** victools' own Swagger module, for the fields of the types described. */
+  /** Registers victools' own Swagger module. */
   @Override
-  public void register(SchemaGeneratorConfigBuilder config) {
+  public void configure(SchemaGeneratorConfigBuilder config) {
     config.with(new Swagger2Module());
   }
 
   @Override
-  public void apply(AnnotatedElement element, ObjectNode schema, ObjectMapper mapper) {
+  public void describe(AnnotatedElement element, ObjectNode schema) {
     Schema annotation = schemaOf(element);
     if (annotation != null) {
-      applySchema(annotation, schema, mapper);
+      applySchema(annotation, schema);
     }
     Parameter openApi = element.getAnnotation(Parameter.class);
     if (openApi != null && (annotation == null || annotation.description().isEmpty())) {
@@ -68,10 +70,10 @@ public final class OpenApiAnnotations implements AnnotationLibrary {
     ArraySchema array = element.getAnnotation(ArraySchema.class);
     if (array != null) {
       if (array.minItems() != Integer.MAX_VALUE) {
-        putIfAbsent(schema, "minItems", array.minItems());
+        SchemaNodes.atLeast(schema, "minItems", BigDecimal.valueOf(array.minItems()));
       }
       if (array.maxItems() != Integer.MIN_VALUE) {
-        putIfAbsent(schema, "maxItems", array.maxItems());
+        SchemaNodes.atMost(schema, "maxItems", BigDecimal.valueOf(array.maxItems()));
       }
       if (array.uniqueItems()) {
         schema.put("uniqueItems", true);
@@ -89,42 +91,48 @@ public final class OpenApiAnnotations implements AnnotationLibrary {
     return array == null ? null : array.arraySchema();
   }
 
-  private static void applySchema(Schema annotation, ObjectNode schema, ObjectMapper mapper) {
+  private static void applySchema(Schema annotation, ObjectNode schema) {
     String type = SchemaNodes.typeOf(schema);
     boolean scalar = "integer".equals(type) || "number".equals(type) || "boolean".equals(type);
     putText(schema, "title", annotation.title());
     putText(schema, DESCRIPTION, annotation.description());
     if (!annotation.example().isEmpty()) {
-      schema.putArray("examples").add(typed(scalar, annotation.example(), mapper));
+      schema.putArray("examples").add(typed(scalar, annotation.example()));
     }
-    putNumber(
-        schema,
-        annotation.exclusiveMinimum() ? "exclusiveMinimum" : "minimum",
-        annotation.minimum());
-    putNumber(
-        schema,
-        annotation.exclusiveMaximum() ? "exclusiveMaximum" : "maximum",
-        annotation.maximum());
+    number(annotation.minimum())
+        .ifPresent(bound ->
+            SchemaNodes.atLeast(
+                schema, annotation.exclusiveMinimum() ? "exclusiveMinimum" : "minimum", bound));
+    number(annotation.maximum())
+        .ifPresent(bound ->
+            SchemaNodes.atMost(
+                schema, annotation.exclusiveMaximum() ? "exclusiveMaximum" : "maximum", bound));
     if (annotation.multipleOf() != 0) {
-      schema.put("multipleOf", BigDecimal.valueOf(annotation.multipleOf()));
+      SchemaNodes.require(
+          schema, "multipleOf", schema.numberNode(BigDecimal.valueOf(annotation.multipleOf())));
     }
     if (annotation.minLength() > 0) {
-      putIfAbsent(schema, "minLength", annotation.minLength());
+      SchemaNodes.atLeast(schema, "minLength", BigDecimal.valueOf(annotation.minLength()));
     }
     if (annotation.maxLength() != Integer.MAX_VALUE) {
-      putIfAbsent(schema, "maxLength", annotation.maxLength());
+      SchemaNodes.atMost(schema, "maxLength", BigDecimal.valueOf(annotation.maxLength()));
     }
-    putTextIfAbsent(schema, "format", annotation.format());
+    if (!"email".equals(schema.path("format").asString(""))) {
+      // Jakarta's @Email enforces that one.
+      putText(schema, "format", annotation.format());
+    }
     // OpenAPI means a pattern as JSON Schema does (found anywhere), so it is not anchored.
-    putTextIfAbsent(schema, "pattern", annotation.pattern());
+    if (!annotation.pattern().isEmpty()) {
+      SchemaNodes.require(schema, "pattern", schema.stringNode(annotation.pattern()));
+    }
     if (annotation.allowableValues().length > 0) {
       ArrayNode values = schema.putArray("enum");
       for (String value : annotation.allowableValues()) {
-        values.add(typed(scalar, value, mapper));
+        values.add(typed(scalar, value));
       }
     }
     if (!annotation.defaultValue().isEmpty()) {
-      schema.set("default", typed(scalar, annotation.defaultValue(), mapper));
+      schema.set("default", typed(scalar, annotation.defaultValue()));
     }
   }
 
@@ -132,10 +140,10 @@ public final class OpenApiAnnotations implements AnnotationLibrary {
    * An annotation's text as a JSON value: for a number or boolean schema the value it spells, else
    * the text itself.
    */
-  private static JsonNode typed(boolean scalar, String text, ObjectMapper mapper) {
+  private static JsonNode typed(boolean scalar, String text) {
     if (scalar) {
       try {
-        JsonNode value = mapper.readTree(text);
+        JsonNode value = JsonMapper.shared().readTree(text);
         if (value.isNumber() || value.isBoolean()) {
           return value;
         }
@@ -143,7 +151,7 @@ public final class OpenApiAnnotations implements AnnotationLibrary {
         // Not a number or boolean, so it stays text.
       }
     }
-    return mapper.getNodeFactory().stringNode(text);
+    return JsonNodeFactory.instance.stringNode(text);
   }
 
   private static void putText(ObjectNode schema, String keyword, String value) {
@@ -152,26 +160,12 @@ public final class OpenApiAnnotations implements AnnotationLibrary {
     }
   }
 
-  private static void putTextIfAbsent(ObjectNode schema, String keyword, String value) {
-    if (!value.isEmpty() && !schema.has(keyword)) {
-      schema.put(keyword, value);
-    }
-  }
-
-  private static void putIfAbsent(ObjectNode schema, String keyword, int value) {
-    if (!schema.has(keyword)) {
-      schema.put(keyword, value);
-    }
-  }
-
-  private static void putNumber(ObjectNode schema, String keyword, String value) {
-    if (schema.has(keyword)) {
-      return;
-    }
+  /** The number {@code text} spells; none when it is unset (empty) or no number. */
+  private static Optional<BigDecimal> number(String text) {
     try {
-      schema.put(keyword, new BigDecimal(value));
+      return Optional.of(new BigDecimal(text));
     } catch (NumberFormatException _) {
-      // Unset (empty) or not a number, so it is no bound.
+      return Optional.empty();
     }
   }
 }

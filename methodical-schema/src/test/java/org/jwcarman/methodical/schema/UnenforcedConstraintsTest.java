@@ -23,7 +23,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import jakarta.validation.Constraint;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
@@ -48,7 +47,7 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-import java.lang.reflect.AnnotatedElement;
+import java.lang.reflect.AnnotatedType;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -957,14 +956,8 @@ class UnenforcedConstraintsTest {
   @Test
   void a_library_applies_what_it_has_inside_a_fields_type() {
     AnnotationLibrary titles =
-        new AnnotationLibrary() {
-          @Override
-          public void register(SchemaGeneratorConfigBuilder config) {
-            // It adds nothing to fields themselves.
-          }
-
-          @Override
-          public void apply(AnnotatedElement element, ObjectNode schema, ObjectMapper mapper) {
+        (element, schema) -> {
+          if (element instanceof AnnotatedType) {
             schema.put("title", "Item");
           }
         };

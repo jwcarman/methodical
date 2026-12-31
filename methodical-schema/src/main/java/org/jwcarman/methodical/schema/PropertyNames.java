@@ -36,6 +36,7 @@ import java.lang.reflect.Parameter;
 import java.lang.reflect.Type;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -170,13 +171,16 @@ final class PropertyNames {
   }
 
   /**
-   * What declares the property of {@code field} besides the field and its getter: the parameter of
-   * a creator, or else of a setter, that the mapper gives the value to, and the field and getter of
-   * a builder. Nothing when these are the properties it writes.
+   * What declares the property of {@code member}, the one that counts most first: the member itself
+   * and, for a field, its getters; then, for what the mapper reads, the parameter of a creator, or
+   * else of a setter, that it gives the value to. A builder's field and getter count as the type's.
    */
-  List<AnnotatedElement> inputs(FieldScope field) {
-    return propertyOf(field).inputs().stream()
-        .filter(input -> !input.equals(field.getRawMember()))
+  List<AnnotatedElement> elements(MemberScope<?, ?> member) {
+    Stream<AnnotatedElement> inputs =
+        propertyOf(member).inputs().stream()
+            .sorted(Comparator.comparing(Parameter.class::isInstance));
+    return Stream.concat(Stream.of((AnnotatedElement) member.getRawMember()), inputs)
+        .distinct()
         .toList();
   }
 
@@ -228,9 +232,7 @@ final class PropertyNames {
     if (property.getter() != null) {
       return resolve(ownerOf(member), property.getter());
     }
-    return property.inputs().isEmpty()
-        ? member.getDeclaredType()
-        : resolve(ownerOf(member), property.inputs().getFirst());
+    return resolve(ownerOf(member), property.inputs().getFirst());
   }
 
   private ResolvedType resolve(ResolvedType owner, AnnotatedElement element) {
@@ -314,18 +316,11 @@ final class PropertyNames {
         property.reformatted());
   }
 
-  /**
-   * The getters that declare the properties of {@code type}, besides those of its fields: of a
-   * property without one or an {@linkplain #unwrapped unwrapped} one, and of a builder.
-   */
+  /** The getters that declare the properties of {@code type}, those of a builder included. */
   Collection<Method> getters(Class<?> type) {
     return annotated(type).values().stream()
         .flatMap(property ->
-            property.unwrapping() == null
-                ? Stream.concat(
-                    property.inputs().stream(),
-                    Stream.of(property).filter(Property::fieldless).map(Property::getter))
-                : property.unwrapping().elements().stream())
+            Stream.concat(property.inputs().stream(), Stream.ofNullable(property.getter())))
         .filter(Method.class::isInstance)
         .map(Method.class::cast)
         .toList();
@@ -449,7 +444,7 @@ final class PropertyNames {
     Map<String, Property> properties = views.computeIfAbsent(owner, introspection);
     if (member instanceof MethodScope method) {
       return properties.values().stream()
-          .filter(property -> property.fieldless() && property.inputs().isEmpty())
+          .filter(property -> property.inputs().isEmpty())
           .filter(property -> property.getter().getName().equals(method.getDeclaredName()))
           .filter(_ -> method.getArgumentCount() == 0)
           .findFirst();
@@ -496,10 +491,7 @@ final class PropertyNames {
                 config);
         boolean fieldless = !fields.contains(field) && unwrapping == null;
         List<AnnotatedElement> inputs =
-            Stream.of(
-                    List.of(declared(property.getPrimaryMember())),
-                    fieldless ? own : otherGetters(type, field, property),
-                    ofBuilder)
+            Stream.of(List.of(declared(property.getPrimaryMember())), own, ofBuilder)
                 .flatMap(List::stream)
                 .distinct()
                 .toList();
@@ -552,7 +544,7 @@ final class PropertyNames {
                 alwaysWritten(property, description, config),
                 false,
                 nullable.contains(property.getInternalName()),
-                fieldless ? List.of() : otherGetters(type, field, property),
+                fieldless ? List.of() : declaring(type, field, property),
                 getter(property),
                 fieldless,
                 shapes.definition(property),
@@ -653,13 +645,6 @@ final class PropertyNames {
         .flatMap(name -> withGetters(type, name).stream())
         .distinct()
         .toList();
-  }
-
-  /** The getters named after the property, when {@code field}, whose own are found, is not. */
-  private List<AnnotatedElement> otherGetters(
-      Class<?> type, String field, BeanPropertyDefinition property) {
-    String internal = property.getInternalName();
-    return field.equals(internal) ? List.of() : withGetters(type, internal);
   }
 
   private static String fieldOf(BeanPropertyDefinition property, Map<String, String> renamed) {
@@ -892,8 +877,8 @@ final class PropertyNames {
    * @param supplied whether it is read from the object, and not injected; or is always written
    * @param enforced whether the mapper refuses an object without it
    * @param nullable whether an accessor or creator parameter is marked {@code @Nullable}
-   * @param inputs what declares it, if read, besides a field of the type and its getter: first what
-   *     it is read to, a creator's or setter's parameter or else the field
+   * @param inputs what declares it, if read, first what it is read to, a creator's or setter's
+   *     parameter or else the field; if written, its field and getters, or nothing without a field
    * @param getter the getter it is written by, or null
    * @param fieldless whether no field describes it
    * @param definition what is written for it when its type doesn't say, or null

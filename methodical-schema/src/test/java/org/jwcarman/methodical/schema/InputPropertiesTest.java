@@ -22,14 +22,12 @@ import com.fasterxml.jackson.annotation.JacksonInject;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
-import java.lang.reflect.AnnotatedElement;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -44,7 +42,6 @@ import org.jwcarman.specular.TypeRef;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
-import tools.jackson.databind.node.ObjectNode;
 
 /** Properties the mapper reads to a setter or a creator, and that no field is named after. */
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
@@ -361,8 +358,8 @@ class InputPropertiesTest {
         """
         {
           "code": {
-            "type": "string", "minLength": 2, "maxLength": 3, "pattern": "^a", "format": "one",
-            "enum": ["abc"]
+            "type": "string", "minLength": 2, "maxLength": 3, "pattern": "^b", "format": "one",
+            "enum": ["abc"], "allOf": [{"pattern": "^a"}]
           },
           "count": {"type": "integer", "minimum": 1, "maximum": 5},
           "nick": {"type": ["string", "null"], "maxLength": 3, "description": "Nick"},
@@ -407,48 +404,6 @@ class InputPropertiesTest {
           "totals": {"$ref": "#/$defs/Map(String,Integer)"}
         }
         """);
-  }
-
-  /** Says so in the schema of what it is given last, once every library has written. */
-  private static final class Completing implements AnnotationLibrary {
-
-    @Override
-    public void register(SchemaGeneratorConfigBuilder config) {
-      // Nothing for the generator.
-    }
-
-    @Override
-    public void apply(AnnotatedElement element, ObjectNode schema, ObjectMapper mapper) {
-      schema.put("applied", !schema.has("description"));
-    }
-
-    @Override
-    public void complete(AnnotatedElement element, ObjectNode schema) {
-      schema.put("completed", schema.has("description"));
-    }
-  }
-
-  public static class Tool {
-    public void call(@Schema(description = "Who") String name) {
-      // Only its parameter matters.
-    }
-  }
-
-  @Test
-  void are_completed_once_every_library_has_written_as_parameters_are() throws Exception {
-    JsonSchemas completing =
-        JsonSchemas.builder(mapper)
-            .annotations(new Completing())
-            .annotations(new OpenApiAnnotations())
-            .build();
-    ObjectNode schema = mapper.createObjectNode();
-
-    new AnnotationLibraries(List.of(new Completing(), new OpenApiAnnotations()), mapper)
-        .describe(Tool.class.getMethod("call", String.class).getParameters()[0], schema);
-
-    assertSchema(schema, "{\"applied\": true, \"description\": \"Who\", \"completed\": true}");
-    assertThat(completing.forReading(Documented.class).at("/properties/name/completed").asBoolean())
-        .isTrue();
   }
 
   public static class Disagreeing {
