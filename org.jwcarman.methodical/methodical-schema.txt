@@ -220,9 +220,9 @@ classPath:
 - {name: org.jwcarman.methodical.schema.InputPropertiesTest$Tree, hash: 1001533968,
   hierarchicalHash: c1e35e57}
 - {name: org.jwcarman.methodical.schema.JakartaConstraints, hash: 178694168, hierarchicalHash: aa6a818}
-- {name: org.jwcarman.methodical.schema.JakartaPatterns, hash: 2567415127, hierarchicalHash: 9907a557}
-- {name: org.jwcarman.methodical.schema.JakartaPatterns$1, hash: 4090230100, hierarchicalHash: 18cd39aab}
-- {name: org.jwcarman.methodical.schema.JakartaPatternsTest, hash: 3074982054, hierarchicalHash: b74880a6}
+- {name: org.jwcarman.methodical.schema.JakartaPatterns, hash: 3013203423, hierarchicalHash: b399d5df}
+- {name: org.jwcarman.methodical.schema.JakartaPatterns$1, hash: 4160222560, hierarchicalHash: 1ab91cb3f}
+- {name: org.jwcarman.methodical.schema.JakartaPatternsTest, hash: 4013414698, hierarchicalHash: ef37d92a}
 - {name: org.jwcarman.methodical.schema.JakartaValidationAnnotations, hash: 1916954785,
   hierarchicalHash: 724268a1}
 - {name: org.jwcarman.methodical.schema.JsonSchemas, hash: 956610979, hierarchicalHash: 3904b9a3}
@@ -327,7 +327,9 @@ classPath:
 - {name: org.jwcarman.methodical.schema.PropertyNamesTest$Note, hash: 170596445, hierarchicalHash: 18760cbe}
 - {name: org.jwcarman.methodical.schema.PropertyNamesTest$Plain, hash: 992648348, hierarchicalHash: 497590fd}
 - {name: org.jwcarman.methodical.schema.PropertyNamesTest$Split, hash: 3916541634, hierarchicalHash: f7bca323}
-- {name: org.jwcarman.methodical.schema.RegularExpressions, hash: 2361425372, hierarchicalHash: 8cc07ddc}
+- {name: org.jwcarman.methodical.schema.RegularExpression, hash: 1090118057, hierarchicalHash: 40f9e1a9}
+- {name: org.jwcarman.methodical.schema.RegularExpression$Anchor, hash: 2710801808,
+  hierarchicalHash: e28d6f39}
 - {name: org.jwcarman.methodical.schema.RequiredPropertiesTest, hash: 3740679452, hierarchicalHash: def63d1c}
 - {name: org.jwcarman.methodical.schema.RequiredPropertiesTest$Bean, hash: 228594345,
   hierarchicalHash: ec964fc5}
@@ -3008,7 +3010,7 @@ files:
   classes:
   - name: org.jwcarman.methodical.schema.JakartaPatterns
     mutants:
-    - line: 41
+    - line: 42
       method: of
       methodDesc: (Ljakarta/validation/constraints/Pattern;Ljakarta/validation/constraints/Email;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -3019,7 +3021,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 41
+    - line: 42
       method: of
       methodDesc: (Ljakarta/validation/constraints/Pattern;Ljakarta/validation/constraints/Email;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -3030,7 +3032,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 42
+    - line: 43
       method: of
       methodDesc: (Ljakarta/validation/constraints/Pattern;Ljakarta/validation/constraints/Email;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -3041,7 +3043,7 @@ files:
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.MethodSchemasTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 44
+    - line: 45
       method: of
       methodDesc: (Ljakarta/validation/constraints/Pattern;Ljakarta/validation/constraints/Email;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -3051,7 +3053,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 44
+    - line: 45
       method: of
       methodDesc: (Ljakarta/validation/constraints/Pattern;Ljakarta/validation/constraints/Email;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -3061,7 +3063,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 45
+    - line: 46
       method: of
       methodDesc: (Ljakarta/validation/constraints/Pattern;Ljakarta/validation/constraints/Email;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -3071,7 +3073,7 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 47
+    - line: 48
       method: of
       methodDesc: (Ljakarta/validation/constraints/Pattern;Ljakarta/validation/constraints/Email;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -3081,297 +3083,323 @@ files:
       killingTestClass: org.jwcarman.methodical.schema.ParameterKeywordsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 65
+    - line: 67
       method: wholeValue
       methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [5]
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_quotation_that_splits_a_character_is_refused(java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 67
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 73
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [34]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#13]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 65
+    - line: 73
       method: wholeValue
       methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [5]
+      indexes: [34]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:what_only_looks_like_turning_comments_on_is_kept(java.lang.String)]/[test-template-invocation:#9]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 71
-      method: wholeValue
-      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [31]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:what_only_looks_like_turning_comments_on_is_kept(java.lang.String)]/[test-template-invocation:#9]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 75
-      method: anchored
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [5]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[method:flags_apply_to_the_regexp_in_the_order_given()]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 75
-      method: anchored
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [5]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:what_only_looks_like_turning_comments_on_is_kept(java.lang.String)]/[test-template-invocation:#9]
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
     - line: 76
-      method: anchored
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [11]
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [46]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[method:flags_apply_to_the_regexp_in_the_order_given()]
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:lines_turned_on_inside_a_regexp_with_an_anchor_are_refused(java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 76
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [46]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 81
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [70]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[method:a_flag_given_twice_is_written_once()]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 81
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [70]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 82
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [76]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[method:a_flag_given_twice_is_written_once()]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 78
-      method: anchored
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    - line: 84
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [18]
+      indexes: [83]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#3]
+        java.lang.String)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 78
-      method: anchored
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    - line: 84
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [18]
+      indexes: [83]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:what_only_looks_like_turning_comments_on_is_kept(java.lang.String)]/[test-template-invocation:#9]
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 79
-      method: anchored
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    - line: 84
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [87]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 84
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [87]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:only_plain_anchors_at_both_ends_are_enough(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#11]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 84
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [90]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:lines_turned_on_inside_the_regexp_do_not_reach_the_anchors(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 84
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [90]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 85
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [23]
+      indexes: [96]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#3]
+        java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest]
-    - line: 81
-      method: anchored
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    - line: 87
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [30]
+      indexes: [102]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#4]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 81
-      method: anchored
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [30]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#6]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 81
-      method: anchored
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [34]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#4]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest]
-    - line: 81
-      method: anchored
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [34]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#5]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest]
-    - line: 81
-      method: anchored
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [38]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#4]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest]
-    - line: 81
-      method: anchored
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [38]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:only_plain_anchors_at_both_ends_are_enough(java.lang.String,
         java.lang.String)]/[test-template-invocation:#7]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest]
-    - line: 82
-      method: anchored
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [50]
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 87
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [102]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#4]
+        java.lang.String)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 82
-      method: anchored
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [50]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:what_only_looks_like_turning_comments_on_is_kept(java.lang.String)]/[test-template-invocation:#9]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 82
-      method: anchored
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    - line: 87
+      method: wholeValue
+      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [59]
+      indexes: [111]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:what_only_looks_like_turning_comments_on_is_kept(java.lang.String)]/[test-template-invocation:#9]
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 89
-      method: modifiers
-      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [32]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.ConstraintSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ConstraintSchemasTest]/[nested-class:Patterns]/[test-template:any_other_is_refused(java.lang.String,
-        jakarta.validation.constraints.Pattern$Flag)]/[test-template-invocation:#5]
-      killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 89
-      method: modifiers
-      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [32]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.ConstraintSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ConstraintSchemasTest]/[nested-class:Patterns]/[test-template:a_flag_without_effect_is_left_out(java.lang.String,
-        jakarta.validation.constraints.Pattern$Flag, java.lang.String)]/[test-template-invocation:#4]
-      killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
-        org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
     - line: 91
-      method: modifiers
-      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
-      indexes: [42]
+      method: turnedOnInside
+      methodDesc: (Ljakarta/validation/constraints/Pattern$Flag;Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [22]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.ConstraintSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ConstraintSchemasTest]/[nested-class:Patterns]/[method:unicode_case_is_refused_beside_case_insensitive()]
-      killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#13]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 101
+      method: modifiers
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/methodical/schema/RegularExpression;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[method:a_flag_given_twice_is_written_once()]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
     - line: 101
       method: modifiers
-      methodDesc: (Ljava/lang/String;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [88]
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/methodical/schema/RegularExpression;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [34]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.ConstraintSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ConstraintSchemasTest]/[nested-class:Patterns]/[method:match_the_whole_value_in_their_plainest_form()]
-      killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:multiline_changes_nothing_without_an_anchor(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
+        org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 103
+      method: modifiers
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/methodical/schema/RegularExpression;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [44]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[method:a_flag_given_twice_is_written_once()]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
+        org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 113
+      method: modifiers
+      methodDesc: (Ljava/lang/String;Lorg/jwcarman/methodical/schema/RegularExpression;[Ljakarta/validation/constraints/Pattern$Flag;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [90]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[method:a_flag_given_twice_is_written_once()]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 106
+    - line: 119
       method: matters
-      methodDesc: (Ljakarta/validation/constraints/Pattern$Flag;Ljava/lang/String;Ljava/util/List;)Z
+      methodDesc: (Ljakarta/validation/constraints/Pattern$Flag;Lorg/jwcarman/methodical/schema/RegularExpression;Ljava/util/List;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
       indexes: [7]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.ConstraintSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ConstraintSchemasTest]/[nested-class:Patterns]/[test-template:any_other_is_refused(java.lang.String,
-        jakarta.validation.constraints.Pattern$Flag)]/[test-template-invocation:#5]
-      killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[method:a_flag_given_twice_is_written_once()]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 106
+    - line: 119
       method: matters
-      methodDesc: (Ljakarta/validation/constraints/Pattern$Flag;Ljava/lang/String;Ljava/util/List;)Z
+      methodDesc: (Ljakarta/validation/constraints/Pattern$Flag;Lorg/jwcarman/methodical/schema/RegularExpression;Ljava/util/List;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
-      indexes: [41]
+      indexes: [39]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.ConstraintSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ConstraintSchemasTest]/[nested-class:Patterns]/[test-template:any_other_is_refused(java.lang.String,
-        jakarta.validation.constraints.Pattern$Flag)]/[test-template-invocation:#5]
-      killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[method:a_flag_given_twice_is_written_once()]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest,
         org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 107
+    - line: 122
       method: matters
-      methodDesc: (Ljakarta/validation/constraints/Pattern$Flag;Ljava/lang/String;Ljava/util/List;)Z
+      methodDesc: (Ljakarta/validation/constraints/Pattern$Flag;Lorg/jwcarman/methodical/schema/RegularExpression;Ljava/util/List;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [14]
+      indexes: [20]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.ConstraintSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ConstraintSchemasTest]/[nested-class:Patterns]/[test-template:a_flag_without_effect_is_left_out(java.lang.String,
-        jakarta.validation.constraints.Pattern$Flag, java.lang.String)]/[test-template-invocation:#4]
-      killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest]
-    - line: 107
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[method:unicode_case_is_refused_when_the_regexp_ignores_case_itself()]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 122
       method: matters
-      methodDesc: (Ljakarta/validation/constraints/Pattern$Flag;Ljava/lang/String;Ljava/util/List;)Z
+      methodDesc: (Ljakarta/validation/constraints/Pattern$Flag;Lorg/jwcarman/methodical/schema/RegularExpression;Ljava/util/List;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [18]
+      indexes: [23]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.ConstraintSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.ConstraintSchemasTest]/[nested-class:Patterns]/[test-template:any_other_is_refused(java.lang.String,
-        jakarta.validation.constraints.Pattern$Flag)]/[test-template-invocation:#2]
-      killingTestClass: org.jwcarman.methodical.schema.ConstraintSchemasTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest]
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[method:unicode_case_is_refused_when_the_regexp_ignores_case_itself()]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
 - name: JakartaValidationAnnotations.java
   classes:
   - name: org.jwcarman.methodical.schema.JakartaValidationAnnotations
@@ -8612,234 +8640,599 @@ files:
       killingTest: org.jwcarman.methodical.schema.UnwrappedPropertiesTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.UnwrappedPropertiesTest]/[method:are_those_of_the_type_the_mapper_uses()]
       killingTestClass: org.jwcarman.methodical.schema.UnwrappedPropertiesTest
       coveringTestClasses: [org.jwcarman.methodical.schema.GetterPropertiesTest, org.jwcarman.methodical.schema.UnwrappedPropertiesTest]
-- name: RegularExpressions.java
+- name: RegularExpression.java
   classes:
-  - name: org.jwcarman.methodical.schema.RegularExpressions
+  - name: org.jwcarman.methodical.schema.RegularExpression
     mutants:
-    - line: 49
-      method: turnsOnComments
-      methodDesc: (Ljava/lang/String;)Z
+    - line: 75
+      method: <init>
+      methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [17]
+      indexes: [42]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#13]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 49
-      method: turnsOnComments
-      methodDesc: (Ljava/lang/String;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [17]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:what_only_looks_like_turning_comments_on_is_kept(java.lang.String)]/[test-template-invocation:#9]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 50
-      method: turnsOnComments
-      methodDesc: (Ljava/lang/String;)Z
+    - line: 75
+      method: <init>
+      methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [23]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:what_only_looks_like_turning_comments_on_is_kept(java.lang.String)]/[test-template-invocation:#3]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 50
-      method: turnsOnComments
-      methodDesc: (Ljava/lang/String;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [23]
+      indexes: [45]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#13]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 51
-      method: turnsOnComments
-      methodDesc: (Ljava/lang/String;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.IncrementsMutator
-      indexes: [26]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:what_only_looks_like_turning_comments_on_is_kept(java.lang.String)]/[test-template-invocation:#3]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 52
-      method: turnsOnComments
-      methodDesc: (Ljava/lang/String;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [34]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#18]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 52
-      method: turnsOnComments
-      methodDesc: (Ljava/lang/String;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [34]
+    - line: 76
+      method: <init>
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [53]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#13]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 53
-      method: turnsOnComments
-      methodDesc: (Ljava/lang/String;)Z
+    - line: 77
+      method: <init>
+      methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
-      indexes: [40]
+      indexes: [61]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:what_only_looks_like_turning_comments_on_is_kept(java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 78
+      method: <init>
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [72]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#7]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 54
-      method: turnsOnComments
-      methodDesc: (Ljava/lang/String;)Z
+    - line: 83
+      method: <init>
+      methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [50]
+      indexes: [85]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#13]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 54
-      method: turnsOnComments
-      methodDesc: (Ljava/lang/String;)Z
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 83
+      method: <init>
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [85]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:what_only_looks_like_turning_comments_on_is_kept(java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 84
+      method: <init>
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [90]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#13]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 93
+      method: read
+      methodDesc: (Ljava/util/regex/Matcher;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#13]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 95
+      method: read
+      methodDesc: (Ljava/util/regex/Matcher;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [52]
+      indexes: [16]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#3]
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:lines_turned_on_inside_a_regexp_with_an_anchor_are_refused(java.lang.String)]/[test-template-invocation:#7]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
-    - line: 55
-      method: turnsOnComments
-      methodDesc: (Ljava/lang/String;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
-      indexes: [56]
+    - line: 95
+      method: read
+      methodDesc: (Ljava/util/regex/Matcher;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [16]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#3]
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:lines_turned_on_inside_the_regexp_do_not_reach_the_anchors(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#9]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
-    - line: 58
-      method: turnsOnComments
-      methodDesc: (Ljava/lang/String;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [61]
+    - line: 96
+      method: read
+      methodDesc: (Ljava/util/regex/Matcher;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [24]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:lines_turned_on_inside_a_regexp_with_an_anchor_are_refused(java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 98
+      method: read
+      methodDesc: (Ljava/util/regex/Matcher;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#13]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 108
+      method: readFlags
+      methodDesc: ([Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[method:unicode_case_is_refused_when_the_regexp_ignores_case_itself()]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 109
+      method: readFlags
+      methodDesc: ([Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#13]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 109
+      method: readFlags
+      methodDesc: ([Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:lines_turned_on_inside_the_regexp_do_not_reach_the_anchors(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#12]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 109
+      method: readFlags
+      methodDesc: ([Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:lines_turned_on_inside_the_regexp_do_not_reach_the_anchors(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#12]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 109
+      method: readFlags
+      methodDesc: ([Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:lines_turned_on_inside_a_regexp_with_an_anchor_are_refused(java.lang.String)]/[test-template-invocation:#8]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 111
+      method: readFlags
+      methodDesc: ([Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [48]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:lines_turned_on_inside_a_regexp_with_an_anchor_are_refused(java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 111
+      method: readFlags
+      methodDesc: ([Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [48]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:what_only_looks_like_turning_comments_on_is_kept(java.lang.String)]/[test-template-invocation:#9]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 118
+      method: splitsCharacter
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_quotation_that_splits_a_character_is_refused(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 64
-      method: lambda$endingQuotation$0
-      methodDesc: (Ljava/util/regex/MatchResult;)Z
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [6]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_quotation_left_open_ends_with_the_regexp(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#6]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 64
-      method: lambda$endingQuotation$0
-      methodDesc: (Ljava/util/regex/MatchResult;)Z
+    - line: 118
+      method: splitsCharacter
+      methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
-      indexes: [14]
+      indexes: [7]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_quotation_left_open_ends_with_the_regexp(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#7]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 65
-      method: endingQuotation
-      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [15]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_quotation_left_open_ends_with_the_regexp(java.lang.String,
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
         java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 65
-      method: endingQuotation
-      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [15]
+    - line: 123
+      method: text
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [5]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:what_only_looks_like_turning_comments_on_is_kept(java.lang.String)]/[test-template-invocation:#9]
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 65
-      method: endingQuotation
-      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [24]
-      status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:what_only_looks_like_turning_comments_on_is_kept(java.lang.String)]/[test-template-invocation:#9]
-      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
-      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
-        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
-        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 70
-      method: withoutQuotations
-      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [14]
+    - line: 128
+      method: hasComments
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [5]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#13]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
         org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
-    - line: 74
-      method: lambda$withoutQuotations$0
-      methodDesc: (Ljava/util/regex/MatchResult;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [28]
+    - line: 128
+      method: hasComments
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [5]
       status: KILLED
-      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#16]
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 133
+      method: ignoresCase
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[method:unicode_case_is_refused_when_the_regexp_ignores_case_itself()]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 133
+      method: ignoresCase
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[method:unicode_case_is_refused_when_the_regexp_ignores_case_itself()]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 138
+      method: endsMultiline
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:lines_turned_on_inside_the_regexp_do_not_reach_the_anchors(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 138
+      method: endsMultiline
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 142
+      method: hasAnchor
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:multiline_is_refused_with_an_anchor(java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 142
+      method: hasAnchor
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:multiline_changes_nothing_without_an_anchor(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 147
+      method: hasLineAnchor
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:lines_turned_on_inside_a_regexp_with_an_anchor_are_refused(java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 147
+      method: hasLineAnchor
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 152
+      method: isAnchored
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:only_plain_anchors_at_both_ends_are_enough(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 152
+      method: isAnchored
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 153
+      method: isAnchored
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:only_plain_anchors_at_both_ends_are_enough(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 153
+      method: isAnchored
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 153
+      method: lambda$isAnchored$0
+      methodDesc: (Lorg/jwcarman/methodical/schema/RegularExpression$Anchor;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:only_plain_anchors_at_both_ends_are_enough(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 153
+      method: lambda$isAnchored$0
+      methodDesc: (Lorg/jwcarman/methodical/schema/RegularExpression$Anchor;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:only_plain_anchors_at_both_ends_are_enough(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 153
+      method: lambda$isAnchored$0
+      methodDesc: (Lorg/jwcarman/methodical/schema/RegularExpression$Anchor;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 153
+      method: lambda$isAnchored$0
+      methodDesc: (Lorg/jwcarman/methodical/schema/RegularExpression$Anchor;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 161
+      method: withoutQuotations
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#12]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 161
+      method: withoutQuotations
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_quotation_that_splits_a_character_is_refused(java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 163
+      method: withoutQuotations
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [42]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_quotation_is_written_out(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#17]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 75
-      method: lambda$withoutQuotations$0
-      methodDesc: (Ljava/util/regex/MatchResult;)Ljava/lang/String;
+    - line: 163
+      method: withoutQuotations
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [42]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_quotation_is_written_out(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#18]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
+    - line: 163
+      method: withoutQuotations
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [50]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_quotation_is_written_out(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#12]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
+    - line: 165
+      method: withoutQuotations
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [10]
+      indexes: [61]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#17]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
-    - line: 75
-      method: lambda$withoutQuotations$0
-      methodDesc: (Ljava/util/regex/MatchResult;)Ljava/lang/String;
+    - line: 165
+      method: withoutQuotations
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [10]
+      indexes: [61]
       status: KILLED
       killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#12]
       killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
       coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
         org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.ParameterKeywordsTest]
+    - line: 169
+      method: withoutQuotations
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [81]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_quotation_is_written_out(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#17]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 169
+      method: withoutQuotations
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [81]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_quotation_is_written_out(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#12]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 172
+      method: withoutQuotations
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [99]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_quotation_is_written_out(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#13]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 172
+      method: withoutQuotations
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [99]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_quotation_is_written_out(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#16]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 173
+      method: withoutQuotations
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [119]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_quotation_is_written_out(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#19]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 177
+      method: withoutQuotations
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [140]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_regexp_matches_the_whole_value(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.ConstraintSchemasTest,
+        org.jwcarman.methodical.schema.JakartaPatternsTest, org.jwcarman.methodical.schema.MethodSchemasTest,
+        org.jwcarman.methodical.schema.ParameterKeywordsTest, org.jwcarman.methodical.schema.UnenforcedConstraintsTest]
+    - line: 185
+      method: unquoted
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:comments_turned_on_inside_the_regexp_are_refused(java.lang.String)]/[test-template-invocation:#16]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
+    - line: 190
+      method: unquotedAfterControl
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.methodical.schema.JakartaPatternsTest.[engine:junit-jupiter]/[class:org.jwcarman.methodical.schema.JakartaPatternsTest]/[test-template:a_quotation_is_written_out(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#17]
+      killingTestClass: org.jwcarman.methodical.schema.JakartaPatternsTest
+      coveringTestClasses: [org.jwcarman.methodical.schema.JakartaPatternsTest]
 - name: ScalarShape.java
   classes:
   - name: org.jwcarman.methodical.schema.ScalarShape
