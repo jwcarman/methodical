@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`\Q` and `\E` no longer appear in a `pattern`.** Only Java understands them, so the quoted text is written out: `\Qa.b\E` becomes `^a\.b$`. A `\Q` that was never closed used to take the end of the `pattern` with it.
 - **What isn't a regular expression to Java is refused** when its schema is built, rather than written as it is.
 - **A flag given twice is written once**, and `MULTILINE` is refused only when the regular expression has an anchor, not for `[^a]` or `\$`.
+- **A type read with a builder has the builder's properties in `forReading`.** One with `@JsonDeserialize(builder = ...)` was described as an object with no properties, or, when it is a record, by its own components, whatever the builder takes. Constraints on the type's own fields and getters still count.
 
 ## [0.15.0] - 2026-12-30
 

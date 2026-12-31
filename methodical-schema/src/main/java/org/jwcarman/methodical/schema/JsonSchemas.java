@@ -29,7 +29,7 @@ import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import com.github.victools.jsonschema.generator.SchemaGeneratorConfigPart;
 import com.github.victools.jsonschema.generator.SchemaVersion;
 import com.github.victools.jsonschema.module.jackson.JacksonSchemaModule;
-import java.lang.reflect.Parameter;
+import java.lang.reflect.AnnotatedElement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -253,7 +253,7 @@ public final class JsonSchemas {
     config
         .forFields()
         .withRequiredCheck(field -> {
-          Parameter input = names.input(field);
+          AnnotatedElement input = names.input(field);
           return input != null && annotations.requires(input);
         })
         .withInstanceAttributeOverride((node, field, _) ->
