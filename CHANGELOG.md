@@ -9,7 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **A `@Pattern` whose comment or quotation runs to its end is no longer described wrongly.** `(?x)a #c` hid the end of the schema's `pattern`, so the schema accepted `abc`; describing a regular expression that turns comments on with `(?x)` now fails, as the `COMMENTS` flag does. One that leaves a `\Q` open is now ended with `\E`; `\Qa` used to accept `a$` and refuse `a`.
+- **A `@Pattern` or `@Email(regexp)` always applies to the whole value.** Some regular expressions kept the schema's `pattern` from being anchored, so it accepted values Jakarta refuses, or the reverse:
+  - One that turns comments on, such as `(?x)a #c`, is now refused, as the `COMMENTS` flag is.
+  - One that turns `MULTILINE` on before a `^` or `$`, such as `(?m)^a$`, is now refused, as the flag is. Any other with `(?m)` is kept apart from the anchors.
+  - `^?a$` and `^a\c$` no longer count as anchored already, and `{0}` no longer repeats the anchor.
+  - `UNICODE_CASE` on one that turns `CASE_INSENSITIVE` on itself, such as `(?i)é`, is now refused rather than ignored, as it is when both are flags.
+- **`\Q` and `\E` no longer appear in a `pattern`.** Only Java understands them, so the quoted text is written out: `\Qa.b\E` becomes `^a\.b$`. A `\Q` that was never closed used to take the end of the `pattern` with it.
+- **What isn't a regular expression to Java is refused** when its schema is built, rather than written as it is.
+- **A flag given twice is written once**, and `MULTILINE` is refused only when the regular expression has an anchor, not for `[^a]` or `\$`.
 
 ## [0.15.0] - 2026-12-30
 

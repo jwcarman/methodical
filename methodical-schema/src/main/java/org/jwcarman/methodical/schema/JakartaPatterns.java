@@ -18,6 +18,7 @@ package org.jwcarman.methodical.schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Pattern;
 import java.util.List;
+import java.util.stream.Stream;
 
 /**
  * Jakarta Validation's regular expressions as JSON Schema's {@code pattern}. Jakarta matches the
@@ -51,42 +52,53 @@ public final class JakartaPatterns {
    * {@code regexp} as a {@code pattern} that matches the whole value. It is anchored at both ends
    * in the plainest form that means the same: {@code [a-z]+} becomes {@code ^[a-z]+$}, {@code a|b}
    * becomes {@code ^(?:a|b)$}, and one already anchored is unchanged. With flags it becomes {@code
-   * ^(?i:[a-z]+)$}. A quotation left open ({@code \Q} without {@code \E}) is ended first.
+   * ^(?i:[a-z]+)$}. The text of a quotation is written out: {@code \Qa.b\E} becomes {@code ^a\.b$}.
    *
    * @param regexp the regular expression of a {@code @Pattern} or {@code @Email}
    * @param flags its flags; only {@code CASE_INSENSITIVE} and {@code DOTALL} have an equivalent
    * @return the {@code pattern}
    * @throws IllegalArgumentException for any other flag, unless it changes nothing: {@code
-   *     MULTILINE} without a {@code ^} or {@code $}, or {@code UNICODE_CASE} without {@code
-   *     CASE_INSENSITIVE}; and for a {@code regexp} that turns {@code COMMENTS} on itself, as
-   *     {@code (?x)} does
+   *     MULTILINE} without an anchor, or {@code UNICODE_CASE} when the expression is
+   *     case-sensitive. Also for a {@code regexp} that turns on {@code COMMENTS} itself, as {@code
+   *     (?x)} does, or {@code MULTILINE} for an anchor, or that isn't a regular expression
    */
   public static String wholeValue(String regexp, Pattern.Flag... flags) {
-    if (RegularExpressions.turnsOnComments(regexp)) {
+    RegularExpression expression = new RegularExpression(regexp);
+    if (RegularExpression.splitsCharacter(regexp)) {
       throw new IllegalArgumentException(
-          ("The flag COMMENTS, turned on inside the regular expression \"%s\","
-                  + " has no equivalent in JSON Schema")
+          ("The regular expression \"%s\" splits a character with a quotation,"
+                  + " which has no equivalent in JSON Schema")
               .formatted(regexp));
     }
-    return anchored(RegularExpressions.endingQuotation(regexp), modifiers(regexp, flags));
-  }
-
-  private static String anchored(String regexp, String modifiers) {
+    if (expression.hasComments()) {
+      throw turnedOnInside(Pattern.Flag.COMMENTS, regexp);
+    }
+    if (expression.hasLineAnchor()) {
+      throw turnedOnInside(Pattern.Flag.MULTILINE, regexp);
+    }
+    String modifiers = modifiers(regexp, expression, flags);
+    String text = expression.text();
     if (!modifiers.isEmpty()) {
-      return "^(?" + modifiers + ":" + regexp + ")$";
+      return "^(?" + modifiers + ":" + text + ")$";
     }
-    if (regexp.contains("|")) {
-      return "^(?:" + regexp + ")$";
+    if (text.contains("|") || text.startsWith("{") || expression.endsMultiline()) {
+      return "^(?:" + text + ")$";
     }
-    boolean anchored = regexp.startsWith("^") && regexp.endsWith("$") && !regexp.endsWith("\\$");
-    return anchored ? regexp : "^" + regexp + "$";
+    return expression.isAnchored() ? text : "^" + text + "$";
   }
 
-  private static String modifiers(String regexp, Pattern.Flag[] flags) {
-    List<Pattern.Flag> given = List.of(flags);
+  private static IllegalArgumentException turnedOnInside(Pattern.Flag flag, String regexp) {
+    return new IllegalArgumentException(
+        "The flag %s, turned on inside the regular expression \"%s\", has no equivalent in JSON Schema"
+            .formatted(flag, regexp));
+  }
+
+  private static String modifiers(
+      String regexp, RegularExpression expression, Pattern.Flag[] flags) {
+    List<Pattern.Flag> given = Stream.of(flags).distinct().toList();
     StringBuilder modifiers = new StringBuilder();
     for (Pattern.Flag flag : given) {
-      if (matters(flag, regexp, given)) {
+      if (matters(flag, expression, given)) {
         modifiers.append(
             switch (flag) {
               case CASE_INSENSITIVE -> "i";
@@ -101,11 +113,13 @@ public final class JakartaPatterns {
     return modifiers.toString();
   }
 
-  /** Whether {@code flag} can change what {@code regexp} matches. */
-  private static boolean matters(Pattern.Flag flag, String regexp, List<Pattern.Flag> given) {
+  /** Whether {@code flag} can change what {@code expression} matches. */
+  private static boolean matters(
+      Pattern.Flag flag, RegularExpression expression, List<Pattern.Flag> given) {
     return switch (flag) {
-      case MULTILINE -> regexp.contains("^") || regexp.contains("$");
-      case UNICODE_CASE -> given.contains(Pattern.Flag.CASE_INSENSITIVE);
+      case MULTILINE -> expression.hasAnchor();
+      case UNICODE_CASE ->
+          given.contains(Pattern.Flag.CASE_INSENSITIVE) || expression.ignoresCase();
       default -> true;
     };
   }
