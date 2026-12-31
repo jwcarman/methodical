@@ -43,7 +43,8 @@ final class SchemaNodes {
       List.of("$ref", ALL_OF, ANY_OF, "oneOf", "enum", "const");
 
   /** The keywords that describe a value rather than constrain it. */
-  private static final List<String> ANNOTATIONS = List.of("title", "description");
+  private static final List<String> ANNOTATIONS =
+      List.of("title", "description", "default", "examples");
 
   private SchemaNodes() {}
 
@@ -81,7 +82,7 @@ final class SchemaNodes {
     ObjectNode value = besidesNull(schema);
     if (value != schema) {
       schema.remove(ANY_OF);
-      schema.setAll(value);
+      value.forEachEntry(schema::putIfAbsent);
     } else if (schema.path(TYPE).isArray()) {
       List<JsonNode> types =
           schema.path(TYPE).valueStream().filter(type -> !NULL.equals(type.asString())).toList();
@@ -175,8 +176,8 @@ final class SchemaNodes {
    * {@code schema} admitting {@code null} too: {@code "type": [<t>, "null"]} when it states one
    * type and none of the {@link #CONSTRAINING} keywords; itself when it says nothing of its type
    * (it admits {@code null} already) or lists {@code null}; else {@code anyOf} it and {@code null},
-   * with its {@code title} and {@code description} moved up beside {@code anyOf}, where a reader
-   * looks for them. Adapted from clew.
+   * with its {@code title}, {@code description} and the like moved up beside {@code anyOf}, where a
+   * reader looks for them. Adapted from clew.
    */
   static ObjectNode orNull(ObjectNode schema) {
     JsonNode type = schema.get(TYPE);
@@ -193,13 +194,32 @@ final class SchemaNodes {
         return schema;
       }
     }
-    ObjectNode wrapped = schema.objectNode();
+    ObjectNode wrapped = takeAnnotations(schema);
+    return wrapped.setAll(anyOfNull(schema));
+  }
+
+  /**
+   * Runs {@code describe}, which writes keywords into {@code value}, the one in {@code schema} that
+   * is not null. What says something of the value is beside {@code anyOf} in {@code schema}: it is
+   * in {@code value} meanwhile, in place of what the value's type says there.
+   */
+  static void describeBesidesNull(ObjectNode schema, ObjectNode value, Runnable describe) {
+    ObjectNode ofType = takeAnnotations(value);
+    value.setAll(takeAnnotations(schema));
+    describe.run();
+    schema.setAll(takeAnnotations(value));
+    value.setAll(ofType);
+  }
+
+  /** Removes the {@link #ANNOTATIONS} of {@code schema}, and returns them. */
+  private static ObjectNode takeAnnotations(ObjectNode schema) {
+    ObjectNode taken = schema.objectNode();
     for (String keyword : ANNOTATIONS) {
       JsonNode value = schema.remove(keyword);
       if (value != null) {
-        wrapped.set(keyword, value);
+        taken.set(keyword, value);
       }
     }
-    return wrapped.setAll(anyOfNull(schema));
+    return taken;
   }
 }

@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **`@Schema(example)` gives a field its `examples`**, as it does a parameter.
+- **`@Schema(example)` gives a field its `examples`**, as it does a parameter, and `@Schema(defaultValue)` on a field has the field's type: 3, not `"3"`.
 - **`@Schema` on a method describes its result**, and one on the parameter of a setter or constructor counts for a property that has a field too.
 
 ### Fixed

@@ -300,12 +300,12 @@ A constraint composed of others is written as those.
 Jackson's `@JsonPropertyDescription` needs no library, and gives the `description` in the same
 places. One from `@Schema` or `@Parameter` on the same element replaces it.
 
-When several annotations set the same keyword, whichever library is registered first:
+When several annotations set the same keyword:
 
-- **Every limit holds.** The tighter bound is written, and a second pattern goes under `allOf`.
+- **Every limit holds**, whichever library is registered first. The tighter bound is written, and a second pattern goes under `allOf`.
 - **One title, description, format, example, default or list of allowable values is written.** The
   field's is used, then its getter's, then the parameter's. For a property without a field, the
-  parameter's is used first.
+  parameter's is used first. Between two libraries, the one registered last wins.
 
 ### Constraints a schema can't enforce
 
@@ -405,8 +405,9 @@ JsonSchemas.builder(mapper)
 ```
 
 It is called for a parameter, a result, a field, a getter, and a type inside a type alike. When
-several elements declare one property, it is called with each, and the one that counts most is last:
-replace a keyword that says something, such as `title`, and keep the tighter of two limits. Throw an
+several elements declare one property, it is called with each: the parameter first, then the getter,
+then the field. Replace a keyword that says something, such as `title`, and keep the tighter of two
+limits. Register a library that changes what another writes after it. Throw an
 `IllegalArgumentException` to refuse an annotation a schema can't express.
 
 The other methods are optional:

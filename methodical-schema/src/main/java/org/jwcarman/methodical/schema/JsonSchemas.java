@@ -373,7 +373,9 @@ public final class JsonSchemas {
     /**
      * Registers an annotation library, whose annotations then add keywords on the fields of the
      * types described, and on the parameters and results of methods. Libraries run in registration
-     * order.
+     * order. Limits all hold in any order, but where two write the same text, such as a
+     * description, the one registered last wins: register one that changes what another writes
+     * after it.
      *
      * <pre>{@code
      * JsonSchemas.builder(mapper)
