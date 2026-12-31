@@ -312,7 +312,7 @@ class UnlinkedConstraintsTest {
 
     @NotNull private String hidden;
 
-    @NotNull private static String shared;
+    private static List<@NotNull String> shared;
 
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     @NotNull
