@@ -95,18 +95,22 @@ record AddedProperties(
       }
       for (PropertyNames.Unwrapped property : names.unwrapped(type)) {
         undescribed.ofUnwrapped(type.getErasedType(), property.elements());
-        ObjectNode inner = context.createStandardDefinition(property.type(), null);
-        inner
-            .path(PROPERTIES)
-            .forEachEntry((name, value) -> properties.set(property.nameOf(name), value));
-        if (!property.optional()) {
-          namesIn(inner).stream().map(property::nameOf).forEach(required::add);
-        }
+        required.addAll(unwrap(property, properties, context));
       }
       if (!required.isEmpty()) {
         required.forEach(schema.putArray(REQUIRED)::add);
       }
     }
+  }
+
+  /** Adds the properties of the type of {@code property}, and returns those that are required. */
+  private static List<String> unwrap(
+      PropertyNames.Unwrapped property, ObjectNode properties, SchemaGenerationContext context) {
+    ObjectNode inner = context.createStandardDefinition(property.type(), null);
+    inner
+        .path(PROPERTIES)
+        .forEachEntry((name, value) -> properties.set(property.nameOf(name), value));
+    return property.optional() ? List.of() : namesIn(inner).stream().map(property::nameOf).toList();
   }
 
   /** Removes what {@code schema} says of the values of a map; that there can be none stays. */

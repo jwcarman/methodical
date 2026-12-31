@@ -324,15 +324,15 @@ final class TypeArguments {
         .filter(key -> key.getType() == String.class && "object".equals(SchemaNodes.typeOf(schema)))
         .ifPresent(key -> {
           // A field, its getter and its input can each constrain the keys: all of them hold.
-          ObjectNode names = schema.objectNode().put(TYPE, "string");
+          ObjectNode keys = schema.objectNode().put(TYPE, "string");
           if (schema.get("propertyNames") instanceof ObjectNode existing) {
-            names.setAll(existing);
+            keys.setAll(existing);
           }
-          keywords.accept(key, names);
+          keywords.accept(key, keys);
           described.add(key);
-          names.remove(TYPE);
-          if (!names.isEmpty()) {
-            schema.set("propertyNames", names);
+          keys.remove(TYPE);
+          if (!keys.isEmpty()) {
+            schema.set("propertyNames", keys);
           }
         });
   }
