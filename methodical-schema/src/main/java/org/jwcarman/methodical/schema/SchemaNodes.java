@@ -26,6 +26,7 @@ final class SchemaNodes {
 
   private static final String TYPE = "type";
   private static final String NULL = "null";
+  private static final String ALL_OF = "allOf";
   private static final String ANY_OF = "anyOf";
   private static final String MINIMUM = "minimum";
   private static final String MAXIMUM = "maximum";
@@ -39,7 +40,7 @@ final class SchemaNodes {
 
   /** The keywords after which a schema's own {@code type} cannot simply be widened to null. */
   private static final List<String> CONSTRAINING =
-      List.of("$ref", "allOf", ANY_OF, "oneOf", "enum", "const");
+      List.of("$ref", ALL_OF, ANY_OF, "oneOf", "enum", "const");
 
   /** The keywords that describe a value rather than constrain it. */
   private static final List<String> ANNOTATIONS = List.of("title", "description");
@@ -100,7 +101,7 @@ final class SchemaNodes {
       if (FORMATS.contains(value.path(FORMAT).asString(""))) {
         value.remove(FORMAT);
       }
-      value.path("allOf").forEach(SchemaNodes::dropFormats);
+      value.path(ALL_OF).forEach(SchemaNodes::dropFormats);
       dropFormats(value.path("items"));
       dropFormats(value.path("additionalProperties"));
     }
@@ -132,9 +133,9 @@ final class SchemaNodes {
     }
     boolean required =
         isSame(schema.get(keyword), value)
-            || schema.path("allOf").valueStream().anyMatch(all -> isSame(all.path(keyword), value));
+            || schema.path(ALL_OF).valueStream().anyMatch(all -> isSame(all.path(keyword), value));
     if (!required) {
-      ArrayNode all = schema.withArray("allOf");
+      ArrayNode all = schema.withArray(ALL_OF);
       all.addObject().set(keyword, value);
     }
   }
