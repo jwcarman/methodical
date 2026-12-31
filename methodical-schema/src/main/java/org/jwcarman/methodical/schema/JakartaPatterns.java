@@ -51,17 +51,27 @@ public final class JakartaPatterns {
    * {@code regexp} as a {@code pattern} that matches the whole value. It is anchored at both ends
    * in the plainest form that means the same: {@code [a-z]+} becomes {@code ^[a-z]+$}, {@code a|b}
    * becomes {@code ^(?:a|b)$}, and one already anchored is unchanged. With flags it becomes {@code
-   * ^(?i:[a-z]+)$}.
+   * ^(?i:[a-z]+)$}. A quotation left open ({@code \Q} without {@code \E}) is ended first.
    *
    * @param regexp the regular expression of a {@code @Pattern} or {@code @Email}
    * @param flags its flags; only {@code CASE_INSENSITIVE} and {@code DOTALL} have an equivalent
    * @return the {@code pattern}
    * @throws IllegalArgumentException for any other flag, unless it changes nothing: {@code
    *     MULTILINE} without a {@code ^} or {@code $}, or {@code UNICODE_CASE} without {@code
-   *     CASE_INSENSITIVE}
+   *     CASE_INSENSITIVE}; and for a {@code regexp} that turns {@code COMMENTS} on itself, as
+   *     {@code (?x)} does
    */
   public static String wholeValue(String regexp, Pattern.Flag... flags) {
-    String modifiers = modifiers(regexp, flags);
+    if (RegularExpressions.turnsOnComments(regexp)) {
+      throw new IllegalArgumentException(
+          ("The flag COMMENTS, turned on inside the regular expression \"%s\","
+                  + " has no equivalent in JSON Schema")
+              .formatted(regexp));
+    }
+    return anchored(RegularExpressions.endingQuotation(regexp), modifiers(regexp, flags));
+  }
+
+  private static String anchored(String regexp, String modifiers) {
     if (!modifiers.isEmpty()) {
       return "^(?" + modifiers + ":" + regexp + ")$";
     }
