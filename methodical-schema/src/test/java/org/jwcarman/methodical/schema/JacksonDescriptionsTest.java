@@ -78,18 +78,26 @@ class JacksonDescriptionsTest {
         @JsonPropertyDescription("Jackson") @Schema(description = "OpenAPI") String both,
         @JsonPropertyDescription("Jackson") @Schema(title = "Title") String titled,
         @JsonPropertyDescription("") String empty,
-        String none) {}
+        String none) {
+      // Only its parameters matter.
+    }
 
-    public void once(@JsonPropertyDescription("Where to") Place to) {}
+    public void once(@JsonPropertyDescription("Where to") Place to) {
+      // Only its parameters matter.
+    }
 
-    public void twice(@JsonPropertyDescription("Where from") Place from, Place to) {}
+    public void twice(@JsonPropertyDescription("Where from") Place from, Place to) {
+      // Only its parameters matter.
+    }
 
     public void parameter(
         @JsonPropertyDescription("Jackson") @Parameter(description = "OpenAPI") String both,
         @JsonPropertyDescription("Jackson") @Parameter String undescribed,
         @Schema(description = "Schema") @Parameter(description = "Parameter") String schema,
         @Schema(title = "Title") @Parameter(description = "Parameter") String titled,
-        @Parameter(description = "Where to") Place place) {}
+        @Parameter(description = "Where to") Place place) {
+      // Only its parameters matter.
+    }
   }
 
   public static class Fieldless {
