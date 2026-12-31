@@ -33,6 +33,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.AnnotatedType;
+import java.lang.reflect.Parameter;
 import java.lang.reflect.TypeVariable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -40,6 +41,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Predicate;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
@@ -50,6 +52,7 @@ import org.jwcarman.methodical.MethodInvoker;
 import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.annotation.JsonDeserialize;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ObjectNode;
 
@@ -133,6 +136,73 @@ class AnnotationLibraryTest {
   @ValueSource(classes = {Component.class, PublicField.class, OnGetter.class})
   void describes_a_property_that_is_written(Class<?> type) {
     assertThat(units.forWriting(type).at(UNIT).asString()).isEqualTo("cm");
+  }
+
+  /** Without a field of the property's name, unlike its builder. */
+  @JsonDeserialize(builder = Built.Builder.class)
+  public static class Built {
+    private final int length;
+
+    private Built(int length) {
+      this.length = length;
+    }
+
+    public int length() {
+      return length;
+    }
+
+    public static class Builder {
+      private int size;
+
+      public Builder withSize(@Unit("cm") int size) {
+        this.size = size;
+        return this;
+      }
+
+      public Built build() {
+        return new Built(size);
+      }
+    }
+  }
+
+  @JsonDeserialize(builder = DescribedByField.Builder.class)
+  public static class DescribedByField {
+    @Schema(description = "Field")
+    private final int size;
+
+    private DescribedByField(int size) {
+      this.size = size;
+    }
+
+    public int getSize() {
+      return size;
+    }
+
+    public static class Builder {
+      private int size;
+
+      public Builder withSize(int size) {
+        this.size = size;
+        return this;
+      }
+
+      public DescribedByField build() {
+        return new DescribedByField(size);
+      }
+    }
+  }
+
+  @Test
+  void describes_a_property_by_the_parameter_of_its_builder() {
+    assertThat(units.forReading(Built.class).at(UNIT).asString()).isEqualTo("cm");
+  }
+
+  @Test
+  void is_given_the_parameter_of_a_builder_with_what_the_types_field_says() {
+    assertThat(seen(DescribedByField.class, Parameter.class::isInstance))
+        .singleElement()
+        .extracting(schema -> schema.path("description").asString())
+        .isEqualTo("Field");
   }
 
   public static class Tool {
@@ -346,6 +416,58 @@ class AnnotationLibraryTest {
 
   @Schema(description = "A place")
   public record Place(String name) {}
+
+  public static class Home {
+    public void setHome(Place home) {
+      // Only its parameter matters.
+    }
+  }
+
+  public static class Homes {
+    public void setHome(Place home) {
+      // Only its parameter matters.
+    }
+
+    public void setWork(Place work) {
+      // Only its parameter matters.
+    }
+  }
+
+  /** What is written for one use has its type's description, and what is shared refers to it. */
+  @Test
+  void sees_the_description_of_a_type_only_where_it_is_written_in_place() {
+    assertThat(seenOfPlaces(Home.class))
+        .singleElement()
+        .satisfies(schema -> {
+          assertThat(schema.path("description").asString()).isEqualTo("A place");
+          assertThat(schema.has("$ref")).isFalse();
+        });
+    assertThat(seenOfPlaces(Homes.class))
+        .hasSize(2)
+        .allSatisfy(schema -> {
+          assertThat(schema.has("description")).isFalse();
+          assertThat(schema.path("$ref").asString()).isEqualTo("#/$defs/Place");
+        });
+  }
+
+  private List<ObjectNode> seenOfPlaces(Class<?> type) {
+    return seen(type, element -> element instanceof Parameter of && of.getType() == Place.class);
+  }
+
+  /** The schema a library registered after {@code @Schema}'s is given with each {@code element}. */
+  private List<ObjectNode> seen(Class<?> type, Predicate<AnnotatedElement> element) {
+    List<ObjectNode> seen = new ArrayList<>();
+    JsonSchemas.builder(mapper)
+        .annotations(new OpenApiAnnotations())
+        .annotations((each, schema) -> {
+          if (element.test(each)) {
+            seen.add(schema.deepCopy());
+          }
+        })
+        .build()
+        .forReading(type);
+    return seen;
+  }
 
   public record Nullables(
       @Schema(description = "raw", title = "raw", example = "CLEAR") @Nullable Sky sky,
