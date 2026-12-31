@@ -51,16 +51,14 @@ classPath:
   hierarchicalHash: dbff6558}
 - {name: org.jwcarman.methodical.schema.validation.SchemaValidation$Validating, hash: 2529914872,
   hierarchicalHash: 172cad550}
-- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest, hash: 1320344400,
-  hierarchicalHash: 4eb2db50}
-- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$1, hash: 2307592681,
-  hierarchicalHash: d83ded39}
-- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Bookings, hash: 3850209589,
-  hierarchicalHash: '134306485'}
-- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Call, hash: 2882265100,
-  hierarchicalHash: fa7ebb5c}
-- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Guest, hash: 1855587589,
-  hierarchicalHash: bd4ce055}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest, hash: 2124992181,
+  hierarchicalHash: 7ea8ceb5}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Bookings, hash: 3434776867,
+  hierarchicalHash: 14b6357d8}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Call, hash: 2556878842,
+  hierarchicalHash: 1170faeaf}
+- {name: org.jwcarman.methodical.schema.validation.SchemaValidationTest$Guest, hash: 1432880371,
+  hierarchicalHash: d410d3a8}
 - {name: org.jwcarman.methodical.schema.validation.SchemaValidator, hash: 1015686470,
   hierarchicalHash: 3c8a2546}
 - {name: org.jwcarman.methodical.schema.validation.SchemaValidator$Bounded, hash: 3588190110,
