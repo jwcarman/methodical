@@ -1,0 +1,7 @@
+org.jwcarman.methodical
+org.jwcarman.methodical.gson
+org.jwcarman.methodical.jackson2
+org.jwcarman.methodical.jackson3
+org.jwcarman.methodical.jakarta
+org.jwcarman.methodical.schema
+org.jwcarman.methodical.schema.validation
