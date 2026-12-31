@@ -62,8 +62,8 @@ public final class OpenApiAnnotations implements AnnotationLibrary {
       applySchema(annotation, schema, mapper);
     }
     Parameter openApi = element.getAnnotation(Parameter.class);
-    if (openApi != null && !openApi.description().isEmpty() && !schema.has(DESCRIPTION)) {
-      schema.put(DESCRIPTION, openApi.description());
+    if (openApi != null && (annotation == null || annotation.description().isEmpty())) {
+      putText(schema, DESCRIPTION, openApi.description());
     }
     ArraySchema array = element.getAnnotation(ArraySchema.class);
     if (array != null) {
