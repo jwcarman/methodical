@@ -7,9 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking changes
+
+- **`AnnotationLibrary` has one method to implement, `describe(element, schema)`**, called alike for a parameter, a result, a field, a getter, and a type inside a type. It replaces `register`, `apply` and `complete`, which each saw only some of these, so a library of your own can now be a lambda. To upgrade one:
+  - Move what `apply` and `complete` do to `describe`. It can be called with several elements of one property, so replace a keyword that says something, and keep the tighter of two limits.
+  - Drop what `register` did for fields, or move it to the optional `configure` if only the generator can do it.
+  - `requires` takes an `AnnotatedElement`, and is asked about properties too.
+- **Every limit on a parameter holds, whichever library is registered first**, as on a field: with `@Size(max = 4) @Schema(maxLength = 2)` the `maxLength` is 2. The Jakarta value used to win when its library came first.
+
+### Added
+
+- **`@Schema(example)` gives a field its `examples`**, as it does a parameter.
+- **`@Schema` on a method describes its result**, and one on the parameter of a setter or constructor counts for a property that has a field too.
+
 ### Fixed
 
 - **`@JsonPropertyDescription` on a method parameter is its `description`**, as it is on a field, with no annotation library registered. So is one on the parameter of a setter or constructor whose property has no field. It was ignored. One from `@Schema` or `@Parameter` still wins.
+- **An annotation on a record's component `isOpen` no longer counts for one named `open` too.**
 - **A `@Parameter(description)` wins over the description of the parameter's type**, as one from `@Schema` does.
 
 ## [0.15.1] - 2026-12-31

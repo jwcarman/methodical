@@ -95,7 +95,7 @@ public final class JsonSchemas {
 
   private JsonSchemas(Builder builder) {
     this.mapper = builder.mapper;
-    this.annotations = new AnnotationLibraries(List.copyOf(builder.annotations), mapper);
+    this.annotations = AnnotationLibraries.of(builder.annotations);
     this.undescribed = new UndescribedAnnotations(annotations, mapper);
     this.read = PropertyNames.read(mapper);
     this.written = PropertyNames.written(mapper);
@@ -272,18 +272,17 @@ public final class JsonSchemas {
         Option.FIELDS_DERIVED_FROM_ARGUMENTFREE_METHODS);
     config
         .forFields()
-        .withRequiredCheck(field -> names.inputs(field).stream().anyMatch(annotations::requires))
         .withInstanceAttributeOverride((node, field, _) -> {
           dropMapValues(node, field, names);
-          TypeArguments.mark(field, names.inputs(field), names.reformatted(field), node);
+          TypeArguments.mark(field, names.elements(field), names.reformatted(field), node);
         });
     config
         .forMethods()
         .withInstanceAttributeOverride((node, getter, _) ->
-            TypeArguments.mark(getter, List.of(), names.reformatted(getter), node));
+            TypeArguments.mark(getter, names.elements(getter), names.reformatted(getter), node));
     config.with(Option.FLATTENED_OPTIONALS);
     config.with(Option.MAP_VALUES_AS_ADDITIONAL_PROPERTIES);
-    annotations.libraries().forEach(library -> library.register(config));
+    annotations.configure(config);
     // No enum options: BindingDefinitions asks the mapper for every enum's values, where the
     // module's own enum definitions always say "string", even for an int @JsonValue.
     config.with(
@@ -343,7 +342,7 @@ public final class JsonSchemas {
     return new CustomPropertyDefinition(names.definition(member).deepCopy());
   }
 
-  private static <M extends MemberScope<?, ?>> void describeMembers(
+  private <M extends MemberScope<?, ?>> void describeMembers(
       SchemaGeneratorConfigPart<M> members, Builder builder, PropertyNames names) {
     members
         // Registered before the Jackson module so it wins: victools takes the first name given.
@@ -351,7 +350,9 @@ public final class JsonSchemas {
         // One marked @Nullable admits null, as the mapper reads and writes it. Its items don't.
         .withNullableCheck(member ->
             !member.isFakeContainerItemScope() && names.nullable(member) ? Boolean.TRUE : null)
-        .withRequiredCheck(names::enforced);
+        .withRequiredCheck(names::enforced)
+        .withRequiredCheck(
+            member -> names.elements(member).stream().anyMatch(annotations::requires));
     if (builder.requireProperties) {
       members.withRequiredCheck(names::expected);
     }

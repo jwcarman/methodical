@@ -17,7 +17,6 @@ package org.jwcarman.methodical.schema;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -310,14 +309,16 @@ class ParameterKeywordsTest {
     }
 
     @Test
-    void a_jakarta_keyword_wins_over_the_same_openapi_keyword() {
+    void the_tighter_of_a_jakarta_and_an_openapi_keyword_holds() {
       assertSchema(
           properties(new Swagger(), "jakartaFirst"),
           """
           {
-            "length": {"type": "string", "maxLength": 4},
-            "bound": {"type": "integer", "minimum": 1},
-            "pattern": {"type": "string", "pattern": "^x$", "format": "f"}
+            "length": {"type": "string", "maxLength": 2},
+            "bound": {"type": "integer", "minimum": 7},
+            "pattern": {
+              "type": "string", "pattern": "^x$", "format": "f", "allOf": [{"pattern": "y"}]
+            }
           }
           """);
     }
@@ -328,19 +329,14 @@ class ParameterKeywordsTest {
     AnnotationLibrary internal =
         new AnnotationLibrary() {
           @Override
-          public void register(SchemaGeneratorConfigBuilder config) {
-            // Nothing for fields.
-          }
-
-          @Override
-          public void apply(
-              java.lang.reflect.AnnotatedElement element, ObjectNode schema, ObjectMapper m) {
+          public void describe(java.lang.reflect.AnnotatedElement element, ObjectNode schema) {
             schema.put("x-internal", true);
           }
 
           @Override
-          public boolean requires(java.lang.reflect.Parameter parameter) {
-            return parameter.getName().equals("plain");
+          public boolean requires(java.lang.reflect.AnnotatedElement element) {
+            return element instanceof java.lang.reflect.Parameter parameter
+                && parameter.getName().equals("plain");
           }
         };
     JsonSchemas custom = JsonSchemas.builder(mapper).annotations(internal).build();

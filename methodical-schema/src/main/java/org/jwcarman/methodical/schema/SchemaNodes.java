@@ -15,11 +15,10 @@
  */
 package org.jwcarman.methodical.schema;
 
-import java.util.LinkedHashMap;
+import java.math.BigDecimal;
 import java.util.List;
-import java.util.Map;
-import java.util.Objects;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
 
 /** Small helpers for reading and widening schema nodes. */
@@ -114,36 +113,37 @@ final class SchemaNodes {
     return schema;
   }
 
-  /**
-   * Makes the changes from {@code before} to {@code after} in {@code schema} too, but for each
-   * keyword that {@code schema} has changed already.
-   */
-  static void addChanges(ObjectNode schema, ObjectNode before, ObjectNode after) {
-    ObjectNode value = besidesNull(schema);
-    ObjectNode original = besidesNull(before);
-    ObjectNode changed = besidesNull(after);
-    changed.forEachEntry((keyword, node) -> {
-      if (Objects.equals(value.get(keyword), original.get(keyword))) {
-        value.set(keyword, node);
-      }
-    });
-    original.propertyNames().stream().filter(name -> !changed.has(name)).forEach(value::remove);
+  /** Writes a lower bound, or keeps the tighter one the schema has. */
+  static void atLeast(ObjectNode schema, String keyword, BigDecimal value) {
+    JsonNode existing = schema.path(keyword);
+    schema.put(keyword, existing.isNumber() ? existing.decimalValue().max(value) : value);
   }
 
-  /**
-   * Runs {@code change} on {@code schema} without the bounds its type gives it, then puts back each
-   * the change did not write. {@link #dropRedundantBounds} then leaves the tighter on each side.
-   */
-  static void replacingBounds(ObjectNode schema, Runnable change) {
-    Map<String, JsonNode> bounds = new LinkedHashMap<>();
-    for (String keyword : List.of(MINIMUM, EXCLUSIVE_MINIMUM, MAXIMUM, EXCLUSIVE_MAXIMUM)) {
-      JsonNode bound = schema.remove(keyword);
-      if (bound != null) {
-        bounds.put(keyword, bound);
-      }
+  /** Writes an upper bound, or keeps the tighter one the schema has. */
+  static void atMost(ObjectNode schema, String keyword, BigDecimal value) {
+    JsonNode existing = schema.path(keyword);
+    schema.put(keyword, existing.isNumber() ? existing.decimalValue().min(value) : value);
+  }
+
+  /** Adds a keyword a schema has once: under {@code allOf} when it has another value of it. */
+  static void require(ObjectNode schema, String keyword, JsonNode value) {
+    if (!schema.has(keyword)) {
+      schema.set(keyword, value);
     }
-    change.run();
-    bounds.forEach(schema::putIfAbsent);
+    boolean required =
+        isSame(schema.get(keyword), value)
+            || schema.path("allOf").valueStream().anyMatch(all -> isSame(all.path(keyword), value));
+    if (!required) {
+      ArrayNode all = schema.withArray("allOf");
+      all.addObject().set(keyword, value);
+    }
+  }
+
+  /** Whether a keyword's value is {@code value}: 1.0 is 1. */
+  private static boolean isSame(JsonNode existing, JsonNode value) {
+    return existing.isNumber()
+        ? existing.decimalValue().compareTo(value.decimalValue()) == 0
+        : existing.equals(value);
   }
 
   /**

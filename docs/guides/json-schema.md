@@ -271,15 +271,14 @@ JsonSchemas.builder(mapper)
     .build();
 ```
 
-Each library adds keywords in three places:
+Each library adds the keywords of its annotations wherever they are written:
 
-- **On the fields of the types described**, and their getters. Jakarta's are read on the setter's or
-  constructor's parameter too, where the mapper reads the property through it. OpenAPI's are written by victools'
-  own Swagger module.
-- **On method parameters**, which victools never sees because it describes types. Jakarta's are read
-  on a method's result too, unless a return type mapper describes another type in its place.
-- **Inside the type of any of these**, as in `List<@Size(max = 20) String> tags`,
-  methodical writes them where that value is described: see [Inside a type](#inside-a-type).
+- **On a method parameter**, and on a method for its result, unless a return type mapper describes
+  another type in its place.
+- **On what declares a property** of the types described: its field, its getter, and the parameter
+  of a constructor or setter it is read to.
+- **Inside the type of any of these**, as in `List<@Size(max = 20) String> tags`: see
+  [Inside a type](#inside-a-type).
 
 | Annotation | Keywords |
 |---|---|
@@ -298,13 +297,15 @@ Each library adds keywords in three places:
 
 A constraint composed of others is written as those.
 
-Jackson's `@JsonPropertyDescription` needs no library. It gives the `description` of a method
-parameter, a field or its getter, and of the parameter of a setter or constructor when the property
-has no field. One from `@Schema` or `@Parameter` replaces it.
+Jackson's `@JsonPropertyDescription` needs no library, and gives the `description` in the same
+places. One from `@Schema` or `@Parameter` on the same element replaces it.
 
-When a Jakarta constraint and `@Schema` set the same keyword, the Jakarta value wins on a
-parameter, with `JakartaValidationAnnotations` registered first. On a field both hold: the tighter
-bound is written, and a second pattern goes under `allOf`.
+When several annotations set the same keyword, whichever library is registered first:
+
+- **Every limit holds.** The tighter bound is written, and a second pattern goes under `allOf`.
+- **One title, description, format, example, default or list of allowable values is written.** The
+  field's is used, then its getter's, then the parameter's. For a property without a field, the
+  parameter's is used first.
 
 ### Constraints a schema can't enforce
 
@@ -389,15 +390,33 @@ other class (`Box<@NotBlank String>`), or that of a superclass (`class Names ext
 
 ### Your own annotations
 
-For annotations of your own, implement `AnnotationLibrary`: `register` adds what you need for
-the fields of the types described (usually a victools module), `apply` writes keywords for a
-method parameter or a type inside a type, and `requires` says whether a parameter's annotations
-require a value. `refusesNull` says whether a parameter's or a field's refuse `null`, even beside
-`@Nullable`. Claim either only for annotations something enforces.
+For annotations of your own, implement `AnnotationLibrary`. Its one method writes the keywords of an
+element's annotations into the schema of its value, so a lambda will often do:
 
-To refuse annotations a schema can't express, implement `complete`, called with each parameter,
-result, field and type inside a type once every library has written its keywords, and `undescribed`,
-called with each annotation where the schema has no place for it.
+```java
+JsonSchemas.builder(mapper)
+    .annotations((element, schema) -> {
+      Unit unit = element.getAnnotation(Unit.class);
+      if (unit != null) {
+        schema.put("x-unit", unit.value());
+      }
+    })
+    .build();
+```
+
+It is called for a parameter, a result, a field, a getter, and a type inside a type alike. When
+several elements declare one property, it is called with each, and the one that counts most is last:
+replace a keyword that says something, such as `title`, and keep the tighter of two limits. Throw an
+`IllegalArgumentException` to refuse an annotation a schema can't express.
+
+The other methods are optional:
+
+| Method | For |
+|---|---|
+| `requires` | whether an element's annotations require a value. Only claim it when something enforces it |
+| `refusesNull` | whether they refuse `null`, even beside `@Nullable`. The same applies |
+| `undescribed` | an annotation written where the schema has no place for it, to refuse it |
+| `configure` | the generator's own settings, for what `describe` can't do, such as leaving a property out |
 
 ## Return types
 

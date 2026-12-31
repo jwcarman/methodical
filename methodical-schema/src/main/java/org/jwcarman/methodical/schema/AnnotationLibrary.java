@@ -18,86 +18,75 @@ package org.jwcarman.methodical.schema;
 import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
-import java.lang.reflect.Parameter;
-import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ObjectNode;
 
 /**
  * A library of annotations that add schema keywords, registered with {@link
- * JsonSchemas.Builder#annotations}. It adds them in two places: on the fields of the types
- * described, by registering a victools module, and on method parameters, which victools never sees
- * because it describes types.
+ * JsonSchemas.Builder#annotations}. methodical provides {@link JakartaValidationAnnotations} and
+ * {@link OpenApiAnnotations}. Implement this for annotations of your own; a lambda will often do:
  *
- * <p>methodical provides {@link JakartaValidationAnnotations} and {@link OpenApiAnnotations}.
- * Implement this for annotations of your own.
+ * <pre>{@code
+ * JsonSchemas.builder(mapper)
+ *     .annotations((element, schema) -> {
+ *       Unit unit = element.getAnnotation(Unit.class);
+ *       if (unit != null) {
+ *         schema.put("x-unit", unit.value());
+ *       }
+ *     })
+ *     .build();
+ * }</pre>
  */
+@FunctionalInterface
 public interface AnnotationLibrary {
 
   /**
-   * Registers what the library adds for the fields of the types described, typically a victools
-   * module. A property that the mapper writes by a getter without a field is configured with {@code
-   * config.forMethods()}, any other with {@code config.forFields()}. Called twice when {@link
-   * JsonSchemas.Builder#build()} runs: for the settings that describe what the mapper reads, and
-   * for those that describe what it writes.
-   *
-   * @param config the victools generator settings
-   */
-  void register(SchemaGeneratorConfigBuilder config);
-
-  /**
    * Writes the keywords of the element's own annotations into the schema of the value it declares.
-   * Called with each {@link Parameter}, and the getter of a property the mapper reads to one when
-   * no field has its name, and then with each {@link java.lang.reflect.AnnotatedType AnnotatedType}
-   * written inside its type: the elements of a collection, the keys and values of a map, and what
-   * an {@code Optional} holds. So for {@code List<@Size(max = 4) String> tags} it is called with
-   * {@code tags} and the list's schema, then with {@code @Size(max = 4) String} and the schema of
-   * an item.
+   * Called with everything that declares a value described:
    *
-   * @param element the parameter, the getter, or a type inside the type of one
+   * <ul>
+   *   <li>a method parameter, and a method for its result;
+   *   <li>what declares a property: its field, its getter, and the parameter of a creator or setter
+   *       that it is read to;
+   *   <li>each {@link java.lang.reflect.AnnotatedType AnnotatedType} written inside the type of one
+   *       of these: the elements of a collection, the keys and values of a map, and what an {@code
+   *       Optional} holds. For {@code List<@Size(max = 4) String> tags} it is called with {@code
+   *       tags} and the list's schema, and with {@code @Size(max = 4) String} and that of an item.
+   * </ul>
+   *
+   * <p>Several elements can declare one property, and share its schema. The one that counts most
+   * comes last: the field, then its getter, then the parameter; for a property without a field, the
+   * parameter first. So replace a keyword that says something, such as {@code title}, and keep the
+   * tighter of two that limit the value, whose elements all hold. The schema can have keywords of
+   * the value's type and of other libraries too.
+   *
+   * @param element the parameter, method or field, or a type inside the type of one
    * @param schema the value's schema; its {@code type}, when it states one, tells which keywords
    *     apply
-   * @param mapper the mapper the schemas are built with, for turning annotation text into values
-   * @throws IllegalArgumentException if an annotation says something a schema cannot
+   * @throws IllegalArgumentException to refuse an annotation, saying which and why
    */
-  void apply(AnnotatedElement element, ObjectNode schema, ObjectMapper mapper);
+  void describe(AnnotatedElement element, ObjectNode schema);
 
   /**
-   * Whether the parameter's own annotations require a value, which puts it in the schema's {@code
-   * required} list. Only claim this for annotations something enforces. The default is {@code
-   * false}.
+   * Whether the element's own annotations require a value, which puts the parameter or property in
+   * the {@code required} list. Only claim this for annotations something enforces.
    *
-   * @param parameter the method parameter
-   * @return whether a value is required
+   * @param element the method parameter, or what declares a property, as for {@link #describe}
+   * @return whether a value is required; {@code false} by default
    */
-  default boolean requires(Parameter parameter) {
+  default boolean requires(AnnotatedElement element) {
     return false;
   }
 
   /**
-   * Whether an annotation of this library refuses {@code null} for a parameter or field, as
-   * Jakarta's {@code @NotNull} does. It then isn't described as admitting {@code null}, even when
-   * it is marked {@code @Nullable} too.
+   * Whether the element's own annotations refuse {@code null}, as Jakarta's {@code @NotNull} does.
+   * It then isn't described as admitting {@code null}, even when it is marked {@code @Nullable}
+   * too.
    *
-   * @param element the parameter, the field, the field's getter, or a type inside the type of one
+   * @param element as for {@link #describe}
    * @return whether {@code null} is refused; {@code false} by default
    */
   default boolean refusesNull(AnnotatedElement element) {
     return false;
-  }
-
-  /**
-   * Called with each element once every library has written its keywords, to add what this library
-   * still finds missing, or to refuse an annotation the schema doesn't enforce. Unlike {@link
-   * #apply}, it is also called with each field described, and its getter. It does nothing by
-   * default.
-   *
-   * @param element the method parameter, the field, the field's getter, or a type inside the type
-   *     of one of these
-   * @param schema the value's schema
-   * @throws IllegalArgumentException to refuse an annotation, saying which and why
-   */
-  default void complete(AnnotatedElement element, ObjectNode schema) {
-    // Nothing is missing unless a library says so.
   }
 
   /**
@@ -111,5 +100,17 @@ public interface AnnotationLibrary {
    */
   default void undescribed(Annotation annotation) {
     // An annotation is no concern of the schema unless a library says so.
+  }
+
+  /**
+   * Changes the settings of the generator, for what {@link #describe} can't do, such as leaving a
+   * property out. Called twice when {@link JsonSchemas.Builder#build()} runs: for the settings that
+   * describe what the mapper reads, and for those that describe what it writes. It does nothing by
+   * default.
+   *
+   * @param config the victools generator settings
+   */
+  default void configure(SchemaGeneratorConfigBuilder config) {
+    // Most libraries need nothing of the generator.
   }
 }

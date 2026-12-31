@@ -24,7 +24,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
-import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import java.lang.reflect.AnnotatedElement;
 import java.util.List;
 import java.util.Optional;
@@ -291,12 +290,7 @@ class RequiredPropertiesTest {
   /** Refuses null everywhere, but requires nothing. */
   private static final class NeverNull implements AnnotationLibrary {
     @Override
-    public void register(SchemaGeneratorConfigBuilder config) {
-      // Nothing for the generator to know.
-    }
-
-    @Override
-    public void apply(AnnotatedElement element, ObjectNode schema, ObjectMapper mapper) {
+    public void describe(AnnotatedElement element, ObjectNode schema) {
       // Only what it says about null matters here.
     }
 

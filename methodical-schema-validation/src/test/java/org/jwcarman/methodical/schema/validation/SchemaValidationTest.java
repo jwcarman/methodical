@@ -18,13 +18,12 @@ package org.jwcarman.methodical.schema.validation;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
-import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Method;
+import java.lang.reflect.Parameter;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -41,10 +40,8 @@ import org.jwcarman.methodical.schema.JakartaValidationAnnotations;
 import org.jwcarman.methodical.schema.JsonSchemas;
 import org.jwcarman.methodical.schema.MethodSchemas;
 import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ArrayNode;
-import tools.jackson.databind.node.ObjectNode;
 
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class SchemaValidationTest {
@@ -427,20 +424,15 @@ class SchemaValidationTest {
         .hasMessage("json");
   }
 
-  /** Counts the parameters it is applied to; writes {@code pattern} on each when given. */
+  /** Counts the method parameters it describes; writes {@code pattern} on each when given. */
   private static AnnotationLibrary counting(AtomicInteger applied, String pattern) {
-    return new AnnotationLibrary() {
-      @Override
-      public void register(SchemaGeneratorConfigBuilder config) {
-        // Nothing for fields.
-      }
-
-      @Override
-      public void apply(AnnotatedElement element, ObjectNode schema, ObjectMapper mapper) {
+    return (element, schema) -> {
+      if (element instanceof Parameter parameter
+          && parameter.getDeclaringExecutable() instanceof Method) {
         applied.incrementAndGet();
-        if (pattern != null) {
-          schema.put("pattern", pattern);
-        }
+      }
+      if (pattern != null) {
+        schema.put("pattern", pattern);
       }
     };
   }

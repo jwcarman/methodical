@@ -17,7 +17,6 @@ package org.jwcarman.methodical.schema;
 
 import com.github.victools.jsonschema.generator.FieldScope;
 import com.github.victools.jsonschema.generator.MemberScope;
-import com.github.victools.jsonschema.generator.MethodScope;
 import java.lang.reflect.AnnotatedArrayType;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.AnnotatedParameterizedType;
@@ -31,11 +30,8 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.stream.Stream;
 import org.jwcarman.specular.TypeRef;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ObjectNode;
@@ -63,8 +59,7 @@ final class TypeArguments {
   private final AnnotationLibraries libraries;
   private final UndescribedAnnotations undescribed;
   private final PropertyNames names;
-  private final BiConsumer<AnnotatedElement, ObjectNode> keywords;
-  private final Set<String> copied;
+  private final Set<String> copied = new HashSet<>();
 
   /**
    * Creates a walk of the schemas that share {@code defs}.
@@ -79,22 +74,10 @@ final class TypeArguments {
       AnnotationLibraries libraries,
       UndescribedAnnotations undescribed,
       PropertyNames names) {
-    this(defs, libraries, undescribed, names, libraries::describe, new HashSet<>());
-  }
-
-  private TypeArguments(
-      ObjectNode defs,
-      AnnotationLibraries libraries,
-      UndescribedAnnotations undescribed,
-      PropertyNames names,
-      BiConsumer<AnnotatedElement, ObjectNode> keywords,
-      Set<String> copied) {
     this.defs = defs;
     this.libraries = libraries;
     this.undescribed = undescribed;
     this.names = names;
-    this.keywords = keywords;
-    this.copied = copied;
   }
 
   /**
@@ -118,39 +101,31 @@ final class TypeArguments {
     }
     var captured = (AnnotatedParameterizedType) written.getAnnotatedSuperclass();
     AnnotatedType argument = captured.getAnnotatedActualTypeArguments()[0];
-    describe(argument, argument, schema);
+    if (!(argument.getType() instanceof TypeVariable)) {
+      describe(argument, argument, schema);
+    }
   }
 
   /**
    * Has {@code node}, which describes {@code member}, a field or a getter without one, found by
    * {@link #describeFields}.
    *
-   * @param inputs what else declares the property, such as the parameter it is read to
+   * @param elements what declares the property, the one that counts most first
    * @param reformatted whether the mapper uses a format other than the type's own
    */
   static void mark(
       MemberScope<?, ?> member,
-      List<AnnotatedElement> inputs,
+      List<AnnotatedElement> elements,
       boolean reformatted,
       ObjectNode node) {
     if (member.isFakeContainerItemScope()) {
       return;
     }
     Member declared = member.getRawMember();
-    MethodScope getter = member instanceof FieldScope field ? field.findGetter() : null;
     String kind = member instanceof FieldScope ? "field" : "getter";
     node.putPOJO(
         FIELD,
-        new Marked(
-            nameOf(kind, member.getDeclaredName(), declared),
-            Stream.of(declared, getter == null ? null : getter.getRawMember())
-                .filter(Objects::nonNull)
-                .map(AnnotatedElement.class::cast)
-                .toList(),
-            inputs,
-            true,
-            reformatted,
-            false));
+        new Marked(nameOf(kind, member.getDeclaredName(), declared), elements, reformatted, false));
   }
 
   /** As {@link #mark(MemberScope, List, boolean, ObjectNode)}, for one without a field. */
@@ -159,11 +134,7 @@ final class TypeArguments {
         FIELD,
         new Marked(
             nameOf("property", input.name(), PropertyNames.memberOf(input.elements().getFirst())),
-            // What it is read to first, so that where both say something, such as a description, it
-            // wins.
             input.elements(),
-            List.of(),
-            false,
             input.reformatted(),
             input.nullable()));
   }
@@ -176,23 +147,17 @@ final class TypeArguments {
    * What a schema describes.
    *
    * @param name what to call it in an error
-   * @param declared what declares it
-   * @param others what else constrains it
-   * @param generated whether the generator wrote what the annotations of a field or getter say
+   * @param elements what declares it, the one that counts most first
    * @param reformatted whether the mapper uses a format other than the type's own
    * @param nullable whether to admit null, when the schema doesn't yet
    */
   private record Marked(
-      String name,
-      List<AnnotatedElement> declared,
-      List<AnnotatedElement> others,
-      boolean generated,
-      boolean reformatted,
-      boolean nullable) {}
+      String name, List<AnnotatedElement> elements, boolean reformatted, boolean nullable) {}
 
   /**
-   * Writes the keywords of each field {@linkplain #mark marked} in {@code schema}, of its getter
-   * and the parameter it is read to, and of each type inside their types.
+   * Writes the keywords of each element that declares a property {@linkplain #mark marked} in
+   * {@code schema}, and of each type inside its type. The one that counts most is last, so that
+   * where several say something, such as a description, its own is what stays.
    */
   void describeFields(ObjectNode schema) {
     dropFormats(schema);
@@ -201,36 +166,15 @@ final class TypeArguments {
         node = schema.findParent(FIELD)) {
       Marked marked = (Marked) ((POJONode) property.remove(FIELD)).getPojo();
       try {
-        if (marked.generated()) {
-          marked.declared().forEach(element -> describe(element, property));
-        } else {
-          write(marked.declared(), property);
-        }
-        // Several may bound the same value, and the last one written could be the looser.
-        TypeArguments completing =
-            new TypeArguments(defs, libraries, undescribed, names, libraries::complete, copied);
-        marked.declared().forEach(element -> completing.describe(element, property));
-        marked.others().forEach(element -> completing.describe(element, property));
+        marked.elements().reversed().forEach(element -> describe(element, property));
       } catch (IllegalArgumentException e) {
         throw UndescribedAnnotations.cannotDescribe(marked.name(), e);
       }
-      if (marked.nullable() && marked.declared().stream().noneMatch(libraries::refusesNull)) {
+      if (marked.nullable() && marked.elements().stream().noneMatch(libraries::refusesNull)) {
         ObjectNode value = property.deepCopy();
         property.removeAll();
         property.setAll(SchemaNodes.orNull(value));
       }
-    }
-  }
-
-  /** Writes the keywords of each of {@code elements}, but for those an earlier one has written. */
-  private void write(List<AnnotatedElement> elements, ObjectNode schema) {
-    TypeArguments writing =
-        new TypeArguments(defs, libraries, undescribed, names, libraries::write, copied);
-    ObjectNode before = schema.deepCopy();
-    for (AnnotatedElement element : elements) {
-      ObjectNode after = before.deepCopy();
-      writing.describe(element, after);
-      SchemaNodes.addChanges(schema, before, after);
     }
   }
 
@@ -279,7 +223,7 @@ final class TypeArguments {
   }
 
   private void describeValue(AnnotatedElement element, AnnotatedType type, ObjectNode schema) {
-    keywords.accept(element, schema);
+    libraries.describe(element, schema);
     if (type instanceof AnnotatedArrayType array
         && rawType(array.getAnnotatedGenericComponentType()) == Optional.class) {
       admitNull(schema);
@@ -328,7 +272,7 @@ final class TypeArguments {
           if (schema.get("propertyNames") instanceof ObjectNode existing) {
             keys.setAll(existing);
           }
-          keywords.accept(key, keys);
+          libraries.describe(key, keys);
           described.add(key);
           keys.remove(TYPE);
           if (!keys.isEmpty()) {
