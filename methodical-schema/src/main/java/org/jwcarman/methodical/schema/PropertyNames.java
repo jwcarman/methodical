@@ -56,6 +56,7 @@ import tools.jackson.databind.BeanDescription;
 import tools.jackson.databind.DeserializationConfig;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.JavaType;
+import tools.jackson.databind.MapperFeature;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.SerializationConfig;
 import tools.jackson.databind.cfg.MapperConfig;
@@ -74,8 +75,8 @@ import tools.jackson.databind.util.NameTransformer;
  * so the mapper's naming strategy, {@code @JsonNaming}, {@code @JsonProperty} and mixins all agree
  * with it; and whether it uses the field at all, so one it drops ({@code @JsonIgnoreProperties},
  * {@code @JsonIncludeProperties}, a config override, read-only or write-only access, or an accessor
- * for the other direction alone) is left out; and whether an object can be without it. Adapted from
- * clew.
+ * for the other direction alone) is left out; and whether an object can be without it. What the
+ * mapper reads with a builder, it reads by the builder's properties. Adapted from clew.
  */
 final class PropertyNames {
 
@@ -165,11 +166,13 @@ final class PropertyNames {
   }
 
   /**
-   * The parameter the mapper gives {@code field}'s value to, a creator's or else a setter's; null
-   * when it sets the field itself, or when these are the properties it writes.
+   * The parameter the mapper gives {@code field}'s value to, a creator's or else a setter's, or the
+   * field of a builder; null when it sets the field itself, or when these are the properties it
+   * writes.
    */
-  Parameter input(FieldScope field) {
-    return propertyOf(field).input();
+  AnnotatedElement input(FieldScope field) {
+    AnnotatedElement input = propertyOf(field).input();
+    return field.getRawMember().equals(input) ? null : input;
   }
 
   /**
@@ -218,22 +221,36 @@ final class PropertyNames {
   private ResolvedType typeOf(MemberScope<?, ?> member) {
     Property property = propertyOf(member);
     if (property.getter() != null) {
-      return resolve(member, property.getter(), property.getter().getGenericReturnType());
+      return resolve(ownerOf(member), property.getter());
     }
     return property.input() == null
         ? member.getDeclaredType()
-        : resolve(
-            member,
-            property.input().getDeclaringExecutable(),
-            property.input().getParameterizedType());
+        : resolve(ownerOf(member), property.input());
   }
 
-  private static ResolvedType resolve(MemberScope<?, ?> member, Executable accessor, Type type) {
-    return resolve(ownerOf(member), accessor, type);
+  private ResolvedType resolve(ResolvedType owner, AnnotatedElement element) {
+    return resolve(owner, memberOf(element), genericType(element));
   }
 
-  private static ResolvedType resolve(ResolvedType owner, Member accessor, Type type) {
-    return TYPES.resolve(owner.findSupertype(accessor.getDeclaringClass()).getTypeBindings(), type);
+  private ResolvedType resolve(ResolvedType owner, Member accessor, Type type) {
+    ResolvedType declaring =
+        Optional.ofNullable(owner.findSupertype(accessor.getDeclaringClass()))
+            .orElseGet(() -> builderOf(owner).findSupertype(accessor.getDeclaringClass()));
+    return TYPES.resolve(declaring.getTypeBindings(), type);
+  }
+
+  /**
+   * The builder the mapper reads {@code type} with, with the type arguments the mapper gives it.
+   */
+  private ResolvedType builderOf(ResolvedType type) {
+    Class<?> builder = builderOf(type.getErasedType());
+    List<ResolvedType> arguments = type.getTypeParameters();
+    boolean passedOn =
+        mapper.deserializationConfig().isEnabled(MapperFeature.INFER_BUILDER_TYPE_BINDINGS)
+            && arguments.size() == builder.getTypeParameters().length;
+    return passedOn
+        ? TYPES.resolve(builder, arguments.toArray(Type[]::new))
+        : TYPES.resolve(builder);
   }
 
   /** What the mapper writes for {@code member} when its type doesn't say, or null. */
@@ -246,7 +263,7 @@ final class PropertyNames {
     return propertyOf(member).reformatted();
   }
 
-  /** The properties the mapper reads to a parameter and that no field of {@code type} describes. */
+  /** The properties the mapper gives to a parameter or a builder, and no field of {@code type}. */
   List<Input> inputs(ResolvedType type) {
     return annotated(type.getErasedType()).values().stream()
         .filter(property -> property.fieldless() && property.input() != null)
@@ -254,16 +271,14 @@ final class PropertyNames {
         .toList();
   }
 
-  private static Input input(ResolvedType owner, Property property) {
-    Parameter parameter = property.input();
-    ResolvedType type =
-        resolve(owner, parameter.getDeclaringExecutable(), parameter.getParameterizedType());
+  private Input input(ResolvedType owner, Property property) {
+    ResolvedType type = resolve(owner, property.input());
     boolean nullable = property.nullable() && !type.isPrimitive();
     boolean optional = nullable || OPTIONALS.contains(type.getErasedType());
     return new Input(
         property.name(),
         type,
-        parameter,
+        property.input(),
         property.getter(),
         property.enforced(),
         property.supplied() && !optional,
@@ -324,9 +339,9 @@ final class PropertyNames {
     BeanDescription description = reading(type);
     Set<String> ignored =
         config
-            .getDefaultPropertyIgnorals(type, description.getClassInfo())
+            .getDefaultPropertyIgnorals(description.getBeanClass(), description.getClassInfo())
             .findIgnoredForDeserialization();
-    Predicate<String> included = included(config, type, description);
+    Predicate<String> included = included(config, description);
     Set<String> nullable = nullable(type);
     Set<String> fields = describedFields(type);
     Map<String, Property> read = new LinkedHashMap<>();
@@ -350,8 +365,8 @@ final class PropertyNames {
                 !injected(property.getConstructorParameter(), config),
                 enforced(property, config),
                 nullable.contains(field),
-                input(property),
-                fieldless ? getter(property) : null,
+                declared(property.getPrimaryMember()),
+                fieldless ? getter(type, field) : null,
                 fieldless,
                 null,
                 hasPattern(property.getPrimaryMember()),
@@ -368,7 +383,7 @@ final class PropertyNames {
         config
             .getDefaultPropertyIgnorals(type, description.getClassInfo())
             .findIgnoredForSerialization();
-    Predicate<String> included = included(config, type, description);
+    Predicate<String> included = included(config, description);
     Set<String> nullable = nullable(type);
     Set<String> fields = describedFields(type);
     WrittenShapes shapes = WrittenShapes.of(type, mapper);
@@ -438,6 +453,23 @@ final class PropertyNames {
     };
   }
 
+  /** What declares {@code element}, a parameter, a field or a method. */
+  static Member memberOf(AnnotatedElement element) {
+    return element instanceof Parameter parameter
+        ? parameter.getDeclaringExecutable()
+        : (Member) element;
+  }
+
+  /** The getter {@code type} has for a property, which a builder it is read with may not. */
+  private Method getter(Class<?> type, String internalName) {
+    return writing(type).findProperties().stream()
+        .filter(property -> property.getInternalName().equals(internalName))
+        .map(PropertyNames::getter)
+        .filter(Objects::nonNull)
+        .findFirst()
+        .orElse(null);
+  }
+
   private static Method getter(BeanPropertyDefinition property) {
     return property.hasGetter() ? property.getGetter().getAnnotated() : null;
   }
@@ -455,11 +487,28 @@ final class PropertyNames {
         .collect(Collectors.toSet());
   }
 
+  /** How the mapper reads {@code type}: that of the builder, when it uses one. */
   private BeanDescription reading(Class<?> type) {
     ClassIntrospector introspector = mapper.deserializationConfig().classIntrospectorInstance();
     JavaType javaType = mapper.getTypeFactory().constructType(type);
-    return introspector.introspectForDeserialization(
-        javaType, introspector.introspectClassAnnotations(javaType));
+    BeanDescription description =
+        introspector.introspectForDeserialization(
+            javaType, introspector.introspectClassAnnotations(javaType));
+    Class<?> builder = builderOf(type);
+    return builder == null
+        ? description
+        : introspector.introspectForDeserializationWithBuilder(
+            mapper.getTypeFactory().constructType(builder), description);
+  }
+
+  /** The class the mapper builds {@code type} with ({@code @JsonDeserialize(builder)}), or null. */
+  private Class<?> builderOf(Class<?> type) {
+    DeserializationConfig config = mapper.deserializationConfig();
+    JavaType javaType = mapper.getTypeFactory().constructType(type);
+    return config
+        .getAnnotationIntrospector()
+        .findPOJOBuilder(
+            config, config.classIntrospectorInstance().introspectClassAnnotations(javaType));
   }
 
   private BeanDescription writing(Class<?> type) {
@@ -507,14 +556,6 @@ final class PropertyNames {
     return ((Executable) creator.getOwner().getMember()).getParameters()[creator.getIndex()];
   }
 
-  private static Parameter input(BeanPropertyDefinition property) {
-    if (property.getConstructorParameter() != null) {
-      return declared(property.getConstructorParameter());
-    }
-    AnnotatedMethod setter = property.getSetter();
-    return setter == null ? null : setter.getAnnotated().getParameters()[0];
-  }
-
   /** A {@code @JsonBackReference}, which the mapper sets itself and doesn't write. */
   private static boolean isBackReference(BeanPropertyDefinition property) {
     AnnotationIntrospector.ReferenceProperty reference = property.findReferenceType();
@@ -522,10 +563,11 @@ final class PropertyNames {
   }
 
   /** Whether an inclusion list, when the type has one, has a property's name. */
-  private static Predicate<String> included(
-      MapperConfig<?> config, Class<?> type, BeanDescription description) {
+  private static Predicate<String> included(MapperConfig<?> config, BeanDescription description) {
     Set<String> included =
-        config.getDefaultPropertyInclusions(type, description.getClassInfo()).getIncluded();
+        config
+            .getDefaultPropertyInclusions(description.getBeanClass(), description.getClassInfo())
+            .getIncluded();
     return name -> included == null || included.contains(name);
   }
 
@@ -586,7 +628,7 @@ final class PropertyNames {
    * @param supplied whether it is read from the object, and not injected; or is always written
    * @param enforced whether the mapper refuses an object without it
    * @param nullable whether an accessor or creator parameter is marked {@code @Nullable}
-   * @param input the creator's or setter's parameter it is read to, or null
+   * @param input the creator's or setter's parameter, or else the field, it is read to, or null
    * @param getter the getter it is written by, or null; if read, only that of one without a field
    * @param fieldless whether no field describes it
    * @param definition what is written for it when its type doesn't say, or null
@@ -598,7 +640,7 @@ final class PropertyNames {
       boolean supplied,
       boolean enforced,
       boolean nullable,
-      Parameter input,
+      AnnotatedElement input,
       Method getter,
       boolean fieldless,
       ObjectNode definition,
@@ -606,11 +648,11 @@ final class PropertyNames {
       Unwrapping unwrapping) {}
 
   /**
-   * A property that is read to a parameter, and that no field describes.
+   * A property that is read to a parameter or a builder, and that no field describes.
    *
    * @param name the mapper's name for it
-   * @param type the parameter's type
-   * @param parameter the creator's or setter's parameter
+   * @param type the type of its value
+   * @param element the creator's or setter's parameter, or the field of a builder
    * @param getter its getter, or null
    * @param enforced whether the mapper refuses an object without it
    * @param expected whether an object should have it, being neither optional nor injected
@@ -620,7 +662,7 @@ final class PropertyNames {
   record Input(
       String name,
       ResolvedType type,
-      Parameter parameter,
+      AnnotatedElement element,
       Method getter,
       boolean enforced,
       boolean expected,

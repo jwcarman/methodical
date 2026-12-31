@@ -135,6 +135,10 @@ A property the mapper reads to a setter or a constructor parameter with no field
 Those on the property's getter count too. Where both say something, such as a description, the
 parameter's is used.
 
+A type the mapper reads with a builder (`@JsonDeserialize(builder = ...)`) has the builder's
+properties in `forReading`, by the names and types the builder takes them. The annotations on the
+type's own field or getter of that name count, and Jakarta's on the builder's too.
+
 A property is described by the type the mapper uses, which can differ from its field's:
 
 | Property | Described as |

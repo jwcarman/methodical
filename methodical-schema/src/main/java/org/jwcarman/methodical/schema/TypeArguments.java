@@ -23,7 +23,6 @@ import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.AnnotatedParameterizedType;
 import java.lang.reflect.AnnotatedType;
 import java.lang.reflect.Member;
-import java.lang.reflect.Parameter;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.lang.reflect.TypeVariable;
@@ -119,11 +118,12 @@ final class TypeArguments {
    * Has {@code node}, which describes {@code member}, a field or a getter without one, found by
    * {@link #describeFields}.
    *
-   * @param input the parameter the mapper gives the field's value to, or null
+   * @param input the parameter, or field of a builder, the mapper gives the field's value to, or
+   *     null
    * @param reformatted whether the mapper uses a format other than the type's own
    */
   static void mark(
-      MemberScope<?, ?> member, Parameter input, boolean reformatted, ObjectNode node) {
+      MemberScope<?, ?> member, AnnotatedElement input, boolean reformatted, ObjectNode node) {
     if (member.isFakeContainerItemScope()) {
       return;
     }
@@ -144,15 +144,17 @@ final class TypeArguments {
             false));
   }
 
-  /** As {@link #mark(MemberScope, Parameter, boolean, ObjectNode)}, for one without a field. */
+  /**
+   * As {@link #mark(MemberScope, AnnotatedElement, boolean, ObjectNode)}, for one without a field.
+   */
   static void mark(PropertyNames.Input input, ObjectNode node) {
     node.putPOJO(
         FIELD,
         new Marked(
-            nameOf("property", input.name(), input.parameter().getDeclaringExecutable()),
-            // The parameter first, so that where both say something, such as a description, it
+            nameOf("property", input.name(), PropertyNames.memberOf(input.element())),
+            // What it is read to first, so that where both say something, such as a description, it
             // wins.
-            Stream.of(input.parameter(), input.getter())
+            Stream.of(input.element(), input.getter())
                 .filter(Objects::nonNull)
                 .map(AnnotatedElement.class::cast)
                 .toList(),

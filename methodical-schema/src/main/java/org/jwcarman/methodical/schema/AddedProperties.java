@@ -32,9 +32,9 @@ import tools.jackson.databind.node.ObjectNode;
 
 /**
  * Describes a type that has properties the generator doesn't find by itself, since it knows only
- * fields and getters: those the mapper reads to a setter or a creator's parameter that no field is
- * named after, and, for a {@code @JsonUnwrapped} one, the properties of its type, by the names the
- * mapper gives them.
+ * fields and getters: those the mapper reads to a setter or a creator's parameter, or with a
+ * builder, that no field is named after, and, for a {@code @JsonUnwrapped} one, the properties of
+ * its type, by the names the mapper gives them.
  *
  * <p>As the last definition provider, it only marks the schema of such a type. The schema is
  * written when its attributes are, since the generator knows the type by then: described any
@@ -98,7 +98,7 @@ record AddedProperties(
 
   private boolean isRequired(PropertyNames.Input input) {
     return input.enforced()
-        || annotations.requires(input.parameter())
+        || annotations.requires(input.element())
         || input.getter() != null && annotations.refusesNull(input.getter())
         || requireProperties && input.expected();
   }

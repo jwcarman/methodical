@@ -24,6 +24,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
+import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
+import java.lang.reflect.AnnotatedElement;
 import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
@@ -36,6 +38,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.jwcarman.specular.TypeRef;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.DeserializationFeature;
@@ -277,5 +280,38 @@ class RequiredPropertiesTest {
       assertThat(required(own, Order.class))
           .containsExactlyInAnyOrder("count", "sku", "buyer", "seller", "note");
     }
+  }
+
+  public record Noted(String note) {}
+
+  public static class Note {
+    public String note;
+  }
+
+  /** Refuses null everywhere, but requires nothing. */
+  private static final class NeverNull implements AnnotationLibrary {
+    @Override
+    public void register(SchemaGeneratorConfigBuilder config) {
+      // Nothing for the generator to know.
+    }
+
+    @Override
+    public void apply(AnnotatedElement element, ObjectNode schema, ObjectMapper mapper) {
+      // Only what it says about null matters here.
+    }
+
+    @Override
+    public boolean refusesNull(AnnotatedElement element) {
+      return true;
+    }
+  }
+
+  @ParameterizedTest
+  @ValueSource(classes = {Noted.class, Note.class})
+  void refusing_null_alone_does_not_require_a_property(Class<?> type) {
+    JsonSchemas neverNull =
+        JsonSchemas.builder(JsonMapper.builder().build()).annotations(new NeverNull()).build();
+
+    assertThat(neverNull.forReading(type).has("required")).isFalse();
   }
 }
