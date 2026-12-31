@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`@JsonPropertyDescription` on a method parameter is its `description`**, as it is on a field, with no annotation library registered. So is one on the parameter of a setter or constructor whose property has no field. It was ignored. One from `@Schema` or `@Parameter` still wins.
+- **A `@Parameter(description)` wins over the description of the parameter's type**, as one from `@Schema` does.
+
 ## [0.15.1] - 2026-12-31
 
 Fixes to the schemas of `methodical-schema`, which can be stricter than in 0.15.0. With `JakartaValidationAnnotations`, a type whose constraints were dropped in silence may now be refused when its schema is built: the error names the constraint, and the [guide](https://jwcarman.org/methodical/guides/json-schema/#constraints-a-schema-cant-enforce) says what to do.

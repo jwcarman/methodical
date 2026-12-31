@@ -298,6 +298,10 @@ Each library adds keywords in three places:
 
 A constraint composed of others is written as those.
 
+Jackson's `@JsonPropertyDescription` needs no library. It gives the `description` of a method
+parameter, a field or its getter, and of the parameter of a setter or constructor when the property
+has no field. One from `@Schema` or `@Parameter` replaces it.
+
 When a Jakarta constraint and `@Schema` set the same keyword, the Jakarta value wins on a
 parameter, with `JakartaValidationAnnotations` registered first. On a field both hold: the tighter
 bound is written, and a second pattern goes under `allOf`.

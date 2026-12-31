@@ -15,6 +15,9 @@
  */
 package org.jwcarman.methodical.schema;
 
+import com.fasterxml.jackson.annotation.JacksonAnnotationsInside;
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
+import com.github.victools.jsonschema.generator.AnnotationHelper;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Field;
@@ -24,7 +27,10 @@ import java.util.List;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ObjectNode;
 
-/** The registered libraries, asked as one. */
+/**
+ * The registered libraries, asked as one, after Jackson's own description: it needs no library, as
+ * the mapper knows its annotations anyway.
+ */
 record AnnotationLibraries(List<AnnotationLibrary> libraries, ObjectMapper mapper) {
 
   /**
@@ -39,11 +45,21 @@ record AnnotationLibraries(List<AnnotationLibrary> libraries, ObjectMapper mappe
     }
   }
 
-  /** Has each library write the keywords of {@code element}, whatever it is. */
+  /**
+   * Writes the {@code @JsonPropertyDescription} of {@code element}, whatever it is, and has each
+   * library write its keywords. A library's description replaces Jackson's, as on a field.
+   */
   void write(AnnotatedElement element, ObjectNode schema) {
+    AnnotationHelper.resolveAnnotation(
+            element, JsonPropertyDescription.class, AnnotationLibraries::holdsOthers)
+        .ifPresent(description -> schema.put("description", description.value()));
     SchemaNodes.replacingBounds(
         schema, () -> libraries.forEach(library -> library.apply(element, schema, mapper)));
     complete(element, schema);
+  }
+
+  private static boolean holdsOthers(Annotation annotation) {
+    return annotation.annotationType().isAnnotationPresent(JacksonAnnotationsInside.class);
   }
 
   /** Has each library add what is missing for {@code element}, and nothing else. */
