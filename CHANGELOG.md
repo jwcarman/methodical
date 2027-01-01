@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT` covers a method's arguments too.** Set with `JsonSchemas.builder(mapper).configure(...)`, it closed the types inside the arguments, but not the schema `MethodSchemas.parameters(...)` gives, so `SchemaValidation` let an argument no parameter has through. That schema now has `"additionalProperties": false`, and such a name is refused, including that of a parameter another resolver supplies. An array can still hold a value in that parameter's position, which is ignored as before. Nothing changes without the setting.
+
 ## [0.16.1] - 2026-12-31
 
 ### Changed

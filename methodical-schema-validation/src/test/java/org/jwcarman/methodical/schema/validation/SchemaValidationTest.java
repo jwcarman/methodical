@@ -18,6 +18,7 @@ package org.jwcarman.methodical.schema.validation;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.github.victools.jsonschema.generator.Option;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -171,6 +172,44 @@ class SchemaValidationTest {
         book().invoke(tree("{\"guest\": {\"name\": \"Ann\"}, \"nights\": 2, \"requestId\": 7}"));
 
     assertThat(result).isEqualTo("Ann for 2 (null, req-1)");
+  }
+
+  /** Schemas that list every name allowed. */
+  private MethodSchemas closed() {
+    return MethodSchemas.create(
+        JsonSchemas.builder(mapper)
+            .configure(config -> config.with(Option.FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT))
+            .build());
+  }
+
+  @Test
+  void a_name_the_schema_does_not_list_is_refused_when_other_names_are_forbidden()
+      throws Exception {
+    MethodInvoker<JsonNode> invoker = book(SchemaValidation.of(closed(), json));
+
+    assertThat(invoker.invoke(tree("{\"guest\": {\"name\": \"Ann\"}, \"nights\": 2}")))
+        .isEqualTo("Ann for 2 (null, req-1)");
+    assertThat(
+            pointers(
+                invoker,
+                tree("{\"guest\": {\"name\": \"Ann\", \"age\": 7}, \"nights\": 2, \"nihgts\": 3}")))
+        .containsExactlyInAnyOrder("/guest/age", "/nihgts");
+    assertThat(
+            pointers(
+                invoker,
+                tree("{\"guest\": {\"name\": \"Ann\"}, \"nights\": 2, \"requestId\": \"mine\"}")))
+        .containsExactly("/requestId");
+  }
+
+  @Test
+  void a_position_another_resolver_supplies_is_not_checked_when_other_names_are_forbidden()
+      throws Exception {
+    MethodInvoker<JsonNode> invoker = book(SchemaValidation.of(closed(), json));
+
+    assertThat(invoker.invoke(tree("[{\"name\": \"Ann\"}, 3, \"hi\", null]")))
+        .isEqualTo("Ann for 3 (hi, req-1)");
+    assertThat(pointers(invoker, tree("[{\"name\": \"Ann\"}, \"three\", \"hi\", null]")))
+        .containsExactly("/1");
   }
 
   @Test

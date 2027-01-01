@@ -153,11 +153,13 @@ public final class SchemaValidation<A> implements MethodInterceptorFactory<A> {
       throw new MethodConfigurationException(
           method.method(), "Cannot validate arguments of " + name + ": " + e.getMessage(), e);
     }
-    // Every parameter's position: one the schema does not describe is an extra property, which
-    // the schema allows, so mapping it changes nothing.
+    // Only the positions of the parameters the schema describes: it may forbid any other name, and
+    // an array has to fill the positions other resolvers supply.
     Map<String, Integer> positions = new HashMap<>();
     for (BoundParameter parameter : method.parameters()) {
-      positions.put(parameter.info().name(), parameter.info().index());
+      if (parameter.boundBy(boundBy)) {
+        positions.put(parameter.info().name(), parameter.info().index());
+      }
     }
     return new Validating<>(method.method(), name, compiled, Map.copyOf(positions), json);
   }
