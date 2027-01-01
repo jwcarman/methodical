@@ -31,6 +31,13 @@ buses) all solve the same problem: take one incoming payload, turn it into the a
 Methodical does that part.
 
 ```java
+import java.lang.reflect.Method;
+import org.jwcarman.methodical.MethodInvoker;
+import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+
+ObjectMapper objectMapper = new ObjectMapper();
 Method method = GreetingService.class.getMethod("greet", String.class);
 
 MethodInvoker<JsonNode> invoker =

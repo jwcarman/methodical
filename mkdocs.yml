@@ -77,6 +77,35 @@ markdown_extensions:
   - pymdownx.inlinehilite
   - pymdownx.superfences
 
+# Declaring plugins replaces MkDocs' default list, so search is named here too.
+plugins:
+  - search
+  # https://llmstxt.org: an index of the docs for coding agents at /llms.txt, every page in
+  # one file at /llms-full.txt, and a Markdown copy of each page beside its HTML.
+  - llmstxt:
+      full_output: llms-full.txt
+      markdown_description: |
+        Methodical is a reflective method invocation library for Java 25: build a MethodInvoker for
+        one method on one target, then call it with one argument, such as a JSON node, that pluggable
+        resolvers turn into the method's parameters, through a chain of interceptors. It needs no
+        framework. Maven coordinates: group `org.jwcarman.methodical`, with `methodical-bom` for the
+        versions. Methodical is pre-1.0: the API may change between minor versions. The changelog says
+        what each version has: https://github.com/jwcarman/methodical/blob/main/CHANGELOG.md.
+      sections:
+        Start here:
+          - index.md: what Methodical is, why, and its modules
+          - guides/getting-started.md: the BOM and JSON dependency, -parameters, a first invoker with Jackson 3 or Gson, choosing an overload, static and private methods, asynchronous calls and timeouts
+        Guides:
+          - guides/parameter-resolution.md: how resolvers are chosen, generic argument types, @Argument, @Named, ParameterNameResolver, an argument that carries the JSON with from(...), missing, default and required values
+          - guides/interceptors.md: MethodInterceptor, MethodInvocation, order, interceptor factories, retries, ready-made interceptors, testing an interceptor
+          - guides/jakarta-validation.md: JakartaValidation, validation groups, return values, Spring Boot setup
+          - guides/json-schema.md: MethodSchemas and JsonSchemas, Jakarta Validation, OpenAPI and your own annotations, required properties, return types, validating arguments with SchemaValidation
+          - guides/custom-resolvers.md: implementing and testing a ParameterResolver, ParameterInfo, reporting bad input
+          - guides/exceptions.md: every exception, whose fault it is, and what passes through unchanged
+        Optional:
+          - guides/native-image.md: what the calling code registers for a GraalVM native image
+          - guides/upgrading.md: what to change when coming from an earlier version
+
 extra_css:
   - stylesheets/jwcarman.css
   - stylesheets/methodical.css
@@ -94,5 +123,5 @@ nav:
       - Native Image: guides/native-image.md
       - Upgrading: guides/upgrading.md
   - Reference:
-      - API (Javadoc): https://javadoc.io/doc/org.jwcarman.methodical/methodical-core
+      - API (Javadoc): https://jwcarman.org/methodical/api/latest/
       - Changelog: https://github.com/jwcarman/methodical/blob/main/CHANGELOG.md

@@ -113,6 +113,12 @@ framework's own, and each resolver takes from it what it needs. A JSON resolver 
 so adapt it with `from(...)`, which says how to read the JSON out of the argument:
 
 ```java
+import java.util.Optional;
+import org.jwcarman.methodical.MethodInvoker;
+import org.jwcarman.methodical.ParameterResolver;
+import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
+import tools.jackson.databind.JsonNode;
+
 record ToolCall(String requestId, JsonNode arguments) {}
 
 ParameterResolver<ToolCall> json = new Jackson3ParameterResolver(mapper).from(ToolCall::arguments);
@@ -189,6 +195,20 @@ who sent `""` hears `Argument 'when' requires a value`, not that the argument is
     Up to 0.14.0 a resolver's `null` reached the method unchanged. An `Optional` parameter
     received `null`, and a primitive parameter failed inside `Method.invoke` with an
     `IllegalArgumentException` that did not name the parameter.
+
+## Default values
+
+Methodical has no setting for a parameter's default value, and an annotation such as
+`@Schema(defaultValue = "10")` only describes one: a missing argument isn't filled in from it.
+Take an `Optional` and give the default in the method:
+
+```java
+import java.util.Optional;
+
+public List<Order> recent(Optional<Integer> limit) { // {} and {"limit": null} both give 10
+  return orders.newest(limit.orElse(10));
+}
+```
 
 ## Required values
 

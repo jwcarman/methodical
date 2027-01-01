@@ -95,6 +95,10 @@ instance, the check above can't tell the two apart.
 ## Putting it together
 
 ```java
+import jakarta.validation.ConstraintViolationException;
+import org.jwcarman.methodical.MethodInvocationException;
+import org.jwcarman.methodical.ParameterResolutionException;
+
 try {
   Object result = invoker.invoke(params);
 } catch (ParameterResolutionException e) {

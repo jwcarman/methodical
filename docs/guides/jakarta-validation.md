@@ -26,6 +26,15 @@ public User createUser(@NotBlank String name, @Valid @NotNull Address address) {
 ```
 
 ```java
+// Dependencies: org.jwcarman.methodical:methodical-jakarta-validation, and a provider such as
+// org.hibernate.validator:hibernate-validator
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
+import org.jwcarman.methodical.MethodInvoker;
+import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
+import org.jwcarman.methodical.jakarta.JakartaValidation;
+import tools.jackson.databind.JsonNode;
+
 Validator validator = Validation.buildDefaultValidatorFactory().getValidator();
 JakartaValidation validation = new JakartaValidation(validator);
 

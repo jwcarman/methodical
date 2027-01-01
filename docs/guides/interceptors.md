@@ -9,6 +9,9 @@ decides whether and when to call `proceed()`. That makes it the place for cross-
 behavior: timing, tracing, authorization, scoped values, validation, retries.
 
 ```java
+import org.jwcarman.methodical.MethodInterceptor;
+import org.jwcarman.methodical.MethodInvoker;
+
 MethodInterceptor<Object> timing = invocation -> {
   long start = System.nanoTime();
   try {
@@ -72,6 +75,9 @@ the parameters, with a `BoundMethod` (the method, the target type and the bound 
 uses the interceptor it returns for that invoker.
 
 ```java
+import org.jwcarman.methodical.MethodInterceptorFactory;
+import org.jwcarman.methodical.MethodInvoker;
+
 MethodInterceptorFactory<Object> timing = bound -> {
   String name = bound.method().getName();          // worked out once, at build time
   return invocation -> {
@@ -115,7 +121,9 @@ MethodInterceptor<Object> retryOnce = invocation -> {
 ```
 
 Call `proceed()` on the thread that called your interceptor. Handing the invocation to
-another thread and calling `proceed()` there is not supported.
+another thread and calling `proceed()` there is not supported. So an interceptor can't put a timeout
+on the method: [run the whole call on another thread](getting-started.md#call-it-asynchronously-or-with-a-timeout)
+instead.
 
 ## Built-in helpers
 
@@ -151,4 +159,30 @@ up there by name.
 
 `MethodInvocation.of(method, target, argument, resolvedParameters, continuation)` builds an
 invocation without an invoker. `continuation` is called each time the interceptor calls
-`proceed()`, so a test can count calls or make the method fail.
+`proceed()`, so a test can count calls or make the method fail. This one tests `retryOnce` from
+[Calling `proceed()`](#calling-proceed), with JUnit and AssertJ:
+
+```java
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.lang.reflect.Method;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.jupiter.api.Test;
+import org.jwcarman.methodical.MethodInvocation;
+
+@Test
+void tries_again_after_a_transient_failure() throws Exception {
+  Method method = Object.class.getMethod("toString"); // the interceptor never looks at it
+  AtomicInteger calls = new AtomicInteger();
+  MethodInvocation<String> invocation =
+      MethodInvocation.of(method, new Object(), "argument", new Object[0], () -> {
+        if (calls.incrementAndGet() == 1) {
+          throw new TransientFailureException();
+        }
+        return "done";
+      });
+
+  assertThat(retryOnce.intercept(invocation)).isEqualTo("done");
+  assertThat(calls).hasValue(2);
+}
+```
