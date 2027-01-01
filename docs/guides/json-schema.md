@@ -50,6 +50,17 @@ public Forecast forecast(
 ```
 
 ```java
+// Dependency: org.jwcarman.methodical:methodical-schema
+import java.util.Optional;
+import org.jwcarman.methodical.MethodInvoker;
+import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
+import org.jwcarman.methodical.schema.JakartaValidationAnnotations;
+import org.jwcarman.methodical.schema.JsonSchemas;
+import org.jwcarman.methodical.schema.MethodSchemas;
+import org.jwcarman.methodical.schema.OpenApiAnnotations;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ObjectNode;
+
 Jackson3ParameterResolver json = new Jackson3ParameterResolver(mapper);
 
 MethodInvoker<JsonNode> invoker =
@@ -79,7 +90,12 @@ Optional<ObjectNode> output = schemas.returns(invoker);
       "type": "object",
       "description": "Where to forecast",
       "properties": {
-        "city": { "type": "string", "description": "City name", "minLength": 1 },
+        "city": {
+          "type": "string",
+          "description": "City name",
+          "minLength": 1,
+          "pattern": "^[\\s\\S]*[^\\t-\\r\\x1c-\\x20\\u1680\\u2000-\\u2006\\u2008-\\u200a\\u2028\\u2029\\u205f\\u3000][\\s\\S]*$"
+        },
         "country": { "type": "string", "description": "ISO 3166 country code", "pattern": "^[A-Z]{2}$" }
       },
       "required": ["city"]
@@ -291,7 +307,7 @@ Each library adds the keywords of its annotations wherever they are written:
 | `@AssertTrue`, `@AssertFalse` | `const` |
 | `@Pattern`, `@Email(regexp)` | `pattern`, [matching the whole value](#patterns); a second one goes under `allOf` |
 | `@Email` | `format: email` |
-| `@Schema` | `title`, `description`, `examples`, bounds, `multipleOf`, lengths, `format`, `pattern`, `enum` (allowable values), `default` |
+| `@Schema` | `title`, `description`, `examples`, bounds, `multipleOf`, lengths, `format`, `pattern`, `enum` (allowable values), `default`, which [describes a default but doesn't supply it](parameter-resolution.md#default-values) |
 | `@ArraySchema` | `minItems`, `maxItems`, `uniqueItems` |
 | `@Parameter` (OpenAPI) | `description`, when `@Schema` gives none |
 
@@ -398,6 +414,8 @@ For annotations of your own, implement `AnnotationLibrary`. Its one method write
 element's annotations into the schema of its value, so a lambda will often do:
 
 ```java
+import org.jwcarman.methodical.schema.JsonSchemas;
+
 JsonSchemas.builder(mapper)
     .annotations((element, schema) -> {
       Unit unit = element.getAnnotation(Unit.class);
@@ -467,11 +485,27 @@ that describe what the mapper reads and for those that describe what it writes. 
 adds to the ones before:
 
 ```java
+import com.github.victools.jsonschema.generator.Option;
+import org.jwcarman.methodical.schema.JsonSchemas;
+
 JsonSchemas types =
     JsonSchemas.builder(mapper)
         .configure(config -> config.with(Option.FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT))
         .build();
 ```
+
+This option writes `"additionalProperties": false` on the types described, and so refuses a property
+they don't list.
+
+!!! warning "Up to 0.16.1, this leaves the arguments themselves open"
+    The schema `MethodSchemas.parameters(...)` gives has no `"additionalProperties": false` of its own
+    up to 0.16.1, only the objects inside it do. So `SchemaValidation` still accepts an argument that
+    no parameter has, and binding ignores it. To publish a closed schema, add it yourself:
+    `schemas.parameters(invoker, json).put("additionalProperties", false)`.
+
+Methodical has no setting for the strict mode of a model provider. Such a mode may want more, such as
+every property in `required`, where methodical leaves out an `Optional` or `@Nullable` one. The schema
+is an `ObjectNode` of your own: change it before you send it.
 
 Shared types are described once under `$defs` and referenced with `$ref`.
 
@@ -493,17 +527,26 @@ Register it first, so no interceptor binds the parameters ahead of it. A factory
 with `interceptorFactory(...)`:
 
 ```java
+// Dependency: org.jwcarman.methodical:methodical-schema-validation
+import org.jwcarman.methodical.MethodInvoker;
+import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
+import org.jwcarman.methodical.schema.MethodSchemas;
+import org.jwcarman.methodical.schema.validation.SchemaValidation;
+import tools.jackson.databind.JsonNode;
+
 Jackson3ParameterResolver json = new Jackson3ParameterResolver(mapper);
+MethodSchemas schemas = MethodSchemas.create(mapper); // or from JsonSchemas with annotations
 
 MethodInvoker<JsonNode> invoker =
     MethodInvoker.builder(method, target, JsonNode.class)
-        .resolver(requestIds)
         .resolver(json)
         .requireValues()
-        .interceptorFactory(SchemaValidation.of(schemas, json)) // first
-        .interceptorFactory(new JakartaValidation(validator))
+        .interceptorFactory(SchemaValidation.of(schemas, json)) // before any other interceptor
         .build();
 ```
+
+To check Jakarta's constraints on the bound values as well, add
+`.interceptorFactory(new JakartaValidation(validator))` after it.
 
 ### An argument that carries the JSON
 
@@ -513,8 +556,10 @@ adapted with [`from(...)`](parameter-resolution.md#an-argument-that-carries-the-
 the schema describes the parameters that resolver claims.
 
 ```java
+// Dependency: org.jwcarman.methodical:methodical-schema-validation
 record ToolCall(String requestId, JsonNode arguments) {}
 
+MethodSchemas schemas = MethodSchemas.create(mapper);
 var json = new Jackson3ParameterResolver(mapper).from(ToolCall::arguments);
 
 MethodInvoker<ToolCall> invoker =
@@ -561,8 +606,8 @@ included.
 - **A name the schema does not describe is not checked.** Inside the types described, Jackson
   can bind a property the schema does not list: an `@JsonAlias` name, or any spelling when the
   mapper accepts property names case-insensitively. Such a value reaches binding unchecked. To
-  refuse names the schema does not list, forbid additional properties:
-  `configure(config -> config.with(Option.FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT))`.
+  refuse names the schema does not list, [forbid additional properties](#tuning-victools). Up to
+  0.16.1 that covers the objects inside the arguments, but not the arguments' own names.
 - **It does not replace Bean Validation.** A schema cannot express cross-field or custom
   constraints, and leaves out those [it does not read](#inside-a-type). Keep the [Jakarta Validation interceptor](jakarta-validation.md) for those.
 
@@ -573,6 +618,10 @@ method's result against the schema `returns(...)` gives, or a reply your framewo
 compile a `SchemaValidator`:
 
 ```java
+import java.util.List;
+import org.jwcarman.methodical.schema.validation.SchemaValidator;
+import org.jwcarman.methodical.schema.validation.SchemaViolation;
+
 SchemaValidator validator = SchemaValidator.compile(schema); // once
 List<SchemaViolation> violations = validator.validate(json); // each time
 if (!violations.isEmpty()) {

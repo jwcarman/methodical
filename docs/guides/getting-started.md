@@ -79,6 +79,12 @@ public class GreetingService {
 ```
 
 ```java
+import java.lang.reflect.Method;
+import org.jwcarman.methodical.MethodInvoker;
+import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+
 ObjectMapper objectMapper = new ObjectMapper();
 GreetingService greetingService = new GreetingService();
 Method method = GreetingService.class.getMethod("greet", String.class);
@@ -120,6 +126,80 @@ A value the resolver can't read, such as `"three"` for an `int`, also fails with
 [Exception Handling](exceptions.md).
 
 `invoke` returns whatever the method returns, or `null` for a `void` method.
+
+### With Gson or Jackson 2
+
+Only the resolver and the JSON type change. With Gson:
+
+```java
+// Dependencies: org.jwcarman.methodical:methodical-gson and com.google.code.gson:gson
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
+import java.lang.reflect.Method;
+import org.jwcarman.methodical.MethodInvoker;
+import org.jwcarman.methodical.gson.GsonParameterResolver;
+
+Method method = GreetingService.class.getMethod("greet", String.class);
+MethodInvoker<JsonElement> invoker =
+    MethodInvoker.builder(method, new GreetingService(), JsonElement.class)
+        .resolver(new GsonParameterResolver(new Gson()))
+        .build();
+
+Object result = invoker.invoke(JsonParser.parseString("{\"name\": \"World\"}"));
+// "Hello, World!"
+```
+
+With Jackson 2, use `org.jwcarman.methodical.jackson2.Jackson2ParameterResolver` from
+`methodical-jackson2`, and the `JsonNode` and `ObjectMapper` in `com.fasterxml.jackson.databind`.
+[JSON Schema](json-schema.md) and schema validation need Jackson 3.
+
+## Choose the method
+
+An invoker calls the one `Method` you give it. Methodical doesn't look methods up by name, and
+doesn't pick an overload from the arguments. Choose the overload with the parameter types, and build
+one invoker for each method you call:
+
+```java
+Method byId = OrderService.class.getMethod("find", long.class);      // find(long id)
+Method byName = OrderService.class.getMethod("find", String.class);  // find(String name)
+```
+
+- **A private method works too.** `getMethod` finds public methods only, so get it with
+  `getDeclaredMethod`. In a named module, the package has to be open to
+  Methodical.
+- **A static method still needs a target.** Pass an instance of the class that declares it. `null`
+  fails with a `NullPointerException`, and the `Class` object with an `IllegalArgumentException`.
+
+## Call it asynchronously, or with a timeout
+
+`invoke` runs the method on the calling thread and returns when the method does. Methodical has no
+asynchronous call and no timeout. Run the whole call on a thread of your own:
+
+```java
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+
+try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
+  Future<Object> call = executor.submit(() -> invoker.invoke(arguments));
+  try {
+    return call.get(5, TimeUnit.SECONDS);
+  } catch (TimeoutException e) {
+    call.cancel(true); // interrupts the method, which has to respond to that
+    throw e;
+  }
+}
+```
+
+Closing the executor waits for the method, so one that ignores the interrupt still holds the caller
+up. An exception from `invoke` arrives as the cause of an `ExecutionException`. Don't do this inside
+an interceptor: `proceed()` has to run on the thread that called the interceptor.
+
+A method that returns a `CompletableFuture` needs nothing special: `invoke` returns that future
+without waiting for it.
 
 ## Reuse it
 

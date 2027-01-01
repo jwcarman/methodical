@@ -49,6 +49,13 @@ All modules are plain Java libraries with no Spring or other DI-framework depend
 ```
 
 ```java
+import java.lang.reflect.Method;
+import org.jwcarman.methodical.MethodInvoker;
+import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+
+ObjectMapper objectMapper = new ObjectMapper();
 Method method = GreetingService.class.getMethod("greet", String.class);
 MethodInvoker<JsonNode> invoker =
     MethodInvoker.builder(method, greetingService, JsonNode.class)

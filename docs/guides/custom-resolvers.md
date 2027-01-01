@@ -4,6 +4,10 @@ A resolver has one job: given a parameter, decide at build time whether it appli
 it does, return a `Binding` that produces the parameter's value at call time.
 
 ```java
+import java.util.Optional;
+import org.jwcarman.methodical.ParameterInfo;
+import org.jwcarman.methodical.ParameterResolver;
+
 public class HeaderResolver implements ParameterResolver<HttpRequest> {
 
   @Override
@@ -62,6 +66,11 @@ A resolver can also ignore the argument entirely and supply values from somewher
 as a clock, a security context or a request-scoped holder:
 
 ```java
+import java.time.Clock;
+import java.util.Optional;
+import org.jwcarman.methodical.ParameterInfo;
+import org.jwcarman.methodical.ParameterResolver;
+
 public class ClockResolver implements ParameterResolver<Object> {
 
   private final Clock clock;
@@ -102,6 +111,13 @@ The invoker turns the first two into `null` or the empty `Optional` for the meth
 [Missing values](parameter-resolution.md#missing-values).
 
 ```java
+import jakarta.servlet.http.HttpServletRequest;
+import java.util.Optional;
+import org.jwcarman.methodical.MethodConfigurationException;
+import org.jwcarman.methodical.ParameterInfo;
+import org.jwcarman.methodical.ParameterResolutionException;
+import org.jwcarman.methodical.ParameterResolver;
+
 public class NumberHeaderResolver implements ParameterResolver<HttpServletRequest> {
 
   @Override
@@ -136,6 +152,55 @@ Don't put a message in the exception: Methodical writes it, from the reason, the
 name and what you expected, so it is safe to send back to the caller. Put your detail in the
 cause. The invoker adds the method, the parameter and your resolver; see
 [Exception Handling](exceptions.md).
+
+## Testing a resolver
+
+Build an invoker with the resolver and call it. Methodical has no test module, and you need no
+mocks: a method in the test that returns its parameter shows what the resolver bound. This tests the
+`ClockResolver` above, with JUnit and AssertJ:
+
+```java
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import java.time.Clock;
+import org.junit.jupiter.api.Test;
+import org.jwcarman.methodical.MethodConfigurationException;
+import org.jwcarman.methodical.MethodInvoker;
+
+class ClockResolverTest {
+
+  private final ClockResolver resolver = new ClockResolver(Clock.systemUTC());
+
+  Clock clock(Clock clock) {
+    return clock;
+  }
+
+  String text(String text) {
+    return text;
+  }
+
+  private MethodInvoker.Builder<String> builder(String name, Class<?> type) throws Exception {
+    return MethodInvoker.builder(
+            getClass().getDeclaredMethod(name, type), this, String.class)
+        .resolver(resolver);
+  }
+
+  @Test
+  void binds_a_clock() throws Exception {
+    Object bound = builder("clock", Clock.class).build().invoke("ignored");
+
+    assertThat(bound).isEqualTo(Clock.systemUTC());
+  }
+
+  @Test
+  void leaves_other_parameters_alone() throws Exception {
+    MethodInvoker.Builder<String> builder = builder("text", String.class);
+
+    assertThatThrownBy(builder::build).isInstanceOf(MethodConfigurationException.class);
+  }
+}
+```
 
 ## In a Spring application
 

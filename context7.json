@@ -14,10 +14,10 @@
     "docs/plans"
   ],
   "rules": [
-    "Methodical is pre-1.0: the API may change between minor versions; check https://github.com/jwcarman/methodical/blob/main/CHANGELOG.md for what a version contains.",
-    "Import org.jwcarman.methodical:methodical-bom for versions. The JSON modules (methodical-jackson3, methodical-jackson2, methodical-gson) declare their JSON library as provided, so add jackson-databind or gson yourself.",
-    "Build a MethodInvoker once with MethodInvoker.builder(method, target, JsonNode.class).resolver(...).build() and reuse it: it is thread-safe, and build() fails fast if a parameter has no resolver.",
-    "JSON resolvers bind by parameter name: compile the invoked code with -parameters or name parameters with @Named.",
-    "Register per-method work with .interceptorFactory(...): validation is new JakartaValidation(validator) or SchemaValidation.of(schemas, resolver); JakartaValidationInterceptor no longer exists."
+    "Import org.jwcarman.methodical:methodical-bom for versions (pre-1.0: a minor version may change the API). The JSON modules (methodical-jackson3, methodical-jackson2, methodical-gson) don't bring their JSON library: add jackson-databind or gson yourself.",
+    "Packages: org.jwcarman.methodical (MethodInvoker, ParameterResolver, MethodInterceptor, @Named); below it jackson3.Jackson3ParameterResolver, gson.GsonParameterResolver, jakarta.JakartaValidation, schema.MethodSchemas, schema.validation.SchemaValidation.",
+    "Build a MethodInvoker once with MethodInvoker.builder(method, target, JsonNode.class).resolver(...).build() and reuse it: it is thread-safe. You pass the exact Method: no lookup by name or overload. invoke is synchronous, without a timeout.",
+    "JSON resolvers bind by parameter name: compile the invoked code with -parameters or name parameters with @Named. A missing value is null or an empty Optional; no annotation supplies a default.",
+    "Register validation with .interceptorFactory(...): new JakartaValidation(validator) from methodical-jakarta-validation, or SchemaValidation.of(schemas, resolver) from methodical-schema-validation. JakartaValidationInterceptor no longer exists."
   ]
 }
