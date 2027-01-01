@@ -1,6 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "url": "https://context7.com/jwcarman/methodical",
+  "public_key": "pk_teuqTJ1f9Z3tSlPtgF1K9",
   "projectTitle": "Methodical (reflective method invocation for Java)",
   "description": "Methodical (org.jwcarman.methodical) is a reflective method invocation library for Java 25: build a MethodInvoker for a method once, then call it with one argument, such as a JSON node, that pluggable parameter resolvers (Jackson 2, Jackson 3, Gson or your own) bind to the method's parameters, through a chain of interceptors. It also describes methods as JSON Schema and validates arguments with Jakarta Bean Validation or against the schema.",
   "folders": [
