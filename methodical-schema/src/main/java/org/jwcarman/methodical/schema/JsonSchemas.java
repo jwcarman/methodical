@@ -93,13 +93,20 @@ public final class JsonSchemas {
   private final PropertyNames read;
   private final PropertyNames written;
 
+  /** Whether an object the mapper reads may have only the properties its schema lists. */
+  private final boolean closed;
+
   private JsonSchemas(Builder builder) {
     this.mapper = builder.mapper;
     this.annotations = AnnotationLibraries.of(builder.annotations);
     this.undescribed = new UndescribedAnnotations(annotations, mapper);
     this.read = PropertyNames.read(mapper);
     this.written = PropertyNames.written(mapper);
-    this.reading = new SchemaGenerator(config(builder, read).build());
+    SchemaGeneratorConfigBuilder readingConfig = config(builder, read);
+    this.closed =
+        Boolean.TRUE.equals(
+            readingConfig.getSetting(Option.FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT));
+    this.reading = new SchemaGenerator(readingConfig.build());
     this.writing = new SchemaGenerator(config(builder, written).build());
   }
 
@@ -199,6 +206,11 @@ public final class JsonSchemas {
   /** To write keywords of the annotations of what the mapper reads into {@code defs}. */
   TypeArguments readingArguments(ObjectNode defs) {
     return new TypeArguments(defs, annotations, undescribed, read);
+  }
+
+  /** Whether an object the mapper reads may have only the properties its schema lists. */
+  boolean closed() {
+    return closed;
   }
 
   AnnotationLibraries annotations() {

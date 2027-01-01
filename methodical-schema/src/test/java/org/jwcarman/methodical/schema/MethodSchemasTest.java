@@ -345,6 +345,21 @@ class MethodSchemasTest {
       assertThat(schema.at("/properties/person/additionalProperties").asBoolean(true)).isFalse();
     }
 
+    @Test
+    void parameters_are_as_closed_to_other_names_as_the_types_described() {
+      JsonSchemas closed =
+          JsonSchemas.builder(mapper)
+              .configure(config -> config.with(Option.FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT))
+              .build();
+      MethodInvoker<JsonNode> invoker = invoker(new Service(), "person");
+
+      assertThat(
+              MethodSchemas.create(closed).parameters(invoker, json).path("additionalProperties"))
+          .isEqualTo(mapper.getNodeFactory().booleanNode(false));
+      assertThat(MethodSchemas.create(mapper).parameters(invoker, json).has("additionalProperties"))
+          .isFalse();
+    }
+
     record Adjusted(String name) {}
 
     @Test

@@ -74,6 +74,9 @@ import tools.jackson.databind.node.ObjectNode;
  *         JsonSchemas.builder(mapper).annotations(new JakartaValidationAnnotations()).build());
  * }</pre>
  *
+ * <p>With victools' {@code FORBIDDEN_ADDITIONAL_PROPERTIES_BY_DEFAULT} set by {@link
+ * JsonSchemas.Builder#configure}, the schema of the parameters allows no other names either.
+ *
  * <p><b>Return type.</b> The method's return type, resolved against the target class, is passed
  * through the {@link Builder#returnType return type mapper} (by default it is left as it is), and
  * the result is described. A mapper returns {@code void} to say there is nothing to describe, as
@@ -193,6 +196,9 @@ public final class MethodSchemas {
     });
     if (!required.isEmpty()) {
       schema.set("required", required);
+    }
+    if (schemas.closed()) {
+      schema.put("additionalProperties", false);
     }
     return JsonSchemas.finish(schema, defs, annotated);
   }
